@@ -13,7 +13,9 @@
     append('user',message);input.value='';input.disabled=true;form.querySelector('button').disabled=true;
     const pending=append('assistant','Thinking…');
     try{
-      const response=await fetch('/api/travel-assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history})});
+      const session=typeof sb!=='undefined'&&sb?(await sb.auth.getSession()).data.session:null;
+      if(!session){document.getElementById('loginBtn')?.click();throw Error('Please log in to use PawVago AI.');}
+      const response=await fetch('/api/travel-assistant',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({message,history})});
       const data=await response.json();if(!response.ok)throw Error(data.error||'Service unavailable');
       pending.textContent=data.reply;history.push({role:'user',content:message},{role:'assistant',content:data.reply});
       if(history.length>8)history.splice(0,history.length-8);
