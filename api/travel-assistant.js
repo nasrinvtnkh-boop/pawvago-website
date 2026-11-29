@@ -1,5 +1,7 @@
+import { checkBilling } from './billing.js';
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  try { await checkBilling(req); } catch (e) { return res.status(e.code || 503).json({error:e.code ? e.message : 'Subscription check unavailable.'}); }
   const key = process.env.OPENAI_API_KEY;
   if (!key) return res.status(503).json({ error: 'AI assistant is not configured yet.' });
   const { message, history = [] } = req.body || {};
