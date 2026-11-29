@@ -3,7 +3,7 @@ const env=process.env;
 const mode=()=>env.PV_BILLING_MODE || 'off';
 const base=()=>env.PV_BILLING_ORIGIN;
 const fail=(code,message)=>Object.assign(new Error(message),{code});
-const ready=()=>['test','live'].includes(mode()) && env.STRIPE_SECRET_KEY?.startsWith(mode()==='test'?'sk_test_':'sk_live_') && env.STRIPE_PRICE_ID && env.STRIPE_WEBHOOK_SECRET && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.SUPABASE_ANON_KEY && /^https:\/\//.test(base()||'');
+const ready=()=>['test','live'].includes(mode()) && (mode()!=='live'||env.PV_BILLING_RELEASE_APPROVED==='true') && env.STRIPE_SECRET_KEY?.startsWith(mode()==='test'?'sk_test_':'sk_live_') && env.STRIPE_PRICE_ID && env.STRIPE_WEBHOOK_SECRET && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.SUPABASE_ANON_KEY && /^https:\/\//.test(base()||'');
 async function json(url,options={}){const r=await fetch(url,options);if(!r.ok)throw fail(502,'Billing service unavailable. Please try again.');return r.status===204?null:r.json();}
 async function stripe(path,body,key){return json('https://api.stripe.com/v1/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Stripe-Version':'2025-04-30.basil',...(body?{'Content-Type':'application/x-www-form-urlencoded'}:{}),...(key?{'Idempotency-Key':key}:{})},...(body?{body:new URLSearchParams(body)}:{})});}
 const db=(query,body,method='GET')=>json(env.SUPABASE_URL+'/rest/v1/stripe_billing?'+query,{method,headers:{apikey:env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+env.SUPABASE_SERVICE_ROLE_KEY,'Content-Type':'application/json',Prefer:'return=representation,resolution=merge-duplicates'},...(body?{body:JSON.stringify(body)}:{})});
@@ -41,10 +41,10 @@ export default async function handler(req,res){
    if(['checkout.session.completed','checkout.session.async_payment_succeeded','customer.subscription.created','customer.subscription.updated','customer.subscription.deleted','invoice.paid','invoice.payment_failed'].includes(e.type)){const id=e.data.object.customer;if(typeof id==='string'){const row=(await db(byCustomer(id)))[0];if(row)await refresh(row);}}
    return res.status(200).json({received:true});
   }
-  const u=await currentUser(req);const action=req.body?.action;
+  const u=await currentUser(req);const requestBody=typeof req.body==='string'?JSON.parse(req.body):req.body;const action=requestBody?.action;
   if(action==='status'){const row=await rowFor(u.id);return res.status(200).json({mode:mode(),...(row?await refresh(row):{active:false,status:'none',customer:false})});}
   if(action==='checkout'){
-   if(req.body?.accept!==true)throw fail(400,'Accept the subscription terms first.');
+   if(requestBody?.accept!==true)throw fail(400,'Accept the subscription terms first.');
    const price=await stripe('prices/'+encodeURIComponent(env.STRIPE_PRICE_ID));
    if(!price.active||price.currency!=='eur'||price.unit_amount!==500||price.recurring?.interval!=='month'||price.recurring?.interval_count!==1)throw fail(503,'Subscription price unavailable.');
    const row=await customer(u);const state=await refresh(row);
