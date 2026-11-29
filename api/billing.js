@@ -28,6 +28,8 @@ export async function checkBilling(req){
  if(!ready())throw fail(503,'Billing is not configured.');
  const u=await currentUser(req),row=await rowFor(u.id);
  if(!row||!(await refresh(row)).active)throw fail(402,'An active PawVago subscription is required.');
+ const quota=await json(env.SUPABASE_URL+'/rest/v1/rpc/consume_ai_quota',{method:'POST',headers:{apikey:env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+env.SUPABASE_SERVICE_ROLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_user:u.id})});
+ if(quota!==true)throw fail(429,'Daily AI request limit reached. Please try again tomorrow.');
 }
 async function raw(req){const chunks=[];let n=0;for await(const chunk of req){n+=Buffer.byteLength(chunk);if(n>1024*1024)throw fail(413,'Payload too large');chunks.push(Buffer.from(chunk));}return Buffer.concat(chunks);}
 function verify(buf,header){const parts=String(header||'').split(',').map(x=>x.split('='));const t=parts.find(x=>x[0]==='t')?.[1];if(!/^\d+$/.test(t||'')||Math.abs(Date.now()/1000-Number(t))>300)return false;const expected=createHmac('sha256',env.STRIPE_WEBHOOK_SECRET).update(t+'.').update(buf).digest();return parts.filter(x=>x[0]==='v1'&&/^[a-f0-9]{64}$/i.test(x[1]||'')).some(x=>timingSafeEqual(expected,Buffer.from(x[1],'hex')));}
