@@ -6,6 +6,8 @@ Front-matter fields read from social/posts/*.md:
   card_title: short headline (max ~7 words)
   card_sub:   one short line under the headline (optional)
   card_items: list items separated by " | " (list style only)
+  card_photo: path to a real photo (e.g. social/photos/titi-beach.jpg); makes a photo card
+  card_text_pos: top | bottom (photo cards only, default bottom)
 
 The PNG is written to social/images/<post name>.png and the post gets an
 `image:` line pointing to it. Needs Google Chrome (headless) on PATH.
@@ -111,13 +113,39 @@ li{{font-size:42px;font-weight:600;margin:0 0 24px;display:flex;gap:22px;align-i
 </body></html>"""
 
 
+def photo_html(meta):
+    s = STYLES.get(meta.get("card_style", "tip"), STYLES["tip"])
+    title = html.escape(meta.get("card_title", ""))
+    sub = html.escape(meta.get("card_sub", ""))
+    top = meta.get("card_text_pos", "bottom") == "top"
+    photo = "file://" + os.path.join(ROOT, meta["card_photo"])
+    grad = ("linear-gradient(180deg, rgba(10,20,35,.82) 0%, rgba(10,20,35,.55) 38%, rgba(10,20,35,0) 62%)" if top
+            else "linear-gradient(0deg, rgba(10,20,35,.88) 0%, rgba(10,20,35,.6) 34%, rgba(10,20,35,0) 60%)")
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{width:1080px;height:1350px;font-family:'DM Sans',sans-serif;color:#fff;position:relative;overflow:hidden;
+background:#14263D url('{photo}') center/cover no-repeat}}
+.shade{{position:absolute;inset:0;background:{grad}}}
+.text{{position:absolute;left:80px;right:80px;{'top:80px' if top else 'bottom:150px'}}}
+.chip{{display:inline-block;background:{TAN};color:{NAVY};font-weight:700;font-size:34px;padding:14px 30px;border-radius:999px}}
+h1{{font-weight:800;font-size:84px;line-height:1.08;letter-spacing:-1.5px;margin-top:34px;text-shadow:0 2px 18px rgba(0,0,0,.35)}}
+.sub{{font-size:42px;line-height:1.35;margin-top:22px;font-weight:500;color:#E6EEF6;text-shadow:0 2px 12px rgba(0,0,0,.4)}}
+.foot{{position:absolute;left:0;right:0;bottom:0;height:110px;padding:0 80px;display:flex;align-items:center;gap:18px;
+font-size:34px;font-weight:700;background:rgba(20,38,61,.92)}}
+.foot svg{{height:58px;width:auto}} .url{{margin-left:auto;opacity:.9;font-weight:600}}
+</style></head><body><div class="shade"></div>
+<div class="text"><span class="chip">{s['chip']}</span><h1>{title}</h1>{f'<p class="sub">{sub}</p>' if sub else ''}</div>
+<div class="foot">{logo_svg('#FFFFFF')}<span>PawVago</span><span class="url">pawvago.com</span></div>
+</body></html>"""
+
+
 def render(meta, out_png):
     with tempfile.TemporaryDirectory() as tmp:
         page = os.path.join(tmp, "card.html")
         with open(page, "w", encoding="utf-8") as f:
-            f.write(card_html(meta))
+            f.write(photo_html(meta) if meta.get('card_photo') else card_html(meta))
         subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                        "--force-device-scale-factor=1", "--window-size=1080,1350",
+                        "--force-device-scale-factor=1", "--allow-file-access-from-files", "--window-size=1080,1350",
                         f"--screenshot={out_png}", f"file://{page}"],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
 
