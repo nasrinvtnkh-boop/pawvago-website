@@ -8,6 +8,7 @@
  *   publish_at: 2026-12-07T12:30:00+01:00
  *   link: https://pawvago.com
  *   image: social/images/2026-12-07-1230.png   (optional: makes it a photo post)
+ *   video: social/videos/reel.mp4              (optional: makes it a video post)
  *   ---
  *   Post text…
  *
@@ -55,6 +56,20 @@ async function readState() {
 }
 
 async function schedule(post) {
+  if (post.video) {
+    // Video post (vertical videos show up as short-form video): text becomes the description.
+    const form = new FormData();
+    form.set('description', post.message);
+    form.set('published', 'false');
+    form.set('scheduled_publish_time', String(Math.floor(post.time / 1000)));
+    form.set('access_token', token);
+    const bytes = await fs.readFile(post.video);
+    form.set('source', new Blob([bytes], { type: 'video/mp4' }), path.basename(post.video));
+    const res = await fetch(`https://graph-video.facebook.com/${version}/${pageId}/videos`, { method: 'POST', body: form });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.id) throw new Error(json.error?.message || `HTTP ${res.status}`);
+    return json.id;
+  }
   if (post.image) {
     // Photo post: upload the image with the text as its caption.
     const form = new FormData();
@@ -98,14 +113,14 @@ async function main() {
     let post;
     try {
       post = parsePost(await fs.readFile(path.join(POSTS_DIR, file), 'utf8'));
-      if (post.image) await fs.access(post.image);
+      for (const f of [post.image, post.video]) if (f) await fs.access(f);
     }
-    catch (e) { console.error(`✗ ${file}: ${e.code === 'ENOENT' ? `image not found: ${post?.image}` : e.message}`); failures++; continue; }
+    catch (e) { console.error(`✗ ${file}: ${e.code === 'ENOENT' ? `file not found: ${e.path}` : e.message}`); failures++; continue; }
 
     if (post.time - now < MIN_LEAD_MS) { console.warn(`⚠ ${file}: publish_at is in the past or under 15 min away, skipped (change the date to schedule it).`); continue; }
     if (post.time - now > MAX_LEAD_MS) { console.log(`… ${file}: more than 75 days ahead, will be scheduled by a later run.`); continue; }
 
-    if (dryRun) { console.log(`• would schedule ${file} for ${post.publish_at}${post.image ? ' with image' : ''}`); continue; }
+    if (dryRun) { console.log(`• would schedule ${file} for ${post.publish_at}${post.video ? ' with video' : post.image ? ' with image' : ''}`); continue; }
     try {
       const id = await schedule(post);
       state[file] = { facebook_id: id, publish_at: post.publish_at, scheduled_on: new Date().toISOString() };
