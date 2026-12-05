@@ -18,7 +18,7 @@ jobs:
       - name: Run unit and API tests
         run: |
           for f in tests/cabin-compatibility.test.cjs tests/dashboard-regression.cjs tests/europe-policy.cjs tests/north-america-policy.cjs tests/route-scope.test.cjs; do node "$f"; done
-          node --test tests/pet-chat.test.mjs tests/policy-monitor.test.mjs tests/api-hardening.test.mjs
+          node --test tests/pet-chat.test.mjs tests/policy-monitor.test.mjs tests/api-hardening.test.mjs tests/billing.test.mjs
       - name: Install browser test dependencies
         run: |
           npm install --no-save @playwright/test@1.57.0
