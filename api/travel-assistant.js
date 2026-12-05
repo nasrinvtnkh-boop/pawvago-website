@@ -1,3 +1,4 @@
+import { requireSubscription } from './billing.js';
 export default async function handler(req, res) {
   res.setHeader('Cache-Control','no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
@@ -8,6 +9,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control','no-store');
   const token=req.headers.authorization;
   if(typeof token!=='string'||!/^Bearer [A-Za-z0-9._-]+$/.test(token)||token.length>8192) return res.status(401).json({error:'Please log in to use PawVago AI.'});
+  try{await requireSubscription(req);}catch(e){return res.status(e.code||503).json({error:e.code?e.message:'Subscription check unavailable.'});}
   const url=process.env.PV_AI_SUPABASE_URL, anon=process.env.PV_AI_SUPABASE_ANON_KEY, secret=process.env.PV_AI_QUOTA_SECRET;
   if(!url||!anon||!secret) return res.status(503).json({error:'AI usage protection is not configured.'});
   try {

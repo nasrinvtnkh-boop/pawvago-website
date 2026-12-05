@@ -1,3 +1,4 @@
+import { requireSubscription } from './billing.js';
 const AUTH_URL = 'https://zlwxnycvdihxnfsoobjl.supabase.co/auth/v1/user';
 // Public publishable key, shared with the website and native app; never a service key.
 const PUBLIC_KEY = 'sb_publishable_xMRGDw5Z8nLRBDLOMFTCFw_Yu3yB7BV';
@@ -23,6 +24,8 @@ export default async function handler(req, res) {
     const user = await identity.json();
     if (!user.id || !user.email_confirmed_at) return res.status(403).json({ error: 'Confirm your email before using the assistant.' });
     if (!process.env.OPENAI_API_KEY) return res.status(503).json({ error: 'Live AI search is not configured yet. Your saved conversations are still available.' });
+    try { await requireSubscription(req); }
+    catch (e) { return res.status(e.code || 503).json({ error: e.code ? e.message : 'Subscription check unavailable.' }); }
     // Same per-user daily quota as /api/travel-assistant, so a signed-in account cannot run up paid search costs.
     const quotaUrl = process.env.PV_AI_SUPABASE_URL, quotaKey = process.env.PV_AI_SUPABASE_ANON_KEY, quotaSecret = process.env.PV_AI_QUOTA_SECRET;
     if (!quotaUrl || !quotaKey || !quotaSecret) return res.status(503).json({ error: 'AI usage protection is not configured.' });

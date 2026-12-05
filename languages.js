@@ -8,6 +8,23 @@
   const safeLang=lang=>Object.prototype.hasOwnProperty.call(dict,lang)?lang:'en';
   const persianText={"PAWVAGO TRAVEL TOOLS": "ابزارهای سفر پاواگو", "Check pet travel rules": "بررسی قوانین سفر حیوانات خانگی", "Compare airline policies, explore travel requirements, or search the airline directory.": "قوانین ایرلاین‌ها و الزامات سفر را بررسی و مقایسه کنید.", "Plan a pet journey": "برنامه‌ریزی سفر حیوان خانگی", "Search airline rules": "جست‌وجوی قوانین ایرلاین‌ها", "PAWVAGO / JOURNEY INTELLIGENCE": "پاواگو / برنامه‌ریزی هوشمند سفر", "Make every journey": "هر سفر را", "feel effortless.": "آسان‌تر کنید.", "Build your journey": "سفرتان را بسازید", "Start with your route and pet details.": "با مسیر و مشخصات حیوان خانگی شروع کنید.", "From country": "کشور مبدأ", "To country": "کشور مقصد", "Departure city": "شهر مبدأ", "Arrival city": "شهر مقصد", "Pet type": "نوع حیوان خانگی", "Select pet type": "انتخاب نوع حیوان", "Dog": "سگ", "Cat": "گربه", "Travel date": "تاریخ سفر", "Pet weight (kg)": "وزن حیوان (کیلوگرم)", "Carrier weight (kg)": "وزن کیف حمل (کیلوگرم)", "Cabin bag dimensions": "ابعاد کیف کابین", "optional": "اختیاری", "Length (cm)": "طول (سانتی‌متر)", "Width (cm)": "عرض (سانتی‌متر)", "Height (cm)": "ارتفاع (سانتی‌متر)", "Hard travel crate for the hold": "باکس سخت برای قسمت بار", "Rigid crate weight (kg)": "وزن باکس سخت (کیلوگرم)", "Crate length (cm)": "طول باکس (سانتی‌متر)", "Crate width (cm)": "عرض باکس (سانتی‌متر)", "Crate height (cm)": "ارتفاع باکس (سانتی‌متر)", "How are you travelling?": "چگونه سفر می‌کنید؟", "Find airline options automatically": "پیداکردن خودکار ایرلاین‌های مناسب", "Cabin + Hold": "کابین و قسمت بار", "With you": "همراه شما", "Checked baggage": "بار همراه مسافر", "Air freight": "حمل بار هوایی", "Pet breed": "نژاد حیوان", "(recommended)": "(پیشنهاد می‌شود)", "(optional)": "(اختیاری)", "Check a specific airline": "بررسی یک ایرلاین مشخص", "Compare airlines for my pet": "مقایسه ایرلاین‌ها برای حیوان من", "Create a pet profile": "ساخت پروفایل حیوان خانگی", "Plan the route": "برنامه‌ریزی مسیر", "Follow the plan": "دنبال‌کردن برنامه", "Save breed, weight and travel details once. Your profile becomes the context for every trip.": "نژاد، وزن و اطلاعات سفر را یک بار ذخیره کنید تا در سفرهای بعدی در دسترس باشند.", "Enter origin, destination and date. PawVago checks the relevant airline and destination rules.": "مبدأ، مقصد و تاریخ را وارد کنید. پاواگو قوانین مربوط به ایرلاین و مقصد را بررسی می‌کند.", "See documents, deadlines, risks and useful destination services in one workflow.": "مدارک، مهلت‌ها، ریسک‌ها و خدمات مفید مقصد را یک‌جا ببینید.", "Enter departure city": "شهر مبدأ را وارد کنید", "Enter arrival city": "شهر مقصد را وارد کنید", "Language": "زبان", "Skip to main content": "رفتن به محتوای اصلی"};
   Object.assign(persianText,{
+  "PawVago membership": "اشتراک پاواگو",
+  "One plan. Every journey.": "یک اشتراک. همهٔ سفرها.",
+  "Your AI-powered personal assistant for pet travel, for one simple monthly price.": "دستیار شخصی هوشمند شما برای سفر با حیوان خانگی، با یک هزینهٔ ماهانهٔ ساده.",
+  "Test mode: no real payment is taken": "حالت آزمایشی: هیچ پرداخت واقعی انجام نمی‌شود",
+  "per month, VAT included": "در ماه، با احتساب مالیات",
+  "No minimum commitment. Renews every month until you cancel. Cancel online at any time before the next renewal.": "بدون حداقل تعهد. هر ماه تمدید می‌شود تا وقتی لغو کنید. هر زمان پیش از تمدید بعدی می‌توانید آنلاین لغو کنید.",
+  "Ask PawVago AI about your trip, with answers linked to official sources": "پرسش از هوش مصنوعی پاواگو دربارهٔ سفرتان، با پاسخ‌های مستند به منابع رسمی",
+  "Personalised airline and route checks for your pet": "بررسی شخصی ایرلاین و مسیر برای حیوان شما",
+  "Document checklist and deadlines for every journey": "فهرست مدارک و مهلت‌ها برای هر سفر",
+  "Checking your membership…": "در حال بررسی اشتراک شما…",
+  "Subscribe for €5 a month": "اشتراک ماهانه ۵ یورو",
+  "Manage or cancel my membership": "مدیریت یا لغو اشتراک",
+  "Secure payment on Stripe. PawVago never sees or stores your card number.": "پرداخت امن در Stripe. پاواگو هرگز شمارهٔ کارت شما را نمی‌بیند و ذخیره نمی‌کند.",
+  "Terms of sale": "شرایط فروش",
+  "Privacy": "حریم خصوصی"
+  });
+  Object.assign(persianText,{
   "Tell us your pet’s breed, weight and route. PawVago checks airline pet policies for cabin and hold, then builds your document checklist.": "نژاد، وزن و مسیر حیوان خانگی‌تان را بگویید. پاواگو قوانین ایرلاین‌ها را برای کابین و قسمت بار بررسی می‌کند و فهرست مدارک شما را آماده می‌کند.",
   "Check my trip": "بررسی سفر من",
   "Pet policies from 164 airlines and entry rules for 65 countries.": "قوانین حمل حیوان ۱۶۴ ایرلاین و مقررات ورود ۶۵ کشور.",
