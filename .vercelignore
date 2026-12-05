@@ -1,1 +1,9 @@
-social
+# Internal files that should never be served from the public website.
+*.md
+*.zip
+docs/
+social/
+tests/
+supabase-schema.sql
+playwright.config.cjs
+.github/

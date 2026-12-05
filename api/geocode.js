@@ -1,10 +1,14 @@
 export default async function handler(req, res) {
   if (req.query?.mode === 'city') return suggestCities(req, res);
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
   const apiKey = process.env.ORS_API_KEY;
-  if (!apiKey) return res.status(500).json({ error: 'ORS_API_KEY is not configured' });
+  if (!apiKey) return res.status(503).json({ error: 'Geocoding is not available right now' });
 
   const text = String(req.query?.text || '').trim();
-  if (!text) return res.status(400).json({ error: 'Missing text query' });
+  if (!text || text.length > 120) return res.status(400).json({ error: 'Enter a place name up to 120 characters' });
 
   try {
     const url = new URL('https://api.openrouteservice.org/geocode/search');
@@ -12,9 +16,9 @@ export default async function handler(req, res) {
     url.searchParams.set('text', text);
     url.searchParams.set('size', '5');
 
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    if (!response.ok) return res.status(502).json({ error: 'Geocoding provider error' });
     const data = await response.json();
-    if (!response.ok) return res.status(response.status).json({ error: 'Geocoding provider error', details: data });
 
     const results = (data.features || []).map(feature => ({
       label: feature.properties?.label || text,

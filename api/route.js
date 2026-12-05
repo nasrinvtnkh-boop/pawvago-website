@@ -5,10 +5,11 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.ORS_API_KEY;
-  if (!apiKey) return res.status(500).json({ error: 'ORS_API_KEY is not configured' });
+  if (!apiKey) return res.status(503).json({ error: 'Routing is not available right now' });
 
   const { start, end, profile = 'driving-car' } = req.body || {};
-  const validPoint = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+  const validPoint = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) &&
+    Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
   const allowedProfiles = new Set(['driving-car', 'driving-hgv', 'cycling-regular', 'foot-walking']);
 
   if (!validPoint(start) || !validPoint(end)) {
@@ -25,12 +26,13 @@ export default async function handler(req, res) {
         Authorization: apiKey,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ coordinates: [start, end] })
+      body: JSON.stringify({ coordinates: [start, end] }),
+      signal: AbortSignal.timeout(8000)
     });
 
     const data = await response.json();
     if (!response.ok) {
-      return res.status(response.status).json({ error: 'Routing provider error', details: data });
+      return res.status(502).json({ error: 'Routing provider error' });
     }
 
     const summary = data?.features?.[0]?.properties?.summary || null;

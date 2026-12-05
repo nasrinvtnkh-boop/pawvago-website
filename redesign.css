@@ -292,3 +292,7 @@ body #homeView .pv-social-icon { background: rgba(255,255,255,.12) !important; c
 body #homeView .mp-ambient-one { background: var(--pv-raise) !important; opacity: .55; }
 body #homeView .mp-ambient-two { background: var(--pv-gold) !important; opacity: .18; }
 body #homeView .mp-highlights span, body #homeView .mp-highlights li { color: var(--pv-ink); }
+
+/* Back-to-top sits above the AI assistant button instead of under it */
+body .pv-back-to-top { bottom: 92px !important; right: 25px !important; }
+@media (max-width: 480px) { body .pv-back-to-top { bottom: 78px !important; right: 14px !important; } }
