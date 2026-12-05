@@ -6,10 +6,11 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
   const authorization = req.headers?.authorization;
-  if (typeof authorization !== 'string' || !/^Bearer [^\s]+$/.test(authorization)) {
+  if (typeof authorization !== 'string' || authorization.length > 8192 || !/^Bearer [A-Za-z0-9._-]+$/.test(authorization)) {
     return res.status(401).json({ error: 'Sign in to use your PawVago assistant.' });
   }
   const { message, history = [] } = req.body || {};
+  if (!Array.isArray(history) || history.length > 50) return res.status(400).json({ error: 'Conversation history is too long.' });
   if (typeof message !== 'string' || !message.trim() || message.length > 1500) {
     return res.status(400).json({ error: 'Enter a question up to 1,500 characters.' });
   }
@@ -22,6 +23,21 @@ export default async function handler(req, res) {
     const user = await identity.json();
     if (!user.id || !user.email_confirmed_at) return res.status(403).json({ error: 'Confirm your email before using the assistant.' });
     if (!process.env.OPENAI_API_KEY) return res.status(503).json({ error: 'Live AI search is not configured yet. Your saved conversations are still available.' });
+    // Same per-user daily quota as /api/travel-assistant, so a signed-in account cannot run up paid search costs.
+    const quotaUrl = process.env.PV_AI_SUPABASE_URL, quotaKey = process.env.PV_AI_SUPABASE_ANON_KEY, quotaSecret = process.env.PV_AI_QUOTA_SECRET;
+    if (!quotaUrl || !quotaKey || !quotaSecret) return res.status(503).json({ error: 'AI usage protection is not configured.' });
+    const quota = await fetch(quotaUrl + '/rest/v1/rpc/reserve_ai_request', {
+      method: 'POST',
+      headers: { apikey: quotaKey, Authorization: authorization, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_secret: quotaSecret }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (quota.status === 401 || quota.status === 403) return res.status(401).json({ error: 'Your session expired. Please sign in again.' });
+    if (!quota.ok) return res.status(503).json({ error: 'AI usage protection is temporarily unavailable.' });
+    if (await quota.json() !== true) {
+      res.setHeader('Retry-After', '3600');
+      return res.status(429).json({ error: 'Daily AI limit reached. Please try again tomorrow (UTC).' });
+    }
     const context = Array.isArray(history) ? history.slice(-12)
       .filter(item => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string')
       .map(item => ({ role: item.role, content: item.content.slice(0, 4000) })) : [];

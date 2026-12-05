@@ -1,4 +1,5 @@
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control','no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const key = process.env.OPENAI_API_KEY;
   if (!key) return res.status(503).json({ error: 'AI assistant is not configured yet.' });
@@ -13,7 +14,7 @@ export default async function handler(req, res) {
     const q=await fetch(url+'/rest/v1/rpc/reserve_ai_request',{method:'POST',headers:{apikey:anon,Authorization:token,'Content-Type':'application/json'},body:JSON.stringify({p_secret:secret}),signal:AbortSignal.timeout(5000)});
     if(q.status===401||q.status===403) return res.status(401).json({error:'Please log in again to use PawVago AI.'});
     if(!q.ok) return res.status(503).json({error:'AI usage protection is temporarily unavailable.'});
-    if(await q.json()!==true) return res.status(429).json({error:'AI daily usage limit reached. Please try again tomorrow (UTC).'});
+    if(await q.json()!==true){res.setHeader('Retry-After','3600');return res.status(429).json({error:'AI daily usage limit reached. Please try again tomorrow (UTC).'});}
   }catch{return res.status(503).json({error:'AI usage protection is temporarily unavailable.'});}
   const safeHistory = Array.isArray(history) ? history.slice(-8).filter(x => x && ['user','assistant'].includes(x.role) && typeof x.content === 'string').map(x => ({ role:x.role, content:x.content.slice(0,1500) })) : [];
   try {

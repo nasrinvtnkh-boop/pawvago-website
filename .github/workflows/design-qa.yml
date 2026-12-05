@@ -1,19 +1,24 @@
 name: PawVago visual and UX QA
 on:
   pull_request:
-    paths: ['index.html','professional.css','motion.js','tests/**','playwright.config.cjs','.github/workflows/design-qa.yml']
+    paths: ['index.html','reset-password.html','*.css','*.js','vercel.json','api/**','tests/**','playwright.config.cjs','.github/workflows/design-qa.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   visual-qa:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.57 cannot install Chromium on ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Run unit and API tests
+        run: |
+          for f in tests/cabin-compatibility.test.cjs tests/dashboard-regression.cjs tests/europe-policy.cjs tests/north-america-policy.cjs tests/route-scope.test.cjs; do node "$f"; done
+          node --test tests/pet-chat.test.mjs tests/policy-monitor.test.mjs tests/api-hardening.test.mjs
       - name: Install browser test dependencies
         run: |
           npm install --no-save @playwright/test@1.57.0
