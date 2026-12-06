@@ -26,20 +26,20 @@
   const vec = (lat, lon) => [Math.cos(rad(lat)) * Math.sin(rad(lon)), Math.sin(rad(lat)), Math.cos(rad(lat)) * Math.cos(rad(lon))];
   // Destinations: name per language (fallback English).
   const CITIES = {
-    paris: [48.86, 2.35, { en: 'Paris', fa: 'پاریس', ar: 'باريس' }],
-    london: [51.5, -0.12, { en: 'London', fa: 'لندن', ar: 'لندن', fr: 'Londres', es: 'Londres' }],
-    istanbul: [41.01, 28.98, { en: 'Istanbul', fa: 'استانبول', ar: 'إسطنبول', es: 'Estambul' }],
-    tehran: [35.69, 51.39, { en: 'Tehran', fa: 'تهران', ar: 'طهران', fr: 'Téhéran', es: 'Teherán', de: 'Teheran', tr: 'Tahran' }],
-    dubai: [25.2, 55.27, { en: 'Dubai', fa: 'دبی', ar: 'دبي', fr: 'Dubaï', es: 'Dubái' }],
-    singapore: [1.35, 103.82, { en: 'Singapore', fa: 'سنگاپور', ar: 'سنغافورة', fr: 'Singapour', es: 'Singapur', de: 'Singapur', tr: 'Singapur' }],
-    tokyo: [35.68, 139.69, { en: 'Tokyo', fa: 'توکیو', ar: 'طوكيو', es: 'Tokio' }],
-    sydney: [-33.87, 151.21, { en: 'Sydney', fa: 'سیدنی', ar: 'سيدني', es: 'Sídney' }],
-    newyork: [40.71, -74, { en: 'New York', fa: 'نیویورک', ar: 'نيويورك', es: 'Nueva York' }],
-    la: [34.05, -118.24, { en: 'Los Angeles', fa: 'لس‌آنجلس', ar: 'لوس أنجلوس' }],
-    saopaulo: [-23.55, -46.63, { en: 'São Paulo', fa: 'سائوپائولو', ar: 'ساو باولو' }],
-    capetown: [-33.92, 18.42, { en: 'Cape Town', fa: 'کیپ‌تاون', ar: 'كيب تاون', fr: 'Le Cap', es: 'Ciudad del Cabo', de: 'Kapstadt' }],
-    berlin: [52.52, 13.4, { en: 'Berlin', fa: 'برلین', ar: 'برلين' }],
-    toronto: [43.65, -79.38, { en: 'Toronto', fa: 'تورنتو', ar: 'تورنتو' }]
+    paris: [48.86, 2.35, { zh: '巴黎', hi: 'पेरिस', en: 'Paris', fa: 'پاریس', ar: 'باريس' }],
+    london: [51.5, -0.12, { zh: '伦敦', hi: 'लंदन', en: 'London', fa: 'لندن', ar: 'لندن', fr: 'Londres', es: 'Londres' }],
+    istanbul: [41.01, 28.98, { zh: '伊斯坦布尔', hi: 'इस्तांबुल', en: 'Istanbul', fa: 'استانبول', ar: 'إسطنبول', es: 'Estambul' }],
+    tehran: [35.69, 51.39, { zh: '德黑兰', hi: 'तेहरान', en: 'Tehran', fa: 'تهران', ar: 'طهران', fr: 'Téhéran', es: 'Teherán', de: 'Teheran', tr: 'Tahran' }],
+    dubai: [25.2, 55.27, { zh: '迪拜', hi: 'दुबई', en: 'Dubai', fa: 'دبی', ar: 'دبي', fr: 'Dubaï', es: 'Dubái' }],
+    singapore: [1.35, 103.82, { zh: '新加坡', hi: 'सिंगापुर', en: 'Singapore', fa: 'سنگاپور', ar: 'سنغافورة', fr: 'Singapour', es: 'Singapur', de: 'Singapur', tr: 'Singapur' }],
+    tokyo: [35.68, 139.69, { zh: '东京', hi: 'टोक्यो', en: 'Tokyo', fa: 'توکیو', ar: 'طوكيو', es: 'Tokio' }],
+    sydney: [-33.87, 151.21, { zh: '悉尼', hi: 'सिडनी', en: 'Sydney', fa: 'سیدنی', ar: 'سيدني', es: 'Sídney' }],
+    newyork: [40.71, -74, { zh: '纽约', hi: 'न्यूयॉर्क', en: 'New York', fa: 'نیویورک', ar: 'نيويورك', es: 'Nueva York' }],
+    la: [34.05, -118.24, { zh: '洛杉矶', hi: 'लॉस एंजेलिस', en: 'Los Angeles', fa: 'لس‌آنجلس', ar: 'لوس أنجلوس' }],
+    saopaulo: [-23.55, -46.63, { zh: '圣保罗', hi: 'साओ पाउलो', en: 'São Paulo', fa: 'سائوپائولو', ar: 'ساو باولو' }],
+    capetown: [-33.92, 18.42, { zh: '开普敦', hi: 'केप टाउन', en: 'Cape Town', fa: 'کیپ‌تاون', ar: 'كيب تاون', fr: 'Le Cap', es: 'Ciudad del Cabo', de: 'Kapstadt' }],
+    berlin: [52.52, 13.4, { zh: '柏林', hi: 'बर्लिन', en: 'Berlin', fa: 'برلین', ar: 'برلين' }],
+    toronto: [43.65, -79.38, { zh: '多伦多', hi: 'टोरंटो', en: 'Toronto', fa: 'تورنتو', ar: 'تورنتو' }]
   };
   const C = {};
   for (const k in CITIES) C[k] = vec(CITIES[k][0], CITIES[k][1]);
