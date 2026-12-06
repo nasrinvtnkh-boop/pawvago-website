@@ -50,6 +50,7 @@ node --test tests/policy-monitor.test.mjs
 node tests/europe-policy.cjs
 node tests/north-america-policy.cjs
 node tests/latin-america-caribbean-policy.cjs
+node tests/world-entry-policy.cjs
 ```
 
 The entire catalogue is not automatically kept current: airlines without recorded primary sources remain an explicit coverage gap. Source availability/hash checks and API drafts do not establish legal accuracy or guarantee that an animal can board a particular flight.
