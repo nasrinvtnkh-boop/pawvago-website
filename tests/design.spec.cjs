@@ -130,38 +130,32 @@ test('deep link to the airline rules opens the directory', async ({ page }) => {
   await expect(page.locator('#pvj-directory-search')).toBeVisible();
 });
 
-test('country autocomplete sets the route and scopes city suggestions', async ({ page }) => {
+test('one city field per end of the route also sets the country', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('pawvago-language', 'fa'));
   await page.route('**/api/geocode?*', route => route.fulfill({ json: { results: [] } }));
   await page.goto('/#journey-lab');
 
-  const origin = page.locator('#pvj-from-search');
-  const destination = page.locator('#pvj-to-search');
+  await expect(page.locator('#pvj-from-search')).toBeHidden();
   const city = page.locator('#pvj-origin-city');
-  await origin.fill('فر');
-  await page.getByRole('option', { name: 'فرانسه', exact: true }).click();
-  await expect(origin).toHaveValue('فرانسه');
-  await expect(page.locator('#pvj-from')).toHaveValue('FR');
-
-  await destination.fill('Can');
-  await destination.press('ArrowDown');
-  await destination.press('Enter');
-  await expect(destination).toHaveValue('کانادا');
-  await expect(page.locator('#pvj-to')).toHaveValue('CA');
-
+  const destination = page.locator('#pvj-dest-city');
   await city.fill('Na');
   await page.getByRole('option', { name: /نانت/ }).click();
-  await expect(city).toHaveValue('Nantes');
+  await expect(city).toHaveValue('Nantes, France');
+  await expect(page.locator('#pvj-from')).toHaveValue('FR');
 
-  await origin.fill('invalid country');
-  await expect(city).toHaveValue('');
+  await destination.fill('Toro');
+  await destination.press('ArrowDown');
+  await destination.press('Enter');
+  await expect(destination).toHaveValue('Toronto, Canada');
+  await expect(page.locator('#pvj-to')).toHaveValue('CA');
+
+  await city.fill('nowhere');
   await expect(page.locator('#pvj-from')).toHaveValue('');
-  expect(await origin.evaluate(input => input.checkValidity())).toBe(false);
+  expect(await city.evaluate(input => input.checkValidity())).toBe(false);
 
-  await origin.clear();
   await city.fill('Istan');
   await page.getByRole('option', { name: /استانبول/ }).click();
-  await expect(origin).toHaveValue('ترکیه');
+  await expect(city).toHaveValue('Istanbul, Türkiye');
   await expect(page.locator('#pvj-from')).toHaveValue('TR');
 });
 

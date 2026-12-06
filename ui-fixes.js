@@ -1,36 +1,210 @@
-/* PawVago premium dashboard intelligence — resilient renderer */
+/* PawVago dashboard: choose Air, Train or Car for the saved trip and see that option's rules and documents. */
 (() => {
-  const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'}[c]));
   const $ = id => document.getElementById(id);
+  const SNUB = /shih ?tzu|pug|bull ?dog|boxer|boston terrier|pekingese|lhasa|japanese chin|cavalier|griffon|shar ?pei|mastiff|dogue|affenpinscher|persian|himalayan|exotic|scottish fold/i;
+  const STORE = 'pawvago-dashboard-mode';
 
-  function data(){
-    let t=null,p=null;
-    try{ if(typeof trip!=='undefined'&&trip)t=trip; }catch(e){}
-    try{ if(typeof pet!=='undefined'&&pet)p=pet; }catch(e){}
-    const engine=document.querySelector('.pv-engine');
-    if(!engine)return {engine:null};
-    if(!t){
-      const card=[...engine.querySelectorAll('.pv-card')].find(x=>/Route intelligence/i.test(x.textContent));
-      if(card){const s=card.textContent.replace(/\s+/g,' ').trim();const m=s.match(/Route intelligence\s+(.+?)\s+→\s+(.+?)\s+Travel date:/i);if(m)t={from:m[1].trim(),to:m[2].trim()};}
+  const MODES = {
+    air: {icon: '✈', title: 'Air', desc: 'Airline cabin and hold rules for your pet.'},
+    rail: {icon: '🚆', title: 'Train', desc: 'Train operator pet rules in your countries.'},
+    road: {icon: '🚗', title: 'Car', desc: 'Distance, driving time and pet services.'}
+  };
+  // Mode-specific preparation. Entry documents are shared by all modes and listed in "Documents PawVago expects".
+  const RULES = {
+    air: [
+      'Reserve your pet’s place with the airline when you book; pet spaces on each flight are limited.',
+      'Check the airline’s cabin limits: combined weight of pet and carrier, and the carrier’s length × width × height.',
+      'For the hold, use a rigid crate that meets the airline’s size and ventilation rules.',
+      'Some airlines need a vet health certificate issued shortly before the flight; check the deadline in your airline’s guide.',
+      'Short-nosed breeds are refused in the hold by many airlines; check the breed list before booking.',
+      'Confirm the rules of every airline on the route, including connecting flights.'
+    ],
+    rail: [
+      'Buy a ticket for your pet if the train operator requires one.',
+      'Small pets usually travel in a closed carrier; larger dogs often need a lead and, with some operators, a muzzle.',
+      'Check each operator’s carrier size and weight limits below.',
+      'On international trains, carry the same entry documents as for any border crossing.',
+      'Some services, such as Eurostar, do not carry pets other than assistance dogs.'
+    ],
+    road: [
+      'Secure your pet with a fixed carrier, crate or car harness.',
+      'Plan breaks for water and a walk about every 2 hours.',
+      'Never leave your pet alone in a parked car.',
+      'At land borders, carry the same entry documents as for flying.',
+      'Ferries and car tunnels have their own pet check-in rules; check them before booking.'
+    ]
+  };
+
+  let policyPromise = null;
+  const policy = () => policyPromise || (policyPromise = fetch('/data/pet-policy-snapshot.json').then(r => r.ok ? r.json() : null).catch(() => null));
+  const codeOf = (value, countries) => {
+    const s = String(value || '').trim();
+    if (!s) return null;
+    if (/^[A-Z]{2}$/.test(s)) return s;
+    const low = s.toLowerCase();
+    const hit = (countries || []).find(c => c.name?.toLowerCase() === low) ||
+      (countries || []).find(c => low.endsWith(', ' + c.name?.toLowerCase()) || low.includes(c.name?.toLowerCase()));
+    if (hit) return hit.code;
+    try { return typeof countryCode === 'function' ? countryCode(s) : null; } catch (_) { return null; }
+  };
+
+  function state() {
+    let t = null, p = null;
+    try { if (typeof trip !== 'undefined' && trip) t = trip; } catch (_) {}
+    try { if (typeof pet !== 'undefined' && pet) p = pet; } catch (_) {}
+    const engine = document.querySelector('.pv-engine');
+    if (!engine || !t) return {engine: null};
+    const name = p?.name || 'your pet';
+    const kg = Number(p?.weight_kg ?? p?.weight ?? 0) || null;
+    const breed = p?.breed || '';
+    const species = String(p?.species || 'dog').toLowerCase().startsWith('cat') ? 'cat' : 'dog';
+    return {engine, t, p, name, kg, breed, species, snub: SNUB.test(breed)};
+  }
+
+  let mode = '';
+  try { mode = localStorage.getItem(STORE) || ''; } catch (_) {}
+  if (!MODES[mode]) mode = '';
+
+  function tagAirCards(engine) {
+    engine.querySelectorAll(':scope > .pv-card').forEach(card => {
+      const h = card.querySelector('h3')?.textContent || '';
+      if (/Airlines matching your pet|aircraft hold|ایرلاین‌های متناسب|قسمت بار هواپیما/i.test(h)) card.classList.add('pv-air-only');
+      if (/Documents PawVago expects|مدارک مورد انتظار/i.test(h)) card.id = card.id || 'pvDocsCard';
+    });
+    engine.classList.toggle('pv-mode-air', mode === 'air');
+  }
+
+  const groundCache = new Map();
+  async function fillPanel(d) {
+    const panel = $('pvModePanel');
+    if (!panel) return;
+    const key = mode + '|' + d.t.from + '|' + d.t.to;
+    if (panel.dataset.key === key) return;
+    panel.dataset.key = key;
+    if (!mode) {
+      panel.innerHTML = '<p class="pv-mode-hint">Choose how you are travelling to see that option’s rules and documents.</p>';
+      return;
     }
-    const name=p?.name||'your pet', weight=Number(p?.weight_kg??p?.weight??0)||'—', breed=p?.breed||p?.species||'Pet';
-    return {engine,t,p,name,weight,breed};
+    const m = MODES[mode];
+    const head = '<div class="pv-mode-panel-head"><span aria-hidden="true">' + m.icon + '</span><div><h3>' +
+      esc(mode === 'air' ? 'Flying with ' : mode === 'rail' ? 'Taking the train with ' : 'Driving with ') + esc(d.name) + '</h3>' +
+      '<p dir="ltr" style="text-align:start"><bdi>' + esc(d.t.from) + '</bdi> → <bdi>' + esc(d.t.to) + '</bdi></p></div></div>';
+    const rules = '<div class="pv-mode-rules"><h4>Rules for this option</h4><ul>' +
+      RULES[mode].map(r => '<li>' + esc(r) + '</li>').join('') + '</ul></div>';
+    const docs = '<div class="pv-mode-docs"><h4>Documents</h4><p>Entry documents for your destination are the same for every transport option.</p>' +
+      '<button type="button" class="pv-mode-link" data-pv-scroll="pvDocsCard">See the document checklist ↓</button></div>';
+    let live = '';
+    if (mode === 'air') live = '<div class="pv-mode-live"><h4>Airline matches</h4><p>Airlines for your route are compared below, with cabin and hold rules from official airline sources.</p>' +
+      '<button type="button" class="pv-mode-link" data-pv-scroll="pvAirStart">See airline matches ↓</button></div>';
+    else live = '<div class="pv-mode-live pvj-ground" id="pvModeGround" aria-live="polite"><p class="pvj-ground-loading">' +
+      (mode === 'rail' ? 'Loading train operator rules…' : 'Calculating the road route…') + '</p></div>';
+    panel.innerHTML = head + '<div class="pv-mode-grid">' + rules + docs + '</div>' + live;
+    panel.querySelectorAll('[data-pv-scroll]').forEach(b => b.addEventListener('click', () => {
+      const target = b.dataset.pvScroll === 'pvAirStart' ? document.querySelector('.pv-engine .pv-air-only') : $(b.dataset.pvScroll);
+      target?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }));
+    if (mode === 'air') return;
+
+    const ground = window.PawVagoGround;
+    const box = $('pvModeGround');
+    if (!ground) { box.textContent = 'Train and road information could not be loaded.'; return; }
+    const pol = await policy();
+    const from = codeOf(d.t.origin_country || d.t.from, pol?.countries), to = codeOf(d.t.destination_country || d.t.to, pol?.countries);
+    const nameOf = c => pol?.countries?.find(x => x.code === c)?.name || c;
+    const trip = {from, to, fromName: nameOf(from), toName: nameOf(to), species: d.species, petKg: d.kg || 0,
+      carrierKg: 0, dims: null, snub: d.snub, originCity: d.t.origin_city || '', destCity: d.t.destination_city || ''};
+    if (!from || !to) { box.innerHTML = '<p>PawVago could not recognise the countries of this trip. Edit the trip and choose the countries from the list.</p>'; return; }
+    const ck = key + '|' + from + to;
+    if (groundCache.has(ck)) { box.innerHTML = groundCache.get(ck); return; }
+    if (mode === 'rail') {
+      const html = await ground.railHtml(trip);
+      if (box.isConnected) { box.innerHTML = html; groundCache.set(ck, html); }
+    } else {
+      const inner = document.createElement('div');
+      box.replaceChildren(inner);
+      box.insertAdjacentHTML('beforeend', ground.roadTips({snub: d.snub}));
+      await ground.loadRoad(inner, trip);
+      if (box.isConnected && box.querySelector('.pvj-ground-stats')) groundCache.set(ck, box.innerHTML);
+    }
   }
 
-  function styles(){if($('pvPremiumStyles'))return;const s=document.createElement('style');s.id='pvPremiumStyles';s.textContent=`
+  function render() {
+    const d = state();
+    if (!d.engine) return;
+    tagAirCards(d.engine);
+    $('pvRoadPremium')?.remove();
+    let x = $('pvTripPremium');
+    if (!x) {
+      x = document.createElement('section');
+      x.id = 'pvTripPremium';
+      x.className = 'pv-premium';
+      x.innerHTML = '<div class="pv-kicker">PAWVAGO TRIP INTELLIGENCE</div>' +
+        '<h2>Travel options for ' + esc(d.name) + (d.kg ? ' · ' + esc(d.kg) + ' kg' : '') + (d.breed ? ' · ' + esc(d.breed) : '') + '</h2>' +
+        '<p class="pv-sub">Choose how you are travelling. PawVago shows the rules and documents for that option.</p>' +
+        '<div class="pv-modes" role="group" aria-label="Transport option">' +
+        Object.entries(MODES).map(([k, m]) => '<button type="button" class="pv-mode2" data-pv-mode="' + k + '" aria-pressed="false">' +
+          '<span class="pv-mode-icon" aria-hidden="true">' + m.icon + '</span><strong>' + m.title + '</strong><small>' + m.desc + '</small></button>').join('') +
+        '</div><div id="pvModePanel" class="pv-mode-panel"></div>' +
+        '<p class="pv-note2">Rules come from official airline, train operator and government sources. PawVago does not check timetables, fares or pet-space availability.</p>';
+      d.engine.prepend(x);
+      x.querySelectorAll('[data-pv-mode]').forEach(b => b.addEventListener('click', () => {
+        mode = b.dataset.pvMode;
+        try { localStorage.setItem(STORE, mode); } catch (_) {}
+        render();
+      }));
+    }
+    x.querySelectorAll('[data-pv-mode]').forEach(b => {
+      const on = b.dataset.pvMode === mode;
+      b.classList.toggle('best', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    fillPanel(d);
+  }
+
+  function styles() {
+    if ($('pvPremiumStyles')) return;
+    const s = document.createElement('style');
+    s.id = 'pvPremiumStyles';
+    s.textContent = `
   .pv-premium{margin:18px 0 28px;background:linear-gradient(135deg,#111a31,#24375d);border-radius:22px;padding:22px;color:#fff;box-shadow:0 18px 45px rgba(16,23,42,.13)}
-  .pv-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;color:#b8c1d5;margin-bottom:8px}.pv-premium h2{margin:0;font-size:22px}.pv-sub{color:#b8c1d5;font-size:12px;margin:11px 0 17px}.pv-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pv-mode2{background:#fff;color:#172033;border-radius:16px;padding:16px;min-height:230px;position:relative;border:2px solid transparent}.pv-mode2.best{border-color:#336A96}.pv-tag{position:absolute;right:12px;top:12px;background:#eef1f8;border-radius:999px;padding:5px 8px;font-size:8px;font-weight:900}.pv-mode2 h3{margin:16px 0 22px}.pv-score2{font-size:25px;font-weight:900;margin-bottom:12px}.pv-list2{font-size:11px;line-height:1.7;color:#465064}.pv-mode2 button{position:absolute;left:14px;right:14px;bottom:14px;width:calc(100% - 28px);border:0;background:#10172a;color:#fff;border-radius:10px;padding:12px;font-weight:800}.pv-note2{font-size:9px;color:#aeb8ca;margin-top:12px}
-  .pv-road2{margin:18px 0 28px;border:1px solid #e4e6ec;border-radius:22px;overflow:hidden;background:#fff}.pv-road-head2{background:#223253;color:#fff;padding:22px;position:relative}.pv-road-head2 small{font-weight:900;letter-spacing:.14em;color:#b9c2d4}.pv-road-head2 h3{margin:6px 0 12px;font-size:18px}.pv-road-score2{position:absolute;right:22px;top:20px;text-align:right}.pv-road-score2 strong{display:block;font-size:29px}.pv-metrics2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pv-metric2{background:rgba(255,255,255,.1);padding:10px;border-radius:10px}.pv-metric2 small{display:block;font-size:8px}.pv-road-body2{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}.pv-panel2{border:1px solid #e5e7eb;border-radius:15px;padding:16px}.pv-step2{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #eee;font-size:11px}.pv-num2{width:24px;height:24px;border-radius:50%;background:#EAF3FA;display:grid;place-items:center;font-weight:900;flex:none}.pv-heat2{margin-top:12px;background:#fff8e8;border:1px solid #f2dfae;padding:11px;border-radius:10px;font-size:10px}.pv-foot2{padding:10px 18px;background:#f7f8fb;color:#7b8495;font-size:9px}
-  @media(max-width:800px){.pv-modes,.pv-road-body2{grid-template-columns:1fr}.pv-metrics2{grid-template-columns:1fr 1fr}.pv-road-score2{position:static;text-align:left;margin:10px 0}}
-  `;document.head.appendChild(s)}
-
-  function render(){styles();const d=data();if(!d.engine||!d.t?.from||!d.t?.to)return;
-    if(!$('pvTripPremium')){const x=document.createElement('section');x.id='pvTripPremium';x.className='pv-premium';x.innerHTML=`<div class="pv-kicker">PAWVAGO TRIP INTELLIGENCE</div><h2>Best travel options for ${esc(d.name)} · ${esc(d.weight)} kg · ${esc(d.breed)}</h2><div class="pv-sub">PawVago compares transport modes using route structure, pet profile and available travel rules.</div><div class="pv-modes"><article class="pv-mode2 best"><span class="pv-tag">OPTION</span>🚆<h3>Train</h3><div class="pv-score2">Check details</div><div class="pv-list2">✓ Pet profile considered<br>✓ Route structure considered<br>○ Operator-specific rules need verification<br>✓ Verify operator-specific rules</div><button>Build this journey →</button></article><article class="pv-mode2"><span class="pv-tag">ALTERNATIVE</span>🚗<h3>Car</h3><div class="pv-score2">Check details</div><div class="pv-list2">✓ Pet profile considered<br>✓ Route structure considered<br>○ Operator-specific rules need verification<br>○ Compare with recommended option</div><button>Compare details →</button></article><article class="pv-mode2"><span class="pv-tag">BACKUP</span>⇄<h3>Multimodal</h3><div class="pv-score2">Check details</div><div class="pv-list2">✓ Pet profile considered<br>✓ Route structure considered<br>○ Operator-specific rules need verification<br>○ Compare with recommended option</div><button>Compare details →</button></article></div><div class="pv-note2">Mode comparisons are illustrations, not verified rankings, route timetables, fares, pet-space availability or transport eligibility.</div>`;d.engine.prepend(x);x.querySelectorAll('button').forEach(b=>b.onclick=()=>document.querySelector('#pvRoadPremium')?.scrollIntoView({behavior:'smooth'}));}
-    if(!$('pvRoadPremium')){const x=document.createElement('section');x.id='pvRoadPremium';x.className='pv-road2';x.innerHTML=`<div class="pv-road-head2"><small>🚗 PAWVAGO ROAD INTELLIGENCE</small><h3>${esc(d.t.from)} → ${esc(d.t.to)}</h3><div>Illustrative road preparation for ${esc(d.name)}</div><div class="pv-road-score2"><strong>CHECK</strong><span>ROAD REVIEW</span></div><div class="pv-metrics2"><div class="pv-metric2"><small>DISTANCE</small><strong>Route estimate</strong></div><div class="pv-metric2"><small>DRIVING</small><strong>Live routing</strong></div><div class="pv-metric2"><small>PET BREAKS</small><strong>Every 1.5–2 h</strong></div><div class="pv-metric2"><small>FLEXIBILITY</small><strong>High</strong></div></div></div><div class="pv-road-body2"><div class="pv-panel2"><h4>Countries & journey rhythm</h4>${['Pre-drive check|Water, secure carrier/restraint and travel documents ready.','Pet breaks|Plan water, toilet and comfort checks every 1.5–2 h.','Border readiness|Keep passport, vaccination and health documents accessible.','Overnight planning|Consider a pet-friendly overnight stop for long routes.','Arrival|Save an emergency vet near the destination.'].map((z,i)=>{const [a,b]=z.split('|');return `<div class="pv-step2"><b class="pv-num2">${i+1}</b><span><b>${a}</b><br>${b}</span></div>`}).join('')}</div><div class="pv-panel2"><h4>Pet road safety</h4><div class="pv-list2">✓ Secure carrier or vehicle restraint<br>✓ Water at planned breaks<br>✓ Never leave pet unattended in parked vehicle<br>✓ Keep ID and documents accessible<br>✓ Save emergency vet before departure</div><div class="pv-heat2"><b>Heat sensitivity:</b> Short-nosed breeds can be more vulnerable to heat and breathing stress. Use conservative temperature management and frequent checks.</div></div></div><div class="pv-foot2">Road intelligence is part of the PawVago journey-planning layer. Live traffic, closures, tolls and weather require connected data providers.</div>`;const first=d.engine.querySelector('.pv-card');first?first.before(x):d.engine.append(x);}
+  .pv-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;color:#b8c1d5;margin-bottom:8px}.pv-premium h2{margin:0;font-size:22px;color:#fff}
+  .pv-sub{color:#c6cfdf;font-size:13px;margin:10px 0 16px}
+  .pv-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pv-mode2{display:grid;gap:6px;text-align:start;background:#fff;color:#172033;border-radius:16px;padding:16px;border:2px solid transparent;cursor:pointer;font:inherit;min-height:44px}
+  .pv-mode2:hover{border-color:#D9AE5F}.pv-mode2:focus-visible{outline:3px solid #D9AE5F;outline-offset:2px}
+  .pv-mode2.best{border-color:#D9AE5F;box-shadow:0 0 0 3px rgba(217,174,95,.35)}
+  .pv-mode-icon{font-size:24px;line-height:1}.pv-mode2 strong{font-size:18px}.pv-mode2 small{font-size:12px;color:#5a6477;line-height:1.4}
+  .pv-mode-panel{margin-top:14px;background:#fff;color:#172033;border-radius:18px;padding:18px}
+  .pv-mode-panel:empty{display:none}.pv-mode-hint{margin:0;color:#5a6477;font-size:14px}
+  .pv-mode-panel-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pv-mode-panel-head>span{font-size:28px}
+  .pv-mode-panel-head h3{margin:0;font-size:18px}.pv-mode-panel-head p{margin:2px 0 0;color:#5a6477;font-size:13px}
+  .pv-mode-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+  .pv-mode-rules,.pv-mode-docs,.pv-mode-live{border:1px solid #e4e7ee;border-radius:14px;padding:14px}
+  .pv-mode-live{margin-top:12px}
+  .pv-mode-panel h4{margin:0 0 8px;font-size:14px}.pv-mode-panel ul{margin:0;padding-inline-start:18px;font-size:13px;line-height:1.6;color:#36405a}
+  .pv-mode-docs p,.pv-mode-live>p{margin:0 0 10px;font-size:13px;color:#36405a;line-height:1.5}
+  .pv-mode-link{border:0;background:#D9AE5F;color:#14263D;font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+  .pv-note2{font-size:11px;color:#aeb8ca;margin:12px 0 0}
+  .pv-engine:not(.pv-mode-air)>.pv-air-only{display:none!important}
+  #pvTripPremium .pv-mode2{background:#fff!important;color:#172033!important;border:2px solid transparent!important;border-radius:16px!important;box-shadow:none!important;padding:16px!important;text-align:start!important;justify-items:start;height:auto!important;width:auto!important}
+  #pvTripPremium .pv-mode2:hover{border-color:#D9AE5F!important}
+  #pvTripPremium .pv-mode2.best{border-color:#D9AE5F!important;box-shadow:0 0 0 3px rgba(217,174,95,.35)!important;background:#FFF8EA!important}
+  #pvTripPremium .pv-mode2 strong{color:#172033!important}#pvTripPremium .pv-mode2 small{color:#5a6477!important}
+  #pvTripPremium .pv-mode-link{background:#D9AE5F!important;color:#14263D!important;border:0!important;border-radius:999px!important;box-shadow:none!important;width:auto!important}
+  #pvTripPremium .pv-sub{color:#c6cfdf!important}
+  @media(max-width:800px){.pv-modes,.pv-mode-grid{grid-template-columns:1fr}}
+  `;
+    document.head.appendChild(s);
   }
 
-  let timer;function schedule(){clearTimeout(timer);timer=setTimeout(render,80)}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);else schedule();
-  new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
-  window.addEventListener('load',schedule);setTimeout(render,500);setTimeout(render,1500);
+  let timer;
+  function schedule() { clearTimeout(timer); timer = setTimeout(() => { styles(); render(); }, 80); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
+  new MutationObserver(muts => {
+    // Ignore changes made inside our own panel.
+    if (muts.every(m => m.target.closest?.('#pvTripPremium'))) return;
+    schedule();
+  }).observe(document.documentElement, {childList: true, subtree: true});
+  window.addEventListener('load', schedule);
 })();

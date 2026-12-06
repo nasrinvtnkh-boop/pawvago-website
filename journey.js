@@ -250,6 +250,32 @@
     sync();
   }
 
+  // One field per end of the route: the city search ("Paris, France") also sets the hidden country.
+  function combinePlace(select, city) {
+    const search = $(select.id + "-search");
+    const row = search?.closest(".pvj-fields-two");
+    if (row) { row.hidden = true; row.style.display = "none"; }
+    if (search) { search.required = false; search.disabled = true; search.setCustomValidity(""); }
+    city.required = true;
+    city.dataset.combined = "1";
+    city.placeholder = "City, country (e.g. Paris)";
+    const check = () => city.setCustomValidity(city.value.trim() && !select.value ?
+      (document.documentElement.lang === "fa" ? "شهر را از فهرست پیشنهادها انتخاب کنید." : "Choose a city from the suggestions.") : "");
+    // Runs before the city search: a new search must not stay limited to the previously chosen country.
+    form.addEventListener("input", event => {
+      if (event.target !== city || !select.value) return;
+      select.value = "";
+      if (search) search.value = "";
+      window.PawVagoCitySearch?.reset(city);
+      select.dispatchEvent(new Event("change", {bubbles:true}));
+    }, true);
+    city.addEventListener("input", check);
+    city.addEventListener("change", check);
+    select.addEventListener("change", check);
+    check();
+  }
+  const cityOnly = value => String(value || "").split(",")[0].trim();
+
   const shortNosedRows = (airline, species, breed, results) => {
     if (!window.PawVagoAirMatcher?.shortNosedPolicy) return "";
     const fa = document.documentElement.lang === "fa";
@@ -358,8 +384,8 @@
     syncUsStates();
     const countryFrom = policy?.countries.find(c => c.code === ui.from.value);
     const countryTo = policy?.countries.find(c => c.code === ui.to.value);
-    const from = ui.originCity.value.trim() || countryFrom?.name || "Departure";
-    const to = ui.destCity.value.trim() || countryTo?.name || "Arrival";
+    const from = cityOnly(ui.originCity.value) || countryFrom?.name || "Departure";
+    const to = cityOnly(ui.destCity.value) || countryTo?.name || "Arrival";
     setLabel("pvj-map-from", from);
     setLabel("pvj-map-to", to);
     setLabel("pvj-map-from-country", countryFrom?.name || "");
@@ -702,7 +728,7 @@
     ui.results.innerHTML = pieces.join("");
     const ground = window.PawVagoGround;
     const groundTrip = {from:from.code,to:to.code,fromName:from.name,toName:to.name,species,petKg,carrierKg,dims,snub,
-      originCity:ui.originCity.value.trim(),destCity:ui.destCity.value.trim()};
+      originCity:cityOnly(ui.originCity.value),destCity:cityOnly(ui.destCity.value)};
     if (mode === "rail") {
       const box = $("pvj-rail-box");
       if (ground) ground.railHtml(groundTrip).then(html => { if (box.isConnected) box.innerHTML = html; });
@@ -763,6 +789,8 @@
       ui.to.value = "";
       bindCountrySearch(ui.from, ui.originCity, data.countries);
       bindCountrySearch(ui.to, ui.destCity, data.countries);
+      combinePlace(ui.from, ui.originCity);
+      combinePlace(ui.to, ui.destCity);
       ui.directoryRegion.innerHTML = '<option value="all">All regions</option>' +
         [...new Set(policy.airlines.map(a => a.region || "Other"))].sort().map(region =>
           '<option value="' + safe(region) + '">' + safe(region) + '</option>').join("");

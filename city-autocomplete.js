@@ -54,7 +54,7 @@
       input.removeAttribute('aria-activedescendant');
     }
     function select(city) {
-      input.value = country ? city.name : city.name + ', ' + new Intl.DisplayNames(['en'], {type:'region'}).of(city.code);
+      input.value = country && !input.dataset.combined ? city.name : city.name + ', ' + new Intl.DisplayNames(['en'], {type:'region'}).of(city.code);
       picked.set(input, {value:input.value, code:city.code});
       close();
       if (country && country.value !== city.code) {
