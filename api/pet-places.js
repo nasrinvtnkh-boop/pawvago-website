@@ -69,8 +69,18 @@ async function geoapify(lat, lon, key) {
       osm: raw.osm_id ? `https://www.openstreetmap.org/${raw.osm_type === 'w' ? 'way' : raw.osm_type === 'r' ? 'relation' : 'node'}/${Math.abs(raw.osm_id)}` : 'https://www.openstreetmap.org/'
     };
   }).sort((m, n) => m.distance_km - n.distance_km);
-  const [vets, parks, stays, hotels] = await Promise.all([get('pet.veterinary'), get('pet.dog_park'),
-    get('accommodation', { conditions: 'dogs' }), get('accommodation.hotel', { limit: '200' })]);
+  // Chain hotels are searched by name (a city centre has far more hotels than one places page returns).
+  const byName = async text => {
+    const url = new URL('https://api.geoapify.com/v1/geocode/search');
+    for (const [k, v] of Object.entries({ text, filter: `circle:${lon},${lat},15000`, bias: `proximity:${lon},${lat}`, limit: '20', format: 'json', apiKey: key })) url.searchParams.set(k, v);
+    const r = await fetch(url, { signal: AbortSignal.timeout(7000) });
+    if (!r.ok) return [];
+    return ((await r.json()).results || []).map(x => ({ geometry: { coordinates: [x.lon, x.lat] }, properties: { name: x.name, address_line2: x.address_line2 || x.formatted, datasource: x.datasource } }));
+  };
+  const [vets, parks, stays, ...chainLists] = await Promise.all([get('pet.veterinary'), get('pet.dog_park'),
+    get('accommodation', { conditions: 'dogs' }), byName('B&B HOTEL'), byName('ibis')]);
+  const seen = new Set();
+  const hotels = chainLists.flat().filter(f => { const k = f.properties.name + '|' + f.geometry.coordinates.join(','); if (seen.has(k)) return false; seen.add(k); return true; });
   const v = map(vets), d = map(parks), st = map(stays);
   // Hotel chains with an official pet policy (see CHAINS); matched by name.
   const chainHotels = map(hotels).flatMap(h => {
