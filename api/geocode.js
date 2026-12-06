@@ -4,11 +4,30 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({ error: 'Method not allowed' });
   }
-  const apiKey = process.env.ORS_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: 'Geocoding is not available right now' });
-
   const text = String(req.query?.text || '').trim();
   if (!text || text.length > 120) return res.status(400).json({ error: 'Enter a place name up to 120 characters' });
+  const geoKey = process.env.GEOAPIFY_API_KEY;
+  if (geoKey) {
+    try {
+      const url = new URL('https://api.geoapify.com/v1/geocode/search');
+      for (const [k, v] of Object.entries({ text, format: 'json', limit: '5', apiKey: geoKey })) url.searchParams.set(k, v);
+      const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+      if (!response.ok) return res.status(502).json({ error: 'Geocoding provider error', providerStatus: response.status });
+      const data = await response.json();
+      const results = (data.results || []).map(r => ({
+        label: r.formatted || text,
+        coordinates: Number.isFinite(r.lon) && Number.isFinite(r.lat) ? [r.lon, r.lat] : null,
+        country: r.country || null,
+        locality: r.city || r.county || null
+      }));
+      res.setHeader('Cache-Control', 'public, s-maxage=86400');
+      return res.status(200).json({ results });
+    } catch (error) {
+      return res.status(504).json({ error: 'Geocoding request failed' });
+    }
+  }
+  const apiKey = process.env.ORS_API_KEY;
+  if (!apiKey) return res.status(503).json({ error: 'Geocoding is not available right now' });
 
   try {
     const url = new URL('https://api.openrouteservice.org/geocode/search');
@@ -62,6 +81,26 @@ async function suggestCities(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ results: [] });
   if (text.length < 2 || text.length > 65 || (country && !/^[A-Z]{2}$/.test(country))) {
     return res.status(400).json({ results: [] });
+  }
+  const geoKey = process.env.GEOAPIFY_API_KEY;
+  if (geoKey) {
+    try {
+      const url = new URL('https://api.geoapify.com/v1/geocode/autocomplete');
+      for (const [k, v] of Object.entries({ text, type: 'city', format: 'json', limit: '7', apiKey: geoKey })) url.searchParams.set(k, v);
+      if (country) url.searchParams.set('filter', 'countrycode:' + country.toLowerCase());
+      const response = await fetch(url, { signal: AbortSignal.timeout(4500) });
+      if (!response.ok) return res.status(502).json({ results: [], providerStatus: response.status });
+      const data = await response.json();
+      const results = (data.results || []).flatMap(r => {
+        const code = String(r.country_code || '').toUpperCase();
+        const name = r.city || r.name;
+        return typeof name === 'string' && /^[A-Z]{2}$/.test(code) ? [{ name, code, region: r.state || '' }] : [];
+      });
+      res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=300');
+      return res.status(200).json({ results });
+    } catch (_) {
+      return res.status(502).json({ results: [] });
+    }
   }
   const apiKey = process.env.ORS_API_KEY;
   if (!apiKey) return res.status(503).json({ results: [] });
