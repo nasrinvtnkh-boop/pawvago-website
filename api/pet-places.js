@@ -7,6 +7,34 @@ const km = (lat1, lon1, lat2, lon2) => {
   return 12742 * Math.asin(Math.sqrt(a));
 };
 
+async function nominatim(lat, lon) {
+  const box = [lon - 0.14, lat + 0.09, lon + 0.14, lat - 0.09].map(n => n.toFixed(5)).join(',');
+  const search = async q => {
+    const url = new URL('https://nominatim.openstreetmap.org/search');
+    for (const [k, v] of Object.entries({ q, format: 'jsonv2', viewbox: box, bounded: '1', limit: '15', extratags: '1', addressdetails: '1' })) url.searchParams.set(k, v);
+    const r = await fetch(url, { headers: { 'User-Agent': 'PawVago/1.0 (https://www.pawvago.com)', 'Accept-Language': 'en' }, signal: AbortSignal.timeout(7000) });
+    if (!r.ok) throw new Error('nominatim ' + r.status);
+    return r.json();
+  };
+  const [vets, parks] = await Promise.all([search('[veterinary]'), search('dog park')]);
+  const map = (list, keep) => list.filter(keep).map(p => {
+    const t = p.extratags || {}, a = p.address || {};
+    const y = Number(p.lat), x = Number(p.lon);
+    return {
+      name: p.name || null, distance_km: Math.round(km(lat, lon, y, x) * 10) / 10,
+      address: [[a.house_number, a.road].filter(Boolean).join(' '), a.city || a.town || a.village].filter(Boolean).join(', ') || null,
+      phone: t.phone || t['contact:phone'] || null,
+      website: /^https:\/\//.test(t.website || '') ? t.website : null,
+      opening_hours: t.opening_hours || null,
+      emergency: t.emergency === 'yes' || /24\/7/.test(t.opening_hours || ''),
+      osm: `https://www.openstreetmap.org/${p.osm_type}/${p.osm_id}`
+    };
+  }).sort((m, n) => m.distance_km - n.distance_km);
+  const v = map(vets, p => p.type === 'veterinary' || p.category === 'amenity');
+  const d = map(parks, p => p.type === 'dog_park');
+  return { vets: v.filter(i => i.name).slice(0, 5), vets_total: v.length, dog_parks: d.slice(0, 5), dog_parks_total: d.length };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -31,7 +59,7 @@ export default async function handler(req, res) {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json', 'User-Agent': 'PawVago/1.0 (https://www.pawvago.com)' },
           body: 'data=' + encodeURIComponent(query),
-          signal: AbortSignal.timeout(9000)
+          signal: AbortSignal.timeout(6000)
         });
         lastStatus = response.status;
         if (!response.ok) { console.error('pet-places', endpoint, response.status); continue; }
@@ -43,7 +71,13 @@ export default async function handler(req, res) {
         console.error('pet-places', endpoint, error?.name, error?.message, error?.cause?.code || error?.cause?.message || '');
       }
     }
-    if (!data) return res.status(502).json({ error: 'Places provider error', providerStatus: lastStatus });
+    if (!data) {
+      // Fallback: OpenStreetMap Nominatim search for vets and dog parks in a ~10 km box (no stay data).
+      const fallback = await nominatim(lat, lon).catch(error => { console.error('pet-places nominatim', error?.message); return null; });
+      if (!fallback) return res.status(502).json({ error: 'Places provider error', providerStatus: lastStatus });
+      res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=3600');
+      return res.status(200).json({ ...fallback, stays: [], stays_total: 0, stays_unavailable: true, attribution: '© OpenStreetMap contributors' });
+    }
     const groups = { vets: [], dogParks: [], stays: [] };
     for (const el of data.elements || []) {
       const t = el.tags || {};

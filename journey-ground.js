@@ -157,7 +157,7 @@
     if (places) {
       parts.push('<h5>' + t("Veterinary clinics", "دامپزشکی‌ها") + ' <small>(' + num(places.vets_total) + t(" within 10 km", " در شعاع ۱۰ کیلومتر") + ')</small></h5>' +
         placeList(places.vets, t("No veterinary clinic is mapped within 10 km.", "هیچ دامپزشکی در شعاع ۱۰ کیلومتر روی نقشه ثبت نشده است.")));
-      parts.push('<h5>' + t("Pet-friendly places to stay", "اقامتگاه‌های پذیرای حیوان") + ' <small>(' + num(places.stays_total) + ')</small></h5>' +
+      if (!places.stays_unavailable) parts.push('<h5>' + t("Pet-friendly places to stay", "اقامتگاه‌های پذیرای حیوان") + ' <small>(' + num(places.stays_total) + ')</small></h5>' +
         placeList(places.stays, t("No accommodation is tagged as dog-friendly nearby on OpenStreetMap; ask the hotel directly.", "هیچ اقامتگاهی در نزدیکی در OpenStreetMap به‌عنوان پذیرای سگ ثبت نشده؛ مستقیم از هتل بپرسید.")));
       parts.push('<h5>' + t("Dog parks", "پارک‌های سگ") + ' <small>(' + num(places.dog_parks_total) + ')</small></h5>' +
         placeList(places.dog_parks, t("No dog park is mapped nearby.", "پارک سگی در نزدیکی ثبت نشده است.")));
