@@ -337,3 +337,7 @@ body .site-nav .pv-language-options { color: var(--pv-on-dark); font-weight: 600
 body .site-nav .desktop-nav.pv-mobile-open a { color: #fff !important; }
 body .site-nav .desktop-nav.pv-mobile-open a:hover,
 body .site-nav .desktop-nav.pv-mobile-open a:focus-visible { color: #fff !important; background: rgba(255,255,255,.08) !important; }
+/* Hero: white eyebrow, gold secondary button */
+body #homeView .hero .eyebrow { color: #fff !important; }
+body #homeView .pv-hero-secondary { background: var(--pv-gold) !important; color: var(--pv-deep) !important; border: 0 !important; box-shadow: 0 16px 36px rgba(0,0,0,.25); }
+body #homeView .pv-hero-secondary:hover { background: var(--pv-gold-hover) !important; }
