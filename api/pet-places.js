@@ -89,7 +89,7 @@ async function geoapify(lat, lon, key) {
   });
   return { vets: v.filter(i => i.name).slice(0, 5), vets_total: v.length, dog_parks: d.slice(0, 5), dog_parks_total: d.length,
     stays: st.filter(i => i.name).slice(0, 5), stays_total: st.length,
-    chain_hotels: chainHotels.slice(0, 6), chain_hotels_total: chainHotels.length, chains: CHAINS.map(({ match, ...c }) => c),
+    chain_hotels: CHAINS.flatMap(c => chainHotels.filter(h => h.chain === c.id).slice(0, 3)), chain_hotels_total: chainHotels.length, chains: CHAINS.map(({ match, ...c }) => c),
     attribution: 'Powered by Geoapify · © OpenStreetMap contributors' };
 }
 
