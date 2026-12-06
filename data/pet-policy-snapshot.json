@@ -231,7 +231,7 @@
         "max_linear_cm": 292
       },
       "notes": "Soft, flexible cabin carriers only. Size depends on aircraft/class: many mainline Economy aircraft use 43 × 40 × 20 cm; regional aircraft and Business have different limits. Premium Economy and codeshares have restrictions. Checked pet + kennel: up to 45 kg and 292 cm total length + width + height; breed, weather and destination restrictions apply.",
-      "reviewed_on": "2026-11-16",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
@@ -830,17 +830,18 @@
         "source": "https://www.alaskaair.com/content/travel-info/pets",
         "snub_nosed_restricted": null
       },
-      "notes": "Shared Alaska/Hawaiian pet program. Cabin soft carrier: 17 × 11 × 9.5 inches. Checked pet + kennel: up to 150 lb / published 68 kg. Aircraft, destination, seasonal and breed restrictions apply. Short-nosed checked-pet rules include exceptions in the contract; obtain written confirmation for the exact itinerary.",
-      "reviewed_on": "2026-11-16",
+      "notes": "Shared Alaska/Hawaiian pet program. Cabin soft carrier: 17 × 11 × 9.5 inches. Checked pet + kennel: up to 150 lb / published 68 kg. Aircraft, destination, seasonal and breed restrictions apply. Short-nosed checked-pet rules include exceptions in the contract; obtain written confirmation for the exact itinerary. Pets cannot travel in the baggage compartment on Airbus aircraft.",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "برنامهٔ مشترک آلاسکا و هاوایین. کیف نرم کابین: ۴۳٫۱۸ × ۲۷٫۹۴ × ۲۴٫۱۳ سانتی‌متر. مجموع حیوان و باکس بار: حداکثر ۱۵۰ پوند یا ۶۸ کیلوگرم طبق اعلام شرکت. هواپیما، مقصد، فصل و نژاد محدودیت دارند. قوانین بار نژادهای پوزه‌کوتاه استثناهایی در قرارداد دارند؛ برای مسیر دقیق تأیید کتبی بگیرید.",
+      "notes_fa": "برنامهٔ مشترک آلاسکا و هاوایین. کیف نرم کابین: ۴۳٫۱۸ × ۲۷٫۹۴ × ۲۴٫۱۳ سانتی‌متر. مجموع حیوان و باکس بار: حداکثر ۱۵۰ پوند یا ۶۸ کیلوگرم طبق اعلام شرکت. هواپیما، مقصد، فصل و نژاد محدودیت دارند. قوانین بار نژادهای پوزه‌کوتاه استثناهایی در قرارداد دارند؛ برای مسیر دقیق تأیید کتبی بگیرید. در هواپیماهای ایرباس حمل حیوان در بار ممکن نیست.",
       "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
       "sources": [
-        "https://www.alaskaair.com/content/travel-info/pets",
         "https://news.alaskaair.com/company/what-to-know-before-traveling-with-a-canine-companion/",
-        "https://resource.alaskaair.net/v3/assets/blt2cefe12c88e9dd91/blta6d545d0295aad57/CoC%20English"
+        "https://resource.alaskaair.net/v3/assets/blt2cefe12c88e9dd91/blta6d545d0295aad57/CoC%20English",
+        "https://www.alaskaair.com/content/travel-info/pets",
+        "https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"
       ],
       "search_aliases": [
         "alaska",
@@ -932,13 +933,13 @@
       "region": "North America",
       "policy_status": "reviewed",
       "cabin_allowed": true,
-      "cabin_max_kg": null,
+      "cabin_max_kg": 9.07,
       "dimensions_cm": [
         46,
         28,
         28
       ],
-      "source": "https://www.aa.com/web/i18n/travel-info/special-assistance/pets.html",
+      "source": "https://www.aa.com/pets",
       "hold": {
         "allowed": false,
         "max_combined_kg": null,
@@ -947,12 +948,12 @@
         "source": "https://www.aa.com/web/i18n/travel-info/special-assistance/pets.html",
         "snub_nosed_restricted": null
       },
-      "notes": "Dogs and cats in an under-seat carrier on eligible routes. Dimensions shown are for soft-sided carriers; hard carriers depend on aircraft. No carry-on pets on transatlantic/transpacific trips or to/from Hawaii. Checked pets are restricted to eligible military/Foreign Service personnel on official orders; others need separate cargo.",
-      "reviewed_on": "2026-11-16",
+      "notes": "Dogs and cats in an under-seat carrier on eligible routes; pet and carrier together max 20 lb (9.07 kg), weighed at check-in. Soft carrier 46 × 28 × 28 cm (recommended); hard carrier 48 × 33 × 22 cm on mainline, 40 × 30 × 20 cm on American Eagle. No carry-on pets on transatlantic/transpacific trips or to/from Hawaii. Checked pets only for active-duty U.S. military and State Department personnel on official orders.",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "سگ و گربه در کیف زیر صندلی، فقط در مسیرهای مجاز. ابعاد نمایش‌داده‌شده برای کیف نرم است؛ کیف سخت به هواپیما بستگی دارد. حیوان در کابینِ مسیرهای اقیانوس اطلس، آرام یا هاوایی پذیرفته نمی‌شود. بار همراه مسافر فقط برای افراد نظامی و دیپلمات‌های واجد شرایط با حکم مأموریت است؛ دیگران باید کارگوی جداگانه بررسی کنند.",
+      "notes_fa": "سگ و گربه در کیف زیر صندلی در مسیرهای مجاز؛ وزن حیوان و کیف روی‌هم حداکثر ۹٫۰۷ کیلوگرم (۲۰ پوند) که هنگام پذیرش وزن می‌شود. کیف نرم ۴۶ × ۲۸ × ۲۸ سانتی‌متر؛ کیف سخت ۴۸ × ۳۳ × ۲۲ (پروازهای اصلی) و ۴۰ × ۳۰ × ۲۰ (American Eagle). در مسیرهای اقیانوس اطلس، آرام و هاوایی در کابین پذیرفته نمی‌شود. حمل در بار فقط برای نظامیان و کارمندان وزارت خارجهٔ آمریکا با حکم رسمی.",
       "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
       "cabin_country_allowlist": [
         "US",
@@ -962,6 +963,7 @@
         "VI"
       ],
       "sources": [
+        "https://www.aa.com/pets",
         "https://www.aa.com/web/i18n/travel-info/special-assistance/pets.html"
       ],
       "search_aliases": [
@@ -1516,7 +1518,7 @@
         "snub_nosed_restricted": null
       },
       "notes": "Small dogs and cats in cabin on eligible aircraft and routes. Delta recommends 45.72 × 27.94 × 27.94 cm soft carriers, but the actual limit depends on aircraft. Delta One, international Business and Premium cabins exclude ordinary pets. Ordinary passengers cannot check pets as baggage; eligible military/Foreign Service exceptions and separate cargo require confirmation.",
-      "reviewed_on": "2026-11-16",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
@@ -2112,17 +2114,18 @@
         "source": "https://www.alaskaair.com/content/travel-info/pets",
         "snub_nosed_restricted": null
       },
-      "notes": "Shared Alaska/Hawaiian pet program. Cabin soft carrier: 17 × 11 × 9.5 inches. Checked pet + kennel: up to 150 lb / published 68 kg. Aircraft, destination, seasonal and breed restrictions apply. Short-nosed checked-pet rules include exceptions in the contract; obtain written confirmation for the exact itinerary.",
-      "reviewed_on": "2026-11-16",
+      "notes": "Shared Alaska/Hawaiian pet program. Cabin soft carrier: 17 × 11 × 9.5 inches. Checked pet + kennel: up to 150 lb / published 68 kg. Aircraft, destination, seasonal and breed restrictions apply. Short-nosed checked-pet rules include exceptions in the contract; obtain written confirmation for the exact itinerary. Pets cannot travel in the baggage compartment on Airbus aircraft.",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "برنامهٔ مشترک آلاسکا و هاوایین. کیف نرم کابین: ۴۳٫۱۸ × ۲۷٫۹۴ × ۲۴٫۱۳ سانتی‌متر. مجموع حیوان و باکس بار: حداکثر ۱۵۰ پوند یا ۶۸ کیلوگرم طبق اعلام شرکت. هواپیما، مقصد، فصل و نژاد محدودیت دارند. قوانین بار نژادهای پوزه‌کوتاه استثناهایی در قرارداد دارند؛ برای مسیر دقیق تأیید کتبی بگیرید.",
+      "notes_fa": "برنامهٔ مشترک آلاسکا و هاوایین. کیف نرم کابین: ۴۳٫۱۸ × ۲۷٫۹۴ × ۲۴٫۱۳ سانتی‌متر. مجموع حیوان و باکس بار: حداکثر ۱۵۰ پوند یا ۶۸ کیلوگرم طبق اعلام شرکت. هواپیما، مقصد، فصل و نژاد محدودیت دارند. قوانین بار نژادهای پوزه‌کوتاه استثناهایی در قرارداد دارند؛ برای مسیر دقیق تأیید کتبی بگیرید. در هواپیماهای ایرباس حمل حیوان در بار ممکن نیست.",
       "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
       "sources": [
-        "https://www.alaskaair.com/content/travel-info/pets",
         "https://news.alaskaair.com/company/what-to-know-before-traveling-with-a-canine-companion/",
-        "https://resource.alaskaair.net/v3/assets/blt2cefe12c88e9dd91/blta6d545d0295aad57/CoC%20English"
+        "https://resource.alaskaair.net/v3/assets/blt2cefe12c88e9dd91/blta6d545d0295aad57/CoC%20English",
+        "https://www.alaskaair.com/content/travel-info/pets",
+        "https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"
       ],
       "search_aliases": [
         "hawaiian",
@@ -3077,12 +3080,12 @@
         "source": "https://www.flyporter.com/en-us/travel-information/baggage/pets",
         "snub_nosed_restricted": null
       },
-      "notes": "Dogs and cats in cabin only; no baggage-hold pets. Current pet page lists 55 × 40 × 27 cm carrier dimensions. Older tariffs quote a 9 kg combined cap; reconfirm the applicable limit with Porter rather than treating the conflicting weight publications as universal.",
-      "reviewed_on": "2026-11-16",
+      "notes": "Small dogs and house cats in cabin only, max two pets per flight; no baggage-hold pets. Soft-sided carrier only, max 55 × 40 × 27 cm, and it must fit under the seat. Porter publishes no numeric weight limit; older tariffs quoted 9 kg, so confirm with Porter.",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "فقط سگ و گربه در کابین؛ حمل حیوان در بار ارائه نمی‌شود. صفحهٔ فعلی ابعاد ۵۵ × ۴۰ × ۲۷ سانتی‌متر را اعلام می‌کند. تعرفه‌های قدیمی سقف مجموع وزن ۹ کیلوگرم دارند؛ به‌دلیل اختلاف منابع، حد قابل‌اعمال را از پورتر تأیید کنید.",
+      "notes_fa": "فقط سگ کوچک و گربه در کابین، حداکثر دو حیوان در هر پرواز؛ حمل در بار ندارد. فقط کیف نرم حداکثر ۵۵ × ۴۰ × ۲۷ سانتی‌متر که زیر صندلی جا شود. سقف وزنی منتشر نشده؛ تعرفه‌های قدیمی ۹ کیلوگرم ذکر کرده‌اند، با پورتر تأیید کنید.",
       "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
       "sources": [
         "https://www.flyporter.com/en-us/travel-information/baggage/pets"
@@ -3529,7 +3532,7 @@
         "snub_nosed_restricted": null
       },
       "notes": "Small vaccinated cats and dogs, domestic U.S. itineraries only; no international pet itineraries or mainland–Hawaii pets. Carrier maximum 18 × 10.5 × 10 inches; must fit under the assigned seat. No checked/cargo pets. Reserve by phone; minimum age eight weeks.",
-      "reviewed_on": "2026-11-16",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
@@ -3553,8 +3556,8 @@
       "id": "NK",
       "name": "Spirit Airlines",
       "region": "North America",
-      "policy_status": "reviewed",
-      "cabin_allowed": true,
+      "policy_status": "ceased_operations",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": [
         45.72,
@@ -3563,19 +3566,19 @@
       ],
       "source": "https://content.spirit.com/Shared/en-us/Documents/Contract_of_Carriage.pdf",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
         "requires_hard_crate": false,
         "source": "https://content.spirit.com/Shared/en-us/Documents/Contract_of_Carriage.pdf",
         "snub_nosed_restricted": null
       },
-      "notes": "Published carriage contract permits cabin pets in a carrier up to 18 × 14 × 9 inches, subject to airline inspection and under-seat fit. Confirm current operations, route, species and weight rules directly. Checked-pet acceptance and a current numeric weight cap were not verified; left unspecified.",
-      "reviewed_on": "2026-11-16",
+      "notes": "Spirit Airlines ceased all operations on 2 May 2026. No flights or pet transport are available.",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "قرارداد حمل منتشرشده، حیوان در کابین را در کیف حداکثر ۴۵٫۷۲ × ۳۵٫۵۶ × ۲۲٫۸۶ سانتی‌متر، مشروط به بررسی ایرلاین و جاگیری زیر صندلی مجاز می‌داند. فعالیت فعلی، مسیر، گونه و وزن را مستقیم تأیید کنید. پذیرش در بار و حد وزن عددی فعلی تأیید نشد و نامشخص باقی مانده است.",
+      "notes_fa": "اسپیریت از ۲ مه ۲۰۲۶ همهٔ پروازهایش را متوقف کرده است و حمل حیوان ممکن نیست.",
       "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
       "sources": [
         "https://content.spirit.com/Shared/en-us/Documents/Contract_of_Carriage.pdf"
@@ -3585,7 +3588,9 @@
         "اسپیریت",
         "آمریکای شمالی",
         "north america"
-      ]
+      ],
+      "ceased_on": "2026-05-02",
+      "status_source": "https://www.opb.org/article/2026/05/02/spirit-airlines-says-it-will-cease-operations/"
     },
     {
       "id": "UL",
@@ -4029,23 +4034,24 @@
       ],
       "source": "https://www.united.com/en/us/fly/travel/traveling-with-pets.html",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
         "requires_hard_crate": false,
-        "source": "https://www.united.com/en/us/fly/travel/traveling-with-pets.html",
+        "source": "https://www.united.com/petsafe",
         "snub_nosed_restricted": null
       },
-      "notes": "Dogs and cats must fit and move comfortably in a closed under-seat carrier. Soft-carrier dimensions shown; hard-carrier and aircraft-specific limits differ. Confirm itinerary, seat and current checked-pet service directly; no general checked-baggage entitlement is recorded.",
-      "reviewed_on": "2026-11-16",
+      "notes": "Dogs and cats in cabin only; no weight limit, but the pet must fit and move in the carrier. Soft carrier max 46 × 28 × 28 cm; hard carrier max 44.5 × 30.5 × 23 cm. PetSafe checked pets ended: cargo only for certain active-duty military and State Department employees.",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "سگ و گربه باید در کیف بستهٔ زیر صندلی جا بگیرند و راحت حرکت کنند. ابعاد برای کیف نرم است؛ کیف سخت و نوع هواپیما محدودیت متفاوت دارند. مسیر، صندلی و خدمات فعلی بار را مستقیم تأیید کنید؛ حق عمومی حمل در بار در این مرجع ثبت نشده است.",
+      "notes_fa": "فقط کابین؛ سقف وزن ندارد ولی حیوان باید در کیف جا بگیرد و حرکت کند. کیف نرم حداکثر ۴۶ × ۲۸ × ۲۸ و کیف سخت ۴۴٫۵ × ۳۰٫۵ × ۲۳ سانتی‌متر. برنامهٔ PetSafe پایان یافته و حمل در بار فقط برای برخی نظامیان و کارمندان وزارت خارجهٔ آمریکاست.",
       "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
       "sources": [
+        "https://www.united.com/en/us/account/profile/savedpets/petinfo/1/",
         "https://www.united.com/en/us/fly/travel/traveling-with-pets.html",
-        "https://www.united.com/en/us/account/profile/savedpets/petinfo/1/"
+        "https://www.united.com/petsafe"
       ],
       "search_aliases": [
         "united",
@@ -4275,7 +4281,7 @@
         ]
       },
       "notes": "Cabin requires a soft carrier up to 41 × 25.4 × 21.5 cm. Checked pet + rigid kennel: 45 kg, up to 101 × 68 × 81 cm. Brachycephalic and strong breeds cannot use ordinary checked baggage. Destination, heat and holiday embargoes apply; no pets to/from UK, Ireland, Barbados or Jamaica, or Hawaii.",
-      "reviewed_on": "2026-11-16",
+      "reviewed_on": "2026-12-06",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
@@ -5234,11 +5240,12 @@
   },
   "catalog_info": {
     "total": 164,
-    "reviewed": 63,
+    "reviewed": 62,
     "unverified": 101,
     "scope": "Major and regionally relevant passenger airlines; not an exhaustive list of all licensed airlines worldwide.",
     "updated_on": "2026-12-06",
-    "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default."
+    "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default.",
+    "ceased": 1
   },
   "updated_on": "2026-12-06"
 }

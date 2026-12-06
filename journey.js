@@ -115,7 +115,7 @@
   let policy = null;
 
   let catalogLimit = Number.POSITIVE_INFINITY;
-  const policyReviewed = a => a.policy_status === "reviewed" && Boolean(a.reviewed_on) && safeUrl(a.source) !== "#";
+  const policyReviewed = a => ["reviewed","ceased_operations"].includes(a.policy_status) && Boolean(a.reviewed_on) && safeUrl(a.source) !== "#";
   const normalizeSearch = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().trim();
   const countryAliases = {
     AE: ["UAE", "امارات"], GB: ["UK", "Great Britain", "انگلیس", "بریتانیا"],
@@ -436,11 +436,24 @@
     const source = regionalEntry ? regionalSource : domesticUs && usDogArrival ? "https://www.aphis.usda.gov/pet-travel/state-to-state" : northAmerica ? policy.official_sources[to.code.toLowerCase()] :
       to.region === "GB" ? policy.official_sources.gb : policy.official_sources.eu;
     const usToCanadaDog = from.code === "US" && to.code === "CA" && species === "dog";
-    const docItems = regionalEntry ? [...regionalItems] : usToCanadaDog ? [
+    const toCanada = to.code === "CA" && from.code !== "CA";
+    const canadaItems = species === "cat" ? [
+      "Cat aged 3 months or older: carry a veterinarian's rabies vaccination certificate in English or French that clearly identifies the cat",
+      "Kittens younger than 3 months are not subject to Canadian import restrictions; carry proof of age"
+    ] : usToCanadaDog ? [
       "Personal dog travelling with you, aged 3 months or older: carry a current rabies vaccination certificate in English or French from a licensed veterinarian that identifies your dog",
       "Dog younger than 3 months: carry proof of age; rabies vaccination is not required for Canadian entry",
       "If the dog is travelling unaccompanied or for sale, adoption or another commercial purpose, check the separate Canadian import requirements"
-    ] : domesticUs && usDogArrival ? [] : northAmerica ? [
+    ] : [
+      "Personal dog aged 3 months or older: carry a valid rabies vaccination certificate in English or French that identifies the dog, unless it comes from a country Canada designates as rabies-free (check the CFIA pet import tool)",
+      "Dog younger than 8 months: confirm the CFIA conditions for your departure country before booking",
+      "Commercial dogs (sale, breeding, adoption, rescue) from countries at high risk for dog rabies cannot enter Canada"
+    ];
+    const usCatArrival = species === "cat" && to.code === "US" && !usJurisdiction(from);
+    const docItems = regionalEntry ? [...regionalItems] : toCanada ? [...canadaItems] : domesticUs && usDogArrival ? [] : usCatArrival ? [
+      "CDC has no federal rabies-vaccination requirement for pet cats, but the cat must look healthy on arrival",
+      "Many U.S. states require rabies vaccination for cats; check the destination state's rules"
+    ] : northAmerica ? [
       "Check official destination entry requirements for your pet's species, age, origin and travel history",
       "Confirm required health, vaccination and identification documents with the destination authority"
     ] : [
@@ -449,7 +462,10 @@
     ];
     const euDepart = euZone(from);
     const euArrive = euZone(to) || to.region === "EU-associated";
-    if (cdcDogEntry) docItems.push("Complete the CDC Dog Import Form and check requirements based on the dog's last six months of travel");
+    if (cdcDogEntry) {
+      docItems.push("Every dog entering the U.S. must be at least 6 months old, have an ISO-compatible microchip, look healthy on arrival and travel with a CDC Dog Import Form receipt");
+      docItems.push("If the dog was in a CDC high-risk country for dog rabies in the last six months, extra rabies documents apply (U.S.-vaccinated or foreign-vaccinated rules); use the CDC requirements tool");
+    }
     if (cdcDogEntry && to.us_territory) docItems.push("A dog vaccinated outside the U.S. that was in a CDC high-risk country in the last six months cannot enter through " + to.name + ": there is no CDC-registered animal care facility in U.S. territories");
     if (stateEntry?.[1] && !sameState && (domesticUs || toHawaii)) docItems.push(stateEntry[1]);
     if (northAmerica || regionalEntry) { /* Country-specific official tools above replace the EU checklist. */ }
@@ -638,6 +654,8 @@
     if (cdcDogEntry && to.us_territory) pieces.push(sourceLink(policy.official_sources.us, "CDC dog import rules ↗"));
     if (internationalRegionalEntry) (entry?.restrictions || []).filter(rule => rule.origins?.includes(from.code) && rule.source && rule.source !== source)
       .forEach(rule => pieces.push(sourceLink(rule.source, to.name + " entry restriction source ↗")));
+    if (toCanada) pieces.push(sourceLink("https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports/import-policies/general/reference-document", "CFIA import conditions for dogs and cats ↗"));
+    if (usCatArrival) pieces.push(sourceLink("https://wwwnc.cdc.gov/travel/yellowbook/2018/conveyance-transportation-issues/taking-animals-animal-products-across-international-borders", "CDC guidance on cats entering the U.S. ↗"));
     if (usToCanadaDog) pieces.push(sourceLink("https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-canada", "USDA guidance for dogs travelling to Canada ↗"));
     if (mode === "air" && toHawaii)
       pieces.push(sourceLink("https://www.delta.com/us/en/pet-travel/overview", "Delta pet travel to Hawaii ↗"));
