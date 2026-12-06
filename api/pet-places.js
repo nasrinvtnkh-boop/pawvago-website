@@ -111,7 +111,7 @@ export default async function handler(req, res) {
       // Fallback: OpenStreetMap Nominatim search for vets and dog parks in a ~10 km box (no stay data).
       const fallback = await nominatim(lat, lon).catch(error => { console.error('pet-places nominatim', error?.message); return null; });
       if (!fallback) return res.status(502).json({ error: 'Places provider error', providerStatus: lastStatus });
-      res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=3600');
+      res.setHeader('Cache-Control', fallback.vets_total ? 'public, s-maxage=3600' : 'no-store');
       return res.status(200).json({ ...fallback, stays: [], stays_total: 0, stays_unavailable: true, attribution: '© OpenStreetMap contributors' });
     }
     const groups = { vets: [], dogParks: [], stays: [] };
