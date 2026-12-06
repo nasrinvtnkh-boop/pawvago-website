@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "reviewed_on": "2026-10-21",
+  "reviewed_on": "2026-12-06",
   "quality": "Selected global airline directory, NOT a complete registry of every operating airline; reviewed pet rules are strictly separated from unreviewed carriers. No real-time flight inventory, seat or pet-space availability.",
   "source_scope": "Non-commercial personal dog/cat travel. Country entry coverage varies. Per-airline dates and official sources apply; null fields are unverified.",
   "airlines": [
