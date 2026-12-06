@@ -342,3 +342,27 @@
 .pvj-short-nosed a.pvj-source-link { color: #174b72 !important; font-size: 13px; justify-self: start; }
 .pvj-short-nosed-details { color: #dbe8f2; font-size: 13px; }
 .pvj-short-nosed-details summary { cursor: pointer; margin-block: 4px; }
+
+/* Rail and road journey details */
+.pvj-ground{display:grid;gap:14px;margin:14px 0}
+.pvj-ground h4{margin:0 0 8px;font-size:1rem}
+.pvj-ground h5{margin:12px 0 6px;font-size:.92rem}
+.pvj-ground-section{padding:14px 16px;border:1px solid rgba(15,23,42,.1);border-radius:14px;background:rgba(255,255,255,.7)}
+.pvj-ground-section ul{margin:6px 0 0;padding-inline-start:18px}
+.pvj-ground-section li{margin:4px 0}
+.pvj-ground-card{padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,.1);margin:10px 0;background:#fff}
+.pvj-ground-card p{margin:6px 0}
+.pvj-ground-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pvj-ground-card-head h5{margin:0}
+.pvj-ground-tag{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef2f7;white-space:nowrap}
+.pvj-ground-potential .pvj-ground-tag{background:#dcfce7;color:#166534}
+.pvj-ground-review .pvj-ground-tag{background:#fef3c7;color:#92400e}
+.pvj-ground-blocked .pvj-ground-tag{background:#fee2e2;color:#991b1b}
+.pvj-ground-verdict{font-weight:600}
+.pvj-ground-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.pvj-ground-stats div{padding:12px;border-radius:12px;background:#f1f5f9}
+.pvj-ground-stats span{display:block;font-size:.78rem;opacity:.75}
+.pvj-ground-stats strong{font-size:1.15rem}
+.pvj-ground-places{list-style:none;padding:0!important}
+.pvj-ground-places li{padding:8px 0;border-bottom:1px solid rgba(15,23,42,.08)}
+.pvj-ground-loading{opacity:.75}

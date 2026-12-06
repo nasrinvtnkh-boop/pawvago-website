@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     url.searchParams.set('size', '5');
 
     const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
-    if (!response.ok) return res.status(502).json({ error: 'Geocoding provider error' });
+    if (!response.ok) return res.status(502).json({ error: 'Geocoding provider error', providerStatus: response.status });
     const data = await response.json();
 
     const results = (data.features || []).map(feature => ({
@@ -76,7 +76,7 @@ async function suggestCities(req, res) {
     const response = await fetch(url, {
       signal: AbortSignal.timeout(4500)
     });
-    if (!response.ok) return res.status(502).json({ results: [] });
+    if (!response.ok) return res.status(502).json({ results: [], providerStatus: response.status });
     const data = await response.json();
     const results = (data.features || []).flatMap(({properties}) => {
       const code = countryCodes.get(properties?.country_a) || properties?.country_code;

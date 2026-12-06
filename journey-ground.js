@@ -1,0 +1,199 @@
+/* PawVago rail and road journey details.
+   Rail: official operator pet rules (data/rail-pet-policies.json), screened against the pet and carrier.
+   Road: driving distance/time (OpenRouteService via /api/route) and pet services near the destination
+   (OpenStreetMap via /api/pet-places). Nothing here is a booking, timetable or availability claim. */
+(function (root) {
+  "use strict";
+  const fa = () => document.documentElement.lang === "fa";
+  const t = (en, faText) => fa() ? faText : en;
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const safeUrl = value => { try { const u = new URL(String(value)); return u.protocol === "https:" ? u.href : "#"; } catch (_) { return "#"; } };
+  const link = (url, label) => '<a class="pvj-source-link" target="_blank" rel="noopener noreferrer" href="' + safe(safeUrl(url)) + '">' + safe(label) + '</a>';
+  const num = (n, digits = 0) => new Intl.NumberFormat(fa() ? "fa-IR" : "en-GB", {maximumFractionDigits: digits}).format(n);
+
+  let railData = null;
+  const railReady = fetch("data/rail-pet-policies.json", {cache: "no-store"})
+    .then(r => r.ok ? r.json() : null).then(d => { railData = Array.isArray(d?.operators) ? d : null; return railData; })
+    .catch(() => null);
+
+  // Compare carrier dimensions regardless of orientation.
+  const fits = (dims, max) => {
+    if (!Array.isArray(dims) || !Array.isArray(max)) return true;
+    const a = [...dims].sort((x, y) => y - x), b = [...max].map(Number).sort((x, y) => y - x);
+    return a.every((v, i) => v <= b[i] + 0.0001);
+  };
+
+  // Screens one operator for this pet. Returns {kind, text}.
+  function screenOperator(op, p) {
+    if (op.no_pets) return {kind: "blocked", text: t("This operator does not carry pets on its passenger trains.", "این شرکت در قطار مسافری حیوان خانگی حمل نمی‌کند.")};
+    const small = op.small || {}, large = op.large || {};
+    const total = p.petKg + p.carrierKg;
+    const speciesOk = list => !Array.isArray(list) || list.includes(p.species);
+    if (!speciesOk(small.species) && !(large.allowed && speciesOk(large.species || ["dog"]) && p.species === "dog"))
+      return {kind: "blocked", text: t("This operator does not accept this type of pet.", "این شرکت این نوع حیوان را نمی‌پذیرد.")};
+    const weightOk = small.max_kg == null || total <= small.max_kg + 0.0001;
+    const sizeOk = fits(p.dims, small.dims_cm) &&
+      !(Array.isArray(p.dims) && small.max_linear_cm && p.dims.reduce((a, b) => a + b, 0) > small.max_linear_cm);
+    if (speciesOk(small.species) && weightOk && sizeOk) {
+      const exact = small.max_kg != null || small.dims_cm || small.max_linear_cm;
+      const rule = small.size_rule ? t(" Condition: " + small.size_rule + ".", " شرط: " + small.size_rule + ".") : "";
+      const dimsNote = (small.dims_cm || small.max_linear_cm) && !p.dims ? t(" Enter carrier dimensions to check the size limit.", " ابعاد کیف را وارد کنید تا اندازه هم چک شود.") : "";
+      return {kind: exact && !small.size_rule && !dimsNote && !op.verification_note ? "potential" : "review",
+        text: t("In a carrier: ", "داخل کیف: ") + (small.fare || "") + "." + rule + dimsNote};
+    }
+    if (large.allowed && p.species === "dog" && speciesOk(large.species || ["dog"]) && (large.max_kg == null || p.petKg <= large.max_kg + 0.0001)) {
+      const extras = [large.leash && t("leash", "قلاده"), large.muzzle && t("muzzle", "پوزه‌بند")].filter(Boolean).join(t(" and ", " و "));
+      return {kind: "review", text: t("Outside a carrier: ", "بیرون از کیف: ") + (large.fare || "") +
+        (extras ? t(". Required: ", ". لازم: ") + extras : "") + "."};
+    }
+    const why = !weightOk ? t("Pet and carrier exceed the published " + (small.max_label || num(small.max_kg, 1) + " kg") + " carrier limit", "وزن حیوان و کیف از سقف " + num(small.max_kg, 1) + " کیلوگرم بیشتر است")
+      : !sizeOk ? t("Your carrier exceeds the published carrier size", "کیف شما از ابعاد مجاز بزرگ‌تر است")
+      : t("Not accepted under the published rules", "طبق قوانین منتشرشده پذیرفته نمی‌شود");
+    return {kind: "blocked", text: why + (large.allowed === false ? t("; pets outside a carrier are not accepted.", "؛ حیوان بیرون از کیف پذیرفته نمی‌شود.") : ".")};
+  }
+
+  const kindLabel = kind => ({potential: t("Likely accepted", "احتمالاً پذیرفته"), review: t("Check conditions", "شرایط را بررسی کنید"),
+    blocked: t("Not accepted", "پذیرفته نمی‌شود")})[kind];
+
+  async function railHtml(p) {
+    await railReady;
+    if (!railData) return '<div class="pvj-diagnostic pvj-caution"><strong>' + t("Rail operator rules", "قوانین شرکت‌های راه‌آهن") +
+      '</strong><p>' + t("Rail operator data could not be loaded.", "اطلاعات شرکت‌های راه‌آهن بارگیری نشد.") + '</p></div>';
+    const out = [];
+    const cross = p.from !== p.to;
+    const gbCross = cross && (p.from === "GB" || p.to === "GB");
+    if (gbCross) {
+      const es = railData.cross_border?.find(o => o.id === "eurostar");
+      out.push('<div class="pvj-diagnostic pvj-danger"><strong>' + t("No pet rail route to or from Great Britain", "مسیر ریلی برای حیوان به/از بریتانیا وجود ندارد") + '</strong><p>' +
+        safe(fa() ? es?.notes_fa : es?.notes) + '</p>' + (es ? link(es.source, t("Eurostar pet rules ↗", "قوانین یوروستار ↗")) : "") + '</div>');
+    }
+    const ops = railData.operators.filter(op => op.countries.includes(p.from) || op.countries.includes(p.to))
+      .sort((a, b) => (a.countries.includes(p.from) ? 0 : 1) - (b.countries.includes(p.from) ? 0 : 1));
+    const status = railData.country_status || {};
+    const missing = [...new Set([p.from, p.to])].filter(code => !railData.operators.some(op => op.countries.includes(code)));
+    missing.forEach(code => {
+      const st = status[code] || {};
+      const name = code === p.from ? p.fromName : p.toName;
+      out.push('<div class="pvj-diagnostic pvj-caution"><strong>' + safe(name) + '</strong><p>' +
+        (st.status === "no_intercity_rail"
+          ? t("PawVago found no intercity passenger rail service in " + name + ". Road or air travel is needed for this part of the trip.",
+              "پاواگو در " + name + " قطار مسافری بین‌شهری پیدا نکرد. برای این بخش سفر جاده یا هوایی لازم است.")
+          : safe(st.note || t("No reviewed rail operator policy yet. Ask the rail company before travelling.", "قوانین شرکت قطار هنوز بررسی نشده است. قبل از سفر از شرکت قطار بپرسید."))) + '</p></div>');
+    });
+    out.push('<div class="pvj-ground-section"><h4>' + t("Rail operators on this route", "شرکت‌های قطار در این مسیر") + '</h4>');
+    if (!ops.length && !missing.length) out.push('<p>' + t("PawVago has not reviewed a national rail operator pet policy for these countries yet. Check the operating rail company before booking.",
+      "پاواگو هنوز قوانین حمل حیوان شرکت ملی راه‌آهن این کشورها را بررسی نکرده است. قبل از رزرو از شرکت قطار بپرسید.") + '</p>');
+    ops.forEach(op => {
+      const blockedCross = cross && (op.blocked_countries || []).some(c => c === p.from || c === p.to);
+      const r = blockedCross ? {kind: "blocked", text: t("This operator does not carry pets on international services to or from this country.", "این شرکت در سفر بین‌المللی به/از این کشور حیوان نمی‌برد.")} : screenOperator(op, p);
+      out.push('<article class="pvj-ground-card pvj-ground-' + r.kind + '"><div class="pvj-ground-card-head"><h5>' + safe(op.name) +
+        '</h5><span class="pvj-ground-tag">' + safe(kindLabel(r.kind)) + '</span></div><p class="pvj-ground-verdict">' + safe(r.text) + '</p><p>' +
+        safe(fa() ? op.notes_fa : op.notes) + '</p>' + (op.verification_note && !fa() ? '<p class="pvj-match-warning">' + safe(op.verification_note) + '</p>' : '') + link(op.source, t("Official " + op.name + " pet rules ↗", "قوانین رسمی " + op.name + " ↗")) + '</article>');
+    });
+    if (cross && !gbCross) out.push('<p class="pvj-match-warning">' + t("Cross-border trains can be run by another company with its own rules (for example night trains or Eurostar). Check the operator shown on your ticket.",
+      "قطارهای بین‌المللی ممکن است توسط شرکت دیگری با قوانین خودش اجرا شوند (مثلاً قطار شبانه یا یوروستار). شرکت روی بلیت را بررسی کنید.") + '</p>');
+    out.push('<p class="pvj-docs-footnote">' + t("Rail rules reviewed ", "قوانین قطار بررسی‌شده در ") + safe(railData.reviewed_on) + t(". Timetables, prices and seat availability are not checked.", ". جدول زمانی، قیمت و ظرفیت بررسی نمی‌شود.") + '</p></div>');
+    return out.join("");
+  }
+
+  async function geocode(text) {
+    const r = await fetch("/api/geocode?" + new URLSearchParams({text}));
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error("geocode"), {status: body.providerStatus || r.status});
+    const hit = (body.results || []).find(x => Array.isArray(x.coordinates));
+    if (!hit) throw Object.assign(new Error("notfound"), {status: 404});
+    return hit;
+  }
+
+  const duration = sec => {
+    const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+    return fa() ? (h ? num(h) + " ساعت " : "") + num(m) + " دقیقه" : (h ? h + " h " : "") + m + " min";
+  };
+
+  const placeList = (items, empty) => items.length ? '<ul class="pvj-ground-places">' + items.map(i =>
+    '<li><strong>' + safe(i.name || t("Unnamed", "بدون نام")) + '</strong> · ' + num(i.distance_km, 1) + t(" km", " کیلومتر") +
+    (i.emergency ? ' · <em>' + t("24/7 or emergency", "شبانه‌روزی یا اورژانس") + '</em>' : '') +
+    (i.address ? '<br><small>' + safe(i.address) + '</small>' : '') +
+    (i.phone ? '<br><small>' + safe(i.phone) + '</small>' : '') +
+    (i.opening_hours ? '<br><small>' + safe(i.opening_hours) + '</small>' : '') +
+    '<br>' + link(i.website || i.osm, i.website ? t("Website ↗", "وب‌سایت ↗") : t("View on OpenStreetMap ↗", "مشاهده در OpenStreetMap ↗")) + '</li>').join("") + '</ul>'
+    : '<p>' + empty + '</p>';
+
+  // Fills the road container asynchronously. Always leaves a clear message on failure.
+  async function loadRoad(box, p) {
+    if (!box) return;
+    if (!p.originCity || !p.destCity) {
+      box.innerHTML = '<p>' + t("Enter the departure and arrival cities to calculate driving distance, time and pet services at your destination.",
+        "شهر مبدأ و مقصد را وارد کنید تا مسافت، زمان رانندگی و خدمات حیوانات در مقصد محاسبه شود.") + '</p>';
+      return;
+    }
+    const token = Symbol(); box._pvjToken = token;
+    box.innerHTML = '<p class="pvj-ground-loading">' + t("Calculating the road route…", "در حال محاسبهٔ مسیر جاده‌ای…") + '</p>';
+    let a, b;
+    try {
+      [a, b] = await Promise.all([geocode(p.originCity + ", " + p.fromName), geocode(p.destCity + ", " + p.toName)]);
+    } catch (e) {
+      if (box._pvjToken !== token) return;
+      box.innerHTML = '<div class="pvj-diagnostic pvj-caution"><strong>' + t("Road distance unavailable", "مسافت جاده‌ای در دسترس نیست") + '</strong><p>' +
+        (e.message === "notfound" ? t("One of the cities could not be found. Check the spelling.", "یکی از شهرها پیدا نشد. املای آن را بررسی کنید.")
+          : t("The mapping service is not responding right now. Try again later.", "سرویس نقشه الان پاسخ نمی‌دهد. بعداً دوباره امتحان کنید.")) + '</p></div>';
+      return;
+    }
+    const routeP = fetch("/api/route", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({start: a.coordinates, end: b.coordinates})}).then(async r => ({ok: r.ok, body: await r.json().catch(() => ({}))}));
+    const placesP = fetch("/api/pet-places?" + new URLSearchParams({lon: b.coordinates[0], lat: b.coordinates[1]}))
+      .then(async r => r.ok ? r.json() : null).catch(() => null);
+    const [route, places] = await Promise.all([routeP.catch(() => ({ok: false, body: {}})), placesP]);
+    if (box._pvjToken !== token) return;
+    const parts = [];
+    const s = route.ok ? route.body.summary : null;
+    if (s && s.distance > 0) {
+      const hours = s.duration / 3600;
+      const stops = Math.max(0, Math.ceil(hours / 2) - 1);
+      parts.push('<div class="pvj-ground-stats"><div><span>' + t("Driving distance", "مسافت رانندگی") + '</span><strong>' + num(s.distance / 1000) + t(" km", " کیلومتر") +
+        '</strong></div><div><span>' + t("Driving time (no stops)", "زمان رانندگی (بدون توقف)") + '</span><strong>' + safe(duration(s.duration)) +
+        '</strong></div><div><span>' + t("Pet breaks", "توقف برای حیوان") + '</span><strong>' + (stops ? t("about " + stops, "حدود " + num(stops)) : t("none needed", "لازم نیست")) + '</strong></div></div>' +
+        '<p class="pvj-docs-footnote">' + t("Route from ", "مسیر از ") + safe(a.label) + t(" to ", " تا ") + safe(b.label) +
+        t(". Breaks are planned roughly every 2 hours for water, a short walk and a toilet stop; add their time to the total. Traffic, ferries and tolls are not included.",
+          ". توقف‌ها حدوداً هر ۲ ساعت برای آب، کمی پیاده‌روی و دستشویی حیوان در نظر گرفته شده؛ زمانشان را به کل سفر اضافه کنید. ترافیک، کشتی و عوارض حساب نشده است.") + '</p>');
+      if (hours > 9) parts.push('<p class="pvj-match-warning">' + t("This drive is long for one day with a pet. Consider an overnight stop at a pet-friendly place.",
+        "این رانندگی برای یک روز با حیوان طولانی است. یک شب توقف در اقامتگاه پذیرای حیوان را در نظر بگیرید.") + '</p>');
+    } else {
+      const st = route.body?.providerStatus;
+      parts.push('<div class="pvj-diagnostic pvj-caution"><strong>' + t("Road distance unavailable", "مسافت جاده‌ای در دسترس نیست") + '</strong><p>' +
+        (st === 404 ? t("No road route was found between these cities (a sea crossing may be needed).", "مسیر جاده‌ای بین این دو شهر پیدا نشد (شاید عبور از دریا لازم باشد).")
+          : t("The routing service is not responding right now. Try again later.", "سرویس مسیریابی الان پاسخ نمی‌دهد. بعداً دوباره امتحان کنید.")) + '</p></div>');
+    }
+    parts.push('<div class="pvj-ground-section"><h4>' + t("Pet services near ", "خدمات حیوانات نزدیک ") + safe(b.label) + '</h4>');
+    if (places) {
+      parts.push('<h5>' + t("Veterinary clinics", "دامپزشکی‌ها") + ' <small>(' + num(places.vets_total) + t(" within 10 km", " در شعاع ۱۰ کیلومتر") + ')</small></h5>' +
+        placeList(places.vets, t("No veterinary clinic is mapped within 10 km.", "هیچ دامپزشکی در شعاع ۱۰ کیلومتر روی نقشه ثبت نشده است.")));
+      if (!places.stays_unavailable) parts.push('<h5>' + t("Pet-friendly places to stay", "اقامتگاه‌های پذیرای حیوان") + ' <small>(' + num(places.stays_total) + ')</small></h5>' +
+        placeList(places.stays, t("No accommodation is tagged as dog-friendly nearby on OpenStreetMap; ask the hotel directly.", "هیچ اقامتگاهی در نزدیکی در OpenStreetMap به‌عنوان پذیرای سگ ثبت نشده؛ مستقیم از هتل بپرسید.")));
+      parts.push('<h5>' + t("Dog parks", "پارک‌های سگ") + ' <small>(' + num(places.dog_parks_total) + ')</small></h5>' +
+        placeList(places.dog_parks, t("No dog park is mapped nearby.", "پارک سگی در نزدیکی ثبت نشده است.")));
+      parts.push('<p class="pvj-docs-footnote">' + safe(places.attribution || "© OpenStreetMap contributors") + '. ' + t("Listings can be incomplete or out of date; call ahead.",
+        "فهرست ممکن است ناقص یا قدیمی باشد؛ قبل از رفتن تماس بگیرید.") + '</p>');
+    } else parts.push('<p>' + t("Pet services could not be loaded right now.", "خدمات حیوانات الان بارگیری نشد.") + '</p>');
+    parts.push('</div>');
+    box.innerHTML = parts.join("");
+  }
+
+  function roadTips(p) {
+    const tips = fa() ? [
+      "حیوان را در باکس محکم‌شده یا با کمربند ایمنی مخصوص حیوان نگه دارید، نه آزاد در ماشین.",
+      "هرگز حیوان را در ماشین پارک‌شده تنها نگذارید؛ حتی در هوای معتدل داخل ماشین خیلی سریع داغ می‌شود.",
+      "آب، ظرف، قلاده، کیسهٔ فضولات و غذای کافی برای تأخیر همراه داشته باشید.",
+      "پاسپورت یا گواهی سلامت، کارت واکسن و شمارهٔ میکروچیپ را در دسترس نگه دارید؛ ممکن است در مرز بررسی شوند."
+    ] : [
+      "Secure your pet in a fixed crate or with a pet car harness, never loose in the car.",
+      "Never leave your pet alone in a parked car; it heats up dangerously fast even in mild weather.",
+      "Pack water, a bowl, a lead, waste bags and enough food for delays.",
+      "Keep the pet passport or health certificate, vaccination record and microchip number at hand for border checks."
+    ];
+    if (p.snub) tips.push(t("Flat-faced breeds overheat easily: plan cooler travel hours and more frequent breaks.", "نژادهای پوزه‌کوتاه زود گرمازده می‌شوند: ساعات خنک‌تر و توقف بیشتر را برنامه‌ریزی کنید."));
+    return '<div class="pvj-ground-section"><h4>' + t("Driving with your pet", "رانندگی با حیوان") + '</h4><ul>' + tips.map(x => '<li>' + safe(x) + '</li>').join("") + '</ul></div>';
+  }
+
+  root.PawVagoGround = Object.freeze({railHtml, loadRoad, roadTips, screenOperator, ready: railReady});
+})(window);

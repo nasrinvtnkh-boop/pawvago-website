@@ -369,10 +369,19 @@
     const placement = getPlacement();
     ui.airTransport.hidden = !isAir;
     ui.crateBox.hidden = !isAir || (placement !== "auto" && placement !== "hold");
-    ui.carrierLabel.textContent = "Cabin bag weight (kg)";
+    // Airline-only elements must not appear for rail or road journeys.
+    const airlineBox = $("pvj-airline-box");
+    if (airlineBox) { airlineBox.hidden = !isAir; airlineBox.style.display = isAir ? "" : "none"; }
+    const mode = getMode();
+    const submit = form.querySelector(".pvj-submit");
+    if (submit) submit.innerHTML = safe(({air:"Compare airlines for my pet",rail:"Check train rules for my pet",road:"Plan my road trip"})[mode]) + ' <span aria-hidden="true">↗</span>';
+    const dimsSummary = $("pvj-dims-summary");
+    if (dimsSummary) dimsSummary.firstChild.textContent = mode === "air" ? "Cabin bag dimensions " : "Pet carrier dimensions ";
+    ui.carrierLabel.textContent = mode === "air" ? "Cabin bag weight (kg)" : "Carrier weight (kg)";
     ui.placementHint.textContent = modeLabels[placement] || modeLabels.cabin;
   };
 
+  let lastRoadKey = "", roadCache = null, roadTimer = 0;
   const render = () => {
     if (!policy) return;
 
@@ -525,7 +534,8 @@
       if (placement === "cargo") notes.push("Cargo requires a freight booking/agent; do not assume the chosen passenger airline offers it.");
       if (snub) notes.push("Short-nosed breeds can face increased breathing and heat risks in transit. Obtain a veterinary assessment and written carrier approval; an airline may refuse transport.");
     }
-    else notes.push("Rail and road operator rules, border crossings and route timetables are not checked in this prototype.");
+    else if (mode === "rail") notes.push("Train timetables, prices and pet spaces are not checked. Book your pet's ticket together with your own where the operator requires it.");
+    else notes.push("Border, ferry and tunnel rules for pets are not checked here. Carry your pet's documents in the car.");
 
     const pieces = [];
     const status = (title, content, cls="pvj-caution") => {
@@ -653,9 +663,10 @@
             blocked.map(airlineCard).join("") + '</div></details>');
         }
       }
+    } else if (mode === "rail") {
+      pieces.push('<div id="pvj-rail-box" class="pvj-ground" aria-live="polite"><p class="pvj-ground-loading">Loading train operator rules…</p></div>');
     } else {
-      status(mode === "rail" ? "Rail: personalised document checklist" : "Road: personalised document checklist",
-        "PawVago prepares the destination checklist. Exact operator policies, border crossings and route availability have not been verified.", "pvj-caution");
+      pieces.push('<div class="pvj-ground"><div id="pvj-road-box" aria-live="polite"></div>' + (window.PawVagoGround ? window.PawVagoGround.roadTips({snub}) : "") + '</div>');
     }
 
     if (docItems.length) pieces.push('<div class="pvj-docs"><h4>Document preparation checklist</h4><p>Tick items as you verify them; this checklist is saved only on this screen.</p>' +
@@ -689,6 +700,27 @@
     if (to.region === "GB") pieces.push(sourceLink(policy.official_sources.gb_routes, "Approved routes into Great Britain ↗"));
     pieces.push('<p class="pvj-docs-footnote">Reference data last manually reviewed ' + safe(policy.reviewed_on) + '. Official sources may change without notice. No live inventory, veterinarian assessment, border clearance or booking is provided.</p>');
     ui.results.innerHTML = pieces.join("");
+    const ground = window.PawVagoGround;
+    const groundTrip = {from:from.code,to:to.code,fromName:from.name,toName:to.name,species,petKg,carrierKg,dims,snub,
+      originCity:ui.originCity.value.trim(),destCity:ui.destCity.value.trim()};
+    if (mode === "rail") {
+      const box = $("pvj-rail-box");
+      if (ground) ground.railHtml(groundTrip).then(html => { if (box.isConnected) box.innerHTML = html; });
+      else box.textContent = "Train operator rules could not be loaded.";
+    } else if (mode === "road" && ground) {
+      const key = JSON.stringify([groundTrip.originCity,groundTrip.destCity,from.code,to.code]);
+      if (key !== lastRoadKey || !roadCache) { lastRoadKey = key; roadCache = null; }
+      const box = $("pvj-road-box");
+      clearTimeout(roadTimer);
+      if (roadCache) box.innerHTML = roadCache;
+      else {
+        box.innerHTML = '<p class="pvj-ground-loading">Calculating the road route…</p>';
+        // Wait until typing stops so the map services are not called on every keystroke.
+        roadTimer = setTimeout(() => ground.loadRoad(box, groundTrip).then(() => {
+          if (box.isConnected && lastRoadKey === key && box.querySelector(".pvj-ground-stats")) roadCache = box.innerHTML;
+        }), 700);
+      }
+    }
     const checks = Array.from(ui.results.querySelectorAll("[data-pvj-doc]"));
     const meter = $("pvj-doc-meter");
     const count = $("pvj-doc-progress");

@@ -30,14 +30,16 @@ export default async function handler(req, res) {
       signal: AbortSignal.timeout(8000)
     });
 
-    const data = await response.json();
     if (!response.ok) {
-      return res.status(502).json({ error: 'Routing provider error' });
+      // The provider status (e.g. 401/403 invalid key, 404 no road route, 429 quota) is safe to expose and helps diagnose.
+      return res.status(502).json({ error: 'Routing provider error', providerStatus: response.status });
     }
+    const data = await response.json();
 
     const summary = data?.features?.[0]?.properties?.summary || null;
-    return res.status(200).json({ summary, route: data });
+    res.setHeader('Cache-Control', 'public, s-maxage=86400');
+    return res.status(200).json({ summary });
   } catch (error) {
-    return res.status(500).json({ error: 'Route request failed' });
+    return res.status(504).json({ error: 'Route request failed', reason: error?.name === 'TimeoutError' ? 'timeout' : 'network' });
   }
 }
