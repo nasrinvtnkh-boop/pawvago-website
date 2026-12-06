@@ -40,7 +40,9 @@
     return (Array.isArray(allowed) && (!allowed.includes(p.from)||!allowed.includes(p.to))) ||
       (airline.cabin_blocked_countries||[]).some(code=>code===p.from||code===p.to) ||
       (airline.cabin_blocked_origins||[]).includes(p.from) ||
-      (airline.cabin_blocked_destinations||[]).includes(p.to);
+      (airline.cabin_blocked_destinations||[]).includes(p.to) ||
+      (airline.cabin_species_blocked_routes||[]).some(rule=>rule.species===p.species &&
+        (rule.from||[]).includes(p.from) && (rule.to||[]).includes(p.to));
   }
 
   function testCabin(airline, p) {
@@ -146,6 +148,12 @@
     const reviewed=airlines.filter(a=>a.policy_status==="reviewed");
     const unverified=airlines.length-reviewed.length;
     const entries=airlines.map(airline=>{
+      if (airline.policy_status === "ceased_operations") {
+        const reason = "This airline has ceased operations" + (airline.ceased_on ? " (" + airline.ceased_on + ")" : "") + ". No flights are available.";
+        const cabin = {kind:"blocked",reasons:[reason],max:null,method:"cabin"};
+        const hold = {kind:"blocked",reasons:[reason],max:null,method:"hold"};
+        return {airline,cabin,hold,best:p.placement==="hold"?hold:cabin};
+      }
       if (airline.policy_status !== "reviewed") {
         const reason = "PawVago has not verified this airline’s cabin or checked-hold pet policy. Eligibility, route and pet acceptance are unknown; contact the operating airline.";
         const cabin = {kind:"unverified",reasons:[reason],max:null,method:"cabin"};

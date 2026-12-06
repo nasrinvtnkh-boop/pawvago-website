@@ -115,7 +115,7 @@
   let policy = null;
 
   let catalogLimit = Number.POSITIVE_INFINITY;
-  const policyReviewed = a => a.policy_status === "reviewed" && Boolean(a.reviewed_on) && safeUrl(a.source) !== "#";
+  const policyReviewed = a => ["reviewed","ceased_operations"].includes(a.policy_status) && Boolean(a.reviewed_on) && safeUrl(a.source) !== "#";
   const normalizeSearch = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().trim();
   const countryAliases = {
     AE: ["UAE", "امارات"], GB: ["UK", "Great Britain", "انگلیس", "بریتانیا"],
@@ -417,7 +417,16 @@
     const mainlandHawaiiRoute = domesticUs && departureState &&
       ((departureState === "Hawaii") !== (arrivalState === "Hawaii")) && arrivalState;
     const northAmerica = ['US','CA','MX'].includes(to.code);
-    const regionalEntry = ['Caribbean','South America'].includes(to.region);
+    // Puerto Rico and the U.S. Virgin Islands are U.S. territory: CDC dog-import rules apply on
+    // arrival from abroad, but not between the U.S. mainland and these territories.
+    const usJurisdiction = country => country.code === "US" || Boolean(country.us_territory);
+    const cdcDogEntry = species === "dog" && usJurisdiction(to) && !usJurisdiction(from);
+    const fromUsTerritory = Boolean(from.us_territory) && to.code === "US";
+    // Guadeloupe, Martinique, French Guiana and French Saint-Martin are part of the EU for pet travel.
+    const euZone = country => country.region === "EU" || Boolean(country.eu_territory);
+    // Destinations outside the EU, Great Britain and North America use their own official checklist.
+    const regionalEntry = (['Caribbean','South America','Central America','Middle East','Asia','Oceania','Africa','Europe (non-EU)'].includes(to.region) ||
+      to.code === "TR") && !to.eu_territory;
     const internationalRegionalEntry = regionalEntry && from.code !== to.code;
     const entry = to.pet_entry;
     const regionalItems = internationalRegionalEntry
@@ -429,24 +438,57 @@
     const source = regionalEntry ? regionalSource : domesticUs && usDogArrival ? "https://www.aphis.usda.gov/pet-travel/state-to-state" : northAmerica ? policy.official_sources[to.code.toLowerCase()] :
       to.region === "GB" ? policy.official_sources.gb : policy.official_sources.eu;
     const usToCanadaDog = from.code === "US" && to.code === "CA" && species === "dog";
-    const docItems = regionalEntry ? [...regionalItems] : usToCanadaDog ? [
+    const toCanada = to.code === "CA" && from.code !== "CA";
+    const canadaItems = species === "cat" ? [
+      "Cat aged 3 months or older: carry a veterinarian's rabies vaccination certificate in English or French that clearly identifies the cat",
+      "Kittens younger than 3 months are not subject to Canadian import restrictions; carry proof of age"
+    ] : usToCanadaDog ? [
       "Personal dog travelling with you, aged 3 months or older: carry a current rabies vaccination certificate in English or French from a licensed veterinarian that identifies your dog",
       "Dog younger than 3 months: carry proof of age; rabies vaccination is not required for Canadian entry",
       "If the dog is travelling unaccompanied or for sale, adoption or another commercial purpose, check the separate Canadian import requirements"
-    ] : domesticUs && usDogArrival ? [] : northAmerica ? [
+    ] : [
+      "Personal dog aged 3 months or older: carry a valid rabies vaccination certificate in English or French that identifies the dog, unless it comes from a country Canada designates as rabies-free (check the CFIA pet import tool)",
+      "Dog younger than 8 months: confirm the CFIA conditions for your departure country before booking",
+      "Commercial dogs (sale, breeding, adoption, rescue) from countries at high risk for dog rabies cannot enter Canada"
+    ];
+    const usCatArrival = species === "cat" && to.code === "US" && !usJurisdiction(from);
+    const docItems = regionalEntry ? [...regionalItems] : toCanada ? [...canadaItems] : domesticUs && usDogArrival ? [] : usCatArrival ? [
+      "CDC has no federal rabies-vaccination requirement for pet cats, but the cat must look healthy on arrival",
+      "Many U.S. states require rabies vaccination for cats; check the destination state's rules"
+    ] : northAmerica ? [
       "Check official destination entry requirements for your pet's species, age, origin and travel history",
       "Confirm required health, vaccination and identification documents with the destination authority"
     ] : [
       "Identification microchip (record must match pet)",
       "Valid rabies vaccination (check microchip/vaccination dates)"
     ];
-    const euDepart = from.region === "EU";
-    const euArrive = to.region === "EU" || to.region === "EU-associated";
-    if (usDogArrival && !domesticUs) docItems.push("Complete the CDC Dog Import Form and check requirements based on the dog's last six months of travel");
+    const euDepart = euZone(from);
+    const euArrive = euZone(to) || to.region === "EU-associated";
+    if (cdcDogEntry) {
+      docItems.push("Every dog entering the U.S. must be at least 6 months old, have an ISO-compatible microchip, look healthy on arrival and travel with a CDC Dog Import Form receipt");
+      docItems.push("If the dog was in a CDC high-risk country for dog rabies in the last six months, extra rabies documents apply (U.S.-vaccinated or foreign-vaccinated rules); use the CDC requirements tool");
+    }
+    if (cdcDogEntry && to.us_territory) docItems.push("A dog vaccinated outside the U.S. that was in a CDC high-risk country in the last six months cannot enter through " + to.name + ": there is no CDC-registered animal care facility in U.S. territories");
     if (stateEntry?.[1] && !sameState && (domesticUs || toHawaii)) docItems.push(stateEntry[1]);
+    // EU (Regulation (EU) 2026/131) and Great Britain: a rabies antibody test is needed from unlisted countries.
+    const euThirdCountryEntry = euArrive && !euDepart && from.region !== "EU-associated" && from.code !== to.code;
+    const euTitreExempt = (policy.eu_requirements?.titre_exempt_origins || []).includes(from.code);
+    const gbEntry = to.region === "GB" && from.region !== "GB";
+    const gbListed = euZone(from) || (policy.gb_requirements?.listed_origins || []).includes(from.code);
     if (northAmerica || regionalEntry) { /* Country-specific official tools above replace the EU checklist. */ }
-    else if (euDepart && euArrive) docItems.push("Valid EU pet passport");
-    else if (to.region === "GB") docItems.push("Valid approved pet travel document for Great Britain");
+    else if ((euDepart || from.region === "EU-associated") && euArrive) docItems.push("Valid EU pet passport (or the equivalent passport issued in " + from.name + ")");
+    else if (euThirdCountryEntry) {
+      docItems.push("EU animal health certificate issued or endorsed by an official veterinarian in " + from.name + " (or a valid EU pet passport), with rabies vaccination given after microchipping and at least 21 days before entry");
+      docItems.push(euTitreExempt
+        ? "No rabies antibody test needed: " + from.name + " is a listed country under Regulation (EU) 2026/131 (applies if the pet has only been in listed countries or the EU)"
+        : "Rabies antibody titre of at least 0.5 IU/ml on blood taken at least 30 days after vaccination, then wait 3 months from the blood sample before entering the EU");
+    }
+    else if (gbEntry) {
+      docItems.push("Valid approved pet travel document for Great Britain");
+      docItems.push(gbListed
+        ? "No rabies blood test needed: " + from.name + " is a listed country for Great Britain"
+        : "Rabies blood test at least 30 days after vaccination, then wait 3 months from the blood sample before entering Great Britain");
+    }
     else docItems.push("Check health certificate / pet passport requirements for your departure country");
     if (to.dog_tapeworm_hours && species === "dog")
       docItems.push("Vet-administered tapeworm treatment 24–120 hours before arrival");
@@ -467,7 +509,10 @@
 
     const notes = [];
     if (from.code === to.code) notes.push("Domestic journeys can follow different rules. Check national and carrier requirements.");
-    if (euArrive && !euDepart) notes.push("Entry from outside the EU can require an official health certificate and, depending on origin and history, a rabies antibody test. Check the official country-entry tool.");
+    if (species === "dog" && usJurisdiction(from) && usJurisdiction(to) && from.code !== to.code)
+      notes.push("Travel between the U.S. mainland and a U.S. territory generally does not require CDC dog-import documents. Territory and state entry rules still apply.");
+    if (to.eu_territory) notes.push(to.name + " is part of the EU for pet travel: EU pet rules apply on arrival.");
+    if (euArrive && !euDepart && !euThirdCountryEntry) notes.push("Entry from outside the EU can require an official health certificate and, depending on origin and history, a rabies antibody test. Check the official country-entry tool.");
     if (species === "dog" && to.dog_tapeworm_hours) notes.push("Tapeworm treatment must be done by a veterinarian in the 24–120 hours before entry.");
     const startDate = new Date(ui.date.value + "T12:00:00");
     if (!northAmerica && !regionalEntry && (startDate.getTime() - Date.now()) / 86400000 < 21)
@@ -495,6 +540,8 @@
       status(title, regionalItems.length
         ? "Review the destination checklist and verify the conditions for your pet and departure country in the official source."
         : "PawVago does not yet have a verified checklist for this departure country and destination.");
+      const restriction = (entry?.restrictions || []).find(rule => rule.origins?.includes(from.code));
+      if (restriction) status(to.name + ": entry restriction for pets from " + from.name, restriction.note, "pvj-danger");
     }
 
     if (usDogArrival) {
@@ -503,6 +550,7 @@
       } else {
         const [url, summary] = stateEntry;
         const description = sameState ? "For a trip entirely within one state, check local and carrier rules."
+          : fromUsTerritory ? "Travel from a U.S. territory generally does not require CDC dog-import documents. Use the state source below to verify the destination state's requirements."
           : !domesticUs && !toHawaii ? "U.S. federal entry requirements apply. Use the state source below to verify any additional requirements for dogs arriving from abroad."
           : summary ? "The checklist below covers personal dogs travelling with their owners. Verify any age, timing or purpose exceptions in the state source."
           : "Open the official state source for the required documents. A state-specific checklist has yet to be verified.";
@@ -616,14 +664,28 @@
       '<div id="pvj-doc-progress" class="pvj-doc-progress" aria-live="polite">0 of ' + docItems.length + ' items checked</div></div>');
 
     if (notes.length) pieces.push('<div class="pvj-diagnostic pvj-caution"><strong>Before you book</strong><p>' + notes.map(safe).join("<br>") + '</p></div>');
-    if (source) pieces.push(sourceLink(source, regionalEntry ? to.name + " official entry guidance ↗" : northAmerica ? "Destination official pet entry rules ↗" : to.region === "GB" ? "Great Britain official entry rules ↗" : "EU official pet travel rules ↗"));
+    const regionalLabel = !source ? "" : /aphis\.usda\.gov/.test(source) ? "USDA guidance for " + to.name + " ↗"
+      : /micor\.agriculture\.gov\.au/.test(source) ? "Australian government summary of " + to.name + " import rules ↗"
+      : /mpi\.govt\.nz/.test(source) && to.code !== "NZ" ? "New Zealand government guidance for " + to.name + " ↗"
+      : /publishing\.service\.gov\.uk/.test(source) ? "UK government export guidance for " + to.name + " ↗"
+      : source === entry?.source ? to.name + " official entry guidance ↗" : "USDA guidance for " + to.name + " ↗";
+    if (source) pieces.push(sourceLink(source, regionalEntry ? regionalLabel : northAmerica ? "Destination official pet entry rules ↗" : to.region === "GB" ? "Great Britain official entry rules ↗" : "EU official pet travel rules ↗"));
     if (internationalRegionalEntry && from.code === "US" && entry?.us_source && entry.us_source !== source)
       pieces.push(sourceLink(entry.us_source, "USDA guidance for travel from the United States ↗"));
+    if (cdcDogEntry && to.us_territory) pieces.push(sourceLink(policy.official_sources.us, "CDC dog import rules ↗"));
+    if (internationalRegionalEntry) (entry?.restrictions || []).filter(rule => rule.origins?.includes(from.code) && rule.source && rule.source !== source)
+      .forEach(rule => pieces.push(sourceLink(rule.source, to.name + " entry restriction source ↗")));
+    if (toCanada) pieces.push(sourceLink("https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports/import-policies/general/reference-document", "CFIA import conditions for dogs and cats ↗"));
+    if (usCatArrival) pieces.push(sourceLink("https://wwwnc.cdc.gov/travel/yellowbook/2018/conveyance-transportation-issues/taking-animals-animal-products-across-international-borders", "CDC guidance on cats entering the U.S. ↗"));
     if (usToCanadaDog) pieces.push(sourceLink("https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-canada", "USDA guidance for dogs travelling to Canada ↗"));
     if (mode === "air" && toHawaii)
       pieces.push(sourceLink("https://www.delta.com/us/en/pet-travel/overview", "Delta pet travel to Hawaii ↗"));
     if (mode === "air" && mainlandHawaiiRoute)
       pieces.push(sourceLink("https://support.southwest.com/helpcenter/article/traveling-with-pets-destination-information", "Southwest Hawaii pet restrictions ↗"));
+    if (euThirdCountryEntry && policy.eu_requirements?.titre_exempt_source) pieces.push(sourceLink(policy.eu_requirements.titre_exempt_source, "EU list of countries exempt from the rabies antibody test ↗"));
+    if (gbEntry && !gbListed && policy.gb_requirements?.blood_test_source) pieces.push(sourceLink(policy.gb_requirements.blood_test_source, "Great Britain rabies blood test rules ↗"));
+    if (internationalRegionalEntry && entry?.extra_sources?.length) entry.extra_sources.filter(url => url !== source).slice(0, 2)
+      .forEach(url => pieces.push(sourceLink(url, to.name + " supporting official source ↗")));
     if (to.region === "GB") pieces.push(sourceLink(policy.official_sources.gb_routes, "Approved routes into Great Britain ↗"));
     pieces.push('<p class="pvj-docs-footnote">Reference data last manually reviewed ' + safe(policy.reviewed_on) + '. Official sources may change without notice. No live inventory, veterinarian assessment, border clearance or booking is provided.</p>');
     ui.results.innerHTML = pieces.join("");

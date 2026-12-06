@@ -17,7 +17,7 @@ jobs:
           node-version: '22'
       - name: Run unit and API tests
         run: |
-          for f in tests/cabin-compatibility.test.cjs tests/dashboard-regression.cjs tests/europe-policy.cjs tests/north-america-policy.cjs tests/route-scope.test.cjs; do node "$f"; done
+          for f in tests/cabin-compatibility.test.cjs tests/dashboard-regression.cjs tests/europe-policy.cjs tests/north-america-policy.cjs tests/latin-america-caribbean-policy.cjs tests/world-entry-policy.cjs tests/route-scope.test.cjs; do node "$f"; done
           node --test tests/pet-chat.test.mjs tests/policy-monitor.test.mjs tests/api-hardening.test.mjs
       - name: Install browser test dependencies
         run: |

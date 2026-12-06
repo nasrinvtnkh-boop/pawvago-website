@@ -1085,11 +1085,9 @@ async function loadTravelData() {
     const originCode = countryCode(originCountry);
     const origin = policy.countries.find(c => c.code === originCode);
     const destination = policy.countries.find(c => c.code === destinationCode);
-    const validIntraEurope = !!origin && !!destination &&
-      (origin.region === 'EU' || origin.region === 'EU-associated') &&
-      (destination.region === 'EU' || destination.region === 'EU-associated');
-    const validGbArrival = !!origin && !!destination &&
-      (origin.region === 'EU' || origin.region === 'EU-associated') &&
+    const euArea = c => c.region === 'EU' || c.region === 'EU-associated' || Boolean(c.eu_territory);
+    const validIntraEurope = !!origin && !!destination && euArea(origin) && euArea(destination);
+    const validGbArrival = !!origin && !!destination && euArea(origin) &&
       destination.region === 'GB';
 
     if (validIntraEurope || validGbArrival) {

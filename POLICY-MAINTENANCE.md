@@ -6,7 +6,7 @@ The journey checker and dashboard use `data/pet-policy-snapshot.json`. Each revi
 
 `.github/workflows/policy-monitor.yml` runs daily at 06:27 UTC, manually, and when monitor code changes on `main`. GitHub's scheduler may run late. Check the recorded run timestamp rather than assuming a check happened at the scheduled time.
 
-1. Collect all recorded cabin, hold, breed, additional-source and government URLs. Deduplicate them. Report catalogue entries without source URLs explicitly; those entries are not monitored.
+1. Collect all recorded cabin, hold, breed, additional-source and government URLs, including every country entry page (`countries[].pet_entry` sources, U.S.-departure guidance and origin-restriction sources). Deduplicate them. Report catalogue entries without source URLs explicitly; those entries are not monitored.
 2. Fetch HTML/PDF sources with time, size and concurrency limits. Detect common bot/JavaScript walls. Extract PDF text with Poppler. An inaccessible source is an error, never an unchanged/verified policy.
 3. Compare normalized content hashes and numerical signals against the stored observation baseline. A first observation creates a baseline only, not a verified rule. Changed pages stay in the review queue. Successful retrieval never updates `reviewed_on`.
 4. On readable changed pages, request at most three advisory OpenAI analyses per run through the private Vercel endpoint. There is one initial authenticated API probe using a readable Austrian source. Failures stay visible and are retried by a subsequent run. No workflow contains or copies the OpenAI key.
@@ -49,6 +49,8 @@ Run:
 node --test tests/policy-monitor.test.mjs
 node tests/europe-policy.cjs
 node tests/north-america-policy.cjs
+node tests/latin-america-caribbean-policy.cjs
+node tests/world-entry-policy.cjs
 ```
 
 The entire catalogue is not automatically kept current: airlines without recorded primary sources remain an explicit coverage gap. Source availability/hash checks and API drafts do not establish legal accuracy or guarantee that an animal can board a particular flight.
