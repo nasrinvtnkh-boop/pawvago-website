@@ -32,6 +32,12 @@ export function collectSources(policy) {
     for(const url of new Set([a.source,a.hold?.source,a.hold?.breed_source,...(a.sources||[])]))add(url,a.id,a.reviewed_on,reference);
   }
   for(const [key,url]of Object.entries(policy.official_sources||{}))add(url,'government:'+key,null,{scope:key,type:'Official destination entry requirements; species, origin and travel history affect applicability.'});
+  // Country entry pages (checklists, U.S.-departure guidance, origin restrictions) are monitored too.
+  for(const c of policy.countries||[]){
+    const e=c.pet_entry;if(!e)continue;
+    const reference={scope:'country:'+c.code,name:c.name,checklist:e.checklist,us_checklist:e.us_checklist,restrictions:e.restrictions,type:'Official destination entry requirements; species, origin and travel history affect applicability.'};
+    for(const url of new Set([e.source,e.us_source,e.eu_source,...(e.extra_sources||[]),...(e.restrictions||[]).map(r=>r.source)]))add(url,'country:'+c.code,e.reviewed_on,reference);
+  }
   return [...map.values()].map(s=>({...s,reviewed_on:s.reviewed_on.sort(),review_stamp:JSON.stringify(s.reviewed_on.sort())})).sort((a,b)=>a.url.localeCompare(b.url));
 }
 export function observe(source,previous,result,now,approval) {

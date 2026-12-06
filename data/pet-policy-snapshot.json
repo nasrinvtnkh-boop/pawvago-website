@@ -1049,7 +1049,7 @@
         "weight_policy": "aircraft_dependent"
       },
       "notes": "Cabin: 10 kg including soft bag. Checked hold: up to 70 kg including container on eligible aircraft with ventilated holds. Breed exclusions and flight-specific restrictions apply.",
-      "reviewed_on": "2026-11-26",
+      "reviewed_on": "2026-12-06",
       "notes_fa": "کابین تا ۱۰ کیلوگرم با کیف نرم. سوت تا ۷۰ کیلوگرم با باکس در هواپیمای دارای سوت تهویه‌دار، با محدودیت نژاد و مسیر.",
       "sources": [
         "https://ayuda.avianca.com/hc/fr-fr/articles/13091527349787-Puis-je-voler-avec-mon-animal-de-compagnie"
@@ -1114,23 +1114,38 @@
       "region": "South America",
       "policy_status": "reviewed",
       "cabin_allowed": true,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
+      "cabin_max_kg": 10,
+      "dimensions_cm": [
+        43,
+        31.5,
+        20
+      ],
       "source": "https://www.voeazul.com.br/us/en/your-trip/pet-in-the-cabin",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.voeazul.com.br/us/en/your-trip/pet-in-the-cabin"
       },
-      "notes": "In-cabin pet service on eligible flights. Verify the carrier and weight limit for the booked route.",
-      "reviewed_on": "2026-11-26",
-      "notes_fa": "حمل در کابین در پروازهای واجد شرایط. سقف وزن و ابعاد کیف را برای پرواز انتخابی بررسی کنید.",
+      "notes": "Cabin only: dogs and cats from 4 months, up to 10 kg including the carrier (max 43 × 31.5 × 20 cm). Azul does not carry pets in the hold. Dogs cannot fly Brazil → United States while the CDC-related suspension applies; cats can. Not available on Azul Conecta flights.",
+      "reviewed_on": "2026-12-06",
+      "notes_fa": "فقط کابین: سگ و گربه از ۴ ماهگی، تا ۱۰ کیلوگرم با کیف (حداکثر ۴۳ × ۳۱٫۵ × ۲۰ سانتی‌متر). Azul حیوان را در سوت حمل نمی‌کند. پرواز سگ از برزیل به آمریکا فعلاً تعلیق است؛ گربه مجاز است. در پروازهای Azul Conecta ارائه نمی‌شود.",
       "sources": [
         "https://www.voeazul.com.br/us/en/your-trip/pet-in-the-cabin"
       ],
       "reservation_required": true,
-      "route_rule": "confirm_operating_route"
+      "route_rule": "confirm_operating_route",
+      "cabin_species_blocked_routes": [
+        {
+          "species": "dog",
+          "from": [
+            "BR"
+          ],
+          "to": [
+            "US"
+          ]
+        }
+      ]
     },
     {
       "id": "PG",
@@ -2008,7 +2023,11 @@
       "policy_status": "reviewed",
       "cabin_allowed": true,
       "cabin_max_kg": 12,
-      "dimensions_cm": null,
+      "dimensions_cm": [
+        43,
+        32,
+        24
+      ],
       "source": "https://www.voegol.com.br/fr/nh/servicos-gol/viajando-com-animais",
       "hold": {
         "allowed": null,
@@ -2016,11 +2035,12 @@
         "dimensions_cm": null,
         "source": null
       },
-      "notes": "Cabin: 12 kg combined, with a 6 kg combined limit on Caracas services. See the carrier source for route, bag and service details.",
-      "reviewed_on": "2026-11-26",
-      "notes_fa": "کابین تا ۱۲ کیلوگرم با کیف؛ در پروازهای کاراکاس سقف ۶ کیلوگرم است.",
+      "notes": "Cabin (Dog&Cat Cabine): dogs and cats from 6 months, up to 12 kg including the carrier; Caracas services 6 kg. Soft carrier max 43 × 32 × 24 cm (rigid 43 × 32 × 22 cm). Not offered on flights to/from the United States or Fernando de Noronha.",
+      "reviewed_on": "2026-12-06",
+      "notes_fa": "کابین: سگ و گربه از ۶ ماهگی، تا ۱۲ کیلوگرم با کیف؛ پروازهای کاراکاس ۶ کیلوگرم. کیف نرم حداکثر ۴۳ × ۳۲ × ۲۴ سانتی‌متر (سخت ۴۳ × ۳۲ × ۲۲). در پروازهای آمریکا و فرناندو د نورونیا ارائه نمی‌شود.",
       "sources": [
-        "https://www.voegol.com.br/fr/nh/servicos-gol/viajando-com-animais"
+        "https://www.voegol.com.br/fr/nh/servicos-gol/viajando-com-animais",
+        "https://www.voegol.com.br/pt-br/nh/servicos-gol/viajando-com-animais"
       ],
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
@@ -2031,6 +2051,10 @@
           ],
           "max_combined_kg": 6
         }
+      ],
+      "soft_carrier": true,
+      "cabin_blocked_countries": [
+        "US"
       ]
     },
     {
@@ -2386,7 +2410,11 @@
       "policy_status": "reviewed",
       "cabin_allowed": true,
       "cabin_max_kg": 10,
-      "dimensions_cm": null,
+      "dimensions_cm": [
+        38,
+        35,
+        22
+      ],
       "source": "https://home-assets.jetsmart.com/us/en/tyc/mascota",
       "hold": {
         "allowed": null,
@@ -2394,14 +2422,16 @@
         "dimensions_cm": null,
         "source": null
       },
-      "notes": "Cabin: 10 kg combined. Route, age, booking and carrier requirements apply.",
-      "reviewed_on": "2026-11-26",
-      "notes_fa": "کابین تا ۱۰ کیلوگرم با کیف، مشروط به مسیر، سن، رزرو و ضوابط کیف.",
+      "notes": "Cabin only: dogs and cats from 3 months, up to 10 kg combined, in a soft carrier max 38 × 35 × 22 cm (rigid carriers not accepted). One pet per passenger, four per flight; direct flights only.",
+      "reviewed_on": "2026-12-06",
+      "notes_fa": "فقط کابین: سگ و گربه از ۳ ماهگی، تا ۱۰ کیلوگرم با کیف نرم حداکثر ۳۸ × ۳۵ × ۲۲ سانتی‌متر (کیف سخت پذیرفته نمی‌شود). یک حیوان برای هر مسافر و چهار حیوان در هر پرواز؛ فقط پرواز مستقیم.",
       "sources": [
-        "https://home-assets.jetsmart.com/us/en/tyc/mascota"
+        "https://home-assets.jetsmart.com/us/en/tyc/mascota",
+        "https://jetsmart.com/ec/es/PreguntasFrecuentes/"
       ],
       "reservation_required": true,
-      "route_rule": "confirm_operating_route"
+      "route_rule": "confirm_operating_route",
+      "soft_carrier": true
     },
     {
       "id": "JQ",
@@ -2631,10 +2661,12 @@
         "dimensions_cm": null,
         "source": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/hold",
         "requires_hard_crate": true,
-        "weight_policy": "aircraft_dependent"
+        "weight_policy": "aircraft_dependent",
+        "max_linear_cm": 300,
+        "max_height_cm": 115
       },
       "notes": "Cabin soft carrier 40 × 28 × 25 cm. Checked-hold limits depend on aircraft and duration: eligible narrow-body flights up to four hours have a 32 kg combined maximum; four to five hours have a 23 kg maximum. Other aircraft and routes have separate limits. LATAM-operated itinerary required.",
-      "reviewed_on": "2026-11-26",
+      "reviewed_on": "2026-12-06",
       "notes_fa": "کابین با کیف نرم ۴۰ × ۲۸ × ۲۵ سانتی‌متر. سقف سوت با نوع هواپیما و مدت پرواز فرق دارد و رزرو باید روی پروازهای عملیاتی LATAM باشد.",
       "sources": [
         "https://www.latamairlines.com/us/en/help-center/faq/pets/transport/airplaine-flight",
@@ -4556,15 +4588,25 @@
     {
       "code": "FK",
       "name": "Falkland Islands",
-      "region": "South America"
+      "region": "South America",
+      "pet_entry": {
+        "source": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-the-falkland-islands-certificate-2909",
+        "checklist": [
+          "Obtain an import permit from Veterinary Services, Falkland Islands Government, before travel; the permit number goes on the export health certificate."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
     },
     {
       "code": "GF",
       "name": "French Guiana",
       "region": "South America",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-french-guyana"
-      }
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-french-guyana",
+        "eu_source": "https://daaf.guadeloupe.agriculture.gouv.fr/IMG/pdf/procedure_urgence_carnivores_cle8167e3.pdf",
+        "reviewed_on": "2026-12-06"
+      },
+      "eu_territory": true
     },
     {
       "code": "GY",
@@ -4604,7 +4646,14 @@
     {
       "code": "SR",
       "name": "Suriname",
-      "region": "South America"
+      "region": "South America",
+      "pet_entry": {
+        "source": "https://gov.sr/wp-content/uploads/2026/08/Veterinaire-voorwaarden-voor-de-import-van-katten-Veterinary-requirements-for-the-importation-of-cats-to-Suriname.pdf",
+        "checklist": [
+          "Obtain a veterinary import permit from Suriname's Veterinary Inspection and notify the Veterinary Service at least 48 hours before arrival. These conditions are published for cats; confirm the dog conditions with the Ministry of LVV."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
     },
     {
       "code": "UY",
@@ -4613,9 +4662,13 @@
       "pet_entry": {
         "source": "https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay",
         "checklist": [
-          "Carry the official International Veterinary Certificate (CVI) showing the required health exam and other sanitary declarations. The exam must be within 10 days before the certificate is issued."
+          "Carry the official International Veterinary Certificate (CVI) showing the required health exam and other sanitary declarations. The exam must be within 10 days before the certificate is issued.",
+          "Record internal and external parasite treatment within 15 days before the CVI is issued; for dogs the internal treatment must contain praziquantel.",
+          "Dogs: microchip required, plus a leishmaniasis test within 60 days before entry when coming from a country not declared free of the disease.",
+          "A first rabies vaccination must be given at least 21 days before entry."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-uruguay"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-uruguay",
+        "reviewed_on": "2026-12-06"
       }
     },
     {
@@ -4631,7 +4684,13 @@
       "name": "Antigua and Barbuda",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-antigua-barbuda"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-antigua-barbuda",
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-antigua-barbuda",
+        "checklist": [
+          "Apply to the Veterinary & Livestock Division for a veterinary import licence before travel. Only pets with an issued licence are accepted.",
+          "Pit bull-type dogs and their mixes are not allowed to land in Antigua and Barbuda."
+        ],
+        "reviewed_on": "2026-12-06"
       }
     },
     {
@@ -4639,7 +4698,12 @@
       "name": "Anguilla",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-anguilla"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-anguilla",
+        "source": "https://gov.ai/service/agriculture/agriculture-pet-importexport-requirements",
+        "checklist": [
+          "Apply to the Department of Agriculture for a pet import permit before travel. Dogs and cats must be at least 13 weeks old, and the permit is valid for one month."
+        ],
+        "reviewed_on": "2026-12-06"
       }
     },
     {
@@ -4647,7 +4711,48 @@
       "name": "Aruba",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-aruba"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-aruba",
+        "source": "https://www.gobierno.aw/en/sanitary-measures-importing-pets",
+        "checklist": [
+          "Send the health certificate and supporting documents to the Veterinary Service of Aruba for approval before the pet travels."
+        ],
+        "restrictions": [
+          {
+            "origins": [
+              "AR",
+              "BO",
+              "BR",
+              "CL",
+              "CO",
+              "EC",
+              "FK",
+              "GF",
+              "GY",
+              "PE",
+              "PY",
+              "SR",
+              "UY",
+              "VE",
+              "BZ",
+              "CR",
+              "GT",
+              "HN",
+              "NI",
+              "PA",
+              "SV",
+              "CU",
+              "HT",
+              "DO"
+            ],
+            "note": "Aruba does not accept dogs or cats from South or Central America, Cuba, Haiti or the Dominican Republic. Only a written exemption from the Veterinary Service of Aruba (for example for a household move) allows entry.",
+            "source": "https://www.gobierno.aw/en/sanitary-measures-importing-pets"
+          }
+        ],
+        "reviewed_on": "2026-12-06",
+        "us_checklist": [
+          "Send the health certificate and supporting documents to the Veterinary Service of Aruba for approval before the pet travels.",
+          "Pets from the U.S. must have lived there continuously for the 6 months before export (or since birth if younger), unless the Head of the Veterinary Service gives a written exemption."
+        ]
       }
     },
     {
@@ -4670,7 +4775,38 @@
     {
       "code": "BQ",
       "name": "Caribbean Netherlands",
-      "region": "Caribbean"
+      "region": "Caribbean",
+      "pet_entry": {
+        "source": "https://english.belastingdienst-cn.nl/topics/customs-individuals/traveller-luggage/pets",
+        "restrictions": [
+          {
+            "origins": [
+              "AR",
+              "BO",
+              "BR",
+              "CL",
+              "CO",
+              "EC",
+              "GF",
+              "GY",
+              "PE",
+              "PY",
+              "UY",
+              "VE",
+              "BZ",
+              "CR",
+              "GT",
+              "HN",
+              "NI",
+              "PA",
+              "SV"
+            ],
+            "note": "Import and transit of dogs and cats from mainland South and Central America (except Suriname) into Bonaire, Sint Eustatius and Saba is prohibited, unless they belong to someone moving there who has owned them for at least four months.",
+            "source": "https://english.belastingdienst-cn.nl/topics/customs-individuals/traveller-luggage/pets"
+          }
+        ],
+        "reviewed_on": "2026-12-06"
+      }
     },
     {
       "code": "BS",
@@ -4694,7 +4830,11 @@
       "name": "Curaçao",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-curacao"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-curacao",
+        "us_checklist": [
+          "From the U.S.: use the official Curaçao health certificate described by USDA. Pit bull-terrier type dogs are not permitted."
+        ],
+        "reviewed_on": "2026-12-06"
       }
     },
     {
@@ -4721,7 +4861,13 @@
       "name": "Grenada",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-grenada"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-grenada",
+        "source": "https://www.gov.gd/agriculture/forms",
+        "checklist": [
+          "Obtain an import permit from the Veterinary Officer of the Ministry of Agriculture and present it on arrival. Notify the Government Veterinary Officer before you arrive.",
+          "Rabies vaccination must have been given within the 12 months before arrival."
+        ],
+        "reviewed_on": "2026-12-06"
       }
     },
     {
@@ -4729,8 +4875,11 @@
       "name": "Guadeloupe",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-guadeloupe"
-      }
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-guadeloupe",
+        "eu_source": "https://daaf.guadeloupe.agriculture.gouv.fr/IMG/pdf/procedure_urgence_carnivores_cle8167e3.pdf",
+        "reviewed_on": "2026-12-06"
+      },
+      "eu_territory": true
     },
     {
       "code": "HT",
@@ -4754,7 +4903,14 @@
       "name": "Saint Kitts and Nevis",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-st-kitts-nevis"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-st-kitts-nevis",
+        "source": "https://www.aphis.usda.gov/sites/default/files/st-kitts-nevis-dog-cat-protocol.pdf",
+        "checklist": [
+          "Apply to Veterinary Services, Department of Agriculture, for an import permit; it is issued within 10 days of receiving all required documents.",
+          "Dogs and cats need a rabies antibody titre of at least 0.5 IU/ml and a government-issued international health certificate.",
+          "Several dog breeds, including pit bull and Staffordshire terrier types and their mixes, are refused entry."
+        ],
+        "reviewed_on": "2026-12-06"
       }
     },
     {
@@ -4786,16 +4942,22 @@
       "name": "Saint Martin",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/pet-travel-united-states-st-maarten-st-martin"
-      }
+        "us_source": "https://www.aphis.usda.gov/pet-travel/pet-travel-united-states-st-maarten-st-martin",
+        "eu_source": "https://daaf.guadeloupe.agriculture.gouv.fr/IMG/pdf/procedure_urgence_carnivores_cle8167e3.pdf",
+        "reviewed_on": "2026-12-06"
+      },
+      "eu_territory": true
     },
     {
       "code": "MQ",
       "name": "Martinique",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-martinique"
-      }
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-martinique",
+        "eu_source": "https://daaf.guadeloupe.agriculture.gouv.fr/IMG/pdf/procedure_urgence_carnivores_cle8167e3.pdf",
+        "reviewed_on": "2026-12-06"
+      },
+      "eu_territory": true
     },
     {
       "code": "MS",
@@ -4810,15 +4972,30 @@
         "us_source": "https://docs.pr.gov/files/Agricultura/Secretaria%20Auxiliar/State%20Regulations%20for%20Imports%20to%20Puerto%20Rico%20-%20UPDATE%2011.11.24.pdf",
         "us_checklist": [
           "Carry the official veterinary health certificate for interstate entry into Puerto Rico. Check the required rabies and parasite treatment declarations and deadlines in the Department of Agriculture guide."
-        ]
-      }
+        ],
+        "source": "https://docs.pr.gov/files/Agricultura/Secretaria%20Auxiliar/Requisitos%20importacion%20animales%20UPDATE%2011.11.24.pdf",
+        "checklist": [
+          "Carry a health certificate from a licensed veterinarian. Dogs and cats need no Puerto Rico import permit; check the rabies and parasite declarations in the Department of Agriculture guide."
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "us_territory": true
     },
     {
       "code": "SX",
       "name": "Sint Maarten",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/pet-travel-united-states-st-maarten-st-martin"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/pet-travel-united-states-st-maarten-st-martin",
+        "source": "https://www.sintmaartengov.org/services/Pages/Animals.aspx",
+        "extra_sources": [
+          "https://services.sintmaartengov.org/pdf/Sint%20Maarten%20Animal%20Import%20Conditions%20(2022).pdf"
+        ],
+        "checklist": [
+          "Obtain an Animal Movement Permit before travel; service and emotional-support animals are not exempt.",
+          "Dogs, cats and ferrets must be at least 15 weeks old and travel with a valid international health certificate."
+        ],
+        "reviewed_on": "2026-12-06"
       }
     },
     {
@@ -4850,7 +5027,11 @@
       "name": "Saint Vincent and the Grenadines",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-st-vincent-grenadines"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-st-vincent-grenadines",
+        "us_checklist": [
+          "From the U.S.: obtain an import permit from the St. Vincent veterinary authority. The rabies antibody laboratory result must reach the office before the permit is issued."
+        ],
+        "reviewed_on": "2026-12-06"
       }
     },
     {
@@ -4858,13 +5039,131 @@
       "name": "British Virgin Islands",
       "region": "Caribbean",
       "pet_entry": {
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-british-virgin-islands"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-british-virgin-islands",
+        "source": "https://gov.vg/sites/default/files/2024-09/animal_importation_application_form.pdf",
+        "checklist": [
+          "Pets may enter only after the Department of Agriculture and Fisheries issues an import permit."
+        ],
+        "us_checklist": [
+          "From the U.S.: an APHIS-endorsed health certificate is required before applying for the import permit, and the application needs a rabies titre result."
+        ],
+        "reviewed_on": "2026-12-06"
       }
     },
     {
       "code": "VI",
       "name": "U.S. Virgin Islands",
-      "region": "Caribbean"
+      "region": "Caribbean",
+      "pet_entry": {
+        "source": "https://doa.vi.gov/animal-imports/",
+        "checklist": [
+          "Animals arriving from outside the United States or Puerto Rico are subject to U.S. Virgin Islands rules and federal USDA import rules and inspection."
+        ],
+        "us_checklist": [
+          "From the U.S. mainland or Puerto Rico: get a health inspection and health certificate from an accredited veterinarian within 10 days of arrival."
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "us_territory": true
+    },
+    {
+      "code": "BZ",
+      "name": "Belize",
+      "region": "Central America",
+      "pet_entry": {
+        "source": "https://baha.org.bz/?p=398",
+        "checklist": [
+          "Obtain a valid BAHA import permit before travel and meet every condition attached to it.",
+          "All dogs and cats are inspected at the port of entry. Pets from higher-risk origins (for example screwworm risk from South America) need a veterinary inspection on arrival."
+        ],
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-belize",
+        "us_checklist": [
+          "From the U.S.: the BAHA import permit is required; the pet health certificate does not need APHIS endorsement."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "region": "Central America",
+      "pet_entry": {
+        "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas",
+        "extra_sources": [
+          "https://www.senasa.go.cr/informacion/noticias/658-senasa-establece-identificacion-mediante-microchip-para-perros-y-gatos-que-ingresen-transiten-o-salgan-del-pais"
+        ],
+        "checklist": [
+          "Carry an official health certificate from the departure country. Dogs and cats older than 3 months need a rabies vaccination that is valid on the day of arrival.",
+          "From 24 February 2027 every dog and cat entering, transiting or leaving Costa Rica must be identified with a microchip (SENASA-DCA-R007-2026).",
+          "Pets shipped as cargo or arriving without their owner need a prior SENASA import authorisation."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "region": "Central America",
+      "pet_entry": {
+        "source": "https://www.maga.gob.gt/sitios/visar/wp-content/uploads/2025/02/requisitos-Mascotas1302.pdf",
+        "checklist": [
+          "Carry a health certificate signed and stamped by a practising veterinarian in the departure country, plus the pet's vaccination record. Present both to the SEPA/OIRSA inspector at the point of entry, where a per-pet inspection fee applies."
+        ],
+        "us_checklist": [
+          "From the U.S.: present the agreed U.S.–Guatemala 'Health Certificate for the Export of Dogs and Cats' to the SEPA/OIRSA inspector on arrival."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "region": "Central America"
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "region": "Central America",
+      "pet_entry": {
+        "source": "https://www.ipsa.gob.ni/Portals/0/5%20Cuarentena%20Agropecuaria/Requisitos%20importacion/cuarentena%20animal//requisitos%20generales/No.%20DE%20DOC.%20025%20RSI%20de%20Perros%20y%20Gatos%20referencia%2003.pdf",
+        "checklist": [
+          "Carry an official health certificate from the departure country's competent veterinary authority identifying the pet and recording rabies vaccination for animals over 3 months.",
+          "Pets are inspected at the border post on arrival."
+        ],
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-nicaragua",
+        "us_checklist": [
+          "From the U.S.: use the Nicaragua health certificate (VS Form 7001 protocol). Personal pets need no import permit but obtain a quarantine permit at the port of entry."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "region": "Central America",
+      "pet_entry": {
+        "source": "https://www.minsa.gob.pa/sites/default/files/general/requisitos_para_la_introduccion_de_animales_menores_.pdf",
+        "extra_sources": [
+          "https://mida.gob.pa/requisitos-para-la-importacion-de-perros-y-gatos/"
+        ],
+        "checklist": [
+          "Carry a veterinary health certificate issued no more than 30 days before arrival, with vaccination records (dogs: rabies, distemper, hepatitis, leptospirosis, parvovirus).",
+          "Send the home-quarantine request ('Solicitud de Cuarentena Domiciliaria') to MINSA 3–5 working days before arrival, then report to the MIDA and MINSA offices at the airport."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "region": "Central America",
+      "pet_entry": {
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-el-salvador",
+        "us_checklist": [
+          "From the U.S.: use the El Salvador health certificate issued by a licensed veterinarian; USDA endorsement is not required. Personal pets obtain a quarantine permit at the port of entry."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
     }
   ],
   "official_sources": {
@@ -4938,8 +5237,8 @@
     "reviewed": 63,
     "unverified": 101,
     "scope": "Major and regionally relevant passenger airlines; not an exhaustive list of all licensed airlines worldwide.",
-    "updated_on": "2026-11-26",
+    "updated_on": "2026-12-06",
     "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default."
   },
-  "updated_on": "2026-11-26"
+  "updated_on": "2026-12-06"
 }

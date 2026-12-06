@@ -40,7 +40,9 @@
     return (Array.isArray(allowed) && (!allowed.includes(p.from)||!allowed.includes(p.to))) ||
       (airline.cabin_blocked_countries||[]).some(code=>code===p.from||code===p.to) ||
       (airline.cabin_blocked_origins||[]).includes(p.from) ||
-      (airline.cabin_blocked_destinations||[]).includes(p.to);
+      (airline.cabin_blocked_destinations||[]).includes(p.to) ||
+      (airline.cabin_species_blocked_routes||[]).some(rule=>rule.species===p.species &&
+        (rule.from||[]).includes(p.from) && (rule.to||[]).includes(p.to));
   }
 
   function testCabin(airline, p) {

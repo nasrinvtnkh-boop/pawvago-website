@@ -417,7 +417,14 @@
     const mainlandHawaiiRoute = domesticUs && departureState &&
       ((departureState === "Hawaii") !== (arrivalState === "Hawaii")) && arrivalState;
     const northAmerica = ['US','CA','MX'].includes(to.code);
-    const regionalEntry = ['Caribbean','South America'].includes(to.region);
+    // Puerto Rico and the U.S. Virgin Islands are U.S. territory: CDC dog-import rules apply on
+    // arrival from abroad, but not between the U.S. mainland and these territories.
+    const usJurisdiction = country => country.code === "US" || Boolean(country.us_territory);
+    const cdcDogEntry = species === "dog" && usJurisdiction(to) && !usJurisdiction(from);
+    const fromUsTerritory = Boolean(from.us_territory) && to.code === "US";
+    // Guadeloupe, Martinique, French Guiana and French Saint-Martin are part of the EU for pet travel.
+    const euZone = country => country.region === "EU" || Boolean(country.eu_territory);
+    const regionalEntry = ['Caribbean','South America','Central America'].includes(to.region) && !to.eu_territory;
     const internationalRegionalEntry = regionalEntry && from.code !== to.code;
     const entry = to.pet_entry;
     const regionalItems = internationalRegionalEntry
@@ -440,9 +447,10 @@
       "Identification microchip (record must match pet)",
       "Valid rabies vaccination (check microchip/vaccination dates)"
     ];
-    const euDepart = from.region === "EU";
-    const euArrive = to.region === "EU" || to.region === "EU-associated";
-    if (usDogArrival && !domesticUs) docItems.push("Complete the CDC Dog Import Form and check requirements based on the dog's last six months of travel");
+    const euDepart = euZone(from);
+    const euArrive = euZone(to) || to.region === "EU-associated";
+    if (cdcDogEntry) docItems.push("Complete the CDC Dog Import Form and check requirements based on the dog's last six months of travel");
+    if (cdcDogEntry && to.us_territory) docItems.push("A dog vaccinated outside the U.S. that was in a CDC high-risk country in the last six months cannot enter through " + to.name + ": there is no CDC-registered animal care facility in U.S. territories");
     if (stateEntry?.[1] && !sameState && (domesticUs || toHawaii)) docItems.push(stateEntry[1]);
     if (northAmerica || regionalEntry) { /* Country-specific official tools above replace the EU checklist. */ }
     else if (euDepart && euArrive) docItems.push("Valid EU pet passport");
@@ -467,6 +475,9 @@
 
     const notes = [];
     if (from.code === to.code) notes.push("Domestic journeys can follow different rules. Check national and carrier requirements.");
+    if (species === "dog" && usJurisdiction(from) && usJurisdiction(to) && from.code !== to.code)
+      notes.push("Travel between the U.S. mainland and a U.S. territory generally does not require CDC dog-import documents. Territory and state entry rules still apply.");
+    if (to.eu_territory) notes.push(to.name + " is part of the EU for pet travel: EU pet rules apply on arrival.");
     if (euArrive && !euDepart) notes.push("Entry from outside the EU can require an official health certificate and, depending on origin and history, a rabies antibody test. Check the official country-entry tool.");
     if (species === "dog" && to.dog_tapeworm_hours) notes.push("Tapeworm treatment must be done by a veterinarian in the 24–120 hours before entry.");
     const startDate = new Date(ui.date.value + "T12:00:00");
@@ -495,6 +506,8 @@
       status(title, regionalItems.length
         ? "Review the destination checklist and verify the conditions for your pet and departure country in the official source."
         : "PawVago does not yet have a verified checklist for this departure country and destination.");
+      const restriction = (entry?.restrictions || []).find(rule => rule.origins?.includes(from.code));
+      if (restriction) status(to.name + ": entry restriction for pets from " + from.name, restriction.note, "pvj-danger");
     }
 
     if (usDogArrival) {
@@ -503,6 +516,7 @@
       } else {
         const [url, summary] = stateEntry;
         const description = sameState ? "For a trip entirely within one state, check local and carrier rules."
+          : fromUsTerritory ? "Travel from a U.S. territory generally does not require CDC dog-import documents. Use the state source below to verify the destination state's requirements."
           : !domesticUs && !toHawaii ? "U.S. federal entry requirements apply. Use the state source below to verify any additional requirements for dogs arriving from abroad."
           : summary ? "The checklist below covers personal dogs travelling with their owners. Verify any age, timing or purpose exceptions in the state source."
           : "Open the official state source for the required documents. A state-specific checklist has yet to be verified.";
@@ -616,9 +630,14 @@
       '<div id="pvj-doc-progress" class="pvj-doc-progress" aria-live="polite">0 of ' + docItems.length + ' items checked</div></div>');
 
     if (notes.length) pieces.push('<div class="pvj-diagnostic pvj-caution"><strong>Before you book</strong><p>' + notes.map(safe).join("<br>") + '</p></div>');
-    if (source) pieces.push(sourceLink(source, regionalEntry ? to.name + " official entry guidance ↗" : northAmerica ? "Destination official pet entry rules ↗" : to.region === "GB" ? "Great Britain official entry rules ↗" : "EU official pet travel rules ↗"));
+    const regionalLabel = source && source === entry?.source && !/aphis\.usda\.gov\/pet-travel\//.test(source)
+      ? to.name + " official entry guidance ↗" : "USDA guidance for " + to.name + " ↗";
+    if (source) pieces.push(sourceLink(source, regionalEntry ? regionalLabel : northAmerica ? "Destination official pet entry rules ↗" : to.region === "GB" ? "Great Britain official entry rules ↗" : "EU official pet travel rules ↗"));
     if (internationalRegionalEntry && from.code === "US" && entry?.us_source && entry.us_source !== source)
       pieces.push(sourceLink(entry.us_source, "USDA guidance for travel from the United States ↗"));
+    if (cdcDogEntry && to.us_territory) pieces.push(sourceLink(policy.official_sources.us, "CDC dog import rules ↗"));
+    if (internationalRegionalEntry) (entry?.restrictions || []).filter(rule => rule.origins?.includes(from.code) && rule.source && rule.source !== source)
+      .forEach(rule => pieces.push(sourceLink(rule.source, to.name + " entry restriction source ↗")));
     if (usToCanadaDog) pieces.push(sourceLink("https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-canada", "USDA guidance for dogs travelling to Canada ↗"));
     if (mode === "air" && toHawaii)
       pieces.push(sourceLink("https://www.delta.com/us/en/pet-travel/overview", "Delta pet travel to Hawaii ↗"));
