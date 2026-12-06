@@ -174,7 +174,7 @@ body #homeView .pvj-explorer-jumps a {
   background: var(--pv-twilight) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important;
   font-family: var(--pv-text) !important;
 }
-body #homeView .pvj-explorer-jumps a:first-child { background: var(--pv-gold) !important; color: var(--pv-deep) !important; }
+body #homeView .pvj-explorer-jumps a { background: var(--pv-gold) !important; color: var(--pv-deep) !important; }
 body #homeView .pvj-explorer-jumps a:hover { filter: brightness(1.06); }
 
 /* Journey lab */
