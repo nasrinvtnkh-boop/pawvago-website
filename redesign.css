@@ -362,3 +362,4 @@ body :is(#homeView,#pvMemberJourney) .pv-hero-secondary:hover { background: var(
 #journey-invite .pv-invite-primary:hover { background: var(--pv-gold-hover) !important; }
 #journey-invite .pv-invite-secondary { background: transparent !important; color: #fff !important; border: 1.5px solid rgba(255,255,255,.5) !important; box-shadow: none !important; width: 100%; }
 #journey-invite .eyebrow { color: var(--pv-gold) !important; }
+body :is(#homeView,#pvMemberJourney) #journey-invite .eyebrow { color: var(--pv-gold) !important; }
