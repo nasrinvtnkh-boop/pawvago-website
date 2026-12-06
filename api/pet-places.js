@@ -9,14 +9,14 @@ const km = (lat1, lon1, lat2, lon2) => {
 
 async function nominatim(lat, lon) {
   const box = [lon - 0.14, lat + 0.09, lon + 0.14, lat - 0.09].map(n => n.toFixed(5)).join(',');
-  const search = async q => {
+  const search = async amenity => {
     const url = new URL('https://nominatim.openstreetmap.org/search');
-    for (const [k, v] of Object.entries({ q, format: 'jsonv2', viewbox: box, bounded: '1', limit: '15', extratags: '1', addressdetails: '1' })) url.searchParams.set(k, v);
+    for (const [k, v] of Object.entries({ amenity, format: 'jsonv2', viewbox: box, bounded: '1', limit: '40', extratags: '1', addressdetails: '1' })) url.searchParams.set(k, v);
     const r = await fetch(url, { headers: { 'User-Agent': 'PawVago/1.0 (https://www.pawvago.com)', 'Accept-Language': 'en' }, signal: AbortSignal.timeout(7000) });
     if (!r.ok) throw new Error('nominatim ' + r.status);
     return r.json();
   };
-  const [vets, parks] = await Promise.all([search('[veterinary]'), search('dog park')]);
+  const [vets, parks] = await Promise.all([search('veterinary'), search('dog park')]);
   const map = (list, keep) => list.filter(keep).map(p => {
     const t = p.extratags || {}, a = p.address || {};
     const y = Number(p.lat), x = Number(p.lon);
