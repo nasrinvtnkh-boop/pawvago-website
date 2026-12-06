@@ -66,7 +66,7 @@ async function geoapify(lat, lon, key) {
       website: /^https:\/\//.test(p.website || '') ? p.website : null,
       opening_hours: p.opening_hours || raw.opening_hours || null,
       emergency: raw.emergency === 'yes' || /24\/7/.test(p.opening_hours || raw.opening_hours || ''),
-      osm: raw.osm_id ? `https://www.openstreetmap.org/${raw.osm_type === 'w' ? 'way' : raw.osm_type === 'r' ? 'relation' : 'node'}/${Math.abs(raw.osm_id)}` : 'https://www.openstreetmap.org/'
+      osm: raw.osm_id ? `https://www.openstreetmap.org/${raw.osm_type === 'w' ? 'way' : raw.osm_type === 'r' ? 'relation' : 'node'}/${Math.abs(raw.osm_id)}` : `https://www.openstreetmap.org/?mlat=${y}&mlon=${x}#map=18/${y}/${x}`
     };
   }).sort((m, n) => m.distance_km - n.distance_km);
   // Chain hotels are searched by name (a city centre has far more hotels than one places page returns).
