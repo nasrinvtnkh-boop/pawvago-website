@@ -1,0 +1,345 @@
+{
+  "reviewed_on": "2026-12-06",
+  "scope": "National rail operators with an official pet policy reviewed by PawVago. Regional and private operators can differ.",
+  "operators": [
+    {
+      "id": "sncf",
+      "name": "SNCF (TGV INOUI, Intercités)",
+      "countries": [
+        "FR"
+      ],
+      "source": "https://www.sncf-connect.com/en-en/tgv-inoui",
+      "small": {
+        "max_kg": 6,
+        "dims_cm": [
+          45,
+          30,
+          25
+        ],
+        "fare": "€7 pet ticket on TGV INOUI (book with your own ticket)"
+      },
+      "large": {
+        "allowed": true,
+        "muzzle": true,
+        "leash": true,
+        "fare": "Dog ticket required; muzzled and lying at your feet"
+      },
+      "notes": "Pets under 6 kg travel in a closed bag or basket up to 45 × 30 × 25 cm on your lap or at your feet. Heavier dogs must be muzzled and lie at your feet. Regional TER fares vary by region.",
+      "notes_fa": "زیر ۶ کیلوگرم در کیف بسته تا ۴۵ × ۳۰ × ۲۵؛ سگ سنگین‌تر با پوزه‌بند و جلوی پای شما، با بلیت سگ."
+    },
+    {
+      "id": "db",
+      "name": "Deutsche Bahn",
+      "countries": [
+        "DE"
+      ],
+      "source": "https://www.bahn.de/angebot/zusatzticket/hund",
+      "extra_sources": [
+        "https://www.bahn.de/faq/was-muss-ich-beachten-wenn-ich-meinen-hund-im-ausland-im-zug-mitnehmen-will"
+      ],
+      "small": {
+        "size_rule": "up to the size of a house cat",
+        "fare": "Free in a suitable closed carrier"
+      },
+      "large": {
+        "allowed": true,
+        "muzzle": true,
+        "leash": true,
+        "fare": "Half the adult fare"
+      },
+      "blocked_countries": [
+        "GB",
+        "IE",
+        "NO"
+      ],
+      "notes": "Small pets up to house-cat size travel free in a closed carrier. Larger dogs pay half the fare and must be leashed and muzzled. Seat reservations for dogs are not possible. International: pets are not carried on services to or from Great Britain, Ireland and Norway.",
+      "notes_fa": "حیوان کوچک (تا اندازهٔ گربه) در باکس رایگان. سگ بزرگ نصف کرایه، با قلاده و پوزه‌بند. سفر بین‌المللی به بریتانیا، ایرلند و نروژ ممنوع."
+    },
+    {
+      "id": "sbb",
+      "name": "SBB (Swiss Federal Railways)",
+      "countries": [
+        "CH"
+      ],
+      "source": "https://www.sbb.ch/en/travelcards-and-tickets/tickets-for-switzerland/1-day-travelpass/1-day-travelpass-for-dogs.html",
+      "small": {
+        "size_rule": "dog under 30 cm at the withers",
+        "fare": "Free as hand luggage in a container under the seat"
+      },
+      "large": {
+        "allowed": true,
+        "leash": true,
+        "fare": "Half-price 2nd-class ticket or Day Pass for Dogs (CHF 25)"
+      },
+      "notes": "Dogs under 30 cm at the withers travel free in a container under your seat. Larger dogs need a half-fare ticket or the CHF 25 Day Pass for Dogs.",
+      "notes_fa": "سگ با ارتفاع کمتر از ۳۰ سانتی‌متر در باکس زیر صندلی رایگان. سگ بزرگ‌تر بلیت نیم‌بها یا کارت روزانهٔ سگ (۲۵ فرانک)."
+    },
+    {
+      "id": "obb",
+      "name": "ÖBB (Austrian Federal Railways)",
+      "countries": [
+        "AT"
+      ],
+      "source": "https://www.oebb.at/en/reiseplanung-services/vor-ihrer-reise/mit-haustieren-verreisen",
+      "small": {
+        "size_rule": "small, harmless animals",
+        "fare": "Free in a suitable transport container"
+      },
+      "large": {
+        "allowed": true,
+        "muzzle": true,
+        "leash": true,
+        "fare": "Dog ticket required"
+      },
+      "notes": "Small, harmless animals travel free in a suitable container. Dogs outside a container need a ticket, a muzzle and a leash, and must stay on the floor.",
+      "notes_fa": "حیوان کوچک در باکس رایگان. سگ بیرون از باکس بلیت، پوزه‌بند و قلاده لازم دارد و روی زمین می‌ماند."
+    },
+    {
+      "id": "trenitalia",
+      "name": "Trenitalia",
+      "countries": [
+        "IT"
+      ],
+      "source": "https://www.trenitalia.com/it/servizi/trasporto-animali-domestici.html",
+      "small": {
+        "dims_cm": [
+          70,
+          30,
+          50
+        ],
+        "fare": "Free, one carrier per passenger"
+      },
+      "large": {
+        "allowed": true,
+        "muzzle": true,
+        "leash": true,
+        "fare": "Dedicated dog ticket (price depends on train)"
+      },
+      "notes": "Small dogs, cats and other small pets travel free in a carrier up to 70 × 30 × 50 cm (one per passenger). Larger dogs need a dog ticket, a leash and a muzzle. Night trains: book the whole compartment.",
+      "notes_fa": "حیوان کوچک در باکس تا ۷۰ × ۳۰ × ۵۰ رایگان. سگ بزرگ با بلیت سگ، قلاده و پوزه‌بند. قطار شبانه: کل کوپه."
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe",
+      "countries": [
+        "ES"
+      ],
+      "source": "https://www.renfe.com/es/en/travel/useful-information/mascotas",
+      "small": {
+        "max_kg": 10,
+        "dims_cm": [
+          60,
+          35,
+          35
+        ],
+        "fare": "€10 pet ticket (free with Prémium)"
+      },
+      "large": {
+        "allowed": true,
+        "max_kg": 40,
+        "fare": "Dogs up to 40 kg without a carrier on AVE, Avlo, Long and Medium Distance (surcharge)",
+        "species": [
+          "dog"
+        ]
+      },
+      "notes": "Pets up to 10 kg in a carrier up to 60 × 35 × 35 cm (one per passenger) with a pet ticket. Dogs up to 40 kg can travel without a carrier on many Renfe trains (not dogs under 1 year, potentially dangerous breeds or females in heat).",
+      "notes_fa": "تا ۱۰ کیلوگرم در باکس ۶۰ × ۳۵ × ۳۵ با بلیت حیوان. سگ تا ۴۰ کیلوگرم بدون باکس در بسیاری از قطارها."
+    },
+    {
+      "id": "ns",
+      "name": "NS (Dutch Railways)",
+      "countries": [
+        "NL"
+      ],
+      "source": "https://www.ns.nl/en/tickets/day-ticket-dog",
+      "small": {
+        "size_rule": "small pet in a bag, basket or on your lap",
+        "fare": "Free"
+      },
+      "large": {
+        "allowed": true,
+        "fare": "Day Ticket Dog"
+      },
+      "notes": "Small pets in a bag, basket or on your lap travel free. Larger dogs need a Day Ticket Dog and may not occupy a seat.",
+      "notes_fa": "حیوان کوچک در کیف یا روی پا رایگان. سگ بزرگ با «بلیت روزانهٔ سگ»."
+    },
+    {
+      "id": "sncb",
+      "name": "SNCB (Belgian Railways)",
+      "countries": [
+        "BE"
+      ],
+      "source": "https://www.belgiantrain.be/fr/travel-info/services-in-the-train/luggage-and-pets",
+      "small": {
+        "dims_cm": [
+          55,
+          30,
+          30
+        ],
+        "fare": "Free in a basket, cage or crate"
+      },
+      "large": {
+        "allowed": true,
+        "leash": true,
+        "fare": "€3 Pet Supplement per single journey"
+      },
+      "notes": "Small pets travel free in a container up to 30 × 55 × 30 cm. A leashed animal needs the €3 Pet Supplement per single journey.",
+      "notes_fa": "حیوان کوچک در باکس تا ۳۰ × ۵۵ × ۳۰ رایگان. حیوان با قلاده مکمل ۳ یورویی."
+    },
+    {
+      "id": "nationalrail",
+      "name": "National Rail (Great Britain)",
+      "countries": [
+        "GB"
+      ],
+      "source": "https://www.nationalrail.co.uk/on-the-train/train-travel-with-pets/",
+      "extra_sources": [
+        "https://assets.nationalrail.co.uk/e8xgegruud3g/2vVpukBxEZiPwCp1vIkYMc/e805cf01e5e95820afb3e590b83b2192/National_Rail_Conditions_of_Travel_2026.pdf"
+      ],
+      "small": {
+        "dims_cm": [
+          85,
+          60,
+          60
+        ],
+        "fare": "Free (up to 2 animals)"
+      },
+      "large": {
+        "allowed": true,
+        "leash": true,
+        "fare": "Free (up to 2 dogs)",
+        "species": [
+          "dog"
+        ]
+      },
+      "notes": "Up to two dogs or small pets travel free. Dogs stay on a lead; other animals in a closed carrier up to 85 × 60 × 60 cm. Animals are never allowed on seats.",
+      "notes_fa": "تا دو سگ یا حیوان کوچک رایگان. سگ با قلاده؛ حیوانات دیگر در باکس تا ۸۵ × ۶۰ × ۶۰."
+    },
+    {
+      "id": "cp",
+      "name": "CP (Comboios de Portugal)",
+      "countries": [
+        "PT"
+      ],
+      "source": "https://www.cp.pt/info/en/w/pets",
+      "small": {
+        "size_rule": "pet in a container that can be carried as hand luggage",
+        "fare": "Free, one per passenger"
+      },
+      "large": {
+        "allowed": false
+      },
+      "notes": "One non-dangerous pet per passenger, in a container that can be carried as hand luggage, travels free. Pets outside a container are not described as accepted.",
+      "notes_fa": "یک حیوان در باکس دستی رایگان؛ حمل بیرون از باکس پیش‌بینی نشده."
+    },
+    {
+      "id": "pkp",
+      "name": "PKP Intercity",
+      "countries": [
+        "PL"
+      ],
+      "source": "https://www.intercity.pl/pl/dokumenty/Przepisy%20i%20taryfy/Tekst_ujednolicony_Regulamin_przewozu_pociagami_PKP_Intercity_22_04_2026.pdf",
+      "small": {
+        "size_rule": "small pet in a carrier",
+        "fare": "Carrier as hand luggage"
+      },
+      "large": {
+        "allowed": true,
+        "muzzle": true,
+        "leash": true,
+        "fare": "Dog ticket; one dog per adult passenger"
+      },
+      "notes": "An adult may take one dog without a carrier with a dog ticket; the dog must wear a muzzle and be on a leash.",
+      "notes_fa": "یک سگ بدون باکس با بلیت سگ، پوزه‌بند و قلاده (فقط همراه بزرگسال)."
+    },
+    {
+      "id": "cd",
+      "name": "České dráhy",
+      "countries": [
+        "CZ"
+      ],
+      "source": "https://m.cd.cz/en/dalsi-sluzby/psi-kola-a-jina-zavazadla/-27974/tmplid-2552/",
+      "small": {
+        "dims_cm": [
+          90,
+          60,
+          40
+        ],
+        "fare": "Free in a closed carrier with a leak-proof bottom"
+      },
+      "large": {
+        "allowed": true,
+        "muzzle": true,
+        "leash": true,
+        "fare": "Dog fare by distance, 2nd class"
+      },
+      "notes": "Small animals travel free in a closed carrier up to 90 × 60 × 40 cm. Dogs outside a carrier travel in 2nd class, muzzled and on a short leash, with a distance-based dog fare.",
+      "notes_fa": "حیوان کوچک در باکس تا ۹۰ × ۶۰ × ۴۰ رایگان. سگ با پوزه‌بند و قلاده، درجه ۲، کرایه بر اساس کیلومتر."
+    },
+    {
+      "id": "amtrak",
+      "name": "Amtrak",
+      "countries": [
+        "US"
+      ],
+      "source": "https://www.amtrak.com/pets",
+      "small": {
+        "max_kg": 9.07,
+        "dims_cm": [
+          48,
+          36,
+          27
+        ],
+        "fare": "Pet fee shown at booking (Coach only)",
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "max_label": "20 lb (9 kg)"
+      },
+      "large": {
+        "allowed": false
+      },
+      "notes": "Dogs and cats only, in a carrier: pet and carrier up to 20 lb (9 kg), carrier up to 19 × 14 × 10.5 in, trips up to 7 hours on most routes, Coach class only. No checked pets.",
+      "notes_fa": "فقط سگ و گربه در باکس: تا ۹ کیلوگرم با باکس، سفر تا ۷ ساعت، فقط کلاس Coach."
+    },
+    {
+      "id": "via",
+      "name": "VIA Rail Canada",
+      "countries": [
+        "CA"
+      ],
+      "source": "https://www.viarail.ca/en/plan/travelling-with-pets",
+      "small": {
+        "max_kg": 10,
+        "dims_cm": [
+          55,
+          40,
+          27
+        ],
+        "fare": "Fee; reserve at least 2 days ahead",
+        "species": [
+          "dog",
+          "cat"
+        ]
+      },
+      "large": {
+        "allowed": false
+      },
+      "notes": "In the passenger car only on the Québec City–Windsor Corridor: cats and dogs, pet and carrier up to 10 kg, carrier up to 55 × 40 × 27 cm. On select long-distance and regional routes, pets travel in the baggage car in a rigid cage. Pit bulls are not accepted.",
+      "notes_fa": "فقط در کریدور کبک–ویندزر در واگن مسافر: سگ و گربه تا ۱۰ کیلوگرم با باکس. مسیرهای طولانی: واگن بار."
+    }
+  ],
+  "cross_border": [
+    {
+      "id": "eurostar",
+      "name": "Eurostar",
+      "source": "https://www.eurostar.com/uk-en/travel-info/travel-planning/travel-with-pets",
+      "blocked_countries": [
+        "GB"
+      ],
+      "notes": "Pets are not allowed on Eurostar trains to or from London, between Brussels/the Netherlands and Lille, or on Sun and Snow routes; only guide and assistance dogs and cats. Pets are welcome on other routes between Belgium, France, Germany and the Netherlands.",
+      "notes_fa": "یوروستار به/از لندن حیوان خانگی نمی‌پذیرد (فقط سگ راهنما و کمکی). بین بلژیک، فرانسه، آلمان و هلند مجاز است."
+    }
+  ]
+}

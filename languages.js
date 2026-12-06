@@ -664,6 +664,7 @@
   "Carrier total dimensions: 105 cm maximum": "مجموع طول، عرض و ارتفاع کیف: حداکثر ۱۰۵ سانتی‌متر"
 });
   Object.assign(persianText,{"The published cabin policy excludes short-nosed breeds.": "قوانین منتشرشدهٔ کابین نژادهای پوزه‌کوتاه را نمی‌پذیرند."});
+  Object.assign(persianText,{"Check train rules for my pet": "بررسی قوانین قطار برای حیوان من", "Plan my road trip": "برنامه‌ریزی سفر جاده‌ای", "Pet carrier dimensions": "ابعاد کیف حمل حیوان", "Cabin bag weight (kg)": "وزن کیف کابین (کیلوگرم)", "Loading train operator rules…": "در حال بارگیری قوانین شرکت‌های قطار…", "Calculating the road route…": "در حال محاسبهٔ مسیر جاده‌ای…", "Train operator rules could not be loaded.": "قوانین شرکت‌های قطار بارگیری نشد.", "Train timetables, prices and pet spaces are not checked. Book your pet's ticket together with your own where the operator requires it.": "جدول زمانی، قیمت و جای حیوان در قطار بررسی نمی‌شود. اگر شرکت قطار لازم بداند، بلیت حیوان را همراه بلیت خودتان بخرید.", "Border, ferry and tunnel rules for pets are not checked here. Carry your pet's documents in the car.": "قوانین مرز، کشتی و تونل برای حیوانات اینجا بررسی نمی‌شود. مدارک حیوان را در ماشین همراه داشته باشید."});
   const normalize = text => text.replace(/\s+/g,' ').trim();
   const number = value => String(value).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
   const patterns = [

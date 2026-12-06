@@ -1,0 +1,64 @@
+// Pet services near a point from OpenStreetMap (Overpass API). Data © OpenStreetMap contributors (ODbL).
+const OVERPASS = 'https://overpass-api.de/api/interpreter';
+
+const km = (lat1, lon1, lat2, lon2) => {
+  const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 +
+    Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lon2 - lon1) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+};
+
+export default async function handler(req, res) {
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+  const lat = Number(req.query?.lat), lon = Number(req.query?.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return res.status(400).json({ error: 'lat and lon are required' });
+  }
+  const p = `${lat.toFixed(5)},${lon.toFixed(5)}`;
+  const query = `[out:json][timeout:12];(
+    nwr["amenity"="veterinary"](around:10000,${p});
+    nwr["leisure"="dog_park"](around:8000,${p});
+    nwr["tourism"~"^(hotel|guest_house|motel|hostel|apartment|camp_site)$"]["dog"~"^(yes|leashed)$"](around:10000,${p});
+  );out center tags 120;`;
+  try {
+    const response = await fetch(OVERPASS, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'PawVago/1.0 (https://www.pawvago.com)' },
+      body: 'data=' + encodeURIComponent(query),
+      signal: AbortSignal.timeout(14000)
+    });
+    if (!response.ok) return res.status(502).json({ error: 'Places provider error', providerStatus: response.status });
+    const data = await response.json();
+    const groups = { vets: [], dogParks: [], stays: [] };
+    for (const el of data.elements || []) {
+      const t = el.tags || {};
+      const y = el.lat ?? el.center?.lat, x = el.lon ?? el.center?.lon;
+      if (!Number.isFinite(y) || !Number.isFinite(x)) continue;
+      const item = {
+        name: t.name || null,
+        distance_km: Math.round(km(lat, lon, y, x) * 10) / 10,
+        address: [t['addr:street'] && [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:city']].filter(Boolean).join(', ') || null,
+        phone: t.phone || t['contact:phone'] || null,
+        website: /^https:\/\//.test(t.website || t['contact:website'] || '') ? (t.website || t['contact:website']) : null,
+        opening_hours: t.opening_hours || null,
+        emergency: t.emergency === 'yes' || /24\/7/.test(t.opening_hours || ''),
+        osm: `https://www.openstreetmap.org/${el.type}/${el.id}`
+      };
+      if (t.amenity === 'veterinary') groups.vets.push(item);
+      else if (t.leisure === 'dog_park') groups.dogParks.push(item);
+      else groups.stays.push({ ...item, kind: t.tourism });
+    }
+    const pick = list => list.filter(i => i.name || list === groups.dogParks).sort((a, b) => a.distance_km - b.distance_km).slice(0, 5);
+    res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=3600');
+    return res.status(200).json({
+      vets: pick(groups.vets), vets_total: groups.vets.length,
+      dog_parks: pick(groups.dogParks), dog_parks_total: groups.dogParks.length,
+      stays: pick(groups.stays), stays_total: groups.stays.length,
+      attribution: '© OpenStreetMap contributors'
+    });
+  } catch (_) {
+    return res.status(502).json({ error: 'Places request failed' });
+  }
+}
