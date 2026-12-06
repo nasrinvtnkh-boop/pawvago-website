@@ -78,7 +78,7 @@ async function geoapify(lat, lon, key) {
     return ((await r.json()).results || []).map(x => ({ geometry: { coordinates: [x.lon, x.lat] }, properties: { name: x.name, address_line2: x.address_line2 || x.formatted, datasource: x.datasource } }));
   };
   const [vets, parks, stays, ...chainLists] = await Promise.all([get('pet.veterinary'), get('pet.dog_park'),
-    get('accommodation', { conditions: 'dogs' }), byName('B&B HOTEL'), byName('ibis')]);
+    get('accommodation', { conditions: 'dogs' }), byName('B&B HOTEL'), byName('hotel ibis'), byName('ibis budget'), byName('ibis Styles')]);
   const seen = new Set();
   const hotels = chainLists.flat().filter(f => { const k = f.properties.name + '|' + f.geometry.coordinates.join(','); if (seen.has(k)) return false; seen.add(k); return true; });
   const v = map(vets), d = map(parks), st = map(stays);

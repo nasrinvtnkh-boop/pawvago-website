@@ -7,7 +7,7 @@ globalThis.fetch = async url => {
   const body = u.pathname.endsWith('/routing') ? { features: [{ properties: { distance: 1054000, time: 37800 } }] }
     : u.pathname.endsWith('/autocomplete') ? { results: [{ city: 'Lyon', country_code: 'fr', state: 'Auvergne-Rhône-Alpes' }] }
     : u.pathname.endsWith('/search') && u.searchParams.get('text') === 'B&B HOTEL' ? { results: [{ name: 'B&B HOTEL Paris Porte de Bagnolet', lon: 2.40, lat: 48.86 }] }
-    : u.pathname.endsWith('/search') && u.searchParams.get('text') === 'ibis' ? { results: [{ name: 'ibis budget Paris', lon: 2.37, lat: 48.86 }, { name: 'Hotel Random', lon: 2.37, lat: 48.86 }] }
+    : u.pathname.endsWith('/search') && u.searchParams.get('text') === 'hotel ibis' ? { results: [{ name: 'ibis budget Paris', lon: 2.37, lat: 48.86 }, { name: 'Hotel Random', lon: 2.37, lat: 48.86 }] }
     : u.pathname.endsWith('/search') ? { results: [{ formatted: 'Paris, France', lon: 2.35, lat: 48.85, country: 'France', city: 'Paris' }] }
     : u.searchParams.get('categories') === 'accommodation.hotel' ? { features: [
         { geometry: { coordinates: [2.36, 48.86] }, properties: { name: 'B&B HOTEL Paris Porte de Bagnolet', datasource: { raw: {} } } },
