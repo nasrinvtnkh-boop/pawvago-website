@@ -25,18 +25,20 @@
 
   // Screens one operator for this pet. Returns {kind, text}.
   function screenOperator(op, p) {
+    if (op.no_pets) return {kind: "blocked", text: t("This operator does not carry pets on its passenger trains.", "این شرکت در قطار مسافری حیوان خانگی حمل نمی‌کند.")};
     const small = op.small || {}, large = op.large || {};
     const total = p.petKg + p.carrierKg;
     const speciesOk = list => !Array.isArray(list) || list.includes(p.species);
     if (!speciesOk(small.species) && !(large.allowed && speciesOk(large.species || ["dog"]) && p.species === "dog"))
       return {kind: "blocked", text: t("This operator does not accept this type of pet.", "این شرکت این نوع حیوان را نمی‌پذیرد.")};
     const weightOk = small.max_kg == null || total <= small.max_kg + 0.0001;
-    const sizeOk = fits(p.dims, small.dims_cm);
+    const sizeOk = fits(p.dims, small.dims_cm) &&
+      !(Array.isArray(p.dims) && small.max_linear_cm && p.dims.reduce((a, b) => a + b, 0) > small.max_linear_cm);
     if (speciesOk(small.species) && weightOk && sizeOk) {
-      const exact = small.max_kg != null || small.dims_cm;
+      const exact = small.max_kg != null || small.dims_cm || small.max_linear_cm;
       const rule = small.size_rule ? t(" Condition: " + small.size_rule + ".", " شرط: " + small.size_rule + ".") : "";
-      const dimsNote = small.dims_cm && !p.dims ? t(" Enter carrier dimensions to check the size limit.", " ابعاد کیف را وارد کنید تا اندازه هم چک شود.") : "";
-      return {kind: exact && !small.size_rule && !dimsNote ? "potential" : "review",
+      const dimsNote = (small.dims_cm || small.max_linear_cm) && !p.dims ? t(" Enter carrier dimensions to check the size limit.", " ابعاد کیف را وارد کنید تا اندازه هم چک شود.") : "";
+      return {kind: exact && !small.size_rule && !dimsNote && !op.verification_note ? "potential" : "review",
         text: t("In a carrier: ", "داخل کیف: ") + (small.fare || "") + "." + rule + dimsNote};
     }
     if (large.allowed && p.species === "dog" && speciesOk(large.species || ["dog"]) && (large.max_kg == null || p.petKg <= large.max_kg + 0.0001)) {
@@ -67,18 +69,27 @@
     }
     const ops = railData.operators.filter(op => op.countries.includes(p.from) || op.countries.includes(p.to))
       .sort((a, b) => (a.countries.includes(p.from) ? 0 : 1) - (b.countries.includes(p.from) ? 0 : 1));
+    const status = railData.country_status || {};
     const missing = [...new Set([p.from, p.to])].filter(code => !railData.operators.some(op => op.countries.includes(code)));
+    missing.forEach(code => {
+      const st = status[code] || {};
+      const name = code === p.from ? p.fromName : p.toName;
+      out.push('<div class="pvj-diagnostic pvj-caution"><strong>' + safe(name) + '</strong><p>' +
+        (st.status === "no_intercity_rail"
+          ? t("PawVago found no intercity passenger rail service in " + name + ". Road or air travel is needed for this part of the trip.",
+              "پاواگو در " + name + " قطار مسافری بین‌شهری پیدا نکرد. برای این بخش سفر جاده یا هوایی لازم است.")
+          : safe(st.note || t("No reviewed rail operator policy yet. Ask the rail company before travelling.", "قوانین شرکت قطار هنوز بررسی نشده است. قبل از سفر از شرکت قطار بپرسید."))) + '</p></div>');
+    });
     out.push('<div class="pvj-ground-section"><h4>' + t("Rail operators on this route", "شرکت‌های قطار در این مسیر") + '</h4>');
-    if (!ops.length) out.push('<p>' + t("PawVago has not reviewed a national rail operator pet policy for these countries yet. Check the operating rail company before booking.",
+    if (!ops.length && !missing.length) out.push('<p>' + t("PawVago has not reviewed a national rail operator pet policy for these countries yet. Check the operating rail company before booking.",
       "پاواگو هنوز قوانین حمل حیوان شرکت ملی راه‌آهن این کشورها را بررسی نکرده است. قبل از رزرو از شرکت قطار بپرسید.") + '</p>');
     ops.forEach(op => {
       const blockedCross = cross && (op.blocked_countries || []).some(c => c === p.from || c === p.to);
       const r = blockedCross ? {kind: "blocked", text: t("This operator does not carry pets on international services to or from this country.", "این شرکت در سفر بین‌المللی به/از این کشور حیوان نمی‌برد.")} : screenOperator(op, p);
       out.push('<article class="pvj-ground-card pvj-ground-' + r.kind + '"><div class="pvj-ground-card-head"><h5>' + safe(op.name) +
         '</h5><span class="pvj-ground-tag">' + safe(kindLabel(r.kind)) + '</span></div><p class="pvj-ground-verdict">' + safe(r.text) + '</p><p>' +
-        safe(fa() ? op.notes_fa : op.notes) + '</p>' + link(op.source, t("Official " + op.name + " pet rules ↗", "قوانین رسمی " + op.name + " ↗")) + '</article>');
+        safe(fa() ? op.notes_fa : op.notes) + '</p>' + (op.verification_note && !fa() ? '<p class="pvj-match-warning">' + safe(op.verification_note) + '</p>' : '') + link(op.source, t("Official " + op.name + " pet rules ↗", "قوانین رسمی " + op.name + " ↗")) + '</article>');
     });
-    if (missing.length && ops.length) out.push('<p class="pvj-match-warning">' + t("No reviewed operator policy yet for: ", "هنوز قوانین شرکت قطار بررسی نشده برای: ") + safe(missing.join(", ")) + '</p>');
     if (cross && !gbCross) out.push('<p class="pvj-match-warning">' + t("Cross-border trains can be run by another company with its own rules (for example night trains or Eurostar). Check the operator shown on your ticket.",
       "قطارهای بین‌المللی ممکن است توسط شرکت دیگری با قوانین خودش اجرا شوند (مثلاً قطار شبانه یا یوروستار). شرکت روی بلیت را بررسی کنید.") + '</p>');
     out.push('<p class="pvj-docs-footnote">' + t("Rail rules reviewed ", "قوانین قطار بررسی‌شده در ") + safe(railData.reviewed_on) + t(". Timetables, prices and seat availability are not checked.", ". جدول زمانی، قیمت و ظرفیت بررسی نمی‌شود.") + '</p></div>');

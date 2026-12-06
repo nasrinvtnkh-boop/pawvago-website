@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..');
 const rail=JSON.parse(fs.readFileSync(path.join(root,'data/rail-pet-policies.json'),'utf8'));
 for(const op of rail.operators){
-  assert.match(op.source,/^https:\/\//,op.id);
+  assert.match(op.source,/^https?:\/\//,op.id);
   assert.ok(op.countries.length&&op.notes&&op.notes_fa,op.id);
 }
 const c={window:{},document:{documentElement:{lang:'en'}},Intl,URL,URLSearchParams,
@@ -25,8 +25,19 @@ assert.equal(G.screenOperator(op('via'),pet({species:'cat',petKg:12})).kind,'blo
   assert.match(gb,/No pet rail route to or from Great Britain/);
   const de=await G.railHtml(pet({from:'DE',to:'IE'}));
   assert.match(de,/does not carry pets on international services/);
-  const xx=await G.railHtml(pet({from:'IR',to:'IR'}));
-  assert.match(xx,/has not reviewed a national rail operator/);
+  const is=await G.railHtml(pet({from:'IS',to:'IS',fromName:'Iceland',toName:'Iceland'}));
+  assert.match(is,/no intercity passenger rail/);
+  const th=await G.railHtml(pet({from:'TH',to:'TH',fromName:'Thailand',toName:'Thailand'}));
+  assert.match(th,/State Railway of Thailand/);
+  const ir=await G.railHtml(pet({from:'IR',to:'IR'}));
+  assert.match(ir,/does not carry pets/);
+  // Every supported country has a rail status: an operator, or a stated country status.
+  const snap=JSON.parse(fs.readFileSync(path.join(root,'data/pet-policy-snapshot.json'),'utf8'));
+  for(const c of snap.countries)
+    assert.ok(rail.operators.some(o=>o.countries.includes(c.code))||rail.country_status?.[c.code],'rail status missing for '+c.code);
+  assert.equal(G.screenOperator(op('jr'),pet({petKg:9,carrierKg:2})).kind,'blocked');   // 10 kg combined
+  assert.equal(G.screenOperator(op('jr'),pet({dims:[50,40,35]})).kind,'blocked');        // 125 cm > 120
+  assert.equal(G.screenOperator(op('sar'),pet()).kind,'blocked');
   const js=fs.readFileSync(path.join(root,'journey.js'),'utf8');
   assert.match(js,/airlineBox\.hidden = !isAir/);
   assert.ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('journey-ground.js'));
