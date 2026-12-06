@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     nwr["amenity"="veterinary"](around:10000,${p});
     nwr["leisure"="dog_park"](around:8000,${p});
     nwr["tourism"~"^(hotel|guest_house|motel|hostel|apartment|camp_site)$"]["dog"~"^(yes|leashed)$"](around:10000,${p});
-  );out center tags 120;`;
+  );out tags center 120;`;
   try {
     let data = null, lastStatus = null;
     // Public Overpass servers are sometimes busy; try the next mirror.
@@ -35,7 +35,9 @@ export default async function handler(req, res) {
         });
         lastStatus = response.status;
         if (!response.ok) { console.error('pet-places', endpoint, response.status); continue; }
-        data = await response.json();
+        const text = await response.text();
+        if (!text.trimStart().startsWith('{')) { console.error('pet-places', endpoint, 'non-JSON', text.slice(0, 300)); continue; }
+        data = JSON.parse(text);
         break;
       } catch (error) {
         console.error('pet-places', endpoint, error?.name, error?.message);
