@@ -53,35 +53,50 @@
       "id": "EI",
       "name": "Aer Lingus",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
+        "notes": "Pets are not accepted at passenger check-in; dogs and cats travel in the hold only when booked through a pet agent at IAG Cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin (service dogs only). Cats and dogs must be booked through a pet agent at IAG Cargo and travel in the hold; pets presented at check-in are refused. Aer Lingus Regional (Emerald Airlines) does not carry pets.",
+      "cargo_only": true,
+      "notes_fa": "حیوان خانگی در کابین مجاز نیست (فقط سگ راهنما). سگ و گربه فقط از طریق نماینده IAG Cargo و در بخش بار حمل می‌شوند؛ تحویل در کانتر پذیرش ممنوع است.",
+      "sources": [
+        "https://www.aerlingus.com/prepare/bags/travelling-with-pets/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "SU",
       "name": "Aeroflot",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.aeroflot.ru/jp-en/information/preparation/luggage",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 50,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.aeroflot.ru/jp-en/information/preparation/luggage",
+        "requires_hard_crate": true,
+        "notes": "Container and animal(s) up to 50 kg in the baggage hold; charged per container."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: container and pet up to 8 kg. Hold: container and animal(s) up to 50 kg. Charged separately from the free baggage allowance.",
+      "reservation_required": true,
+      "notes_fa": "کابین: ظرف و حیوان تا ۸ کیلوگرم. بار: تا ۵۰ کیلوگرم.",
+      "sources": [
+        "https://www.aeroflot.ru/jp-en/information/preparation/luggage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "AR",
@@ -148,69 +163,115 @@
       "id": "AH",
       "name": "Air Algérie",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 6,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://airalgerie.dz/en/plan-your-trip/baggage/travel-with-pets/",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://airalgerie.dz/en/plan-your-trip/baggage/travel-with-pets/",
+        "requires_hard_crate": true,
+        "notes": "Pets accepted in the hold on most routes; Air Algérie lists routes where hold carriage is prohibited — check when booking."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: cats, dogs and other small pets up to 6 kg including the closed, waterproof, ventilated container. Hold carriage is possible but prohibited on some routes. Declare the pet at booking; numbers per aircraft are limited.",
+      "reservation_required": true,
+      "verification_note": "Air Algérie prohibits hold carriage on certain routes listed on its pet page; PawVago could not read the full list.",
+      "notes_fa": "کابین: گربه، سگ و حیوانات کوچک تا ۶ کیلوگرم با ظرف. حمل در بار ممکن است اما در برخی مسیرها ممنوع است. هنگام رزرو اعلام کنید.",
+      "sources": [
+        "https://airalgerie.dz/en/plan-your-trip/baggage/travel-with-pets/",
+        "https://airalgerie.dz/wp-content/uploads/2026/06/conditions-generales-de-transport-avril-2026.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "G9",
       "name": "Air Arabia",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.airarabia.com/en/about-us/conditions-of-carriage",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.airarabia.com/en/about-us/conditions-of-carriage",
+        "notes": "Air Arabia does not accept animals in the cabin or the hold (falcons excepted)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Air Arabia does not accept animals in the cabin or the hold; only falcons are carried, with 48 hours' notice. Live animals are a restricted cargo product.",
+      "notes_fa": "العربیه حیوان را نه در کابین و نه در بار می‌پذیرد (فقط شاهین).",
+      "sources": [
+        "https://www.airarabia.com/en/about-us/conditions-of-carriage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "KC",
       "name": "Air Astana",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        47,
+        30,
+        27
+      ],
+      "source": "https://airastana.com/information/carriage-of-pets",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 50,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.airastana.com/chn-zh/information/carriage-of-pets",
+        "requires_hard_crate": true,
+        "notes": "Pet and crate up to 50 kg in the hold (over 40 kg needs a strong wooden crate); heavier as cargo. Pets at least 3 months old."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: cats, small dogs and some small pets, pet and carrier up to 8 kg, carrier up to 30 × 47 × 27 cm (Airbus/Boeing); one per passenger. Hold: up to 50 kg including crate. Request at least 24 hours before departure; pets at least 3 months old.",
+      "reservation_required": true,
+      "notes_fa": "کابین: گربه و سگ کوچک، تا ۸ کیلوگرم، کیف تا ۳۰ × ۴۷ × ۲۷ سانتی‌متر. بار: تا ۵۰ کیلوگرم. درخواست دست‌کم ۲۴ ساعت قبل؛ حداقل ۳ ماه.",
+      "sources": [
+        "https://airastana.com/information/carriage-of-pets",
+        "https://www.airastana.com/chn-zh/information/carriage-of-pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "UU",
       "name": "Air Austral",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.air-austral.com/en/prepare-your-flight/special-requests/animaux.html",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 75,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.air-austral.com/preparer-mon-vol/demandes-speciales/animaux.html",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "Cats and dogs over 8 kg must travel in the pressurised, ventilated hold, up to 75 kg including crate; above that, freight."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only. Cabin: pet and container under 8 kg (category 1 and 2 dogs excluded); limited numbers per aircraft. Hold: compulsory above 8 kg, up to 75 kg including crate.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "notes_fa": "فقط سگ و گربه. کابین: کمتر از ۸ کیلوگرم با ظرف. بار: بالای ۸ تا ۷۵ کیلوگرم.",
+      "sources": [
+        "https://www.air-austral.com/en/prepare-your-flight/special-requests/animaux.html",
+        "https://www.air-austral.com/preparer-mon-vol/demandes-speciales/animaux.html"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "AC",
@@ -308,69 +369,133 @@
       "id": "TX",
       "name": "Air Caraïbes",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        43,
+        35,
+        20
+      ],
+      "source": "https://www.aircaraibes.com/en/before-travel/special-requests/pets",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.aircaraibes.com/en/before-travel/special-requests/pets",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "Dogs and cats only in the hold, subject to acceptance; declare at booking."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: dogs, cats, dwarf rabbits and guinea pigs in a soft bag up to 43 × 35 × 20 cm; pet and bag up to 8 kg on transatlantic flights (5 kg on regional flights). Hold: dogs and cats only, subject to acceptance. Declare the pet when booking.",
+      "soft_carrier": true,
+      "reservation_required": true,
+      "notes_fa": "کابین: کیف نرم تا ۴۳ × ۳۵ × ۲۰ سانتی‌متر؛ تا ۸ کیلوگرم در پروازهای فراآتلانتیک (۵ کیلوگرم پروازهای منطقه‌ای). بار: فقط سگ و گربه.",
+      "sources": [
+        "https://www.aircaraibes.com/en/before-travel/special-requests/pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "CA",
       "name": "Air China",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://m.airchina.com.cn/c/invoke/xlxxnext/xlxxnext8@pg",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 32,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://m.airchina.com.cn/c/invoke/xlxxnext/xlxxnext8@pg",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "notes": "Household cats and dogs only; one pet per passenger; pet, container, food and water up to 32 kg. Not on A319, A320, 737-8 MAX or ARJ21 (no oxygen supply in the hold). Apply when booking; check in at least 120 minutes before departure. No interline pet transfers."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Household cats and dogs only, as checked baggage: one per passenger, up to 32 kg including container, food and water. Short-nosed and aggressive breeds refused; not accepted on A319, A320, 737-8 MAX or ARJ21. Request at booking; no pet transfers to other airlines.",
+      "notes_fa": "کابین مجاز نیست. فقط سگ و گربه خانگی به‌صورت بار همراه: یک حیوان برای هر مسافر، تا ۳۲ کیلوگرم با باکس، غذا و آب. نژادهای پوزه‌کوتاه و تهاجمی ممنوع؛ با A319، A320، 737-8 MAX و ARJ21 پذیرفته نمی‌شود.",
+      "sources": [
+        "https://m.airchina.com.cn/c/invoke/xlxxnext/xlxxnext8@pg"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "XK",
       "name": "Air Corsica",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.aircorsica.com/flights/transporting-animals.html",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 75,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.pp.aircorsica.com/transport-des-animaux.html",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "blocked_countries": [
+          "GB"
+        ],
+        "notes": "Cats and dogs 8–75 kg including crate in the hold, up to 3 animals per passenger; snub-nosed breeds not accepted in the hold. No pets on UK flights."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: a small cat or dog, up to 8 kg including the carrier (container up to 115 cm total). Hold: 8–75 kg including crate, up to 3 animals per passenger; snub-nosed breeds cabin-only. Pets are not carried on UK flights (assistance animals only).",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_blocked_countries": [
+        "GB"
+      ],
+      "notes_fa": "کابین: گربه یا سگ کوچک تا ۸ کیلوگرم با کیف. بار: ۸ تا ۷۵ کیلوگرم، حداکثر ۳ حیوان؛ پوزه‌کوتاه فقط کابین. در پروازهای بریتانیا حیوان خانگی پذیرفته نمی‌شود.",
+      "sources": [
+        "https://www.aircorsica.com/flights/transporting-animals.html",
+        "https://www.pp.aircorsica.com/transport-des-animaux.html"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "D6",
       "name": "Air Côte d'Ivoire",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 5,
+      "dimensions_cm": [
+        55,
+        40,
+        23
+      ],
+      "source": "https://www.aircotedivoire.com/en/information/pet/",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.aircotedivoire.com/en/information/pet/",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "IATA-compliant rigid crate (fiberglass or rigid plastic, wheels removed); no hold weight limit published."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only; declare at booking. Cabin: secure bag or cage up to 55 × 40 × 23 cm, pet and container up to 5 kg (flat fee). Hold: IATA-compliant rigid crate.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "notes_fa": "فقط سگ و گربه. کابین: کیف یا قفس تا ۵۵ × ۴۰ × ۲۳ سانتی‌متر و ۵ کیلوگرم. بار: باکس سخت IATA.",
+      "sources": [
+        "https://www.aircotedivoire.com/en/information/pet/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "UX",
@@ -495,103 +620,162 @@
       "id": "IX",
       "name": "Air India Express",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.airindiaexpress.com/support/faqs/in-flight",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.airindiaexpress.com/support/faqs/in-flight",
+        "notes": "Air India Express's standard policy does not permit pets on board (service animals excepted)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Air India Express's standard policy does not permit pets on board; only service animals are accepted. Contact the airline for any exception.",
+      "verification_note": "Some Air India Express route pages say pet travel 'may be available on selected flights'; its FAQ states the standard policy does not permit pets. PawVago follows the FAQ.",
+      "notes_fa": "سیاست استاندارد ایر ایندیا اکسپرس حمل حیوان خانگی را مجاز نمی‌داند؛ فقط حیوان خدمت.",
+      "sources": [
+        "https://www.airindiaexpress.com/support/faqs/in-flight"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "NX",
       "name": "Air Macau",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.airmacau.com.mo/#/transportRules",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.airmacau.com.mo/#/transportRules",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "snub_nosed_restricted": true,
+        "notes": "Domestic pet dogs and cats in the hold only, with prior approval and an animal quarantine certificate; snub-nosed breeds, pregnant or sick animals and pets under 8 weeks are refused. No weight limit published."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Air Macau's conditions of carriage (Art. 6.2.5.1): household dogs and cats only, in the cargo hold only, with prior application and quarantine certificate. Snub-nosed and aggressive breeds, pregnant, nursing or sick animals and pets under 8 weeks are refused. Only service dogs in the cabin.",
+      "notes_fa": "ایر ماکائو: فقط سگ و گربه خانگی، فقط در بخش بار با درخواست قبلی و گواهی قرنطینه. پوزه‌کوتاه، باردار و زیر ۸ هفته ممنوع.",
+      "sources": [
+        "https://www.airmacau.com.mo/#/transportRules"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "MK",
       "name": "Air Mauritius",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.airmauritius.com/en/help/faq/travelling-with-pets",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.airmauritius.com/en/before-you-fly/travel-information/assistance-and-health/travelling-with-pets",
+        "requires_hard_crate": true,
+        "notes": "Pets travel in the hold of most aircraft under IATA Live Animals Regulations; checked-baggage carriage with prior reservation (described for departures from Mauritius). Special conditions for bulldogs, bull terriers, Burmese cats and others."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Pets travel in the hold of most aircraft on the same flight, with prior reservation and documents (send them to the airline by email). Special conditions apply to some breeds such as bulldogs, bull terriers and Burmese cats.",
+      "notes_fa": "کابین مجاز نیست. حیوان در بخش بار بیشتر هواپیماها با رزرو قبلی. برای برخی نژادها شرایط ویژه وجود دارد.",
+      "sources": [
+        "https://www.airmauritius.com/en/help/faq/travelling-with-pets",
+        "https://www.airmauritius.com/en/before-you-fly/travel-information/assistance-and-health/travelling-with-pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "NZ",
       "name": "Air New Zealand",
       "region": "Oceania",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.airnewzealand.co.nz/flights/en-nz/",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.airnewzealand.com/oversized-items",
+        "country_allowlist": [
+          "NZ"
+        ],
+        "notes": "Checked-in pets (cats, dogs, small caged birds) only on domestic New Zealand flights; on international flights pets must travel as cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Within New Zealand, cats, dogs and small caged birds can travel as checked-in baggage in an approved carrier. On international flights pets cannot be checked in and must travel as cargo (Air New Zealand International Cargo).",
+      "cargo_only": true,
+      "notes_fa": "کابین مجاز نیست. فقط در پروازهای داخلی نیوزیلند حیوان به‌صورت بار همراه پذیرفته می‌شود؛ در پروازهای بین‌المللی فقط به‌صورت محموله (کارگو).",
+      "sources": [
+        "https://www.airnewzealand.co.nz/flights/en-nz/",
+        "https://www.airnewzealand.com/oversized-items"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "PX",
       "name": "Air Niugini",
       "region": "Oceania",
-      "policy_status": "unverified",
+      "policy_status": "reviewed",
       "cabin_allowed": null,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.airniugini.com.pg/en-sg/cargo/products-and-services/",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.airniugini.com.pg/en-sg/cargo/products-and-services/",
+        "notes": "Pets are booked as live-animal cargo: 48 hours ahead for domestic, 72 hours for international, in an IATA-approved box."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Air Niugini handles pets as live-animal cargo in an IATA-approved box; book at least 48 hours ahead (domestic) or 72 hours (international). Only service animals are described for the cabin.",
+      "cargo_only": true,
+      "verification_note": "Air Niugini publishes pets under cargo (live animals) and service animals for the cabin; no cabin pet policy is published.",
+      "notes_fa": "ایر نیوگینی حیوان را به‌صورت کارگو حمل می‌کند؛ رزرو ۴۸ ساعت (داخلی) یا ۷۲ ساعت (بین‌المللی) قبل.",
+      "sources": [
+        "https://www.airniugini.com.pg/en-sg/cargo/products-and-services/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "HC",
       "name": "Air Sénégal",
       "region": "Africa",
-      "policy_status": "unverified",
+      "policy_status": "reviewed",
       "cabin_allowed": null,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://flyairsenegal.com/en/plan-travel/documents-to-download/",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://flyairsenegal.com/en/plan-travel/documents-to-download-2/",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "Dogs and cats accepted in the hold with prior airline approval; rabies vaccination more than 1 month and less than 6 months before travel, and a vet health certificate within 48 hours."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats accepted with prior approval (hold confirmed). Documents: international vaccination and health certificate, rabies vaccination more than 1 month and less than 6 months old, and a vet health certificate dated within 48 hours. No cabin rules or weight limits published.",
+      "verification_note": "Air Sénégal confirms dogs and cats in the hold with prior approval but publishes no cabin pet rules or weight limits.",
+      "notes_fa": "سگ و گربه با تأیید قبلی در بخش بار. واکسن هاری بین ۱ تا ۶ ماه قبل و گواهی سلامت ۴۸ ساعته لازم است. قوانین کابین منتشر نشده است.",
+      "sources": [
+        "https://flyairsenegal.com/en/plan-travel/documents-to-download/",
+        "https://flyairsenegal.com/en/plan-travel/documents-to-download-2/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "JU",
@@ -630,35 +814,61 @@
       "id": "VT",
       "name": "Air Tahiti",
       "region": "Europe",
-      "policy_status": "unverified",
+      "policy_status": "reviewed",
       "cabin_allowed": null,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.airtahiti.com/en/cargo-animals",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": false,
+        "max_combined_kg": 40,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.airtahiti.com/en/cargo-animals",
+        "notes": "Live animals travel as priority cargo on all Air Tahiti routes (space available); animal and cage up to 40 kg; notify cargo at least 24 hours ahead. Container height up to 70 cm on ATR/Twin Otter."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Air Tahiti (French Polynesia domestic) carries pets as priority cargo on all routes, space permitting: animal and cage up to 40 kg, container height up to 70 cm on ATR and Twin Otter; notify the cargo service at least 24 hours before departure. Rottweilers and pit bulls refused.",
+      "cargo_only": true,
+      "verification_note": "Air Tahiti carries pets as priority cargo within French Polynesia; its cabin rules for non-service animals are not published in English.",
+      "notes_fa": "ایر تاهیتی (داخلی پلی‌نزی فرانسه): حیوان به‌صورت کارگو اولویت‌دار، تا ۴۰ کیلوگرم با قفس؛ دست‌کم ۲۴ ساعت قبل اطلاع دهید.",
+      "sources": [
+        "https://www.airtahiti.com/en/cargo-animals"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "TN",
       "name": "Air Tahiti Nui",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://us.airtahitinui.com/transporting-pets-and-animals",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://us.airtahitinui.com/transport-animals-hold",
+        "notes": "Pets that cannot travel in the cabin go in the hold through Air Tahiti Nui Cargo (freight forwarder needed from France and other countries)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: vaccinated dogs (6 months+) and cats (4 months+) only on Los Angeles–Paris and Papeete–Los Angeles/Paris flights, in a carrier that fits under the seat (no weight limit published). Otherwise pets travel in the hold through Air Tahiti Nui Cargo.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_country_allowlist": [
+        "US",
+        "FR",
+        "PF"
+      ],
+      "cargo_only": true,
+      "verification_note": "Air Tahiti Nui allows cabin pets only on Los Angeles–Paris, Papeete–Los Angeles and Papeete–Paris (both directions) and publishes no cabin weight limit — the carrier must fit under the seat.",
+      "notes_fa": "کابین: سگ (۶ ماه+) و گربه (۴ ماه+) واکسینه فقط در مسیرهای لس‌آنجلس–پاریس و پاپیته–لس‌آنجلس/پاریس، با کیف زیر صندلی. در غیر این صورت از طریق Air Tahiti Nui Cargo.",
+      "sources": [
+        "https://us.airtahitinui.com/transporting-pets-and-animals",
+        "https://us.airtahitinui.com/transport-animals-hold"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "TS",
@@ -719,18 +929,24 @@
       "id": "AK",
       "name": "AirAsia",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://support.airasia.com/s/article/Can-I-bring-my-pet-en?language=en_GB",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://support.airasia.com/s/article/Can-I-bring-my-pet-en?language=en_GB",
+        "notes": "AirAsia does not accept pets or animals on its flights."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "AirAsia does not accept pets or animals on its flights, in the cabin or the hold.",
+      "notes_fa": "ایرآسیا هیچ حیوان خانگی را در پروازهایش نمی‌پذیرد.",
+      "sources": [
+        "https://support.airasia.com/s/article/Can-I-bring-my-pet-en?language=en_GB"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "BT",
@@ -779,35 +995,69 @@
       "id": "SB",
       "name": "Aircalin",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://us.aircalin.com/en/pets",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://us.aircalin.com/en/pets",
+        "notes": "Pets are only carried by airfreight; inform the point of sale at least two business days before departure."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Aircalin carries pets only as airfreight (not in the cabin or as checked baggage); only guide dogs may travel in the cabin. Tell your point of sale at booking and at least two business days before departure.",
+      "cargo_only": true,
+      "notes_fa": "ایرکالین حیوان را فقط به‌صورت کارگو حمل می‌کند؛ کابین فقط سگ راهنما.",
+      "sources": [
+        "https://us.aircalin.com/en/pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "QP",
       "name": "Akasa Air",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 10,
+      "dimensions_cm": [
+        48,
+        32,
+        25
+      ],
+      "source": "https://www.akasaair.com/information/pets-on-akasa",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 32,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.akasaair.com/information/pets-on-akasa",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "country_allowlist": [
+          "IN"
+        ],
+        "notes": "Checked at the airport up to 32 kg; 32–100 kg from the cargo terminal. Domestic flights within India only; max 1 pet in the hold per flight."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Pets on Akasa (domestic India only): cats and dogs at least 3 months old. Cabin: pet and container up to 10 kg, container up to 19 × 12.6 × 10 in (about 48 × 32 × 25 cm); max 2 in the cabin per flight. Checked: up to 32 kg; heavier (to 100 kg) via cargo. Book at least 24 hours ahead.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_country_allowlist": [
+        "IN"
+      ],
+      "reservation_required": true,
+      "notes_fa": "فقط پروازهای داخلی هند: سگ و گربه (حداقل ۳ ماه). کابین تا ۱۰ کیلوگرم، ظرف حدود ۴۸ × ۳۲ × ۲۵ سانتی‌متر. بار تا ۳۲ کیلوگرم؛ تا ۱۰۰ کیلوگرم از طریق کارگو.",
+      "sources": [
+        "https://www.akasaair.com/information/pets-on-akasa",
+        "https://www.akasaair.com/quick-links/international-conditions-of-carriage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "AS",
@@ -978,18 +1228,28 @@
       "id": "OZ",
       "name": "Asiana Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 7,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://flyasiana.com/C/KR/EN/contents/traveling-with-pets",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 45,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://m.flyasiana.com/C/IT/EN/customer/notice/detail?id=CM202202230001587092",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "notes": "Checked pets priced up to 45 kg including cage. No checked short-nosed breeds (since 1 July 2019); no checked pets on A321 international flights."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs, cats and pet birds. Cabin: pet and cage up to 7 kg. Checked baggage: up to 45 kg including cage; short-nosed breeds not accepted as checked baggage; not on A321 international flights. Reserve at least 48 hours ahead (international).",
+      "reservation_required": true,
+      "notes_fa": "سگ، گربه و پرنده. کابین: حیوان و قفس تا ۷ کیلوگرم. بار: تا ۴۵ کیلوگرم با قفس؛ پوزه‌کوتاه در بار ممنوع؛ رزرو دست‌کم ۴۸ ساعت قبل.",
+      "sources": [
+        "https://flyasiana.com/C/KR/EN/contents/traveling-with-pets",
+        "https://m.flyasiana.com/C/IT/EN/customer/notice/detail?id=CM202202230001587092"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "OS",
@@ -1097,18 +1357,30 @@
       "id": "J2",
       "name": "Azerbaijan Airlines",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        40,
+        30,
+        20
+      ],
+      "source": "https://www.azal.az/en/information/baggage/pets/",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 75,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.azal.az/en/information/baggage/pets/",
+        "requires_hard_crate": true,
+        "notes": "Pet and container from 8 to 75 kg in the hold; dogs 32–75 kg in special closed containers. Notify at booking or at least 24 hours before departure."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs, cats and birds. Cabin: pet and cage up to 8 kg, cage up to 40 × 30 × 20 cm. Hold: 8–75 kg including container. Tell the airline at booking or at least 24 hours before departure.",
+      "reservation_required": true,
+      "notes_fa": "سگ، گربه و پرنده. کابین: تا ۸ کیلوگرم، قفس ۴۰ × ۳۰ × ۲۰ سانتی‌متر. بار: ۸ تا ۷۵ کیلوگرم. دست‌کم ۲۴ ساعت قبل اطلاع دهید.",
+      "sources": [
+        "https://www.azal.az/en/information/baggage/pets/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "AD",
@@ -1153,52 +1425,89 @@
       "id": "PG",
       "name": "Bangkok Airways",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.bangkokair.com/cargo-service/pet_carriage",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.bangkokair.com/tha/cargo-service/pet_carriage",
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "snub_nosed_restricted": true,
+        "country_allowlist": [
+          "TH",
+          "KH",
+          "LA",
+          "MV"
+        ],
+        "notes": "Dogs and cats via Bangkok Airways pet carriage on domestic routes (Airbus not Bangkok–Krabi or Chiang Mai–Krabi). Internationally only Siem Reap (KTI), Luang Prabang and Samui as AVIH; all other international stations: not accepted. Snub-nosed and listed breeds refused; health certificate within 24 hours."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only, no cabin pets (service dogs excepted). Carried in the hold on domestic Thai routes (not Airbus Bangkok/Chiang Mai–Krabi) and, internationally, only to/from Siem Reap and Luang Prabang as checked animals. Snub-nosed breeds refused; vet health certificate issued within 24 hours.",
+      "cargo_only": true,
+      "verification_note": "Bangkok Airways publishes pet carriage under its cargo service; international acceptance is limited to a few stations (KTI, LPQ, SAI as AVIH).",
+      "notes_fa": "فقط سگ و گربه، بدون کابین. در پروازهای داخلی تایلند (نه ایرباس بانکوک/چیانگ‌مای–کرابی) و بین‌المللی فقط سیم‌ریپ و لوانگ‌پرابانگ. نژادهای پوزه‌کوتاه ممنوع.",
+      "sources": [
+        "https://www.bangkokair.com/cargo-service/pet_carriage",
+        "https://www.bangkokair.com/tha/cargo-service/pet_carriage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "ID",
       "name": "Batik Air",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://help.batikair.com/article/bring-live-animalpet/753",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://help.batikair.com/article/bring-live-animalpet/753",
+        "notes": "Batik Air Indonesia does not allow pets on its flights (cabin or baggage)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Batik Air Indonesia flights do not carry pets. Within Lion Air Group, only Lion Air domestic flights accept pets.",
+      "notes_fa": "بتیک ایر اندونزی حیوان خانگی حمل نمی‌کند. در گروه لاین ایر فقط پروازهای داخلی لاین ایر حیوان می‌پذیرند.",
+      "sources": [
+        "https://help.batikair.com/article/bring-live-animalpet/753"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "BG",
       "name": "Biman Bangladesh Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.biman-airlines.com/faq",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.biman-airlines.com/faq",
+        "blocked_countries": [
+          "GB"
+        ],
+        "notes": "Biman's current FAQ says pets are not accepted as accompanied baggage and must go as cargo; no live animals on domestic flights; UK cargo only."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Biman's current guidance: pets must travel as cargo (not as accompanied baggage); no live animals on domestic flights in Bangladesh; to the UK cargo only.",
+      "cargo_only": true,
+      "verification_note": "Biman's baggage page still mentions pets as accompanied hold baggage, but its newer FAQ says pets must travel as cargo. PawVago follows the FAQ.",
+      "notes_fa": "کابین مجاز نیست. طبق راهنمای فعلی بیمان، حیوان باید به‌صورت کارگو حمل شود؛ در پروازهای داخلی بنگلادش حیوان زنده حمل نمی‌شود.",
+      "sources": [
+        "https://www.biman-airlines.com/faq"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "BA",
@@ -1323,86 +1632,147 @@
       "id": "5J",
       "name": "Cebu Pacific",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://help.cebupacificair.com/article/ceb-baggage-guidelines-and-upgrade-options-118500",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://help.cebupacificair.com/article/can-i-bring-this-in-my-checked-baggage-164532",
+        "snub_nosed_restricted": true,
+        "notes": "Household pets (not snub-nosed breeds) only via CEB Cargo; not as checked baggage."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin (only service or emotional-support dogs) and none as checked baggage. Household pets, except snub-nosed breeds, travel only through CEB Cargo on A330 flights (not on ATR flights).",
+      "cargo_only": true,
+      "notes_fa": "سبو پسیفیک حیوان خانگی را نه در کابین و نه در بار همراه می‌پذیرد؛ فقط از طریق CEB Cargo (به‌جز نژادهای پوزه‌کوتاه).",
+      "sources": [
+        "https://help.cebupacificair.com/article/ceb-baggage-guidelines-and-upgrade-options-118500",
+        "https://help.cebupacificair.com/article/can-i-bring-this-in-my-checked-baggage-164532"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "CI",
       "name": "China Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
+      "policy_status": "reviewed",
       "cabin_allowed": null,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.china-airlines.com/it/en/fly/prepare-for-the-fly/baggage/pets",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.china-airlines.com/it/en/fly/prepare-for-the-fly/baggage/pets",
+        "requires_hard_crate": true,
+        "notes": "Household cats and dogs only, at least 10 weeks old, on China Airlines/Mandarin operated flights (not B738/ERJ). Container up to 70 cm high and 90 cm wide; pets over 50 kg need prior approval on Americas routes. Snub-nosed breeds only on short, cool routes within Taiwan, Northeast Asia or China/Hong Kong in Dec–Mar."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Checked hold: household cats and dogs (10 weeks or older), on China Airlines / Mandarin Airlines operated flights only (not B738 or ERJ). Container up to 70 cm high and 90 cm wide; up to 2 cages per passenger. Restricted breeds refused; snub-nosed breeds only under strict seasonal conditions. Cabin rules are not published.",
+      "verification_note": "China Airlines publishes hold rules but no cabin weight or carrier limits. Cabin acceptance must be confirmed with the airline.",
+      "notes_fa": "بار: فقط سگ و گربه خانگی (دست‌کم ۱۰ هفته) در پروازهای خود چاینا ایرلاینز (نه B738/ERJ). باکس تا ۷۰ سانتی‌متر ارتفاع و ۹۰ سانتی‌متر عرض. قوانین کابین منتشر نشده است.",
+      "sources": [
+        "https://www.china-airlines.com/it/en/fly/prepare-for-the-fly/baggage/pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "MU",
       "name": "China Eastern Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.ceair.com/global/en_static/Announcement/TravelTips/SpecialPassengerServiceNotice/LittleAnimal/",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 32,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.ceair.com/global/en_static/Announcement/TravelTips/SpecialPassengerServiceNotice/LittleAnimal/",
+        "max_linear_cm": 203,
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "notes": "One household cat or dog per passenger per flight; pet and container up to 32 kg, container up to 203 cm linear. Pets under 6 months, snub-nosed and fighting breeds refused. Advance application and approval required."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Household cats and dogs only, as checked baggage: one per passenger, pet and container (with food and water) up to 32 kg and 203 cm (sum of sides). Pets younger than 6 months, snub-nosed breeds and fighting dogs are not accepted. Apply in advance.",
+      "notes_fa": "کابین مجاز نیست. فقط سگ و گربه خانگی به‌صورت بار همراه: یک حیوان، تا ۳۲ کیلوگرم و ۲۰۳ سانتی‌متر (جمع ابعاد). حیوان زیر ۶ ماه، پوزه‌کوتاه و سگ جنگی پذیرفته نمی‌شود.",
+      "sources": [
+        "https://www.ceair.com/global/en_static/Announcement/TravelTips/SpecialPassengerServiceNotice/LittleAnimal/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "CZ",
       "name": "China Southern Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.csair.com/en/tourguide/luggage_service/pets/",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 32,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.csair.com/en/orders/order/kpxlgd/resource/1a7bdf7bb556f09bf16aafa319257144.pdf",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "notes": "Checked baggage in an oxygenated hold; one small animal (or one pair) per passenger, up to 32 kg. Short-nosed and aggressive breeds refused; prior approval required."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No animals in the cabin except guide dogs. Household dogs, cats and birds travel as checked baggage in an oxygenated hold: one animal (or pair) per passenger, up to 32 kg. Short-nosed and aggressive breeds refused. Prior approval from China Southern required.",
+      "notes_fa": "کابین مجاز نیست (فقط سگ راهنما). سگ، گربه و پرنده خانگی به‌صورت بار همراه: یک حیوان (یا یک جفت)، تا ۳۲ کیلوگرم. نژادهای پوزه‌کوتاه و تهاجمی ممنوع. تأیید قبلی لازم است.",
+      "sources": [
+        "https://www.csair.com/en/tourguide/luggage_service/pets/",
+        "https://www.csair.com/en/orders/order/kpxlgd/resource/1a7bdf7bb556f09bf16aafa319257144.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "DE",
       "name": "Condor",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        55,
+        40,
+        20
+      ],
+      "source": "https://support-eu.condor.com/Flights/Flight-information/17513770/Can-pets-fly-Condor.htm",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.condor.com/en-gb/information-services/help-contact/faq-frequently-asked-questions/traveling-with-pets/",
+        "requires_hard_crate": true,
+        "notes": "Cats and dogs over 8 kg travel in the cargo hold; registration required. No pets on connecting/feeder flights with other airlines."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: one cat or dog per IATA-compliant carrier, up to 55 × 40 × 20 cm and 8 kg including carrier (Condor's U.S. terms state 6 kg). Heavier pets travel in the hold. Registration is mandatory; numbers per flight are limited; no pets on connections with other airlines.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "cabin_country_weight_limits": [
+        {
+          "countries": [
+            "US"
+          ],
+          "max_combined_kg": 6
+        }
+      ],
+      "notes_fa": "کابین: یک سگ یا گربه در کیف استاندارد تا ۵۵ × ۴۰ × ۲۰ سانتی‌متر و ۸ کیلوگرم با کیف (شرایط آمریکایی کاندور: ۶ کیلوگرم). سنگین‌تر در بار. ثبت قبلی الزامی است.",
+      "sources": [
+        "https://support-eu.condor.com/Flights/Flight-information/17513770/Can-pets-fly-Condor.htm",
+        "https://www.condor.com/us/fileadmin/dam/pdf/tcf-us/50_Landingpages/AGB_us_DOT_120125.pdf",
+        "https://www.condor.com/en-gb/information-services/help-contact/faq-frequently-asked-questions/traveling-with-pets/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "CM",
@@ -1436,69 +1806,143 @@
       "id": "XC",
       "name": "Corendon Airlines",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        55,
+        40,
+        25
+      ],
+      "source": "https://www.corendonairlines.com/baggage-allowance/pet-carriage",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.corendonairlines.com/rules-and-regulations-details/special-conditions",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "snub_nosed_restricted": true,
+        "notes": "Dogs and cats over 8 kg travel in the ventilated hold (max 4 pets per flight); some dog breeds are refused."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cats and dogs only. Cabin: pet and carrier up to 8 kg, leak-proof lockable bag up to 55 × 40 × 25 cm, max 4 per flight, not in front or extra-legroom rows. Over 8 kg: ventilated hold. Min age 4 months within the EU, 7 months from third countries into the EU. Some dog breeds refused.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "verification_note": "Corendon's pages differ on the cabin bag size (55 × 40 × 25 cm vs 55 × 35 × 25 cm); PawVago uses 55 × 40 × 25 from the pet carriage page and conditions of carriage.",
+      "notes_fa": "فقط سگ و گربه. کابین: تا ۸ کیلوگرم با کیف ۵۵ × ۴۰ × ۲۵. بالای ۸ کیلوگرم در بار. حداقل سن ۴ ماه در اتحادیه اروپا و ۷ ماه از کشورهای ثالث.",
+      "sources": [
+        "https://www.corendonairlines.com/baggage-allowance/pet-carriage",
+        "https://www.corendonairlines.com/support-center/frequently-asked-questions/special-conditions-faq",
+        "https://www.corendonairlines.com/rules-and-regulations-details/special-conditions"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "SS",
       "name": "Corsair",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.flycorsair.com/en/information/before-flight/transport-animal",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 50,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.flycorsair.com/en/information/before-flight/transport-animal",
+        "requires_hard_crate": true,
+        "notes": "Pet and crate over 8 kg and up to 50 kg in the hold; up to two pets of max 14 kg each per crate. Over 50 kg: cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: one animal per passenger, at least 2 months old and microchipped, pet and carrier up to 8 kg; book at least 72 hours before departure. Hold: up to 50 kg including crate; above that, cargo.",
+      "reservation_required": true,
+      "notes_fa": "کابین: یک حیوان، حداقل ۲ ماهه با میکروچیپ، حیوان و کیف تا ۸ کیلوگرم؛ رزرو دست‌کم ۷۲ ساعت قبل. بار: تا ۵۰ کیلوگرم با باکس.",
+      "sources": [
+        "https://www.flycorsair.com/en/information/before-flight/transport-animal"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "OU",
       "name": "Croatia Airlines",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.croatiaairlines.com/baggage/animals",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.croatiaairlines.com/baggage/animals",
+        "requires_hard_crate": true,
+        "notes": "Dogs and cats too large for the cabin travel in the hold in an IATA container; two adults of max 14 kg each may share. Not available on flights OU4001/OU4002."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only, owner on the same flight. Cabin: soft, water-resistant bag (sum of sides up to 115 cm), pet and bag up to 8 kg; max two pets per flight. Short-nosed breeds cabin only (45 × 35 × 25 cm). Hold: IATA container.",
+      "max_linear_cm": 115,
+      "soft_carrier": true,
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "notes_fa": "فقط سگ و گربه. کابین: کیف نرم (جمع ابعاد تا ۱۱۵ سانتی‌متر)، تا ۸ کیلوگرم؛ حداکثر ۲ حیوان در پرواز. پوزه‌کوتاه فقط کابین. بار: باکس IATA.",
+      "sources": [
+        "https://www.croatiaairlines.com/baggage/animals"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "CY",
       "name": "Cyprus Airways",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 10,
+      "dimensions_cm": [
+        45,
+        35,
+        20
+      ],
+      "source": "https://www.cyprusairways.com/en/terms-and-conditions",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.cyprusairways.com/en/travelling-with-pets",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "blocked_countries": [
+          "AE",
+          "GB"
+        ],
+        "notes": "Dogs and cats in the hold in IATA containers; snub-nosed breeds cabin only. Larnaca–Dubai and UK: cargo only."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only, owner on the same flight. Cabin: one pet per passenger, pet up to 8 kg and pet + crate up to 10 kg, crate up to 45 × 35 × 20 cm; max 3 per flight. Hold: IATA container; snub-nosed breeds cabin only. Larnaca–Dubai and UK routes: cargo only. Book at least 24 hours ahead.",
+      "cabin_pet_max_kg": 8,
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_blocked_countries": [
+        "AE",
+        "GB"
+      ],
+      "reservation_required": true,
+      "notes_fa": "فقط سگ و گربه. کابین: حیوان تا ۸ و با قفس تا ۱۰ کیلوگرم، قفس تا ۴۵ × ۳۵ × ۲۰. بار: باکس IATA؛ پوزه‌کوتاه فقط کابین. لارناکا–دبی و بریتانیا فقط کارگو.",
+      "sources": [
+        "https://www.cyprusairways.com/en/terms-and-conditions",
+        "https://www.cyprusairways.com/en/faq",
+        "https://www.cyprusairways.com/en/travelling-with-pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "DL",
@@ -1584,52 +2028,120 @@
       "id": "WK",
       "name": "Edelweiss Air",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.flyedelweiss.com/ca/en/prepare/flight-preparation/animals-travelling/regulations.html",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.flyedelweiss.com/gb/en/prepare/flight-preparation/animals-travelling/general-information.html",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "blocked_countries": [
+          "SC"
+        ],
+        "notes": "Kennel sizes 1–5 (up to 125 × 75 × 85 cm); two pets of max 14 kg each may share. Snub-nosed breeds not accepted in the hold. Embargo to Seychelles; Edinburgh only as cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only, at least 12 weeks old (6 months to/from the USA). Cabin: waterproof bag, pet and carrier up to 8 kg. Hold: IATA kennel; snub-nosed breeds not accepted in the hold. No animals to the Seychelles; Edinburgh as cargo only. Reservation required.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "cabin_blocked_countries": [
+        "SC"
+      ],
+      "notes_fa": "فقط سگ و گربه (حداقل ۱۲ هفته؛ آمریکا ۶ ماه). کابین: کیف ضدآب تا ۸ کیلوگرم. بار: باکس IATA؛ پوزه‌کوتاه در بار ممنوع. سیشل ممنوع.",
+      "sources": [
+        "https://www.flyedelweiss.com/ca/en/prepare/flight-preparation/animals-travelling/regulations.html",
+        "https://www.flyedelweiss.com/gb/en/prepare/flight-preparation/animals-travelling/general-information.html"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "MS",
       "name": "Egyptair",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        55,
+        40,
+        20
+      ],
+      "source": "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 45,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://m.egyptair.com/Pages/Contentpage.aspx?Content=TravelingWithPets&Lang=arabic",
+        "requires_hard_crate": true,
+        "country_weight_limits": [
+          {
+            "countries": [
+              "ES",
+              "TN",
+              "TZ"
+            ],
+            "max_combined_kg": 32
+          }
+        ],
+        "notes": "Checked baggage up to 45 kg including container (32 kg to/from/via Spain, Tunisia and Tanzania); heavier pets as cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cats and dogs only. Cabin: one pet per container, pet and cage up to 8 kg, cage up to 55 × 40 × 20 cm. Hold: up to 45 kg including container (32 kg to/from/via Spain, Tunisia, Tanzania); above that, cargo.",
+      "notes_fa": "فقط سگ و گربه. کابین: حیوان و قفس تا ۸ کیلوگرم، قفس تا ۵۵ × ۴۰ × ۲۰ سانتی‌متر. بار: تا ۴۵ کیلوگرم با باکس (به/از/از طریق اسپانیا، تونس و تانزانیا ۳۲ کیلوگرم).",
+      "sources": [
+        "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx",
+        "https://m.egyptair.com/Pages/Contentpage.aspx?Content=TravelingWithPets&Lang=arabic"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "LY",
       "name": "EL AL",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 9,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.elal.com/eng/baggage/pets/",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 100,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.elal.com/eng/baggage/pets/",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "snub_nosed_restricted": true,
+        "blocked_destinations": [
+          "GB",
+          "AE"
+        ],
+        "notes": "Pet and cage 9–100 kg in the hold; over 100 kg as cargo. Snub-nosed dogs and cats are not accepted in the hold or as cargo. To London and Dubai, pets travel only as cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs, cats (and exotic birds) up to 9 kg including cage usually in the cabin, subject to EL AL approval and space; 9–100 kg in the hold; over 100 kg as cargo. Snub-nosed breeds not accepted in the hold. London and Dubai: cargo only. Israel's Ministry of Agriculture approval is required.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_blocked_destinations": [
+        "GB",
+        "AE"
+      ],
+      "reservation_required": true,
+      "notes_fa": "سگ و گربه تا ۹ کیلوگرم با قفس در کابین (با تأیید)؛ ۹ تا ۱۰۰ کیلوگرم در بار. نژادهای پوزه‌کوتاه در بار ممنوع. لندن و دبی فقط کارگو.",
+      "sources": [
+        "https://www.elal.com/eng/baggage/pets/",
+        "https://www.elal.com/en/Cargo/Direct-Sales/Pages/Animals-Transport.aspx"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "EK",
@@ -1670,18 +2182,33 @@
       "id": "ET",
       "name": "Ethiopian Airlines",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        55,
+        40,
+        20
+      ],
+      "source": "https://www.ethiopianairlines.com/information/special-needs/travelling-with-pets",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 45,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.ethiopianairlines.com/information/special-needs/travelling-with-pets",
+        "requires_hard_crate": true,
+        "notes": "Pet plus cage over 8 kg and up to 45 kg travels in the hold; above 45 kg, cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only in the cabin, limited per compartment. Cabin: box up to 55 × 40 × 20 cm and 8 kg including the container. Hold: over 8 kg up to 45 kg including cage; heavier pets as cargo. Codeshare flights follow the operating carrier's rules.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "notes_fa": "فقط سگ و گربه در کابین (تعداد محدود). کابین: جعبه تا ۵۵ × ۴۰ × ۲۰ سانتی‌متر و ۸ کیلوگرم با ظرف. بار: بیش از ۸ تا ۴۵ کیلوگرم؛ بیشتر از آن کارگو.",
+      "sources": [
+        "https://www.ethiopianairlines.com/information/special-needs/travelling-with-pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "EY",
@@ -1765,35 +2292,54 @@
       "id": "BR",
       "name": "EVA Air",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.evaair.com/en-global/fly-prepare/baggage/travelling-with-pets/",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 45,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.evaair.com/en-at/fly-prepare/baggage/travelling-with-pets/",
+        "max_linear_cm": 292,
+        "requires_hard_crate": true,
+        "blocked_countries": [
+          "HK"
+        ],
+        "notes": "Dogs, cats and rabbits as checked baggage; cage up to 292 cm linear and 45 kg. Not on A321, nor on long-haul B787 flights; no pets to Hong Kong."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin (service dogs only). Dogs, cats and rabbits travel as checked baggage: cage up to 292 cm (sum of sides) and 45 kg including cage; at least 10 weeks old. Not accepted on A321 or long-haul B787 flights; pets cannot be carried to Hong Kong.",
+      "notes_fa": "کابین مجاز نیست. سگ، گربه و خرگوش به‌صورت بار همراه: باکس تا ۲۹۲ سانتی‌متر (جمع ابعاد) و ۴۵ کیلوگرم. با A321 و پروازهای دوربرد B787 و به هنگ‌کنگ پذیرفته نمی‌شود.",
+      "sources": [
+        "https://www.evaair.com/en-global/fly-prepare/baggage/travelling-with-pets/",
+        "https://www.evaair.com/en-at/fly-prepare/baggage/travelling-with-pets/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "FJ",
       "name": "Fiji Airways",
       "region": "Oceania",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty",
+        "notes": "All live animals other than service dogs travel through Fiji Airways Cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Only service dogs travel in the cabin. All other live animals, including pets, must go through Fiji Airways Cargo; every dog needs an air waybill.",
+      "cargo_only": true,
+      "notes_fa": "فقط سگ خدمت در کابین. همه حیوانات دیگر فقط از طریق Fiji Airways Cargo.",
+      "sources": [
+        "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "AY",
@@ -1879,69 +2425,109 @@
       "id": "F3",
       "name": "flyadeal",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://help.flyadeal.com/hc/en-us/articles/360022477433-Hold-Baggage",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://help.flyadeal.com/hc/en-us/articles/360022477433-Hold-Baggage",
+        "notes": "flyadeal does not accept animals in the cabin or the hold."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "flyadeal does not accept animals in the cabin or the hold (assistance dogs excepted).",
+      "notes_fa": "فلای‌ادیل حیوان را نه در کابین و نه در بار می‌پذیرد (فقط سگ کمکی).",
+      "sources": [
+        "https://help.flyadeal.com/hc/en-us/articles/360022477433-Hold-Baggage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "FZ",
       "name": "flydubai",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.flydubai.com/en/flying-with-us/baggage/special-baggage/",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.flydubai.com/en/flying-with-us/baggage/special-baggage/",
+        "notes": "Pets travel through flydubai Cargo in the hold, accompanied or not."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin (seeing-eye dogs and approved falcons only). Pets travel in the cargo hold through flydubai Cargo, whether or not the owner is on the flight; acceptance needs airline and government approval.",
+      "cargo_only": true,
+      "notes_fa": "کابین مجاز نیست (فقط سگ راهنما و شاهین با مجوز). حیوان فقط از طریق flydubai Cargo در بخش بار حمل می‌شود.",
+      "sources": [
+        "https://www.flydubai.com/en/flying-with-us/baggage/special-baggage/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "XY",
       "name": "flynas",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 5,
+      "dimensions_cm": [
+        47,
+        40,
+        25
+      ],
+      "source": "https://www.flynas.com/en/transportation-live-animals",
       "hold": {
         "allowed": null,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://static.flynas.com/images/terms_and_conditions/EN-Terms-and-Conditions-of-Carriage.pdf",
+        "notes": "flynas publishes cabin carriage only (soft bag under the seat)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Small dogs, cats and household birds in the cabin: pet and flexible container up to 5 kg, fitting 47 × 40 × 25 cm, under the seat in front; charged as 5 kg extra baggage. Register the animal on the Ministry's Anaam platform before travel. Hold carriage is not published.",
+      "soft_carrier": true,
+      "notes_fa": "سگ کوچک، گربه و پرنده خانگی در کابین: حیوان و کیف نرم تا ۵ کیلوگرم و ۴۷ × ۴۰ × ۲۵ سانتی‌متر زیر صندلی. ثبت در سامانه «انعام» لازم است.",
+      "sources": [
+        "https://www.flynas.com/en/transportation-live-animals",
+        "https://static.flynas.com/images/terms_and_conditions/EN-Terms-and-Conditions-of-Carriage.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "BF",
       "name": "French bee",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://us.frenchbee.com/en/organize-my-trip/before-the-flight/animals",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 75,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.frenchbee.com/sites/default/files/flatten_pdf_642d1d6b40255_279657f63f68a7b0519505d5a75ba092_642d1d6672c9d.pdf",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "notes": "Rigid plastic or fibreglass crate; up to 75 kg on transatlantic flights. Brachycephalic animals are not accepted in the hold."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only. Cabin: one pet per passenger in a soft bag under the seat, up to 8 kg including the bag. Hold: rigid crate, up to 75 kg on transatlantic flights; short-nosed breeds not accepted in the hold. Book at least 48 hours before departure.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "soft_carrier": true,
+      "reservation_required": true,
+      "notes_fa": "فقط سگ و گربه. کابین: کیف نرم زیر صندلی، تا ۸ کیلوگرم. بار: باکس سخت تا ۷۵ کیلوگرم در پروازهای فراآتلانتیک؛ نژاد پوزه‌کوتاه در بار ممنوع. رزرو دست‌کم ۴۸ ساعت قبل.",
+      "sources": [
+        "https://us.frenchbee.com/en/organize-my-trip/before-the-flight/animals",
+        "https://www.frenchbee.com/sites/default/files/flatten_pdf_642d1d6b40255_279657f63f68a7b0519505d5a75ba092_642d1d6672c9d.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "F9",
@@ -1988,35 +2574,67 @@
       "id": "GA",
       "name": "Garuda Indonesia",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.garuda-indonesia.com/static/en/garuda-indonesia-experience/baggage-info.html?loc=id&lang=en&v=dece859e-42be-4bb8-b9ea-02cda9a4dfe2",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.garuda-indonesia.com/static/id/garuda-indonesia-experience/baggage-info.html?loc=in&lang=id&v=7c8cd158-dde1-4c86-9cda-9a4dfe279bfa",
+        "country_allowlist": [
+          "ID"
+        ],
+        "requires_hard_crate": true,
+        "notes": "Pets as checked baggage only on Garuda domestic flights of up to 2 hours, excluding Denpasar; mammals are not accepted as checked baggage on international flights (use Garuda Indonesia Cargo)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No animals in the cabin. Pets travel as checked baggage only on domestic flights of 2 hours or less (not to/from Denpasar). International flights do not accept mammals as checked baggage; use Garuda Indonesia Cargo.",
+      "notes_fa": "کابین مجاز نیست. فقط در پروازهای داخلی تا ۲ ساعت (به‌جز دنپاسار) به‌صورت بار همراه. پروازهای بین‌المللی: فقط کارگو.",
+      "sources": [
+        "https://www.garuda-indonesia.com/static/en/garuda-indonesia-experience/baggage-info.html?loc=id&lang=en&v=dece859e-42be-4bb8-b9ea-02cda9a4dfe2",
+        "https://www.garuda-indonesia.com/static/id/garuda-indonesia-experience/baggage-info.html?loc=in&lang=id&v=7c8cd158-dde1-4c86-9cda-9a4dfe279bfa"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "A9",
       "name": "Georgian Airways",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        55,
+        40,
+        23
+      ],
+      "source": "https://georgian-airways.com/en/specialservices/travelling-with-pets",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://georgian-airways.com/en/specialservices/travelling-with-pets",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "Dogs and cats over 6 kg (or Business/Premium Economy passengers) travel in the hold in a leak-proof kennel."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats at least 4 months old. Cabin (Economy only): pet and container up to 8 kg, container up to 55 × 40 × 23 cm; pets over 6 kg go in the hold. Check in at the airport when travelling with a pet.",
+      "cabin_pet_max_kg": 6,
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "notes_fa": "سگ و گربه (حداقل ۴ ماه). کابین (فقط اکونومی): تا ۸ کیلوگرم با ظرف، ظرف ۵۵ × ۴۰ × ۲۳؛ حیوان بالای ۶ کیلوگرم در بار.",
+      "sources": [
+        "https://georgian-airways.com/en/specialservices/travelling-with-pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "G3",
@@ -2063,35 +2681,58 @@
       "id": "GF",
       "name": "Gulf Air",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://m.gulfair.com/your-journey/baggage",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://m.gulfair.com/your-journey/baggage",
+        "notes": "All pets (except falcons) must be booked with Gulf Air Cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin or as checked baggage (falcons excepted). All live animals travel as cargo through Gulf Air Cargo.",
+      "cargo_only": true,
+      "notes_fa": "حیوان خانگی نه در کابین و نه به‌صورت بار همراه پذیرفته نمی‌شود (به‌جز شاهین). همه حیوانات فقط از طریق Gulf Air Cargo.",
+      "sources": [
+        "https://m.gulfair.com/your-journey/baggage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "HU",
       "name": "Hainan Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.hainanairlines.com/HUPortal/dyn/portal/DisplayPage?LANGUAGE=GB&COUNTRY_SITE=JP&SITE=CBHZCBHZ&PAGE=TWAM",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
-        "dimensions_cm": null,
-        "source": null
+        "allowed": true,
+        "max_combined_kg": 32,
+        "dimensions_cm": [
+          121,
+          81,
+          88
+        ],
+        "source": "https://www.hainanairlines.com/go/image/TWAM/PET%20TRANSPORTATION_EN20260113.pdf",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "Dogs and cats on international routes, up to 2 per passenger (1 entering China), each crate up to 32 kg and 121 × 81 × 88 cm; no transfers — pets only on a single non-stop flight."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Checked baggage: on international routes, domesticated dogs and cats only; up to 2 per passenger (1 per person entering China); each pet and crate up to 32 kg, crate up to 121 × 81 × 88 cm. No connecting transfers for pets.",
+      "notes_fa": "کابین مجاز نیست. بار: در پروازهای بین‌المللی فقط سگ و گربه، حداکثر ۲ حیوان (ورود به چین ۱)، هر باکس تا ۳۲ کیلوگرم و ۱۲۱ × ۸۱ × ۸۸ سانتی‌متر. ترانزیت حیوان ممکن نیست.",
+      "sources": [
+        "https://www.hainanairlines.com/HUPortal/dyn/portal/DisplayPage?LANGUAGE=GB&COUNTRY_SITE=JP&SITE=CBHZCBHZ&PAGE=TWAM",
+        "https://www.hainanairlines.com/go/image/TWAM/PET%20TRANSPORTATION_EN20260113.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "HA",
@@ -2144,35 +2785,73 @@
       "id": "UO",
       "name": "HK Express",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.hkexpress.com/en-hk/Plan/Extras/Baggage/Special-Baggage-or-Sports-Equipment",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.hkexpress.com/en-hk/Plan/Extras/Baggage/Special-Baggage-or-Sports-Equipment",
+        "notes": "HK Express does not accept pets in the cabin or the hold."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "HK Express does not carry pets in the cabin or the hold; only assistance dogs.",
+      "notes_fa": "اچ‌کی اکسپرس حیوان خانگی را نه در کابین و نه در بار می‌پذیرد.",
+      "sources": [
+        "https://www.hkexpress.com/en-hk/Plan/Extras/Baggage/Special-Baggage-or-Sports-Equipment"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "HX",
       "name": "Hong Kong Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        45,
+        37,
+        21
+      ],
+      "source": "https://www.hongkongairlines.com/en_hk/valueadd/flyingwithpets",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.hongkongairlines.com/en_HK/fly-with-us/baggage/checkedbaggage",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "blocked_destinations": [
+          "HK"
+        ],
+        "notes": "Domestic dogs and cats as checked baggage on flights departing Hong Kong (book at least 7 working days ahead); pets imported into Hong Kong cannot travel as baggage."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "'Flying with Pets' cabin service: one small dog or cat, pet and bag up to 8 kg, bag up to 45 × 37 × 21 cm, on flights from Hong Kong to Tokyo Narita, Osaka Kansai and Nagoya; return to Hong Kong in the hold/cargo. Checked dogs and cats on flights departing Hong Kong; book 7 working days ahead.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_country_allowlist": [
+        "HK",
+        "JP"
+      ],
+      "cabin_blocked_destinations": [
+        "HK"
+      ],
+      "reservation_required": true,
+      "notes_fa": "کابین فقط از هنگ‌کنگ به توکیو، اوساکا و ناگویا: یک سگ یا گربه کوچک تا ۸ کیلوگرم، کیف تا ۴۵ × ۳۷ × ۲۱. پروازهای خروجی از هنگ‌کنگ: بار همراه؛ ورود به هنگ‌کنگ فقط کارگو.",
+      "sources": [
+        "https://www.hongkongairlines.com/en_hk/valueadd/flyingwithpets",
+        "https://www.hongkongairlines.com/static/pdf/LAD%20amended%20PETC%20disclaimer_GS%20v3.pdf?language_id=1",
+        "https://www.hongkongairlines.com/en_HK/fly-with-us/baggage/checkedbaggage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "IB",
@@ -2225,52 +2904,77 @@
       "id": "FI",
       "name": "Icelandair",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.icelandair.com/support/special-assistance/animal-transportation/",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.icelandair.com/support/special-assistance/animal-transportation/",
+        "notes": "No animals in the hold on international flights since 1 November 2024; hold available on domestic Icelandic routes only."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin (service dogs only). Since 1 November 2024 Icelandair does not carry animals in the hold on international flights; domestic Icelandic routes only.",
+      "cargo_only": true,
+      "notes_fa": "کابین مجاز نیست (فقط سگ راهنما). از ۱ نوامبر ۲۰۲۴ حمل حیوان در بار پروازهای بین‌المللی ممنوع است؛ فقط پروازهای داخلی ایسلند.",
+      "sources": [
+        "https://www.icelandair.com/support/special-assistance/animal-transportation/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "6E",
       "name": "IndiGo",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.goindigo.in/information/how-to-book.html",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.goindigo.in/information/how-to-book.html",
+        "notes": "IndiGo does not carry pets or animals, and its CarGo service does not carry live animals."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "IndiGo does not permit pets or animals on its aircraft, in the cabin or the hold, and does not carry them as cargo. Only guide dogs (booked via the call centre) are accepted.",
+      "cargo_only": false,
+      "notes_fa": "ایندیگو حیوان خانگی را نه در کابین، نه در بار و نه به‌صورت کارگو حمل می‌کند. فقط سگ راهنما.",
+      "sources": [
+        "https://www.goindigo.in/information/how-to-book.html"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "IR",
       "name": "Iran Air",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.iranair.com/faq/%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D8%AD%D9%85%D9%84-%D8%AD%DB%8C%D9%88%D8%A7%D9%86-%D8%B2%D9%86%D8%AF%D9%87-%D8%AF%D8%B1-%D8%B4%D8%A8%DA%A9%D9%87-%D9%BE%D8%B1%D9%88%D8%A7%D8%B2%DB%8C-%D9%87%D9%85%D8%A7-%D8%A8%D9%87-%DA%86%D9%87-%D8%B5%D9%88%D8%B1%D8%AA-%D8%A7%D8%B3%D8%AA-",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.iranair.com/faq/%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D8%AD%D9%85%D9%84-%D8%AD%DB%8C%D9%88%D8%A7%D9%86-%D8%B2%D9%86%D8%AF%D9%87-%D8%AF%D8%B1-%D8%B4%D8%A8%DA%A9%D9%87-%D9%BE%D8%B1%D9%88%D8%A7%D8%B2%DB%8C-%D9%87%D9%85%D8%A7-%D8%A8%D9%87-%DA%86%D9%87-%D8%B5%D9%88%D8%B1%D8%AA-%D8%A7%D8%B3%D8%AA-",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "International flights: dogs and cats accepted at the passenger terminal for the aircraft hold under IATA LAR, with health certificate, passport and microchip. Domestic flights: hand pets to Iran Air cargo at least 3 hours before departure. Unaccompanied live animals may not be imported into Iran."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No animals in the cabin until further notice. International flights: dogs and cats travel in the aircraft hold in an IATA-standard crate, with health certificate, pet passport and microchip. Domestic flights: deliver the pet to Iran Air cargo at least 3 hours before departure. No weight limit is published.",
+      "notes_fa": "تا اطلاع ثانوی حمل حیوان در کابین ممکن نیست. پروازهای بین‌المللی: سگ و گربه در قفس استاندارد IATA در بخش بار، با گواهی بهداشتی، شناسنامه و میکروچیپ. پروازهای داخلی: تحویل به بخش بار دست‌کم ۳ ساعت قبل.",
+      "sources": [
+        "https://www.iranair.com/faq/%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D8%AD%D9%85%D9%84-%D8%AD%DB%8C%D9%88%D8%A7%D9%86-%D8%B2%D9%86%D8%AF%D9%87-%D8%AF%D8%B1-%D8%B4%D8%A8%DA%A9%D9%87-%D9%BE%D8%B1%D9%88%D8%A7%D8%B2%DB%8C-%D9%87%D9%85%D8%A7-%D8%A8%D9%87-%DA%86%D9%87-%D8%B5%D9%88%D8%B1%D8%AA-%D8%A7%D8%B3%D8%AA-"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "IA",
@@ -2287,24 +2991,36 @@
         "dimensions_cm": null,
         "source": null
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision.",
+      "verification_note": "Iraqi Airways does not publish a pet policy on its official website. Confirm directly with the airline.",
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "AZ",
       "name": "ITA Airways",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.ita-airways.com/gh/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 75,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.ita-airways.com/en_it/fly-ita/organize-your-trip/pets/pets-transportation.html",
+        "requires_hard_crate": true,
+        "notes": "Pet in the hold (AVIH): pet, crate and food up to 75 kg."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only (from 1 December 2025), at least 3 months old. Cabin: soft carrier under the seat; pet, carrier and food up to 8 kg on international flights (12 kg on flights within Italy). Hold: up to 75 kg including crate. 'Large Dog On Board' (up to 30 kg) only on selected domestic flights.",
+      "soft_carrier": true,
+      "reservation_required": true,
+      "notes_fa": "فقط سگ و گربه، حداقل ۳ ماهه. کابین: کیف نرم زیر صندلی؛ مجموع حیوان، کیف و غذا تا ۸ کیلوگرم در پروازهای بین‌المللی (۱۲ کیلوگرم داخل ایتالیا). بار: تا ۷۵ کیلوگرم با باکس.",
+      "sources": [
+        "https://www.ita-airways.com/gh/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin",
+        "https://www.ita-airways.com/en_it/fly-ita/organize-your-trip/pets/pets-transportation.html"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "JL",
@@ -2337,35 +3053,57 @@
       "id": "J9",
       "name": "Jazeera Airways",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        55,
+        40,
+        23
+      ],
+      "source": "https://www.jazeeraairways.com/en-sa/plan/travelling-with-animals",
       "hold": {
         "allowed": null,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.jazeeraairways.com/en-sa/plan/travelling-with-animals",
+        "notes": "Jazeera's pet page covers cabin travel only; checked-hold carriage is not published."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs, cats and falcons in the cabin: one container per passenger, container and pet up to 8 kg, under-seat container up to 55 × 40 × 23 cm (or up to 48 × 58 × 70 cm with a purchased extra seat). Pets at least 12 weeks old; at most 4 animals per flight. Hold carriage is not published.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "notes_fa": "سگ، گربه و شاهین در کابین: یک ظرف برای هر مسافر، تا ۸ کیلوگرم، ظرف زیر صندلی تا ۵۵ × ۴۰ × ۲۳ سانتی‌متر (با خرید صندلی اضافه تا ۴۸ × ۵۸ × ۷۰). حداقل ۱۲ هفته؛ حداکثر ۴ حیوان در هر پرواز.",
+      "sources": [
+        "https://www.jazeeraairways.com/en-sa/plan/travelling-with-animals"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "LS",
       "name": "Jet2",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.jet2.com/en/Terms",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.jet2.com/-/media/Jet2/Flights/pdf/Assisted_Travel_Customer_Guide.pdf",
+        "notes": "Jet2 carries registered assistance dogs only; no other animals."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Jet2 does not carry pets, in the cabin or the hold. Only registered assistance dogs travel, where national rules allow.",
+      "notes_fa": "جت۲ حیوان خانگی را نه در کابین و نه در بار حمل می‌کند؛ فقط سگ کمکی ثبت‌شده.",
+      "sources": [
+        "https://www.jet2.com/en/Terms",
+        "https://www.jet2.com/-/media/Jet2/Flights/pdf/Assisted_Travel_Customer_Guide.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "B6",
@@ -2440,35 +3178,48 @@
       "id": "JQ",
       "name": "Jetstar",
       "region": "Oceania",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://jetstar.com/ph/en/help/articles/travelling-with-a-service-dog",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://jetstar.com/ph/en/help/articles/travelling-with-a-service-dog",
+        "notes": "Jetstar does not carry pets in the cabin or the hold; in Australia, pet travel can be arranged with Qantas Freight."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Jetstar does not carry pets in the cabin or the hold; only approved service dogs fly. In Australia, Jetstar refers pet owners to Qantas Freight.",
+      "notes_fa": "جت‌استار حیوان خانگی را نه در کابین و نه در بار می‌پذیرد؛ فقط سگ خدمت. در استرالیا از طریق Qantas Freight.",
+      "sources": [
+        "https://jetstar.com/ph/en/help/articles/travelling-with-a-service-dog"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "KQ",
       "name": "Kenya Airways",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/",
+        "notes": "No AVIH; live animals as cargo only."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Kenya Airways does not accept pets in the cabin (PETC) or as checked animals in the hold (AVIH). Live animals travel as cargo only. Service dogs excepted.",
+      "cargo_only": true,
+      "notes_fa": "کنیا ایرویز حیوان را نه در کابین و نه به‌صورت بار همراه می‌پذیرد؛ فقط کارگو. سگ راهنما استثناست.",
+      "sources": [
+        "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "KL",
@@ -2564,18 +3315,37 @@
       "id": "KM",
       "name": "KM Malta Airlines",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 10,
+      "dimensions_cm": [
+        40,
+        34,
+        18
+      ],
+      "source": "https://help.kmmaltairlines.com/s/article/Can-I-travel-with-my-pet-on-board",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 32,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://help.kmmaltairlines.com/s/pets-form-terms",
+        "requires_hard_crate": true,
+        "notes": "Accompanied checked pets (dogs, cats, rabbits, ferrets, birds) up to 32 kg including container; max two per flight."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: small dogs and cats at least 15 weeks old, in a soft bag up to 40 × 34 × 18 cm, pet and bag up to 10 kg; max 5 per flight. Not on flights Malta–UK or Gatwick–Malta (Heathrow–Malta allowed). Hold: up to 32 kg including container, max 2 per flight.",
+      "soft_carrier": true,
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "notes_fa": "کابین: سگ و گربه کوچک (حداقل ۱۵ هفته)، کیف نرم تا ۴۰ × ۳۴ × ۱۸ سانتی‌متر و ۱۰ کیلوگرم. مالت به بریتانیا و گتویک به مالت مجاز نیست. بار: تا ۳۲ کیلوگرم.",
+      "sources": [
+        "https://help.kmmaltairlines.com/s/article/Can-I-travel-with-my-pet-on-board",
+        "https://help.kmmaltairlines.com/s/article/What-crates-are-accepted-when-travelling-with-a-pet",
+        "https://help.kmmaltairlines.com/s/pets-form-terms"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "KE",
@@ -2632,18 +3402,26 @@
       "id": "KU",
       "name": "Kuwait Airways",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://webtest.kuwaitairways.com/en/is/animals-on-board",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://kuwaitairways.com/en/is/animals-on-board",
+        "requires_hard_crate": true,
+        "notes": "Pets only in a pet carrier in the hold as checked baggage. Since 1 September 2023 no live animals on itineraries transiting Kuwait; UK–Kuwait pets as cargo only."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Pets travel only in a pet carrier in the hold as checked baggage. Since 1 September 2023 no live animals on journeys that transit Kuwait (cargo or baggage); from the UK pets go as cargo, to Kuwait only.",
+      "notes_fa": "کابین مجاز نیست. فقط به‌صورت بار همراه در بخش بار. از ۱ سپتامبر ۲۰۲۳ حمل حیوان در سفرهای ترانزیتی از کویت ممنوع است.",
+      "sources": [
+        "https://webtest.kuwaitairways.com/en/is/animals-on-board",
+        "https://kuwaitairways.com/en/is/animals-on-board"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "LA",
@@ -2693,18 +3471,45 @@
       "id": "PZ",
       "name": "LATAM Paraguay",
       "region": "South America",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
       "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "dimensions_cm": [
+        40,
+        28,
+        25
+      ],
+      "source": "https://www.latamairlines.com/us/en/help-center/faq/pets/transport/airplaine-flight",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/hold",
+        "requires_hard_crate": true,
+        "weight_policy": "aircraft_dependent",
+        "max_linear_cm": 300,
+        "max_height_cm": 115
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "LATAM Paraguay operates under the LATAM group pet policy, so its rules match LATAM Airlines. Cabin soft carrier 40 × 28 × 25 cm. Checked-hold limits depend on aircraft and duration: eligible narrow-body flights up to four hours have a 32 kg combined maximum; four to five hours have a 23 kg maximum. Other aircraft and routes have separate limits. LATAM-operated itinerary required.",
+      "reservation_required": true,
+      "short_nosed": {
+        "hold": {
+          "status": "restricted",
+          "source": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/hold"
+        },
+        "cargo": {
+          "status": "restricted",
+          "source": "https://web.latamcargo.com/en/products/live-animals"
+        }
+      },
+      "route_rule": "confirm_operating_route",
+      "sources": [
+        "https://www.latamairlines.com/us/en/help-center/faq/pets/transport/airplaine-flight",
+        "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/hold",
+        "https://web.latamcargo.com/en/products/live-animals"
+      ],
+      "notes_fa": "لاتام پاراگوئه از قوانین حمل حیوان گروه لاتام پیروی می‌کند. کابین با کیف نرم ۴۰ × ۲۸ × ۲۵ سانتی‌متر. سقف سوت با نوع هواپیما و مدت پرواز فرق دارد و رزرو باید روی پروازهای عملیاتی LATAM باشد.",
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "JT",
@@ -2721,7 +3526,9 @@
         "dimensions_cm": null,
         "source": null
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision.",
+      "verification_note": "Lion Air's pet page is on a support portal that requires sign-in. Batik Air's help centre says only Lion Air domestic flights accept pets, but weight and carrier limits could not be read. Confirm with Lion Air.",
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "LO",
@@ -2847,154 +3654,288 @@
       "id": "LG",
       "name": "Luxair",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        45,
+        23,
+        25
+      ],
+      "source": "https://www.luxair.lu/en/information/travelling-animals/",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 50,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.luxair.lu/en/information/travelling-animals/",
+        "requires_hard_crate": true,
+        "blocked_countries": [
+          "GB",
+          "AE",
+          "SN",
+          "IE"
+        ],
+        "notes": "Hold up to 50 kg including crate; 1 pet in the hold on Q400, 2 on Boeing/Embraer. No hold pets to/from Paris CDG."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only. Cabin: soft bag or box up to 45 × 23 × 25 cm, pet and bag up to 8 kg, at least 12 weeks old (15 weeks to/from Germany); max 3 pets per flight. Hold: up to 50 kg including crate. No pets to/from the UK, UAE, Senegal or Ireland; Paris CDG cabin only.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_blocked_countries": [
+        "GB",
+        "AE",
+        "SN",
+        "IE"
+      ],
+      "reservation_required": true,
+      "notes_fa": "فقط سگ و گربه. کابین: کیف تا ۴۵ × ۲۳ × ۲۵ سانتی‌متر و ۸ کیلوگرم. بار: تا ۵۰ کیلوگرم. به/از بریتانیا، امارات، سنگال و ایرلند حیوان پذیرفته نمی‌شود.",
+      "sources": [
+        "https://www.luxair.lu/en/information/travelling-animals/",
+        "https://www.luxair.lu/sites/default/files/H402_Transport%20of%20animals%20in%20the%20cabin%20EN%20FR%20writeable_Issue2_Mar24.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "W5",
       "name": "Mahan Air",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.mahan.aero/ru/information/airport-services",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.mahan.aero/tr/information/baggage-information",
+        "requires_hard_crate": true,
+        "notes": "Pets carried as excess baggage (Mahan does not issue air waybills for live animals); space must be booked origin to destination; IATA Live Animals Regulations apply."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets or birds in the passenger cabin. Pets can travel as excess baggage in the hold under IATA Live Animals Regulations; space must be booked from origin to destination. No weight limit is published.",
+      "notes_fa": "حمل حیوان و پرنده در کابین ماهان ممنوع است. به‌صورت بار اضافه در بخش بار طبق مقررات IATA؛ رزرو جا از مبدأ تا مقصد لازم است. سقف وزن منتشر نشده است.",
+      "sources": [
+        "https://www.mahan.aero/ru/information/airport-services",
+        "https://www.mahan.aero/tr/information/baggage-information"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "MH",
       "name": "Malaysia Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.malaysiaairlines.com/content/dam/mh/my/en/pdf-file/2024-12-28-General-Conditions-of-Carriage-Malaysia-Airlines.pdf",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.malaysiaairlines.com/content/dam/mh/my/en/pdf-file/2024-12-28-General-Conditions-of-Carriage-Malaysia-Airlines.pdf",
+        "requires_hard_crate": true,
+        "notes": "Dogs, cats and household birds accepted as excess baggage in the cargo compartment, with advance permission; no published weight limit."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Animals are not allowed in the passenger cabin. With Malaysia Airlines' advance permission, crated dogs, cats and household birds travel in the cargo compartment as excess baggage. No weight limit is published; ask the airline.",
+      "notes_fa": "کابین مجاز نیست. با مجوز قبلی، سگ، گربه و پرنده خانگی در باکس، در بخش بار و به‌صورت بار اضافه حمل می‌شوند. سقف وزن منتشر نشده است.",
+      "sources": [
+        "https://www.malaysiaairlines.com/content/dam/mh/my/en/pdf-file/2024-12-28-General-Conditions-of-Carriage-Malaysia-Airlines.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "ME",
       "name": "Middle East Airlines",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 10,
+      "dimensions_cm": [
+        40,
+        24,
+        24
+      ],
+      "source": "https://www.mea.com.lb/english/traveler-info/passenger-services/travelling-with-pets/pet-in-cabin",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 75,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.mea.com.lb/english/traveler-info/passenger-services/travelling-with-pets/transportation-of-live-animals",
+        "requires_hard_crate": true,
+        "notes": "Animal in the air-conditioned hold up to 75 kg including crate; prior approval from MEA special services required."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: a dog or cat up to 7 kg, pet and bag/kennel up to 10 kg, bag up to 40 × 24 × 24 cm under the seat. Hold: up to 75 kg including crate. Prior approval from MEA special services required; numbers per flight limited.",
+      "cabin_pet_max_kg": 7,
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "notes_fa": "کابین: سگ یا گربه تا ۷ کیلوگرم، مجموع تا ۱۰ کیلوگرم، کیف تا ۴۰ × ۲۴ × ۲۴ سانتی‌متر. بار: تا ۷۵ کیلوگرم. تأیید قبلی لازم است.",
+      "sources": [
+        "https://www.mea.com.lb/english/traveler-info/passenger-services/travelling-with-pets/pet-in-cabin",
+        "https://www.mea.com.lb/english/traveler-info/passenger-services/travelling-with-pets/transportation-of-live-animals"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "DY",
       "name": "Norwegian Air Shuttle",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        43,
+        31,
+        20
+      ],
+      "source": "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/",
+        "requires_hard_crate": true,
+        "notes": "Hold only on flights within Schengen/EU (Ireland and Iceland excluded) and to/from Svalbard (dogs only). Two well-acquainted pets of similar size (max 14 kg each) may share a crate."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: container up to 43 × 31 × 20 cm (a soft bag may compress to fit); pet and container up to 8 kg total, only on eligible Schengen/EU flights. Hold: Schengen/EU flights (excluding Ireland and Iceland) and Svalbard.",
+      "reservation_required": true,
+      "notes_fa": "کابین: کیف تا ۴۳ × ۳۱ × ۲۰ سانتی‌متر؛ مجموع حیوان و کیف تا ۸ کیلوگرم، فقط در پروازهای مجاز شنگن/اتحادیه اروپا. بار: پروازهای شنگن/اتحادیه اروپا (به‌جز ایرلند و ایسلند) و سوالبارد.",
+      "sources": [
+        "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "BJ",
       "name": "Nouvelair",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 7,
+      "dimensions_cm": [
+        46,
+        28,
+        24
+      ],
+      "source": "https://www.nouvelair.com/en/services-plus/animal-en-cabine",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
-        "dimensions_cm": null,
-        "source": null
+        "dimensions_cm": [
+          102,
+          69,
+          76
+        ],
+        "source": "https://www.nouvelair.com/en/services-plus/animal-de-compagnie",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "blocked_countries": [
+          "GB"
+        ],
+        "notes": "Pet and crate 7–25 kg at the hold rate (excess above 25 kg charged), crate up to 102 × 69 × 76 cm. Flat-nosed and listed breeds refused; no pets on UK flights."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Dogs and cats only, at least 15 weeks old. Cabin: pet and carrier up to 7 kg, carrier up to 46 × 28 × 24 cm. Hold: crate up to 102 × 69 × 76 cm (7–25 kg band; heavier charged as excess). Flat-nosed and listed breeds refused; no pets on UK flights.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_snub_restricted": true,
+      "cabin_blocked_countries": [
+        "GB"
+      ],
+      "reservation_required": true,
+      "notes_fa": "فقط سگ و گربه (حداقل ۱۵ هفته). کابین: تا ۷ کیلوگرم، کیف ۴۶ × ۲۸ × ۲۴. بار: باکس تا ۱۰۲ × ۶۹ × ۷۶. نژادهای پوزه‌کوتاه ممنوع؛ پروازهای بریتانیا ممنوع.",
+      "sources": [
+        "https://www.nouvelair.com/en/services-plus/animal-en-cabine",
+        "https://www.nouvelair.com/en/services-plus/animal-de-compagnie"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "WY",
       "name": "Oman Air",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.omanair.com/en/travelling-w-pets",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
-        "dimensions_cm": null,
-        "source": null
+        "allowed": true,
+        "max_combined_kg": 75,
+        "dimensions_cm": [
+          150,
+          85,
+          80
+        ],
+        "source": "https://www.omanair.com/gbl/en/travelling-w-pets",
+        "max_linear_cm": 292,
+        "requires_hard_crate": true,
+        "notes": "Cats and dogs over 10 weeks as checked baggage; submit the Live Animal Transport Request form at least 7 days before travel. Above 75 kg / 292 cm, or if the destination only allows cargo, the pet must go as cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Cats and dogs older than 10 weeks may travel as checked baggage in the hold: kennel and pet up to 75 kg (container up to 150 × 85 × 80 cm). Prior approval required: send the request form at least 7 days before travel.",
+      "notes_fa": "کابین مجاز نیست. سگ و گربه بالای ۱۰ هفته به‌صورت بار همراه: مجموع حیوان و باکس تا ۷۵ کیلوگرم (باکس تا ۱۵۰ × ۸۵ × ۸۰ سانتی‌متر). فرم درخواست دست‌کم ۷ روز قبل.",
+      "sources": [
+        "https://www.omanair.com/en/travelling-w-pets",
+        "https://www.omanair.com/gbl/en/travelling-w-pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "PK",
       "name": "Pakistan International Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.piac.com.pk/experience/baggage/baggage-guide",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
-        "dimensions_cm": null,
-        "source": null
+        "dimensions_cm": [
+          89,
+          58,
+          102
+        ],
+        "source": "https://www.piac.com.pk/facilities/travelers-information?highlight=WyJwZXQiLCJwZXRzIl0%3D",
+        "requires_hard_crate": true,
+        "notes": "Dogs, cats and household birds in the baggage hold only; container up to 35 × 23 × 40 inches (89 × 58 × 102 cm). Prior approval required."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets (or guide dogs) in the cabin. Dogs, cats and household birds travel in the baggage hold only, in a container up to 35 × 23 × 40 in (89 × 58 × 102 cm), with prior approval and documents.",
+      "notes_fa": "کابین مجاز نیست. سگ، گربه و پرنده فقط در بخش بار، باکس تا ۸۹ × ۵۸ × ۱۰۲ سانتی‌متر، با تأیید قبلی.",
+      "sources": [
+        "https://www.piac.com.pk/experience/baggage/baggage-guide",
+        "https://www.piac.com.pk/facilities/travelers-information?highlight=WyJwZXQiLCJwZXRzIl0%3D"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "MM",
       "name": "Peach Aviation",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://cs.flypeach.com/hc/en-us/articles/4659163046558-Can-I-get-aboard-with-my-pets",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://cs.flypeach.com/hc/en-us/articles/4659163046558-Can-I-get-aboard-with-my-pets",
+        "notes": "Peach does not accept pets in the cabin or as checked baggage."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Peach does not carry pets in the cabin or as checked baggage (including insects, fish and turtles); only assistance dogs.",
+      "notes_fa": "پیچ حیوان خانگی را نه در کابین و نه در بار می‌پذیرد؛ فقط سگ کمکی.",
+      "sources": [
+        "https://cs.flypeach.com/hc/en-us/articles/4659163046558-Can-I-get-aboard-with-my-pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "PC",
@@ -3029,35 +3970,69 @@
       "id": "PR",
       "name": "Philippine Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 10,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.philippineairlines.com/us/en/inflight-experience/furpal.html",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 32,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.philippineairlines.com/ph/en/before-you-fly/baggage-information/special-baggage/pets.html",
+        "requires_hard_crate": true,
+        "notes": "Pet and hard kennel up to 32 kg as checked baggage; heavier pets may go as cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin (FurPAL): small dogs and cats on Philippine domestic flights only, pet and carrier up to 10 kg under the seat. International flights: no pets in the cabin. Checked baggage: pet and hard, leak-proof kennel up to 32 kg; heavier pets as cargo.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_country_allowlist": [
+        "PH"
+      ],
+      "notes_fa": "کابین (FurPAL): فقط سگ و گربه کوچک در پروازهای داخلی فیلیپین، حیوان و کیف تا ۱۰ کیلوگرم. در پروازهای بین‌المللی کابین مجاز نیست. بار: حیوان و باکس سخت تا ۳۲ کیلوگرم.",
+      "sources": [
+        "https://www.philippineairlines.com/us/en/inflight-experience/furpal.html",
+        "https://www.philippineairlines.com/ph/en/before-you-fly/baggage-information/special-baggage/pets.html"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "DP",
       "name": "Pobeda",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
       "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "dimensions_cm": [
+        46,
+        28,
+        22
+      ],
+      "source": "https://www.flypobeda.ru/services/perevozka-zhivotnykh",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.flypobeda.ru/services/perevozka-zhivotnykh",
+        "notes": "Pobeda carries pets only in the cabin; never in the baggage hold."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin only (no hold): dogs, cats, dwarf rabbits, ferrets and birds. Hard carrier up to 46 × 28 × 22 cm, or soft carrier up to 96 cm in total; passenger at least 12. With an extra seat (passenger 18+): carrier up to 55 × 35 × 30 cm and 15 kg. Not offered on flights to the UAE or from Uzbekistan.",
+      "cabin_max_linear_cm": 96,
+      "cabin_blocked_destinations": [
+        "AE"
+      ],
+      "cabin_blocked_origins": [
+        "UZ"
+      ],
+      "reservation_required": true,
+      "verification_note": "Pobeda publishes carrier sizes (hard 46 × 28 × 22 cm, soft up to 96 cm in total) but no weight limit for an under-seat carrier; with a purchased extra seat the carrier may be up to 55 × 35 × 30 cm and 15 kg.",
+      "notes_fa": "فقط کابین (بدون بار): سگ، گربه، خرگوش کوتوله، فرت و پرنده. کیف سخت ۴۶ × ۲۸ × ۲۲ یا نرم تا جمع ۹۶ سانتی‌متر. با صندلی اضافه تا ۱۵ کیلوگرم. پرواز به امارات و از ازبکستان ممنوع.",
+      "sources": [
+        "https://www.flypobeda.ru/services/perevozka-zhivotnykh"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "PD",
@@ -3101,18 +4076,25 @@
       "id": "QF",
       "name": "Qantas",
       "region": "Oceania",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.qantas.com/en-au/travel-information/pets",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.qantas.com/en-au/travel-information/pets",
+        "notes": "Pets travel in a special area of the hold: domestic bookings through Qantas Freight; international through a pet travel specialist (not checked baggage)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin (service dogs only). Pets travel in a special area of the hold: book domestic flights through Qantas Freight and international travel through a pet travel specialist. Book the pet's flight before your own.",
+      "cargo_only": true,
+      "notes_fa": "کابین مجاز نیست (فقط سگ راهنما). حیوان در بخش مخصوص بار حمل می‌شود: پرواز داخلی از طریق Qantas Freight و بین‌المللی از طریق شرکت حمل حیوان. اول پرواز حیوان را رزرو کنید.",
+      "sources": [
+        "https://www.qantas.com/en-au/travel-information/pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "QR",
@@ -3159,52 +4141,103 @@
       "id": "AT",
       "name": "Royal Air Maroc",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        55,
+        40,
+        20
+      ],
+      "source": "https://www.royalairmaroc.com/us-en/information/travel-with-animals",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 70,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.royalairmaroc.com/ch-en/information/travel-with-animals",
+        "requires_hard_crate": true,
+        "blocked_countries": [
+          "AE",
+          "GB"
+        ],
+        "snub_nosed_restricted": true,
+        "notes": "Animal in the hold under 70 kg; above that, freight. Not accepted on flights to the UAE or to/from the UK."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: dogs, cats or birds, up to 8 kg including a rigid ventilated container (55 × 40 × 20 cm); declare at booking. Hold: under 70 kg. Snub-nosed pets prohibited. No pets (cabin or hold) on flights to the UAE or to/from the UK (cabin only from Gatwick).",
+      "soft_carrier": false,
+      "reservation_required": true,
+      "cabin_blocked_countries": [
+        "AE",
+        "GB"
+      ],
+      "cabin_snub_restricted": true,
+      "notes_fa": "کابین: سگ، گربه یا پرنده تا ۸ کیلوگرم با ظرف سخت (۵۵ × ۴۰ × ۲۰). بار: کمتر از ۷۰ کیلوگرم. نژادهای پوزه‌کوتاه ممنوع. به امارات و به/از بریتانیا حیوان پذیرفته نمی‌شود.",
+      "sources": [
+        "https://www.royalairmaroc.com/us-en/information/travel-with-animals",
+        "https://www.royalairmaroc.com/ch-en/information/travel-with-animals"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "RJ",
       "name": "Royal Jordanian",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 7,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.rj.com/en/info-and-tips/baggage-information/baggage-allowance",
+        "requires_hard_crate": true,
+        "blocked_countries": [
+          "LY"
+        ],
+        "notes": "Kennels priced up to 45 kg and 250 cm (heavier with additional charges). Libya (Benghazi) needs prior customs approval."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin (Economy only): cats and dogs, pet and crate up to 7 kg, on flights of up to 5 h 30; max 2 pets per flight. Hold: kennel as checked baggage (fee bands up to 45 kg / 250 cm). Book only through RJ sales offices, call centre or travel agents.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "cabin_blocked_countries": [
+        "LY"
+      ],
+      "notes_fa": "کابین (فقط اکونومی): سگ و گربه تا ۷ کیلوگرم با قفس، پروازهای تا ۵ ساعت و ۳۰ دقیقه؛ حداکثر ۲ حیوان. بار: باکس به‌صورت بار همراه. رزرو فقط از طریق دفاتر فروش یا مرکز تماس.",
+      "sources": [
+        "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets",
+        "https://www.rj.com/en/info-and-tips/baggage-information/baggage-allowance"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "WB",
       "name": "RwandAir",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.rwandair.com/blog/2022/08/02/live-animals/",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.rwandair.com/blog/2022/08/02/live-animals/",
+        "notes": "Live animals are accepted as air cargo (standard cage, import/export permits, up to 80 kg per package)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Only licensed assistance dogs travel in the cabin. Pets go as RwandAir Cargo (live animals): standard cage, import and export permits, vet documents; up to 80 kg per package.",
+      "cargo_only": true,
+      "verification_note": "RwandAir publishes live animals under cargo; its conditions of carriage allow pets 'with advance agreement' without stating cabin or checked-baggage limits.",
+      "notes_fa": "فقط سگ کمکی در کابین. حیوان خانگی از طریق RwandAir Cargo (قفس استاندارد، مجوز واردات و صادرات، تا ۸۰ کیلوگرم).",
+      "sources": [
+        "https://www.rwandair.com/blog/2022/08/02/live-animals/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "FR",
@@ -3245,7 +4278,9 @@
         "dimensions_cm": null,
         "source": null
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision.",
+      "verification_note": "S7 Airlines' pet page is no longer reachable on s7.ru (the old link returns 404), and its baggage section no longer lists pets. Confirm with the airline.",
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "SK",
@@ -3298,86 +4333,155 @@
       "id": "SV",
       "name": "Saudia",
       "region": "Middle East",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 5,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.saudia.com/pages/before-flying/travel-information/travelling-with-pets",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 5,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.saudia.com/pages/before-flying/travel-information/travelling-with-pets",
+        "species": [
+          "cat"
+        ],
+        "notes": "Cats (and small birds) in a ventilated bulk hold; pet plus cage up to 5 kg."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cats only (plus small birds and falcons): cat and cage up to 5 kg, in the cabin or the ventilated bulk hold. Saudi Arabia only admits hunting, guard and guide/hearing dogs. Register the animal on the Ministry's Anaam platform before travel.",
+      "cabin_species": [
+        "cat"
+      ],
+      "notes_fa": "فقط گربه (و پرنده کوچک و شاهین): گربه با قفس تا ۵ کیلوگرم در کابین یا بار. ورود سگ به عربستان فقط برای سگ شکاری، نگهبان و راهنما مجاز است. ثبت حیوان در سامانه «انعام» لازم است.",
+      "sources": [
+        "https://www.saudia.com/pages/before-flying/travel-information/travelling-with-pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "TR",
       "name": "Scoot",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.flyscoot.com/en/plan/before-you-fly/travel-information",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.flyscoot.com/en/plan/before-you-fly/travel-information",
+        "notes": "Scoot does not accept pets or live animals (service dogs excepted)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Scoot does not carry pets or live animals; only service dogs for passengers with visual or hearing impairments.",
+      "notes_fa": "اسکوت حیوان خانگی نمی‌پذیرد؛ فقط سگ راهنما.",
+      "sources": [
+        "https://www.flyscoot.com/en/plan/before-you-fly/travel-information"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "FM",
       "name": "Shanghai Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
+      "policy_status": "reviewed",
       "cabin_allowed": null,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.ceair.com/global/en_static/Announcement/TravelTips/dsGeneralCondition/shanghaiAirlinesLuggageRules/shdomesticRules/202201/W020260814517414835442.pdf",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 32,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.ceair.com/global/en_static/Announcement/TravelTips/dsGeneralCondition/shanghaiAirlinesLuggageRules/shdomesticRules/202201/W020250801516611485206.pdf",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "Household cats and dogs only, with prior approval; short-nosed and aggressive breeds refused. 32 kg is the China Eastern group domestic limit; international weight follows the flight's checked-baggage allowance."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Household cats and dogs only, with advance application and quarantine certificate; short-nosed and aggressive breeds refused. Checked: pet and container up to 32 kg on domestic routes (international: within the flight's checked allowance). Cabin carriage requires approval; no limits published.",
+      "verification_note": "Shanghai Airlines' 2026 conditions mention applying to carry small animals in the cabin but publish no cabin weight or carrier limits; confirm with the airline.",
+      "notes_fa": "فقط سگ و گربه خانگی با درخواست قبلی؛ پوزه‌کوتاه و تهاجمی ممنوع. بار: تا ۳۲ کیلوگرم (داخلی). کابین فقط با تأیید؛ سقفی منتشر نشده است.",
+      "sources": [
+        "https://www.ceair.com/global/en_static/Announcement/TravelTips/dsGeneralCondition/shanghaiAirlinesLuggageRules/shdomesticRules/202201/W020260814517414835442.pdf",
+        "https://www.ceair.com/global/en_static/Announcement/TravelTips/dsGeneralCondition/shanghaiAirlinesLuggageRules/shdomesticRules/202201/W020250801516611485206.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "ZH",
       "name": "Shenzhen Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://globalpage.shenzhenair.com/zhair/cms/static/pages/wcm/static-navigation/Itinerary/BaggageServices/SpecialBaggage/SpecialBaggage_en?language_id=102",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 45,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://globalpage.shenzhenair.com/webfile/zhair/cms/static/pages/wcm/static-footer/GeneralConditionsOfCarriage/v2512_en_Baggage+transportation+rules+of+Shenzhen+Airlines+Co.,+Ltd.pdf",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "Domestic dogs and cats only (8 weeks+), checked with prior approval; fee bands to 45 kg per container. Short-nosed and aggressive breeds refused; check in at least 120 minutes before departure."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Domestic dogs and cats at least 8 weeks old travel as checked baggage with prior approval (apply at least a day ahead); fee bands up to 45 kg per container. Short-nosed and aggressive breeds refused.",
+      "notes_fa": "کابین مجاز نیست. سگ و گربه خانگی (حداقل ۸ هفته) با تأیید قبلی به‌صورت بار؛ تا ۴۵ کیلوگرم. پوزه‌کوتاه و تهاجمی ممنوع.",
+      "sources": [
+        "https://globalpage.shenzhenair.com/zhair/cms/static/pages/wcm/static-navigation/Itinerary/BaggageServices/SpecialBaggage/SpecialBaggage_en?language_id=102",
+        "https://globalpage.shenzhenair.com/webfile/zhair/cms/static/pages/wcm/static-footer/GeneralConditionsOfCarriage/v2512_en_Baggage+transportation+rules+of+Shenzhen+Airlines+Co.,+Ltd.pdf"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "3U",
       "name": "Sichuan Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://sichuanair.com/pdf/GJ0606.pdf",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
-        "dimensions_cm": null,
-        "source": null
+        "allowed": true,
+        "max_combined_kg": 45,
+        "dimensions_cm": [
+          90,
+          60,
+          66
+        ],
+        "source": "https://global.sichuanair.com/News/Detail/4610",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "country_weight_limits": [
+          {
+            "countries": [
+              "CA",
+              "AU",
+              "GB",
+              "NZ"
+            ],
+            "max_combined_kg": 32
+          }
+        ],
+        "notes": "International: single cage up to 45 kg (32 kg on Commonwealth routes such as Canada and Australia); crate up to 90 × 60 × 66 cm. Pets at least 6 months old; short-nosed breeds refused; no connecting transfers."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin. Checked baggage on international flights: one pet per cage, up to 45 kg (32 kg to Commonwealth countries such as Canada and Australia), crate up to 90 × 60 × 66 cm; pets at least 6 months old; short-nosed and aggressive breeds refused; no connecting transfers.",
+      "notes_fa": "کابین مجاز نیست. بار بین‌المللی: هر قفس تا ۴۵ کیلوگرم (کشورهای مشترک‌المنافع مثل کانادا و استرالیا ۳۲)، قفس تا ۹۰ × ۶۰ × ۶۶ سانتی‌متر؛ حداقل ۶ ماه؛ پوزه‌کوتاه ممنوع.",
+      "sources": [
+        "https://sichuanair.com/pdf/GJ0606.pdf",
+        "https://global.sichuanair.com/News/Detail/4610"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "SQ",
@@ -3463,52 +4567,87 @@
       "id": "GQ",
       "name": "SKY express",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.skyexpress.gr/en/sky-experience/sky-pets",
       "hold": {
         "allowed": null,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.skyexpress.gr/en/sky-experience/sky-pets",
+        "notes": "SKY express says pets may travel in the cabin or hold depending on aircraft, weight and cage size; hold limits are not published."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: dogs and cats up to 8 kg including the transport cage; add the service to the booking. Microchip, pet health booklet and rabies vaccination at least 21 days before the flight required. Hold carriage depends on aircraft type; some routes are excluded.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "verification_note": "SKY express publishes the 8 kg cabin limit; hold limits and the list of excluded routes on its pet page were not fully readable.",
+      "notes_fa": "کابین: سگ و گربه تا ۸ کیلوگرم با قفس. میکروچیپ و واکسن هاری دست‌کم ۲۱ روز قبل. حمل در بار بسته به نوع هواپیما.",
+      "sources": [
+        "https://www.skyexpress.gr/en/sky-experience/sky-pets"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "IE",
       "name": "Solomon Airlines",
       "region": "Oceania",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.flysolomons.com/explore/cargo-and-freight/live-animals",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.flysolomons.com/experience/conditions-of-carriage",
+        "notes": "Animals other than guide dogs are not accepted as baggage; pets travel as cargo after IATA LAR pre-approval."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Solomon Airlines does not carry animals as baggage (guide dogs excepted). Pets travel as cargo and must be pre-approved under IATA Live Animals Regulations.",
+      "cargo_only": true,
+      "notes_fa": "سولومون ایرلاینز حیوان را به‌صورت بار مسافر نمی‌پذیرد؛ فقط کارگو با تأیید قبلی.",
+      "sources": [
+        "https://www.flysolomons.com/explore/cargo-and-freight/live-animals",
+        "https://www.flysolomons.com/experience/conditions-of-carriage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "SA",
       "name": "South African Airways",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.flysaa.com/manage-fly/baggage/checked-baggage/special-baggage",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
-        "dimensions_cm": null,
-        "source": null
+        "allowed": true,
+        "max_combined_kg": 23,
+        "dimensions_cm": [
+          100,
+          100,
+          100
+        ],
+        "source": "https://www.flysaa.com/manage-fly/baggage/checked-baggage/animals",
+        "requires_hard_crate": true,
+        "country_allowlist": [
+          "ZA"
+        ],
+        "notes": "Checked pets on domestic South African flights only (cage up to 1 × 1 m, max 23 kg); some regional and international flights require manifested cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin (service dogs excepted). Dogs, cats and birds can travel as checked baggage on domestic flights in a cage up to 1 × 1 m and 23 kg; regional and international flights may require manifested cargo. Check in at least 90 minutes before departure.",
+      "notes_fa": "کابین مجاز نیست. سگ، گربه و پرنده فقط در پروازهای داخلی آفریقای جنوبی به‌صورت بار همراه (قفس تا ۱ × ۱ متر و ۲۳ کیلوگرم)؛ پروازهای منطقه‌ای و بین‌المللی ممکن است کارگو لازم داشته باشند.",
+      "sources": [
+        "https://www.flysaa.com/manage-fly/baggage/checked-baggage/special-baggage",
+        "https://www.flysaa.com/manage-fly/baggage/checked-baggage/animals"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "WN",
@@ -3596,35 +4735,53 @@
       "id": "UL",
       "name": "SriLankan Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.srilankan.com/en_uk/plan-and-book/luggage",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.srilankan.com/en_uk/plan-and-book/luggage",
+        "requires_hard_crate": true,
+        "notes": "Cats, dogs, birds and rabbits as checked baggage, only on aircraft with a heated hold — notify the ticketing agent so suitable aircraft and space are arranged."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Pets travel as checked baggage (cats, dogs, birds, rabbits); not in the cabin (service dogs only). Some aircraft cannot carry pets in the hold, so tell your ticketing agent when booking. Pets into Sri Lanka need prior DAPH authorisation. No weight limit published.",
+      "notes_fa": "حیوان به‌صورت بار همراه (گربه، سگ، پرنده، خرگوش)؛ کابین مجاز نیست. برخی هواپیماها امکان حمل ندارند؛ هنگام رزرو اطلاع دهید.",
+      "sources": [
+        "https://www.srilankan.com/en_uk/plan-and-book/luggage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "JX",
       "name": "STARLUX Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.starlux-airlines.com/en-TW/booking/animal/carriage-of-live-animals",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 50,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.starlux-airlines.com/en-TW/booking/animal/carriage-of-live-animals",
+        "requires_hard_crate": true,
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "notes": "Dogs, cats and rabbits as checked baggage, one pet per container, pet and container up to 50 kg; up to 2 containers per passenger; at least 10 weeks old. Request at least 24 hours ahead."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin (service dogs only). Dogs, cats and rabbits travel as checked baggage: one pet per container, pet and container up to 50 kg, up to 2 containers per passenger, at least 10 weeks old. Request at least 24 hours (one business day) ahead.",
+      "notes_fa": "کابین مجاز نیست. سگ، گربه و خرگوش به‌صورت بار همراه: هر ظرف یک حیوان، تا ۵۰ کیلوگرم، حداکثر ۲ ظرف؛ حداقل ۱۰ هفته.",
+      "sources": [
+        "https://www.starlux-airlines.com/en-TW/booking/animal/carriage-of-live-animals"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "SY",
@@ -3744,18 +4901,26 @@
       "id": "DT",
       "name": "TAAG Angola Airlines",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "http://www.taag.com/pt/Planear/Necessidades-especiais/Transporte-de-animais",
       "hold": {
         "allowed": null,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "http://www.taag.com/pt/Planear/Necessidades-especiais/Transporte-de-animais",
+        "notes": "TAAG accepts up to 4 pets in the hold per flight; animals over 8 kg are carried as cargo, and countries that do not allow animals as baggage require declared cargo."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin (Economy only): small dogs, cats and pets under 8 kg; max 6 per flight, 1 per passenger. Animals over 8 kg travel as cargo; some countries require declared cargo. Tell TAAG at booking.",
+      "reservation_required": true,
+      "verification_note": "TAAG's page says pets over 8 kg go as cargo while also allowing up to 4 pets in the hold per flight; hold-as-baggage limits are unclear.",
+      "notes_fa": "کابین (فقط اکونومی): سگ و گربه کوچک کمتر از ۸ کیلوگرم؛ حداکثر ۶ در هر پرواز. بالای ۸ کیلوگرم به‌صورت کارگو.",
+      "sources": [
+        "http://www.taag.com/pt/Planear/Necessidades-especiais/Transporte-de-animais"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "TP",
@@ -3810,18 +4975,33 @@
       "id": "TG",
       "name": "Thai Airways",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.thaiairways.com/en-th/content/special-assistance/travel-with-pets/pets-in-cabin/",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 70,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.thaiairways.com/en-us/content/special-assistance/travel-with-pets/pets-as-checked-baggage-avih/",
+        "requires_hard_crate": true,
+        "blocked_countries": [
+          "AU",
+          "NZ",
+          "AE",
+          "HK"
+        ],
+        "snub_nosed_restricted": true,
+        "notes": "AVIH up to 70 kg including container. Not accepted to Auckland, Denpasar, Dubai, Hong Kong, to/from Australian cities, or on A320 flights; snub-nosed and some other breeds embargoed."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "No pets in the cabin (service dogs only). Checked hold (AVIH): pet and container up to 70 kg. Not available to Auckland, Denpasar, Dubai or Hong Kong, to/from Brisbane, Melbourne, Perth and Sydney, or on A320 aircraft. Snub-nosed breeds embargoed.",
+      "notes_fa": "کابین مجاز نیست. بار: حیوان و باکس تا ۷۰ کیلوگرم. به اوکلند، دنپاسار (بالی)، دبی، هنگ‌کنگ، شهرهای استرالیا و با هواپیمای A320 پذیرفته نمی‌شود. نژادهای پوزه‌کوتاه ممنوع.",
+      "sources": [
+        "https://www.thaiairways.com/en-th/content/special-assistance/travel-with-pets/pets-in-cabin/",
+        "https://www.thaiairways.com/en-us/content/special-assistance/travel-with-pets/pets-as-checked-baggage-avih/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "HV",
@@ -3923,52 +5103,95 @@
       "id": "BY",
       "name": "TUI Airways",
       "region": "Europe",
-      "policy_status": "unverified",
+      "policy_status": "reviewed",
       "cabin_allowed": null,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.tui.co.uk/destinations/faq/airport-flights-and-luggage/flight-information/can-i-take-my-pet-with-me",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.tui.co.uk/destinations/faq/Can-I-take-my-pet-with-me?catId=257&amp=&subcatId=324&amp=&docId=1015",
+        "snub_nosed_restricted": true,
+        "notes": "Pets are booked through TUI's cargo department (pets@ecsgroup.aero), usually on the same flight; no snub-nosed or dangerous breeds."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Pets can be carried on most TUI Airways flights but must be booked through TUI's cargo department (ECS Group); they usually travel on the same flight. Snub-nosed and dangerous breeds (and crosses) are not carried. No cabin pet rules are published.",
+      "cargo_only": true,
+      "verification_note": "TUI Airways books pets through its cargo department and does not publish cabin weight or carrier limits.",
+      "notes_fa": "حیوان در بیشتر پروازهای TUI Airways از طریق بخش کارگو (ECS Group) رزرو می‌شود. نژادهای پوزه‌کوتاه و خطرناک پذیرفته نمی‌شوند. قوانین کابین منتشر نشده است.",
+      "sources": [
+        "https://www.tui.co.uk/destinations/faq/airport-flights-and-luggage/flight-information/can-i-take-my-pet-with-me",
+        "https://www.tui.co.uk/destinations/faq/Can-I-take-my-pet-with-me?catId=257&amp=&subcatId=324&amp=&docId=1015"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "TB",
       "name": "TUI fly Belgium",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        50,
+        35,
+        30
+      ],
+      "source": "https://www.tuifly.be/en/faq/pets/can-i-bring-my-dog-or-cat-cabine",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
-        "dimensions_cm": null,
-        "source": null
+        "dimensions_cm": [
+          121,
+          81,
+          88
+        ],
+        "source": "https://www.tuifly.be/nl/faq/huisdieren/mag-ik-mijn-hond-kat-meenemen",
+        "requires_hard_crate": true,
+        "snub_nosed_restricted": true,
+        "notes": "Hold: crate up to 121 × 81 × 88 cm; two pets of max 14 kg each may share. Snub-nosed breeds cabin only. No hold pets on Freebird-operated flights."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin (limited flights within Europe; not on long-haul): one dog or cat per passenger, at least 12 weeks old, in a waterproof bag up to 50 × 35 × 30 cm, pet and bag up to 8 kg; window seat required. Hold: crate up to 121 × 81 × 88 cm; snub-nosed breeds not accepted in the hold.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "notes_fa": "کابین (فقط برخی پروازهای اروپایی): یک سگ یا گربه، حداقل ۱۲ هفته، کیف تا ۵۰ × ۳۵ × ۳۰ سانتی‌متر و ۸ کیلوگرم. بار: باکس تا ۱۲۱ × ۸۱ × ۸۸؛ پوزه‌کوتاه فقط کابین.",
+      "sources": [
+        "https://www.tuifly.be/en/faq/pets/can-i-bring-my-dog-or-cat-cabine",
+        "https://www.tuifly.be/nl/faq/huisdieren/mag-ik-mijn-hond-kat-meenemen"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "TU",
       "name": "Tunisair",
       "region": "Africa",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.tunisair.com/en/node/391",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.tunisair.com/en/node/391",
+        "requires_hard_crate": true,
+        "blocked_countries": [
+          "CA"
+        ],
+        "notes": "IATA-compliant cage in the hold. Tunisair carries no animals in the hold on Canada flights (equipment constraints)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: cats, dogs and small pets up to 8 kg including container and food. Hold: IATA-compliant cage; not available on flights to/from Canada. Notify Tunisair at booking (casspeciaux@tunisair.com.tn); some aircraft and destinations are restricted.",
+      "reservation_required": true,
+      "notes_fa": "کابین: گربه، سگ و حیوانات کوچک تا ۸ کیلوگرم با ظرف و غذا. بار: قفس استاندارد IATA؛ در پروازهای کانادا ممکن نیست.",
+      "sources": [
+        "https://www.tunisair.com/en/node/391"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "TK",
@@ -4064,69 +5287,154 @@
       "id": "HY",
       "name": "Uzbekistan Airways",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.uzairways.com/en/travelling-pets",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 50,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.uzairways.com/en/extra-baggage",
+        "requires_hard_crate": true,
+        "notes": "Animals in the hold charged in bands up to 50 kg."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: dogs, cats and birds, container and pet up to 8 kg, container up to 115 cm (sum of sides); one container per passenger (up to 15 kg with a purchased adjacent seat). Hold: up to 50 kg. Request must be confirmed by the airline.",
+      "max_linear_cm": 115,
+      "reservation_required": true,
+      "notes_fa": "کابین: سگ، گربه و پرنده، تا ۸ کیلوگرم و ۱۱۵ سانتی‌متر (جمع ابعاد)؛ با خرید صندلی کناری تا ۱۵ کیلوگرم. بار: تا ۵۰ کیلوگرم.",
+      "sources": [
+        "https://www.uzairways.com/en/travelling-pets",
+        "https://www.uzairways.com/en/extra-baggage"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "VJ",
       "name": "VietJet Air",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 7,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://seo.vietjetair.com/en/pages/travelling-with-pets-1717385207739",
       "hold": {
         "allowed": null,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.vietjetair.com/en/FAQ/in-flight-1619722334287",
+        "notes": "Vietjet's published pet-in-cabin service applies to Vietnam domestic flights only; its FAQ says no pet service is provided otherwise."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Pet in cabin on Vietnam domestic flights only (not Business): one dog or cat per passenger, at least 10 weeks old, cage and pet up to 7 kg; max 3 cages per flight. International pet carriage is not confirmed (Thai Vietjet does not carry animals).",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_country_allowlist": [
+        "VN"
+      ],
+      "verification_note": "Vietjet publishes conflicting pages: PETC on Vietnam domestic flights, while its FAQ says no pet service is provided. International pet carriage is not confirmed.",
+      "notes_fa": "فقط پروازهای داخلی ویتنام: یک سگ یا گربه (حداقل ۱۰ هفته)، قفس و حیوان تا ۷ کیلوگرم. حمل بین‌المللی تأیید نشده است.",
+      "sources": [
+        "https://seo.vietjetair.com/en/pages/travelling-with-pets-1717385207739",
+        "https://www.vietjetair.com/en/FAQ/in-flight-1619722334287"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "VN",
       "name": "Vietnam Airlines",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 6,
+      "dimensions_cm": [
+        35,
+        30,
+        20
+      ],
+      "source": "https://www.vietnamairlines.com/go/en/buy-tickets-other-products/special-services/traveling-with-pet",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 32,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.vietnamairlines.com/go/en/buy-tickets-other-products/special-services/traveling-with-pet",
+        "requires_hard_crate": true,
+        "blocked_countries": [
+          "AU"
+        ],
+        "blocked_destinations": [
+          "GB"
+        ],
+        "notes": "Dogs, cats (10 weeks+) and ornamental birds up to 32 kg including cage; heavier as cargo. Not to Australia; to the UK cargo only. No dogs on Vietnam–US flights."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin: dogs and cats at least 10 weeks old, pet and container up to 6 kg, container up to 35 × 30 × 20 cm. Checked baggage: up to 32 kg including cage. No dogs on Vietnam–US flights; no pets to/from Australia; to the UK cargo only. Request at least 24 hours ahead.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_blocked_countries": [
+        "GB",
+        "AU"
+      ],
+      "cabin_species_blocked_routes": [
+        {
+          "species": "dog",
+          "from": [
+            "VN"
+          ],
+          "to": [
+            "US"
+          ]
+        },
+        {
+          "species": "dog",
+          "from": [
+            "US"
+          ],
+          "to": [
+            "VN"
+          ]
+        }
+      ],
+      "notes_fa": "کابین: سگ و گربه (حداقل ۱۰ هفته)، حیوان و ظرف تا ۶ کیلوگرم و ۳۵ × ۳۰ × ۲۰ سانتی‌متر. بار: تا ۳۲ کیلوگرم. سگ در مسیر ویتنام–آمریکا ممنوع؛ استرالیا ممنوع؛ بریتانیا فقط کارگو.",
+      "sources": [
+        "https://www.vietnamairlines.com/go/en/buy-tickets-other-products/special-services/traveling-with-pet"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "VA",
       "name": "Virgin Australia",
       "region": "Oceania",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.virginaustralia.com/uk/en/travel-info/specific-travel/pets/pets-in-cabin/",
       "hold": {
         "allowed": null,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.virginaustralia.com/uk/en/travel-info/specific-travel/pets/pets-in-cabin/",
+        "notes": "Virgin Australia's published pet product is Pets in Cabin on selected domestic routes; hold carriage for pets is not covered here."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Pets in Cabin on selected Australian domestic routes only (Melbourne, Gold Coast, Sunshine Coast, Adelaide, Cairns): small cats or dogs at least 8 weeks old, pet and carrier up to 8 kg, carrier under the seat. No international pets in the cabin.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_country_allowlist": [
+        "AU"
+      ],
+      "reservation_required": true,
+      "verification_note": "Pets in Cabin is offered only on selected Australian domestic routes (Melbourne, Gold Coast, Sunshine Coast, Adelaide, Cairns); international pet carriage is not published.",
+      "notes_fa": "فقط در برخی مسیرهای داخلی استرالیا: گربه یا سگ کوچک (حداقل ۸ هفته)، حیوان و کیف تا ۸ کیلوگرم. در پروازهای بین‌المللی کابین مجاز نیست.",
+      "sources": [
+        "https://www.virginaustralia.com/uk/en/travel-info/specific-travel/pets/pets-in-cabin/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "VB",
@@ -4207,18 +5515,35 @@
       "id": "V7",
       "name": "Volotea",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 10,
+      "dimensions_cm": [
+        50,
+        40,
+        20
+      ],
+      "source": "https://www.volotea.com/en/your-booking/pet-on-board/",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.volotea.com/en/legal-conditions/conditions-of-carriage/",
+        "notes": "Volotea does not transport pets in the hold (exception: Rome Fiumicino–Olbia territorial-continuity route)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "Cabin only: small dogs and cats at least 8 weeks old, in a non-rigid bag up to 50 × 40 × 20 cm; pet, bag and accessories up to 10 kg. One pet per passenger, 5 per flight. No hold transport (except Rome Fiumicino–Olbia).",
+      "soft_carrier": true,
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "notes_fa": "فقط کابین: سگ و گربه کوچک (حداقل ۸ هفته) در کیف نرم تا ۵۰ × ۴۰ × ۲۰ سانتی‌متر؛ مجموع تا ۱۰ کیلوگرم. حمل در بار ممکن نیست (به‌جز رم–اولبیا).",
+      "sources": [
+        "https://www.volotea.com/en/your-booking/pet-on-board/",
+        "https://www.volotea.com/en/legal-conditions/conditions-of-carriage/"
+      ],
+      "reviewed_on": "2026-12-06"
     },
     {
       "id": "VY",
@@ -4366,18 +5691,34 @@
       "id": "MF",
       "name": "XiamenAir",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://www.xiamenair.com/brandnew_CN/raw-content-page/98427.html",
       "hold": {
-        "allowed": null,
+        "allowed": false,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://www.xiamenair.com/en-id/article-detail?articleLink=%2Fcms-i18n-ow%2Fcms-en-id%2Fchannels%2F10330.json",
+        "notes": "On international flights Xiamen Airlines does not accept pets as baggage (service dogs only)."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision."
+      "notes": "International flights: no pets as baggage (service dogs only). Domestic China: cats and dogs in the economy cabin on selected non-stop flights from listed airports (max 4 per flight, 1 per passenger); short-nosed and dangerous breeds refused.",
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "cabin_country_allowlist": [
+        "CN"
+      ],
+      "cabin_snub_restricted": true,
+      "verification_note": "Xiamen Airlines' cabin pet service is for Chinese domestic non-stop economy flights only; no cabin weight limit is published in its English pages.",
+      "notes_fa": "پروازهای بین‌المللی: حیوان خانگی پذیرفته نمی‌شود (فقط سگ خدمت). داخل چین: سگ و گربه در کابین اکونومی برخی پروازهای مستقیم.",
+      "sources": [
+        "https://www.xiamenair.com/brandnew_CN/raw-content-page/98427.html",
+        "https://www.xiamenair.com/en-id/article-detail?articleLink=%2Fcms-i18n-ow%2Fcms-en-id%2Fchannels%2F10330.json"
+      ],
+      "reviewed_on": "2026-12-06"
     }
   ],
   "countries": [
@@ -5878,8 +7219,8 @@
   },
   "catalog_info": {
     "total": 164,
-    "reviewed": 62,
-    "unverified": 101,
+    "reviewed": 160,
+    "unverified": 3,
     "scope": "Major and regionally relevant passenger airlines; not an exhaustive list of all licensed airlines worldwide.",
     "updated_on": "2026-12-06",
     "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default.",
