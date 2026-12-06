@@ -36,7 +36,7 @@ export default async function handler(req, res) {
         lastStatus = response.status;
         if (!response.ok) { console.error('pet-places', endpoint, response.status); continue; }
         const text = await response.text();
-        if (!text.trimStart().startsWith('{')) { console.error('pet-places', endpoint, 'non-JSON', text.slice(0, 300)); continue; }
+        if (!text.trimStart().startsWith('{')) { console.error('pet-places', endpoint, 'non-JSON', (text.match(/<p>[\s\S]*?<\/p>/g) || [text.slice(0, 300)]).join(' ').slice(0, 600)); continue; }
         data = JSON.parse(text);
         break;
       } catch (error) {
