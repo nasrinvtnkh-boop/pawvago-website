@@ -4499,7 +4499,18 @@
     {
       "code": "TR",
       "name": "Turkey",
-      "region": "other"
+      "region": "other",
+      "pet_entry": {
+        "source": "https://vskn.tarimorman.gov.tr/ataturk/Link/16/Kedi-Kopek-Gelincik-Seyahati",
+        "extra_sources": [
+          "https://vskn.tarimorman.gov.tr/ipsala/Link/3/Ciftci-Sayfasi"
+        ],
+        "checklist": [
+          "Carry the pet's passport or health card showing its owner, and make sure the pet is microchipped.",
+          "A passenger may travel with at most 2 animals under Turkish customs rules."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
     },
     {
       "code": "US",
@@ -5170,6 +5181,376 @@
         ],
         "reviewed_on": "2026-12-06"
       }
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "region": "EU"
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "region": "EU"
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "region": "EU"
+    },
+    {
+      "code": "SK",
+      "name": "Slovakia",
+      "region": "EU"
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "region": "EU"
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "region": "EU"
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "region": "EU"
+    },
+    {
+      "code": "LT",
+      "name": "Lithuania",
+      "region": "EU"
+    },
+    {
+      "code": "LV",
+      "name": "Latvia",
+      "region": "EU"
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "region": "EU"
+    },
+    {
+      "code": "CY",
+      "name": "Cyprus",
+      "region": "EU"
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "region": "EU-associated"
+    },
+    {
+      "code": "LI",
+      "name": "Liechtenstein",
+      "region": "EU-associated"
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://www.gov.il/en/service/import_pets_cats_dogs",
+        "extra_sources": [
+          "https://www.gov.il/BlobFolder/policy/moag-pro-061/en/annex%20a%20-%20veterinary%20certificate%20for%20domestic%20dogs%20and%20cats.pdf"
+        ],
+        "checklist": [
+          "Apply to the Veterinary Services for an import licence, or for a licence exemption when you bring at most two dogs or cats on your own flight that have been in your care for at least 90 days.",
+          "The Israeli veterinary certificate records a rabies antibody titre of at least 0.5 IU/ml from an EU- or WOAH-approved laboratory (some rabies-free origins are exempt).",
+          "Breeds whose entry is restricted need a separate permit; they do not qualify for the exemption."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://www.moccae.gov.ae/en/services/export-import-services/import-permit-pets.aspx",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
+        ],
+        "checklist": [
+          "Obtain a MOCCAE import permit before travel; it is valid for 30 days.",
+          "Each person may import at most 2 cats, 2 dogs, or 1 cat and 1 dog per year; pets must be microchipped and at least 15 weeks old.",
+          "Pets from countries the UAE classes as high-risk for rabies need a rabies antibody titre of at least 0.5 IU/ml.",
+          "USDA guidance states that pets must enter the UAE as manifested cargo, not in the cabin or as checked baggage. Confirm with your airline."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://micor.agriculture.gov.au/live-animals/qatar/dogs",
+        "checklist": [
+          "Obtain an import permit from Qatar's Ministry of Municipality before travel.",
+          "Rabies vaccination and a rabies antibody titre of at least 0.5 IU/ml are required.",
+          "Large or dangerous dog breeds need a special permit from the Ministry of Interior."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://www.mewa.gov.sa//en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf",
+        "checklist": [
+          "Register on MEWA's Anaam platform and obtain an import permit; it is valid for 30 days from issue.",
+          "Dogs and cats must be identified with an electronic chip, and at least 6 months of rabies-vaccine validity must remain.",
+          "Only permitted dog breeds may be imported; several breeds and their crosses are prohibited."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://micor.agriculture.gov.au/live-animals/Pages/iran/cats.aspx",
+        "checklist": [
+          "Carry an original international health certificate from the departure country's official veterinary service, issued no more than 7 days before arrival.",
+          "Carry the pet's health/vaccination card (original and copy) showing its vaccinations, especially rabies, and the first page of the owner's passport."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://micor.agriculture.gov.au/live-animals/jordan/dogs",
+        "checklist": [
+          "Jordan's Ministry of Agriculture told Australia on 27 November 2025 that it no longer issues import permits for pet cats and dogs. Confirm current rules with the Ministry before booking."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://customs.gov.om/en/business-services/permit/veterinary-permit-to-import-dogs-and-cats",
+        "checklist": [
+          "Obtain a veterinary permit to import dogs and cats through Oman's Bayan customs system before shipment.",
+          "Rabies vaccination must be more than one month and less than one year old at entry."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+        "extra_sources": [
+          "https://www.maff.go.jp/aqs/english/animal/dog/import-free.html"
+        ],
+        "checklist": [
+          "From non-designated regions (all except Iceland, Australia, New Zealand, Fiji, Hawaii and Guam): microchip, at least two rabies vaccinations, a rabies antibody test of at least 0.5 IU/ml, then arrival at least 180 days after the blood sample; any shortfall is spent in quarantine.",
+          "Notify the Animal Quarantine Service at the port of arrival at least 40 days before arrival."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-korea",
+        "checklist": [
+          "Dogs and cats need an ISO-compliant microchip and, from 90 days of age, a rabies antibody test of 0.5 IU/ml or higher (not required from countries Korea treats as rabies-free).",
+          "A missing microchip or antibody test leads to quarantine in Korea at the owner's expense."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://english.beijing.gov.cn/latest/lawsandpolicies/202104/t20210407_2346645.html",
+        "extra_sources": [
+          "https://english.cq.gov.cn/services/entryandexit/FAQs/202606/t20260629_15782331.html"
+        ],
+        "checklist": [
+          "Only one dog or one cat per person per entry, with an ISO microchip and official health and vaccination certificates.",
+          "From non-designated countries, a rabies antibody report (at least 0.5 IU/ml) from a GACC-designated laboratory avoids quarantine; otherwise the pet enters through a designated port for 30 days' quarantine."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+        "checklist": [
+          "Obtain an AFCD Special Permit in advance for every dog or cat entering or transiting Hong Kong.",
+          "Quarantine depends on the origin group: usually none for Group I/II if all permit terms are met, at least 30 days for Group IIIA, and at least 4 months for all other countries (Group IIIB). Book quarantine space early.",
+          "Dogs 5 months or older must get a Hong Kong dog licence on arrival."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://avs.nparks.gov.sg/pets/importing-exporting-a-pet/import/dogs-and-cats/",
+        "checklist": [
+          "Apply for a cat/dog licence and then an NParks/AVS import licence before arrival; the pet must be at least 12 weeks old at export.",
+          "Rules follow the exporting country's rabies-risk schedule (I, II or III): Schedule II/III need rabies vaccination and a serology test, and quarantine may apply.",
+          "Some dog and cat breeds are not allowed in Singapore."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.opsmoac.go.th/dc-news-files-431091791299",
+        "extra_sources": [
+          "https://image.mfa.go.th/mfa/0/i5u3xdVC4S/Visa/import-animal.pdf"
+        ],
+        "checklist": [
+          "Apply for a Department of Livestock Development import permit (form R.1/1) between 60 and 7 days before departure.",
+          "Vaccinate at least 21 days before departure: dogs against rabies, distemper, hepatitis, parvovirus and leptospirosis; cats against rabies and feline panleukopenia."
+        ],
+        "us_checklist": [
+          "Apply for a Department of Livestock Development import permit (form R.1/1) between 60 and 7 days before departure.",
+          "Vaccinate at least 21 days before departure: dogs against rabies, distemper, hepatitis, parvovirus and leptospirosis; cats against rabies and feline panleukopenia.",
+          "From the U.S.: pets must be at least 4 months old, and the USDA-endorsed health certificate is valid for 10 days after endorsement."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://cgisf.gov.in/page/pet",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/sites/default/files/india-cats-guidance.pdf"
+        ],
+        "checklist": [
+          "Up to two dogs or cats per passenger, with a health certificate from the departure country and inspection by India's quarantine officer.",
+          "Obtain an advance No Objection Certificate (NOC) from India's Animal Quarantine and Certification Service (AQCS); airlines will not carry the pet without it.",
+          "Imports outside the baggage/transfer-of-residence rules need a DGFT import licence."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "region": "Oceania",
+      "pet_entry": {
+        "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs",
+        "extra_sources": [
+          "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/frequently-asked-questions",
+          "https://www.agriculture.gov.au/cats-dogs/step-by-step-guides/category-3-step-by-step-guide-for-cats"
+        ],
+        "checklist": [
+          "Cats and dogs must come directly from an approved country and need a biosecurity import permit (New Zealand and other Group 1 origins excepted). Pets from non-approved countries must first live in an approved country for at least 180 days.",
+          "Allow at least 6 months: all vaccinations and tests must be done in an approved country by a government-approved vet.",
+          "Post-entry quarantine at Mickleham is at least 10 days (30 days for some Group 3 cases). Some dog breeds, and Bengal cats since 1 March 2026, are not allowed."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "region": "Oceania",
+      "pet_entry": {
+        "source": "https://www.govt.nz/browse/immigration-and-visas/bringing-things-into-nz/bringing-pets-into-new-zealand",
+        "extra_sources": [
+          "https://www.mpi.govt.nz/dmsdocument/1575/direct"
+        ],
+        "checklist": [
+          "Cats and dogs may only come from MPI-approved countries; all except those from Australia need an MPI import permit.",
+          "Pets from countries other than Australia go straight to an MPI-approved quarantine facility for at least 10 days.",
+          "Some cat and dog types and breeds are banned."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://www.gov.za/services/import/import-animals-and-animal-products",
+        "extra_sources": [
+          "https://old.dalrrd.gov.za/vetweb/ImportExport/Information%20document%20for%20import%20of%20dogs%20and%20cats%20to%20RSA%2006-2022.pdf"
+        ],
+        "checklist": [
+          "Apply for a veterinary import permit from the Director: Animal Health before travel; present the original permit and veterinary health certificate at the port of entry.",
+          "All dogs and cats must be permanently identified with a microchip."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://assets.publishing.service.gov.uk/media/689da555e95097004f723f64/3916EHC_V4.pdf",
+        "checklist": [
+          "Carry an official health certificate on Morocco's model showing the pet was microchipped before its rabies vaccination and vaccinated with an inactivated rabies vaccine."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://assets.publishing.service.gov.uk/media/5bc702eaed915d0b01a1bd0b/2913NFG_.pdf",
+        "extra_sources": [
+          "https://micor.agriculture.gov.au/live-animals/Pages/kenya/cats.aspx"
+        ],
+        "checklist": [
+          "Obtain an import permit from Kenya's Director of Veterinary Services before travel; it covers one consignment and is valid for up to 90 days."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://micor.agriculture.gov.au/live-animals/egypt/cats",
+        "extra_sources": [
+          "https://www.mpi.govt.nz/dmsdocument/26545/direct"
+        ],
+        "checklist": [
+          "Carry an official health certificate and a valid rabies vaccination certificate; the vaccine must be given after microchipping and at least 21 days before travel. No import permit is required."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
     }
   ],
   "official_sources": {
@@ -5190,7 +5571,72 @@
     "tapeworm_dog_hours": [
       24,
       120
-    ]
+    ],
+    "legal_basis": "Delegated Regulation (EU) 2026/131 and Implementing Regulations (EU) 2026/636 and 2026/705, applicable from 22 April 2026",
+    "titre_exempt_source": "https://eur-lex.europa.eu/eli/reg_impl/2026/636/oj/eng",
+    "titre_exempt_origins": [
+      "AD",
+      "AE",
+      "AG",
+      "AR",
+      "AS",
+      "AU",
+      "AW",
+      "BA",
+      "BB",
+      "BH",
+      "BM",
+      "BQ",
+      "CA",
+      "CH",
+      "CL",
+      "CW",
+      "FJ",
+      "FK",
+      "FO",
+      "GB",
+      "GG",
+      "GI",
+      "GL",
+      "GU",
+      "HK",
+      "IM",
+      "IS",
+      "JE",
+      "JM",
+      "JP",
+      "KN",
+      "KY",
+      "LC",
+      "LI",
+      "MC",
+      "MK",
+      "MP",
+      "MS",
+      "MU",
+      "MX",
+      "MY",
+      "NC",
+      "NO",
+      "NZ",
+      "PF",
+      "PM",
+      "PR",
+      "SG",
+      "SH",
+      "SM",
+      "SX",
+      "TT",
+      "TW",
+      "US",
+      "VA",
+      "VC",
+      "VG",
+      "VI",
+      "VU",
+      "WF"
+    ],
+    "reviewed_on": "2026-12-06"
   },
   "cargo_info": {
     "clarification": "Freight / cargo is a separate shipment booked through a specialist air cargo provider, not the same as checked-in hold baggage on a passenger booking.",
@@ -5247,5 +5693,79 @@
     "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default.",
     "ceased": 1
   },
-  "updated_on": "2026-12-06"
+  "updated_on": "2026-12-06",
+  "gb_requirements": {
+    "source": "https://www.gov.uk/bring-pet-to-great-britain/which-pet-travel-document",
+    "blood_test_source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
+    "listed_origins": [
+      "AD",
+      "AE",
+      "AG",
+      "AR",
+      "AS",
+      "AU",
+      "AW",
+      "BA",
+      "BB",
+      "BH",
+      "BL",
+      "BM",
+      "BQ",
+      "BY",
+      "CA",
+      "CH",
+      "CL",
+      "CW",
+      "ES",
+      "FJ",
+      "FK",
+      "FO",
+      "GF",
+      "GI",
+      "GL",
+      "GP",
+      "GU",
+      "HK",
+      "IS",
+      "JM",
+      "JP",
+      "KN",
+      "KY",
+      "LC",
+      "LI",
+      "MC",
+      "MF",
+      "MK",
+      "MP",
+      "MQ",
+      "MS",
+      "MU",
+      "MX",
+      "MY",
+      "NC",
+      "NO",
+      "NZ",
+      "PF",
+      "PM",
+      "PR",
+      "PT",
+      "RE",
+      "RU",
+      "SG",
+      "SH",
+      "SM",
+      "SX",
+      "TT",
+      "TW",
+      "US",
+      "VA",
+      "VC",
+      "VG",
+      "VI",
+      "VU",
+      "WF",
+      "YT"
+    ],
+    "reviewed_on": "2026-12-06"
+  }
 }
