@@ -1,5 +1,5 @@
 // Pet services near a point from OpenStreetMap (Overpass API). Data © OpenStreetMap contributors (ODbL).
-const OVERPASS = 'https://overpass-api.de/api/interpreter';
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
 const km = (lat1, lon1, lat2, lon2) => {
   const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 +
@@ -23,14 +23,25 @@ export default async function handler(req, res) {
     nwr["tourism"~"^(hotel|guest_house|motel|hostel|apartment|camp_site)$"]["dog"~"^(yes|leashed)$"](around:10000,${p});
   );out center tags 120;`;
   try {
-    const response = await fetch(OVERPASS, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'PawVago/1.0 (https://www.pawvago.com)' },
-      body: 'data=' + encodeURIComponent(query),
-      signal: AbortSignal.timeout(14000)
-    });
-    if (!response.ok) return res.status(502).json({ error: 'Places provider error', providerStatus: response.status });
-    const data = await response.json();
+    let data = null, lastStatus = null;
+    // Public Overpass servers are sometimes busy; try the next mirror.
+    for (const endpoint of OVERPASS) {
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json', 'User-Agent': 'PawVago/1.0 (https://www.pawvago.com)' },
+          body: 'data=' + encodeURIComponent(query),
+          signal: AbortSignal.timeout(9000)
+        });
+        lastStatus = response.status;
+        if (!response.ok) { console.error('pet-places', endpoint, response.status); continue; }
+        data = await response.json();
+        break;
+      } catch (error) {
+        console.error('pet-places', endpoint, error?.name, error?.message);
+      }
+    }
+    if (!data) return res.status(502).json({ error: 'Places provider error', providerStatus: lastStatus });
     const groups = { vets: [], dogParks: [], stays: [] };
     for (const el of data.elements || []) {
       const t = el.tags || {};
@@ -58,7 +69,8 @@ export default async function handler(req, res) {
       stays: pick(groups.stays), stays_total: groups.stays.length,
       attribution: '© OpenStreetMap contributors'
     });
-  } catch (_) {
+  } catch (error) {
+    console.error('pet-places', error?.name, error?.message);
     return res.status(502).json({ error: 'Places request failed' });
   }
 }
