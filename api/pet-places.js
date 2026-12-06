@@ -35,6 +35,34 @@ async function nominatim(lat, lon) {
   return { vets: v.filter(i => i.name).slice(0, 5), vets_total: v.length, dog_parks: d.slice(0, 5), dog_parks_total: d.length };
 }
 
+// Preferred provider when GEOAPIFY_API_KEY is set (Geoapify Places, OpenStreetMap-based, free tier).
+async function geoapify(lat, lon, key) {
+  const get = async (categories, extra = {}) => {
+    const url = new URL('https://api.geoapify.com/v2/places');
+    for (const [k, v] of Object.entries({ categories, filter: `circle:${lon},${lat},10000`, bias: `proximity:${lon},${lat}`, limit: '20', apiKey: key, ...extra })) url.searchParams.set(k, v);
+    const r = await fetch(url, { signal: AbortSignal.timeout(7000) });
+    if (!r.ok) throw new Error('geoapify ' + r.status);
+    return (await r.json()).features || [];
+  };
+  const map = list => list.map(f => {
+    const p = f.properties || {}, raw = p.datasource?.raw || {};
+    const [x, y] = f.geometry?.coordinates || [p.lon, p.lat];
+    return {
+      name: p.name || null, distance_km: Math.round(km(lat, lon, y, x) * 10) / 10,
+      address: p.address_line2 || p.formatted || null,
+      phone: p.contact?.phone || raw.phone || null,
+      website: /^https:\/\//.test(p.website || '') ? p.website : null,
+      opening_hours: p.opening_hours || raw.opening_hours || null,
+      emergency: raw.emergency === 'yes' || /24\/7/.test(p.opening_hours || raw.opening_hours || ''),
+      osm: raw.osm_id ? `https://www.openstreetmap.org/${raw.osm_type === 'w' ? 'way' : raw.osm_type === 'r' ? 'relation' : 'node'}/${Math.abs(raw.osm_id)}` : 'https://www.openstreetmap.org/'
+    };
+  }).sort((m, n) => m.distance_km - n.distance_km);
+  const [vets, parks, stays] = await Promise.all([get('pet.veterinary'), get('pet.dog_park'), get('accommodation', { conditions: 'dogs' })]);
+  const v = map(vets), d = map(parks), st = map(stays);
+  return { vets: v.filter(i => i.name).slice(0, 5), vets_total: v.length, dog_parks: d.slice(0, 5), dog_parks_total: d.length,
+    stays: st.filter(i => i.name).slice(0, 5), stays_total: st.length, attribution: 'Powered by Geoapify · © OpenStreetMap contributors' };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -43,6 +71,14 @@ export default async function handler(req, res) {
   const lat = Number(req.query?.lat), lon = Number(req.query?.lon);
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
     return res.status(400).json({ error: 'lat and lon are required' });
+  }
+  const geoKey = process.env.GEOAPIFY_API_KEY;
+  if (geoKey) {
+    try {
+      const data = await geoapify(lat, lon, geoKey);
+      res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=3600');
+      return res.status(200).json(data);
+    } catch (error) { console.error('pet-places geoapify', error?.message); }
   }
   const p = `${lat.toFixed(5)},${lon.toFixed(5)}`;
   const query = `[out:json][timeout:12];(

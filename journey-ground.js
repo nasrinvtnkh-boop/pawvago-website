@@ -161,8 +161,8 @@
         placeList(places.stays, t("No accommodation is tagged as dog-friendly nearby on OpenStreetMap; ask the hotel directly.", "هیچ اقامتگاهی در نزدیکی در OpenStreetMap به‌عنوان پذیرای سگ ثبت نشده؛ مستقیم از هتل بپرسید.")));
       parts.push('<h5>' + t("Dog parks", "پارک‌های سگ") + ' <small>(' + num(places.dog_parks_total) + ')</small></h5>' +
         placeList(places.dog_parks, t("No dog park is mapped nearby.", "پارک سگی در نزدیکی ثبت نشده است.")));
-      parts.push('<p class="pvj-docs-footnote">' + t("Places from OpenStreetMap (© OpenStreetMap contributors). Listings can be incomplete or out of date; call ahead.",
-        "مکان‌ها از OpenStreetMap (© OpenStreetMap contributors). فهرست ممکن است ناقص یا قدیمی باشد؛ قبل از رفتن تماس بگیرید.") + '</p>');
+      parts.push('<p class="pvj-docs-footnote">' + safe(places.attribution || "© OpenStreetMap contributors") + '. ' + t("Listings can be incomplete or out of date; call ahead.",
+        "فهرست ممکن است ناقص یا قدیمی باشد؛ قبل از رفتن تماس بگیرید.") + '</p>');
     } else parts.push('<p>' + t("Pet services could not be loaded right now.", "خدمات حیوانات الان بارگیری نشد.") + '</p>');
     parts.push('</div>');
     box.innerHTML = parts.join("");
