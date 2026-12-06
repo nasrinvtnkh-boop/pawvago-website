@@ -333,3 +333,7 @@ body .site-nav .pv-language-picker::after,
 body .site-nav .pv-menu-toggle .pv-menu-label { color: var(--pv-deep) !important; font-weight: 700 !important; }
 body .site-nav .pv-menu-toggle span { background: var(--pv-deep) !important; }
 body .site-nav .pv-language-options { color: var(--pv-on-dark); font-weight: 600; }
+/* Menu panel: white link text on the dark panel */
+body .site-nav .desktop-nav.pv-mobile-open a { color: #fff !important; }
+body .site-nav .desktop-nav.pv-mobile-open a:hover,
+body .site-nav .desktop-nav.pv-mobile-open a:focus-visible { color: #fff !important; background: rgba(255,255,255,.08) !important; }
