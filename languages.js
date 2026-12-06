@@ -706,13 +706,37 @@
     [/^Reference data last manually reviewed (.+)\. Official sources may change without notice\. No live inventory, veterinarian assessment, border clearance or booking is provided\.$/,(_,d)=>`آخرین بررسی دستی اطلاعات مرجع: ${number(d)}. منابع رسمی ممکن است بدون اطلاع تغییر کنند. موجودی زنده، ارزیابی دامپزشکی، مجوز مرزی یا رزرو ارائه نمی‌شود.`],
     [/^(\d+) airlines? considered( for your search| from the current worldwide directory): (\d+) source-reviewed and (\d+) awaiting policy verification\. An unverified airline has no eligibility verdict\. (.+)$/,(_,a,scope,b,c,warning)=>`${number(a)} ایرلاین ${scope.includes('search')?'برای جست‌وجوی شما':'از فهرست جهانی فعلی'} بررسی شده‌اند: ${number(b)} دارای منبع بررسی‌شده و ${number(c)} در انتظار تأیید قوانین. دربارهٔ مجاز بودن ایرلاین تأییدنشده نتیجه‌ای داده نمی‌شود. ${translate(warning)}`]
   ];
+  // Language packs (i18n/<lang>.js) hold the UI strings for every language other than English.
+  const packs=window.PawVagoI18n=window.PawVagoI18n||{};
+  let currentLang='en', textMap=persianText, packPatterns=[], packToken=0;
+  const loadPack=lang=>new Promise(resolve=>{
+    if(packs[lang])return resolve(packs[lang]);
+    const script=document.createElement('script');
+    script.src='i18n/'+lang+'.js?v=1';
+    script.onload=()=>resolve(packs[lang]||null);
+    script.onerror=()=>resolve(null);
+    document.head.append(script);
+  });
+  const usePack=(lang,pack)=>{
+    textMap=lang==='fa'?Object.assign({},persianText,pack?.t||{}):(pack?.t||{});
+    packPatterns=(pack?.p||[]).map(([source,template])=>[new RegExp(source),template]);
+  };
   function translate(value) {
     const key=normalize(value);
-    let result=persianText[key];
-    if (!result) {
+    let result=textMap[key];
+    if (!result && currentLang==='fa') {
       for (const [pattern,replace] of patterns) {
         if (pattern.test(key)) { result=key.replace(pattern,replace); break; }
       }
+    }
+    if (!result) {
+      for (const [pattern,template] of packPatterns) {
+        if (pattern.test(key)) { result=key.replace(pattern,template); break; }
+      }
+    }
+    if (!result && key.startsWith('· ')) {
+      const rest=translate(key.slice(2));
+      if(rest!==key.slice(2))result='· '+rest;
     }
     // Several result reasons share one text node, separated by a middle dot.
     if (!result && key.includes(' · ')) {
@@ -724,7 +748,12 @@
   const translatedNodes=new Map(), translatedAttributes=new Map();
   const ignored='script,style,svg,code,pre,textarea,#pvLanguage,.pv-ai-user,.pvj-rule-card-name,.pvj-match-card-head h4,.pvj-card-code,.brand';
   const translatedAttrs=['placeholder','aria-label','title','alt','data-hide-label'];
-  const regionNames=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames(['fa'],{type:'region'}):null;
+  const regionCache=new Map();
+  const regionNameOf=code=>{
+    if(typeof Intl.DisplayNames!=='function')return null;
+    if(!regionCache.has(currentLang))regionCache.set(currentLang,new Intl.DisplayNames([currentLang],{type:'region'}));
+    try{return regionCache.get(currentLang).of(code);}catch(_){return null;}
+  };
   let active=false, translationTimer;
   const observer=new MutationObserver(()=>{
     if(!active)return;
@@ -749,8 +778,8 @@
         const source=node.nodeValue;
         let next=translate(source);
         const option=el.closest('option');
-        if(option&&option.parentElement?.matches('#pvj-from,#pvj-to')&&/^[A-Z]{2}$/.test(option.value)&&regionNames){
-          next=regionNames.of(option.value)||next;
+        if(option&&option.parentElement?.matches('#pvj-from,#pvj-to')&&/^[A-Z]{2}$/.test(option.value)){
+          next=regionNameOf(option.value)||next;
         }
         if(next!==source){
           // A label-only option otherwise changes its submitted value when translated.
@@ -800,7 +829,13 @@
     });
     const show= document.querySelector('.pvj-airline-drawer[open] .pvj-airline-open-text');
     if(show)show.setAttribute('data-hide-label',v[13]);
-    if(lang==='fa'){active=true;document.title=translate(originalTitle);translatePage();}
+    currentLang=lang;
+    const token=++packToken;
+    if(lang==='fa'){usePack('fa',packs.fa);active=true;document.title=translate(originalTitle);translatePage();}
+    if(lang!=='en')loadPack(lang).then(pack=>{
+      if(token!==packToken)return;
+      usePack(lang,pack);active=true;document.title=translate(originalTitle);translatePage();
+    });
     try{localStorage.setItem('pawvago-language',lang)}catch(_){}
   };
   picker?.addEventListener('change',()=>apply(picker.value));
