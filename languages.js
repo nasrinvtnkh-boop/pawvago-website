@@ -15,7 +15,7 @@
   "6 kg": "۶ کیلوگرم",
   "Cabin travel: checking airlines": "سفر در کابین: در حال بررسی ایرلاین‌ها",
   "Flat-faced: hold options flagged": "پوزه‌کوتاه: گزینه‌های قسمت بار علامت‌گذاری شد",
-  "Titi the Shih Tzu flies around a globe of pet-friendly routes": "تی‌تی، سگ شیتزو، دور کره‌ای از مسیرهای سفر با حیوان خانگی پرواز می‌کند","A woman and her Shih Tzu watch planes from an airport window at sunset": "زنی و سگ شیتزویش هنگام غروب از پنجرهٔ فرودگاه هواپیماها را تماشا می‌کنند"
+  "Globe showing pet travel routes between destinations": "کره‌ی زمین با مسیرهای سفر حیوان خانگی بین مقصدها","A woman and her Shih Tzu watch planes from an airport window at sunset": "زنی و سگ شیتزویش هنگام غروب از پنجرهٔ فرودگاه هواپیماها را تماشا می‌کنند"
   });
   Object.assign(persianText,{
   "PawVago — The smarter way to travel with your pet": "پاواگو — راهی هوشمندانه‌تر برای سفر با حیوان خانگی",

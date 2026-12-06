@@ -1,4 +1,4 @@
-/* PawVago hero: a dotted 3D globe with pet-friendly routes and Titi flying around it. No libraries. */
+/* PawVago hero: a dotted 3D globe with live pet-travel routes between destinations. No libraries. */
 (() => {
   const host = document.querySelector('.pv-hero-globe');
   if (!host) return;
@@ -8,7 +8,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Land bitmask: rows of dots from north to south, columns spaced evenly by latitude.
-  const ROWS = 90, MASK = 'AAAAABAAAD4AAMAfAAAA8AOAAAAAHwA4AAAAPgDgDwDBPz8AwP8H/PvHBzz8///4/3cOwP///z/+/3OOwf7////j/38AA2D/////B///YRAA7v////8Bwv/hAQA4////PwwA8P/wAICY////fxgAAP+/DwAY+f///x8EAAD//z8AUP//////AQAA4P//DwDQ//////8DAAAA//8/AAD+/////38AAACA//8fAAD+//////8BAAAA+P9/AADA/3X+//9/AAAAAPj/PwAA4NGD+f///xEAAACA//8HAAA4+P/9//9/AAAAAAD//wcAAPBA/ef//z9CAAAAAOD//wAAABgC/vv//38hAAAAAMD//wEAAOAPwP/////oAAAAAAD4/w8AAAD+A/j///9/CAAAAAAA+P8DAAAA/t/1/////wEAAAAAAEB/EAAAAPD/f7////8fAAAAAAAA0A8EAAAA/v+/n////w8AAAAAAACADwAAAAD8///8gv//vwAAAAAAAADwAAAAAOD//7//4P//FwAAAAAAAAB4xAEAAPD//9//4J8/AAAAAAAAAADwDBwAAOD//3//gB9+AQAAAAAAAAAAPwAAAAD////3A3jgBwIAAAAAAAAAAA8AAADg////PAAO8IMAAAAAAAAAAAAGAAAA+P///wIAA+gBAAAAAAAAAAAAggMAAPD///8ZAAaAAQAAAAAAAAAAALh/AADA////PwAIAAAAAAAAAAAAAAAA/gcAAPz///8AgAAAIAAAAAAAAAAAAPD/AADA4v//BwAAFDAAAAAAAAAAAACA/x8AAAD4/x8AAIDDAQAAAAAAAAAAAPz/AQAAgP//AAAAEJ4AAAAAAAAAAADA/z8AAAD4/wcAAADjDAAAAAAAAAAAAPz/HwAAAP8/AAAAYG7wAQAAAAAAAADg//8PAAD4/wEAAAACAj4AAAAAAAAAAP7/fwAAgP8PAAAA4ADgAwAAAAAAAADw//8DAAD8fwAAAAAAAAIAAAAAAAAAwP//BwAA+P8AAAAAAAAAAAAAAAAAAID//wMAAPj/EAAAAABwAgAAAAAAAACA//8BAAD+PwQAAACAnwEAAAAAAAAA4P8fAADA/+cAAAAA+DMAAAAAAAAAAPz/AAAA/g8DAAAA8P8AAAAAAAAAAPj/AQAA/A8HAAAA/P8BAAAAAAAAAPx/AAAA/IcBAACA//8BAAAAAAAAgP8DAADAfxAAAAD4/x8AAAAAAAAA/gcAAAD/AAAAAPD/HwAAAAAAAAD/AwAAgD8AAAAA/v8DAAAAAAAA8B8AAAD4AAAAAPD/DwAAAAAAAOAfAAAAeAAAAADw8AcAAAAAAAD4AQAAAAAAAAAAAD8AAAAAAADgBwAAAAAAAAAAADwAAAAAAAD4AAAAAAAAAAAAAAAQAAAAAMABAAAAAAAAAAAAAgAAAAAA4AEAAAAAAAAAACDAAAAAAIADAAAAAAAAAAAAIAAAAADgAAAAAAAAAAAAAAAAAADAAQAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+//////////////////////////////////////////////////8=';
+  const ROWS = 150, MASK = 'AAAAAAAAAAAAAAAAAAAA2AMAAABgPwAAAADg/gAAAAAAsH8AAAAAAADyHwAACAAAAAD/AQAABgAAAAD4DwAA+AAAAAAA8A8AAPAHAAAAIBz8BwAA8n8AAAjA+8N/AACA/v8fAPyA/w//AcAA+P//HwD/n/8f/gHAB/z///9/8P//v4c/APDv///////w////ePwAAP///////3/w////+PjgAd7///////8P/P//Pzx44ADe////////P+D///8BAAcAwPv///////8f4P///wMAGAAAn/////////8H8P///4EHEAAAvv///////38PAB/+/x/4AQAAgI////////8fAwAI8P9/wB8AAEDo/P//////P2AAAAHw/3/gHwAAwND4////////gAMAAAD//z/8AwAAMAT/////////AAMAAAD8///3HwAAQEH4////////H2AAAAAA/P///z8AAMDG//////////8AAQAAAMD/////BwAA2P3//////////wABAAAAAP////8fAAAA8///////////DwAAAAAAwP////8HAAAA/P//////////PwAAAAAAAP7///8/AAAA4P///////////wcAAAAAAAD/////HwAAAOD///////////8fAAAAAAAA8P////8AAAAA+P+//fj//////w8AAAAAAADg////fwAAAADg33/04///////fwAAAAAAAAD8////BwAAAADwzT/w+f//////PwwAAAAAAAD4////HwAAAAD8wf0Bn////////8AAAAAAAAAA/v///wcAAAAA/sD5GJ////////8AAAAAAAAAAPj///8HAAAAAPAD2Pz/+f////+/BwgAAAAAAAAA/v///wAAAAAA/AHI/P/4/////x8GCAAAAAAAAAD4////AwAAAADgBwDk/4///////8OAAAAAAAAAAAD+////AAAAAABA8APA+////////4/BAQAAAAAAAAD4////AwAAAAAA5h8AwP///////38QHwAAAAAAAAAA/v//fwAAAAAAgP8HAPD///////9/wAMAAAAAAAAAAPj//38AAAAAAAD/PwCA/////////wcCAAAAAAAAAAAA/v//BwAAAAAA4P9/HPD/////////AwEAAAAAAAAAAAD6//8DAAAAAADg////5/////////8HAAAAAAAAAAAAAND/BxgAAAAAAAD///9//vf///////8AAAAAAAAAAAAAAPT/AAYAAAAAAOD///8///P//////38AAAAAAAAAAAAAAMj/AAgAAAAAAMD//////J////////8BAAAAAAAAAAAAAID8B4AAAAAAAAD+////P/+D//////8/AAAAAAAAAAAAAAAA/AMAAAAAAAAA/////z//J4D/////nwAAAAAAAAAAAAAAAPAHAAAAAAAAAP7/////+f8D/P///38CAAAAAAAAAAAAAAAAfgA+AAAAAADg/////z///wD///7/AQAAAAAAAAAAAAAAAIA/GDwAAAAAAPD/////P/9/AP8f/h8AAAAAAAAAAAAAAAAAAH84AAAAAAAA4P////9//P8A+B/4HwEAAAAAAAAAAAAAAAAA8PsAPAAAAAAA///////H/wOAf4D/CQAAAAAAAAAAAAAAAAAA/A8AAAAAAADg///////5PwDwD+B/AAYAAAAAAAAAAAAAAAAA+AcAAAAAAADw///////5DwDwA6B/AAYAAAAAAAAAAAAAAAAAgD8AAAAAAADw///////jBwDABwD+AxgAAAAAAAAAAAAAAAAAAPABAAAAAACA//////+/BwAAHgDwH4AAAAAAAAAAAAAAAAAAAAAOAAAAAAAA+P//////BwAA4AMA+gEAAAAAAAAAAAAAAAAAAACAAxwAAAAAAP7//////8MAAHAAQHgAAAAAAAAAAAAAAAAAAAAAwMH/AwAAAAD+//////8/AAA4ACAIAAAAAAAAAAAAAAAAAAAAAIDn/wMAAAAA/v//////PwAACAAgBAAAAAAAAAAAAAAAAAAAAAAA7v8PAAAAAPz//////z8AAMAAQAAAHAAAAAAAAAAAAAAAAAAAAMD/fwAAAADg//////9/AAAAAAABACAAAAAAAAAAAAAAAAAAAAAA//8PAAAAAP7g/////wEAAAAAGQAGAAAAAAAAAAAAAAAAAAAAAPj//wEAAAAAAPj///8HAAAAAJABPAAAAAAAAAAAAAAAAAAAAADA//8fAAAAAACA////PwAAAAAAG+ADAAAAAAAAAAAAAAAAAAAAAP7//wEAAAAAAPj///8BAAAAAGDCPwAAAAAAAAAAAAAAAAAAAADw//8/AAAAAACA////BwAAAAAADPw5AAAAAAAAAAAAAAAAAAAAAP///wMAAAAAAPj//z8AAAAAAMDBnwAAAAAAAAAAAAAAAAAAAADw////AQAAAAAA////AQAAAAAAOPgM8AMAAAAAAAAAAAAAAAAAAP////8AAAAAAOD//w8AAAAAAACHxwD+AQAAAAAAAAAAAAAAAAD4////fwAAAAAA//9/AAAAAAAAOAAOwD8AAAAAAAAAAAAAAAAAwP////8PAAAAAPj//wMAAAAAAAABIADwBwAAAAAAAAAAAAAAAAD8////fwAAAADA//8PAAAAAAAA8AAAgD8AAAAAAAAAAAAAAAAA8P////8BAAAAAP//PwAAAAAAAIAPAAB/AAAAAAAAAAAAAAAAAOD/////AQAAAAD+/38AAAAAAAAAAAAAjAAAAAAAAAAAAAAAAADA/////wAAAAAA/v9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P///z8AAAAAgP//HwAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAPj///8HAAAAAPD//wMCAAAAAAAAAPAhAAAAAAAAAAAAAAAAAAD///9/AAAAAAD//z8wAAAAAAAAAIAHAQAAAAAAAAAAAAAAAAD4////AQAAAAD8///AAQAAAAAAAOAfHAAAAAAAAAAAAAAAAADA////AwAAAAD4///hAQAAAAAAAPA/PAAAAAAAAAAAAAAAAACA////AQAAAAD+/394AAAAAAAAAP5/DwAAAAAAAAAAAAAAAADA//8/AAAAAID//wMPAAAAAAAA4P//AAAAAAAAAAAAAAAAAAD+//8BAAAAAPz/BzgAAAAAAADA//8HAAAAAAAAAAAAAAAAAPz//wMAAAAA8P8PeAAAAAAAAPj//x8AAAAAAAAAAAAAAAAA/P//AAAAAAD4/wccAAAAAAAA////DwAAAAAAAAAAAAAAAID//wMAAAAAAP//wAEAAAAAAPj///8AAAAAAAAAAAAAAAAA/v8HAAAAAAD8/wEHAAAAAADg////AwAAAAAAAAAAAAAAAP7/AwAAAAAA/n8AAAAAAAAA+P///wEAAAAAAAAAAAAAAMD/PwAAAAAAwP8HAAAAAAAAgP///w8AAAAAAAAAAAAAAAD//wAAAAAAAP8PAAAAAAAAAP///w8AAAAAAAAAAAAAAID/fwAAAAAAgP8DAAAAAAAA4P///wMAAAAAAAAAAAAAAPj/AwAAAAAA+A8AAAAAAAAA////DwAAAAAAAAAAAAAA8P8DAAAAAAD4BwAAAAAAAAD/8/8DAAAAAAAAAAAAAAD8fwAAAAAAAP4AAAAAAAAA8Af8PwAAAAAAAAAAAAAA8P8BAAAAAAAYAAAAAAAAAMAD8D8AAAAAAAAAAAAAAPgfAAAAAAAAAAAAAAAAAAAAAPgHAAQAAAAAAAAAAMD/AQAAAAAAAAAAAAAAAAAAAOAPAAAAAAAAAAAAAMD/AQAAAAAAAAAAAAAAAAAAAPgBAA4AAAAAAAAAAPwBAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAOAHAAAAAAAAAAAAAAAAAAAAwACAAAAAAAAAAADgBwAAAAAAAAAAAAAAAAAAABAAGAAAAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAADAAQAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8D';
   const bytes = Uint8Array.from(atob(MASK), c => c.charCodeAt(0));
   const dots = [];
   let bit = 0;
@@ -18,175 +18,179 @@
     for (let c = 0; c < n; c++, bit++) {
       if (!((bytes[bit >> 3] >> (bit & 7)) & 1)) continue;
       const lon = (-180 + (c + 0.5) * 360 / n) * Math.PI / 180;
-      dots.push([Math.cos(lat), Math.sin(lat), lon]);
+      dots.push([Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)]);
     }
   }
 
   const rad = d => d * Math.PI / 180;
-  const city = (lat, lon) => [rad(lat), rad(lon)];
-  const C = {
-    paris: city(48.86, 2.35), london: city(51.5, -0.12), berlin: city(52.52, 13.4), istanbul: city(41.01, 28.98),
-    tehran: city(35.69, 51.39), dubai: city(25.2, 55.27), singapore: city(1.35, 103.82), tokyo: city(35.68, 139.69),
-    sydney: city(-33.87, 151.21), newyork: city(40.71, -74), toronto: city(43.65, -79.38), la: city(34.05, -118.24),
-    saopaulo: city(-23.55, -46.63), capetown: city(-33.92, 18.42)
+  const vec = (lat, lon) => [Math.cos(rad(lat)) * Math.sin(rad(lon)), Math.sin(rad(lat)), Math.cos(rad(lat)) * Math.cos(rad(lon))];
+  // Destinations: name per language (fallback English).
+  const CITIES = {
+    paris: [48.86, 2.35, { en: 'Paris', fa: 'پاریس', ar: 'باريس' }],
+    london: [51.5, -0.12, { en: 'London', fa: 'لندن', ar: 'لندن', fr: 'Londres', es: 'Londres' }],
+    istanbul: [41.01, 28.98, { en: 'Istanbul', fa: 'استانبول', ar: 'إسطنبول', es: 'Estambul' }],
+    tehran: [35.69, 51.39, { en: 'Tehran', fa: 'تهران', ar: 'طهران', fr: 'Téhéran', es: 'Teherán', de: 'Teheran', tr: 'Tahran' }],
+    dubai: [25.2, 55.27, { en: 'Dubai', fa: 'دبی', ar: 'دبي', fr: 'Dubaï', es: 'Dubái' }],
+    singapore: [1.35, 103.82, { en: 'Singapore', fa: 'سنگاپور', ar: 'سنغافورة', fr: 'Singapour', es: 'Singapur', de: 'Singapur', tr: 'Singapur' }],
+    tokyo: [35.68, 139.69, { en: 'Tokyo', fa: 'توکیو', ar: 'طوكيو', es: 'Tokio' }],
+    sydney: [-33.87, 151.21, { en: 'Sydney', fa: 'سیدنی', ar: 'سيدني', es: 'Sídney' }],
+    newyork: [40.71, -74, { en: 'New York', fa: 'نیویورک', ar: 'نيويورك', es: 'Nueva York' }],
+    la: [34.05, -118.24, { en: 'Los Angeles', fa: 'لس‌آنجلس', ar: 'لوس أنجلوس' }],
+    saopaulo: [-23.55, -46.63, { en: 'São Paulo', fa: 'سائوپائولو', ar: 'ساو باولو' }],
+    capetown: [-33.92, 18.42, { en: 'Cape Town', fa: 'کیپ‌تاون', ar: 'كيب تاون', fr: 'Le Cap', es: 'Ciudad del Cabo', de: 'Kapstadt' }],
+    berlin: [52.52, 13.4, { en: 'Berlin', fa: 'برلین', ar: 'برلين' }],
+    toronto: [43.65, -79.38, { en: 'Toronto', fa: 'تورنتو', ar: 'تورنتو' }]
   };
+  const C = {};
+  for (const k in CITIES) C[k] = vec(CITIES[k][0], CITIES[k][1]);
   const ROUTES = [['paris', 'newyork'], ['istanbul', 'tehran'], ['london', 'dubai'], ['dubai', 'singapore'], ['singapore', 'sydney'],
     ['tokyo', 'la'], ['newyork', 'saopaulo'], ['berlin', 'tehran'], ['toronto', 'london'], ['paris', 'capetown'], ['istanbul', 'paris'], ['tehran', 'tokyo']];
-  const vec = ([lat, lon]) => [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)];
   const arcs = ROUTES.map(([a, b], i) => {
-    const p = vec(C[a]), q = vec(C[b]);
-    const omega = Math.acos(Math.min(1, p[0] * q[0] + p[1] * q[1] + p[2] * q[2]));
+    const p = C[a], q = C[b];
+    const omega = Math.acos(Math.min(1, p[0] * q[0] + p[1] * q[1] + p[2] * q[2])), s = Math.sin(omega);
     const pts = [];
-    for (let k = 0; k <= 48; k++) {
-      const t = k / 48, s = Math.sin(omega);
-      const f1 = Math.sin((1 - t) * omega) / s, f2 = Math.sin(t * omega) / s;
-      const h = 1 + 0.08 * omega * Math.sin(Math.PI * t);
+    for (let k = 0; k <= 64; k++) {
+      const t = k / 64, f1 = Math.sin((1 - t) * omega) / s, f2 = Math.sin(t * omega) / s;
+      const h = 1 + 0.1 * omega * Math.sin(Math.PI * t);
       pts.push([(p[0] * f1 + q[0] * f2) * h, (p[1] * f1 + q[1] * f2) * h, (p[2] * f1 + q[2] * f2) * h]);
     }
-    return { pts, offset: i * 0.37 };
+    return { pts, offset: i * 0.29, speed: 0.85 + (i % 4) * 0.08 };
   });
+  // Faint graticule: parallels and meridians every 30 degrees.
+  const grid = [];
+  for (let lat = -60; lat <= 60; lat += 30) { const g = []; for (let lon = -180; lon <= 180; lon += 4) g.push(vec(lat, lon)); grid.push(g); }
+  for (let lon = -180; lon < 180; lon += 30) { const g = []; for (let lat = -88; lat <= 88; lat += 4) g.push(vec(lat, lon)); grid.push(g); }
 
-  const titi = new Image();
-  titi.src = 'assets/titi-plane.svg?v=1';
-  titi.decode?.().then(() => { if (!running) draw(performance.now()); }).catch(() => {});
-
-  let W = 0, H = 0, dpr = 1, R = 0, cx = 0, cy = 0;
-  const resize = () => {
-    const box = host.getBoundingClientRect();
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = box.width; H = box.height;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.min(W, H) * 0.3; cx = W / 2; cy = H * 0.5;
-    if (!running) draw(performance.now());
-  };
-
-  const TILT = 0.42;
-  let spin = rad(-20), tiltX = TILT, tiltTarget = TILT, drag = null, velocity = 0;
-  // Rotate by the globe spin, then tip the north pole towards the viewer.
-  const project = (x, y, z, out) => {
+  const TILT = 0.38, STILL = 4200;
+  let W = 0, H = 0, R = 0, cx = 0, cy = 0, running = false;
+  let spin = rad(-25), tiltX = TILT, tiltTarget = TILT, drag = null, velocity = 0;
+  const project = (v, out = [0, 0, 0]) => {
     const cs = Math.cos(spin), sn = Math.sin(spin), ct = Math.cos(tiltX), st = Math.sin(tiltX);
-    const x1 = x * cs + z * sn, z1 = -x * sn + z * cs;
-    out[0] = x1; out[1] = y * ct - z1 * st; out[2] = y * st + z1 * ct;
+    const x1 = v[0] * cs + v[2] * sn, z1 = -v[0] * sn + v[2] * cs;
+    out[0] = x1; out[1] = v[1] * ct - z1 * st; out[2] = v[1] * st + z1 * ct;
     return out;
   };
+  const hidden = p => p[2] < 0 && p[0] * p[0] + p[1] * p[1] < 1;
+  const X = p => cx + p[0] * R, Y = p => cy - p[1] * R;
   const tmp = [0, 0, 0];
-  const hidden = (x, y, z) => z < 0 && x * x + y * y < 1;
-
-  const trail = [];
-  const titiPos = t => {
-    const a = t / 2600 % (Math.PI * 2) + 1.2, ro = 1.4, inc = 0.32, roll = -0.22;
-    let x = ro * Math.cos(a), y = ro * Math.sin(a) * Math.sin(inc), z = ro * Math.sin(a) * Math.cos(inc);
-    const xr = x * Math.cos(roll) - y * Math.sin(roll), yr = x * Math.sin(roll) + y * Math.cos(roll);
-    return { x: xr, y: yr, z, a };
-  };
-
-  const drawTiti = (p, t) => {
-    if (!titi.complete || !titi.naturalWidth) return;
-    const depth = 1 + p.z * 0.16;
-    const w = R * 0.86 * depth, h = w * 180 / 260;
-    const facing = Math.max(-1, Math.min(1, -Math.sin(p.a) * 2.2));
-    const sx = cx + p.x * R, sy = cy - p.y * R + Math.sin(t / 420) * R * 0.02;
-    ctx.save();
-    ctx.translate(sx, sy);
-    ctx.rotate(Math.sin(t / 900) * 0.05 + (facing > 0 ? -0.08 : 0.08));
-    ctx.scale(facing < 0 ? -Math.max(0.35, -facing) : Math.max(0.35, facing), 1);
-    ctx.globalAlpha = p.z < 0 ? 0.85 : 1;
-    ctx.drawImage(titi, -w / 2, -h * 0.62, w, h);
-    ctx.restore();
-  };
-
-  const drawTrail = front => {
-    for (let i = 0; i < trail.length; i++) {
-      const q = trail[i];
-      if ((q.z >= 0) !== front) continue;
-      const k = i / trail.length;
-      ctx.fillStyle = `rgba(242,193,78,${(0.08 + 0.5 * k) * (q.z < 0 ? 0.5 : 1)})`;
-      ctx.beginPath(); ctx.arc(cx + q.x * R, cy - q.y * R, 1 + 2.2 * k, 0, 7); ctx.fill();
-    }
-  };
+  const GOLD = '242,193,78';
 
   const draw = t => {
     ctx.clearRect(0, 0, W, H);
     if (!R) return;
-    // Soft atmosphere.
-    const halo = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.45);
-    halo.addColorStop(0, 'rgba(91,155,227,.30)'); halo.addColorStop(1, 'rgba(91,155,227,0)');
-    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.45, 0, 7); ctx.fill();
+    // Atmosphere glow.
+    const halo = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.24);
+    halo.addColorStop(0, 'rgba(120,175,235,.26)'); halo.addColorStop(0.45, 'rgba(91,155,227,.08)'); halo.addColorStop(1, 'rgba(91,155,227,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.24, 0, 7); ctx.fill();
 
-    const tp = titiPos(t);
-    drawTrail(false);
-    if (tp.z < 0) drawTiti(tp, t);
-
-    // Far side of the globe, seen through the translucent sphere.
-    ctx.fillStyle = 'rgba(157,198,242,.16)';
-    for (const [cl, sl, lon] of dots) {
-      project(cl * Math.sin(lon), sl, cl * Math.cos(lon), tmp);
-      if (tmp[2] < 0) ctx.fillRect(cx + tmp[0] * R - 0.7, cy - tmp[1] * R - 0.7, 1.4, 1.4);
-    }
-    const body = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-    body.addColorStop(0, 'rgba(46,90,140,.92)'); body.addColorStop(0.7, 'rgba(18,40,68,.94)'); body.addColorStop(1, 'rgba(10,24,42,.96)');
+    // Sphere body with a soft light from the upper left.
+    const body = ctx.createRadialGradient(cx - R * 0.42, cy - R * 0.48, R * 0.05, cx, cy, R * 1.02);
+    body.addColorStop(0, '#2f5b8c'); body.addColorStop(0.55, '#173252'); body.addColorStop(1, '#0b1a2d');
     ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(157,198,242,.35)'; ctx.lineWidth = 1.2; ctx.stroke();
 
-    // Near side: land dots, brighter towards the viewer.
-    const size = Math.max(1.8, R / 78);
-    for (const [cl, sl, lon] of dots) {
-      project(cl * Math.sin(lon), sl, cl * Math.cos(lon), tmp);
-      if (tmp[2] <= 0) continue;
-      ctx.fillStyle = `rgba(247,214,150,${0.25 + 0.75 * tmp[2]})`;
-      const s = size * (0.6 + 0.4 * tmp[2]);
-      ctx.beginPath(); ctx.arc(cx + tmp[0] * R, cy - tmp[1] * R, s / 2, 0, 7); ctx.fill();
-    }
-
-    // Routes: a faint path and a bright comet travelling along it.
-    const prog = t / 5200;
-    ctx.lineCap = 'round';
-    for (const arc of arcs) {
-      const pp = arc.pts.map(p => project(p[0], p[1], p[2], [0, 0, 0]));
-      ctx.strokeStyle = 'rgba(157,198,242,.22)'; ctx.lineWidth = 1;
-      ctx.beginPath();
-      let pen = false;
-      for (const p of pp) {
-        if (hidden(...p)) { pen = false; continue; }
-        const x = cx + p[0] * R, y = cy - p[1] * R;
-        pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true;
+    // Graticule on the near side.
+    ctx.lineWidth = 0.6; ctx.strokeStyle = 'rgba(160,200,240,.08)';
+    for (const g of grid) {
+      ctx.beginPath(); let pen = false;
+      for (const v of g) {
+        project(v, tmp);
+        if (tmp[2] < 0.02) { pen = false; continue; }
+        pen ? ctx.lineTo(X(tmp), Y(tmp)) : ctx.moveTo(X(tmp), Y(tmp)); pen = true;
       }
       ctx.stroke();
-      const head = ((prog + arc.offset) % 1.5);
-      if (head > 1.25) continue;
+    }
+
+    // Land dots, fading towards the limb.
+    const size = Math.max(1, R / 170);
+    for (const v of dots) {
+      project(v, tmp);
+      if (tmp[2] <= 0.02) continue;
+      const a = Math.pow(tmp[2], 0.7);
+      ctx.fillStyle = `rgba(214,228,244,${0.12 + 0.68 * a})`;
+      ctx.beginPath(); ctx.arc(X(tmp), Y(tmp), size * (0.55 + 0.45 * a), 0, 7); ctx.fill();
+    }
+
+    // Rim light.
+    const rim = ctx.createRadialGradient(cx, cy, R * 0.86, cx, cy, R);
+    rim.addColorStop(0, 'rgba(140,190,240,0)'); rim.addColorStop(1, 'rgba(140,190,240,.22)');
+    ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+
+    // Routes: hairline path plus a travelling light with a fading tail.
+    ctx.lineCap = 'round';
+    for (const arc of arcs) {
+      const pp = arc.pts.map(v => project(v));
+      ctx.beginPath(); let pen = false;
+      for (const p of pp) {
+        if (hidden(p)) { pen = false; continue; }
+        pen ? ctx.lineTo(X(p), Y(p)) : ctx.moveTo(X(p), Y(p)); pen = true;
+      }
+      ctx.strokeStyle = `rgba(${GOLD},.28)`; ctx.lineWidth = 1; ctx.stroke();
+      const head = (t / 4200 * arc.speed + arc.offset) % 1.4;
+      if (head > 1.2) continue;
+      const tail = 0.22;
       for (let k = 1; k < pp.length; k++) {
         const u = k / (pp.length - 1), d = head - u;
-        if (d < 0 || d > 0.3) continue;
+        if (d < 0 || d > tail) continue;
         const a = pp[k - 1], b = pp[k];
-        if (hidden(...a) || hidden(...b)) continue;
-        ctx.strokeStyle = `rgba(242,193,78,${1 - d / 0.3})`; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(cx + a[0] * R, cy - a[1] * R); ctx.lineTo(cx + b[0] * R, cy - b[1] * R); ctx.stroke();
+        if (hidden(a) || hidden(b)) continue;
+        ctx.strokeStyle = `rgba(${GOLD},${0.95 * (1 - d / tail)})`; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(X(a), Y(a)); ctx.lineTo(X(b), Y(b)); ctx.stroke();
+      }
+      const hk = Math.min(pp.length - 1, Math.round(head * (pp.length - 1)));
+      if (head <= 1 && !hidden(pp[hk])) {
+        const p = pp[hk], g = ctx.createRadialGradient(X(p), Y(p), 0, X(p), Y(p), 7);
+        g.addColorStop(0, 'rgba(255,240,205,1)'); g.addColorStop(1, `rgba(${GOLD},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X(p), Y(p), 7, 0, 7); ctx.fill();
       }
     }
-    // Cities with a gentle pulse.
-    for (const key in C) {
-      const p = project(...vec(C[key]), [0, 0, 0]);
-      if (p[2] <= 0.05) continue;
-      const x = cx + p[0] * R, y = cy - p[1] * R, pulse = (t / 1600 + key.length * 0.13) % 1;
-      ctx.strokeStyle = `rgba(242,193,78,${(1 - pulse) * 0.7 * p[2]})`; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.arc(x, y, 3 + pulse * 9, 0, 7); ctx.stroke();
-      ctx.fillStyle = '#FFF3D6'; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill();
-    }
 
-    drawTrail(true);
-    if (tp.z >= 0) drawTiti(tp, t);
+    // Destinations: marker, pulse and label.
+    const lang = (document.documentElement.lang || 'en').slice(0, 2);
+    const rtl = lang === 'fa' || lang === 'ar';
+    const fh = Math.max(10, Math.round(R / 24));
+    ctx.font = `600 ${fh}px ${rtl ? 'Vazirmatn, Tahoma, sans-serif' : '"DM Sans", system-ui, sans-serif'}`;
+    ctx.textBaseline = 'middle';
+    const placed = [];
+    for (const key in C) {
+      const p = project(C[key]);
+      if (p[2] <= 0.12) continue;
+      const x = X(p), y = Y(p), vis = Math.min(1, (p[2] - 0.12) * 3);
+      const pulse = (t / 2200 + key.length * 0.17) % 1;
+      ctx.strokeStyle = `rgba(${GOLD},${(1 - pulse) * 0.6 * vis})`; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(x, y, 2.5 + pulse * 10, 0, 7); ctx.stroke();
+      ctx.fillStyle = `rgba(255,244,220,${vis})`; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill();
+      const names = CITIES[key][2], label = names[lang] || names.en;
+      const right = x >= cx;
+      ctx.textAlign = right ? 'left' : 'right';
+      const lx = x + (right ? 9 : -9), w = ctx.measureText(label).width;
+      const box = [right ? lx - 5 : lx - w - 5, y - fh * 0.78, w + 10, fh * 1.56];
+      if (placed.some(b => box[0] < b[0] + b[2] && b[0] < box[0] + box[2] && box[1] < b[1] + b[3] && b[1] < box[1] + box[3])) continue;
+      placed.push(box);
+      ctx.fillStyle = `rgba(8,20,36,${0.6 * vis})`;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(right ? lx - 5 : lx - w - 5, y - fh * 0.78, w + 10, fh * 1.56, fh * 0.78);
+      else ctx.rect(right ? lx - 5 : lx - w - 5, y - fh * 0.78, w + 10, fh * 1.56);
+      ctx.fill();
+      ctx.fillStyle = `rgba(236,243,250,${0.94 * vis})`;
+      ctx.fillText(label, lx, y + 0.5);
+    }
   };
 
-  let running = false, last = 0, visible = true;
+  const resize = () => {
+    const box = host.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = box.width; H = box.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = Math.min(W, H) * 0.4; cx = W / 2; cy = H / 2;
+    if (!running) draw(STILL);
+  };
+
+  let last = 0, visible = true;
   const loop = t => {
     if (!running) return;
     const dt = Math.min(64, t - (last || t)); last = t;
-    if (!drag) { spin += dt * (0.00016 + velocity); velocity *= 0.95; }
+    if (!drag) { spin += dt * (0.00011 + velocity); velocity *= 0.95; }
     tiltX += (tiltTarget - tiltX) * 0.05;
-    const p = titiPos(t);
-    trail.push({ x: p.x, y: p.y + Math.sin(t / 420) * 0.02, z: p.z });
-    if (trail.length > 26) trail.shift();
     draw(t);
     requestAnimationFrame(loop);
   };
@@ -202,15 +206,17 @@
     if (e.pointerType !== 'mouse') return;
     const box = host.getBoundingClientRect();
     tiltTarget = TILT + ((e.clientY - box.top) / box.height - 0.5) * 0.25;
-    if (drag) { const ns = drag.s + (e.clientX - drag.x) * 0.006; velocity = (ns - spin) * 0.02; spin = ns; if (!running) draw(performance.now()); }
+    if (drag) { const ns = drag.s + (e.clientX - drag.x) * 0.006; velocity = (ns - spin) * 0.02; spin = ns; if (!running) draw(STILL); }
   });
   const end = () => { drag = null; tiltTarget = TILT; };
   host.addEventListener('pointerup', end); host.addEventListener('pointerleave', end);
+  // Redraw labels when the language changes while the animation is paused.
+  new MutationObserver(() => { if (!running) draw(STILL); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   new ResizeObserver(resize).observe(host);
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(host);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  reduce.addEventListener?.('change', () => (reduce.matches ? (stop(), draw(2080)) : start()));
+  reduce.addEventListener?.('change', () => (reduce.matches ? (stop(), draw(STILL)) : start()));
   resize();
-  if (reduce.matches) draw(2080); else start();
+  if (reduce.matches) draw(STILL); else start();
 })();

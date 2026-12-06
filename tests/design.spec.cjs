@@ -7,7 +7,7 @@ test('hero states the brand promise and the account CTA opens sign-up', async ({
   await expect(h1).toContainText('with your best friend.');
   await expect(page.locator('.hero-copy .eyebrow')).toContainText('AI-powered personal assistant for pet travel');
   await expect(page.locator('.pv-hero-cta')).toHaveAttribute('href', '#journey-lab');
-  await expect(page.locator('.pv-hero-globe')).toHaveAttribute('aria-label', /Shih Tzu/);
+  await expect(page.locator('.pv-hero-globe')).toHaveAttribute('aria-label', /Globe/);
   expect(await page.locator('[id="beta"], #betaForm').count()).toBe(0);
   await page.locator('#signupBtn').click();
   await expect(page.locator('#authModal')).toBeVisible();
