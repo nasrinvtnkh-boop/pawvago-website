@@ -76,63 +76,63 @@ body .site-nav .pv-menu-toggle span { background: var(--pv-on-dark) !important; 
 body .site-nav .pv-menu-toggle .pv-menu-label { color: var(--pv-on-dark) !important; }
 
 /* ---------- Hero ---------- */
-body #homeView .hero {
+body :is(#homeView,#pvMemberJourney) .hero {
   padding: 0 !important; margin: 0 !important; max-width: none !important; width: 100% !important;
   background: none !important; display: block !important; min-height: 0 !important;
 }
-body #homeView .pv-hero-band { background: var(--pv-twilight); color: var(--pv-on-dark); padding: 56px 24px 140px; overflow: hidden; }
-body #homeView .pv-hero-inner {
+body :is(#homeView,#pvMemberJourney) .pv-hero-band { background: var(--pv-twilight); color: var(--pv-on-dark); padding: 56px 24px 140px; overflow: hidden; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-inner {
   max-width: 1240px; margin: 0 auto; display: grid; gap: 56px; align-items: center;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
 }
-body #homeView .hero .hero-copy { max-width: 600px; padding: 0 !important; margin: 0 !important; text-align: start; }
-body #homeView .hero .eyebrow {
+body :is(#homeView,#pvMemberJourney) .hero .hero-copy { max-width: 600px; padding: 0 !important; margin: 0 !important; text-align: start; }
+body :is(#homeView,#pvMemberJourney) .hero .eyebrow {
   display: block !important; margin: 0 0 22px !important; padding: 0 !important; background: none !important; border: 0 !important;
   font-family: var(--pv-text) !important; font-size: 17px !important; font-weight: 600 !important;
   letter-spacing: 0 !important; text-transform: none !important; color: var(--pv-gold) !important;
 }
-body #homeView .hero .eyebrow-dot { display: none !important; }
-body #homeView .hero h1 {
+body :is(#homeView,#pvMemberJourney) .hero .eyebrow-dot { display: none !important; }
+body :is(#homeView,#pvMemberJourney) .hero h1 {
   margin: 0 !important; font-family: var(--pv-display) !important; font-weight: 800 !important;
   font-size: clamp(48px, 7.4vw, 92px) !important; line-height: .96 !important; letter-spacing: -.045em !important;
   color: #F4F8FC !important; text-wrap: balance; max-width: none !important;
 }
-body #homeView .hero h1 span { color: #F4F8FC !important; background: none !important; -webkit-text-fill-color: currentColor !important; display: inline; }
-html[lang="fa"] body #homeView .hero h1, html[lang="ar"] body #homeView .hero h1 { font-family: "Vazirmatn", var(--pv-text) !important; line-height: 1.25 !important; letter-spacing: 0 !important; font-size: clamp(40px, 6vw, 72px) !important; }
-body #homeView .pv-hero-lead { margin: 28px 0 0; max-width: 480px; font-size: 19px; line-height: 1.6; color: var(--pv-on-dark-muted); }
-body #homeView .pv-hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
-body #homeView .pv-hero-cta, body #homeView .pv-hero-secondary {
+body :is(#homeView,#pvMemberJourney) .hero h1 span { color: #F4F8FC !important; background: none !important; -webkit-text-fill-color: currentColor !important; display: inline; }
+html[lang="fa"] body :is(#homeView,#pvMemberJourney) .hero h1, html[lang="ar"] body :is(#homeView,#pvMemberJourney) .hero h1 { font-family: "Vazirmatn", var(--pv-text) !important; line-height: 1.25 !important; letter-spacing: 0 !important; font-size: clamp(40px, 6vw, 72px) !important; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-lead { margin: 28px 0 0; max-width: 480px; font-size: 19px; line-height: 1.6; color: var(--pv-on-dark-muted); }
+body :is(#homeView,#pvMemberJourney) .pv-hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-cta, body :is(#homeView,#pvMemberJourney) .pv-hero-secondary {
   min-height: 56px; padding: 0 28px; border-radius: 18px; display: inline-flex; align-items: center;
   font-family: var(--pv-text); font-weight: 700; font-size: 17px; text-decoration: none;
   transition: transform .2s ease, background-color .2s ease;
 }
-body #homeView .pv-hero-cta { position: relative; overflow: hidden; background: var(--pv-gold); color: var(--pv-deep) !important; box-shadow: 0 16px 36px rgba(0,0,0,.25); }
-body #homeView .pv-hero-cta:hover { background: var(--pv-gold-hover); transform: translateY(-2px); }
-body #homeView .pv-hero-secondary { color: var(--pv-on-dark) !important; border: 1px solid rgba(255,255,255,.26); }
-body #homeView .pv-hero-secondary:hover { background: rgba(255,255,255,.08); transform: translateY(-2px); }
-body #homeView .pv-hero-proof { margin: 26px 0 0; font-size: 15px; color: #9DB2C8; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-cta { position: relative; overflow: hidden; background: var(--pv-gold); color: var(--pv-deep) !important; box-shadow: 0 16px 36px rgba(0,0,0,.25); }
+body :is(#homeView,#pvMemberJourney) .pv-hero-cta:hover { background: var(--pv-gold-hover); transform: translateY(-2px); }
+body :is(#homeView,#pvMemberJourney) .pv-hero-secondary { color: var(--pv-on-dark) !important; border: 1px solid rgba(255,255,255,.26); }
+body :is(#homeView,#pvMemberJourney) .pv-hero-secondary:hover { background: rgba(255,255,255,.08); transform: translateY(-2px); }
+body :is(#homeView,#pvMemberJourney) .pv-hero-proof { margin: 26px 0 0; font-size: 15px; color: #9DB2C8; }
 
-body #homeView .pv-hero-media { position: relative; margin: 0; }
-body #homeView .pv-hero-media img {
+body :is(#homeView,#pvMemberJourney) .pv-hero-media { position: relative; margin: 0; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-media img {
   display: block; width: 100%; height: auto; aspect-ratio: 585 / 640; object-fit: cover;
   border-radius: 40px 40px 40px 160px; box-shadow: 0 50px 100px rgba(5, 14, 26, .45);
 }
-body #homeView .pv-hero-route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-body #homeView .pv-hero-route #pv-hero-arc { fill: none; stroke: var(--pv-gold); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 0; }
-body #homeView .pv-hero-plane circle { fill: var(--pv-gold); opacity: .25; }
-body #homeView .pv-hero-plane path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
-body #homeView .pv-hero-card {
+body :is(#homeView,#pvMemberJourney) .pv-hero-route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-route #pv-hero-arc { fill: none; stroke: var(--pv-gold); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 0; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-plane circle { fill: var(--pv-gold); opacity: .25; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-plane path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-card {
   position: absolute; bottom: 36px; inset-inline-start: -36px; width: 260px; padding: 16px 18px; border-radius: 20px;
   background: rgba(30, 58, 95, .78); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(14px);
   color: var(--pv-on-dark); font-size: 14px; display: grid; gap: 7px;
 }
-body #homeView .pv-hero-card-top { display: flex; justify-content: space-between; align-items: center; }
-body #homeView .pv-hero-card-top b { font-size: 15px; }
-body #homeView .pv-hero-card-top small { color: #9DB2C8; font-size: 12px; }
-body #homeView .pv-hero-card-row { display: flex; gap: 8px; align-items: center; }
-body #homeView .pv-hero-card i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-body #homeView .pv-dot-ok { background: var(--pv-ok); }
-body #homeView .pv-dot-warn { background: var(--pv-gold); }
+body :is(#homeView,#pvMemberJourney) .pv-hero-card-top { display: flex; justify-content: space-between; align-items: center; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-card-top b { font-size: 15px; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-card-top small { color: #9DB2C8; font-size: 12px; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-card-row { display: flex; gap: 8px; align-items: center; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-card i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+body :is(#homeView,#pvMemberJourney) .pv-dot-ok { background: var(--pv-ok); }
+body :is(#homeView,#pvMemberJourney) .pv-dot-warn { background: var(--pv-gold); }
 
 /* Hero entrance: one orchestrated moment */
 @keyframes pvRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
@@ -140,113 +140,113 @@ body #homeView .pv-dot-warn { background: var(--pv-gold); }
 @keyframes pvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes pvShine { 0%, 65% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
 @media (prefers-reduced-motion: no-preference) {
-  body #homeView .hero .eyebrow, body #homeView .hero h1, body #homeView .pv-hero-lead, body #homeView .pv-hero-actions, body #homeView .pv-hero-proof, body #homeView .pv-hero-media {
+  body :is(#homeView,#pvMemberJourney) .hero .eyebrow, body :is(#homeView,#pvMemberJourney) .hero h1, body :is(#homeView,#pvMemberJourney) .pv-hero-lead, body :is(#homeView,#pvMemberJourney) .pv-hero-actions, body :is(#homeView,#pvMemberJourney) .pv-hero-proof, body :is(#homeView,#pvMemberJourney) .pv-hero-media {
     animation: pvRise 1s var(--pv-ease) both;
   }
-  body #homeView .hero h1 { animation-delay: .15s; }
-  body #homeView .pv-hero-media { animation-delay: .3s; }
-  body #homeView .pv-hero-lead { animation-delay: .45s; }
-  body #homeView .pv-hero-actions { animation-delay: .6s; }
-  body #homeView .pv-hero-proof { animation-delay: .75s; }
-  body #homeView .pv-hero-route #pv-hero-arc { animation: pvDraw 2.2s cubic-bezier(.65,0,.35,1) .8s both; }
-  body #homeView .pv-hero-card { animation: pvRise .9s var(--pv-ease) 2s both, pvFloat 6s ease-in-out 3s infinite; }
-  body #homeView .pv-hero-cta::after {
+  body :is(#homeView,#pvMemberJourney) .hero h1 { animation-delay: .15s; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-media { animation-delay: .3s; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-lead { animation-delay: .45s; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-actions { animation-delay: .6s; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-proof { animation-delay: .75s; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-route #pv-hero-arc { animation: pvDraw 2.2s cubic-bezier(.65,0,.35,1) .8s both; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-card { animation: pvRise .9s var(--pv-ease) 2s both, pvFloat 6s ease-in-out 3s infinite; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-cta::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.4) 50%, transparent 65%);
     animation: pvShine 4s ease-in-out 2.5s infinite;
   }
 }
-@media (prefers-reduced-motion: reduce) { body #homeView .pv-hero-plane { display: none; } }
+@media (prefers-reduced-motion: reduce) { body :is(#homeView,#pvMemberJourney) .pv-hero-plane { display: none; } }
 
 /* ---------- Travel tools card (overlaps the hero band) ---------- */
-body #homeView .hero > .pvj-explorer {
+body :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer {
   position: relative; max-width: 1240px !important; width: calc(100% - 48px) !important;
   margin: -96px auto 0 !important; background: var(--pv-card) !important; border: 1px solid var(--pv-line) !important;
   border-radius: 32px !important; box-shadow: 0 30px 80px rgba(21, 43, 71, .14) !important; overflow: hidden;
 }
-body #homeView .pvj-explorer-trigger { background: transparent !important; border: 0 !important; }
-body #homeView .pvj-explorer-icon { background: #F6EBD3 !important; color: var(--pv-gold-ink) !important; border: 0 !important; }
-body #homeView .pvj-explorer-kicker { color: var(--pv-gold-ink) !important; }
-body #homeView .pvj-explorer-label strong { font-family: var(--pv-display) !important; color: var(--pv-ink) !important; letter-spacing: -.02em; }
-body #homeView .pvj-explorer-label small { color: var(--pv-muted) !important; }
-body #homeView .pvj-explorer-jumps { background: transparent !important; border-color: var(--pv-line) !important; }
-body #homeView .pvj-explorer-jumps a {
+body :is(#homeView,#pvMemberJourney) .pvj-explorer-trigger { background: transparent !important; border: 0 !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-explorer-icon { background: #F6EBD3 !important; color: var(--pv-gold-ink) !important; border: 0 !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-explorer-kicker { color: var(--pv-gold-ink) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-explorer-label strong { font-family: var(--pv-display) !important; color: var(--pv-ink) !important; letter-spacing: -.02em; }
+body :is(#homeView,#pvMemberJourney) .pvj-explorer-label small { color: var(--pv-muted) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-explorer-jumps { background: transparent !important; border-color: var(--pv-line) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-explorer-jumps a {
   background: var(--pv-twilight) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important;
   font-family: var(--pv-text) !important;
 }
-body #homeView .pvj-explorer-jumps a { background: var(--pv-gold) !important; color: var(--pv-deep) !important; }
-body #homeView .pvj-explorer-jumps a:hover { filter: brightness(1.06); }
+body :is(#homeView,#pvMemberJourney) .pvj-explorer-jumps a { background: var(--pv-gold) !important; color: var(--pv-deep) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-explorer-jumps a:hover { filter: brightness(1.06); }
 
 /* Journey lab */
-body #homeView .pvj-section { background: var(--pv-ivory) !important; }
-body #homeView .pvj-heading h2, body #homeView .pvj-library-top h2 { color: var(--pv-ink) !important; font-family: var(--pv-display) !important; }
-body #homeView .pvj-heading h2 span, body #homeView .pvj-library-top h2 span { color: var(--pv-twilight) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
-body #homeView .pvj-heading .eyebrow, body #homeView .pvj-library-top .eyebrow { color: var(--pv-gold-ink) !important; }
-body #homeView .pvj-heading p, body #homeView .pvj-library-top p { color: var(--pv-muted) !important; }
-body #homeView .pvj-heading-aside { background: var(--pv-card) !important; border-color: var(--pv-line) !important; }
-body #homeView .pvj-form-side { background: var(--pv-card) !important; border-color: var(--pv-line) !important; }
-body #homeView .pvj-step { background: var(--pv-twilight) !important; color: #fff !important; }
-body #homeView .pvj-form input:not([type="radio"]):not([type="checkbox"]), body #homeView .pvj-form select,
-body #homeView .pvj-directory-toolbar input, body #homeView .pvj-directory-toolbar select {
+body :is(#homeView,#pvMemberJourney) .pvj-section { background: var(--pv-ivory) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-heading h2, body :is(#homeView,#pvMemberJourney) .pvj-library-top h2 { color: var(--pv-ink) !important; font-family: var(--pv-display) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-heading h2 span, body :is(#homeView,#pvMemberJourney) .pvj-library-top h2 span { color: var(--pv-twilight) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-heading .eyebrow, body :is(#homeView,#pvMemberJourney) .pvj-library-top .eyebrow { color: var(--pv-gold-ink) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-heading p, body :is(#homeView,#pvMemberJourney) .pvj-library-top p { color: var(--pv-muted) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-heading-aside { background: var(--pv-card) !important; border-color: var(--pv-line) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-form-side { background: var(--pv-card) !important; border-color: var(--pv-line) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-step { background: var(--pv-twilight) !important; color: #fff !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-form input:not([type="radio"]):not([type="checkbox"]), body :is(#homeView,#pvMemberJourney) .pvj-form select,
+body :is(#homeView,#pvMemberJourney) .pvj-directory-toolbar input, body :is(#homeView,#pvMemberJourney) .pvj-directory-toolbar select {
   border-color: var(--pv-field) !important; background-color: #fff !important; color: var(--pv-ink) !important;
 }
-body #homeView .pvj-form input:focus, body #homeView .pvj-form select:focus { border-color: var(--pv-twilight) !important; box-shadow: 0 0 0 4px rgba(30,58,95,.12) !important; }
-body #homeView .pvj-mode input:checked + span, body #homeView .pvj-placement input:checked + span {
+body :is(#homeView,#pvMemberJourney) .pvj-form input:focus, body :is(#homeView,#pvMemberJourney) .pvj-form select:focus { border-color: var(--pv-twilight) !important; box-shadow: 0 0 0 4px rgba(30,58,95,.12) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-mode input:checked + span, body :is(#homeView,#pvMemberJourney) .pvj-placement input:checked + span {
   background: var(--pv-twilight) !important; color: #fff !important; border-color: var(--pv-twilight) !important;
 }
-body #homeView .pvj-mode input:checked + span small, body #homeView .pvj-placement input:checked + span small { color: var(--pv-on-dark-muted) !important; }
-body #homeView .pvj-submit {
+body :is(#homeView,#pvMemberJourney) .pvj-mode input:checked + span small, body :is(#homeView,#pvMemberJourney) .pvj-placement input:checked + span small { color: var(--pv-on-dark-muted) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-submit {
   background: var(--pv-gold) !important; color: var(--pv-deep) !important; border: 0 !important;
   box-shadow: 0 14px 30px rgba(217,174,95,.3) !important; font-family: var(--pv-text) !important; font-weight: 700 !important;
 }
-body #homeView .pvj-submit:hover { background: var(--pv-gold-hover) !important; }
-body #homeView .pvj-journey-side { background: var(--pv-twilight) !important; }
-body #homeView .pvj-map { background: var(--pv-deep) !important; }
-body #homeView .pvj-airline-auto-note, body #homeView .pvj-placement-hint, body #homeView .pvj-more { background: var(--pv-ivory) !important; border-color: var(--pv-line) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-submit:hover { background: var(--pv-gold-hover) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-journey-side { background: var(--pv-twilight) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-map { background: var(--pv-deep) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-airline-auto-note, body :is(#homeView,#pvMemberJourney) .pvj-placement-hint, body :is(#homeView,#pvMemberJourney) .pvj-more { background: var(--pv-ivory) !important; border-color: var(--pv-line) !important; }
 
 /* Airline directory drawer */
-body #homeView .pvj-airline-drawer { border-color: var(--pv-line) !important; }
-body #homeView .pvj-airline-summary { background: var(--pv-card) !important; border-color: var(--pv-line) !important; box-shadow: none !important; }
-body #homeView .pvj-airline-summary-icon { background: #F6EBD3 !important; color: var(--pv-gold-ink) !important; }
-body #homeView .pvj-airline-summary-copy strong { font-family: var(--pv-display) !important; color: var(--pv-ink) !important; }
-body #homeView .pvj-airline-summary-toggle { background: var(--pv-twilight) !important; color: #fff !important; }
-body #homeView .pvj-rule-card { border-color: var(--pv-line) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-airline-drawer { border-color: var(--pv-line) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-airline-summary { background: var(--pv-card) !important; border-color: var(--pv-line) !important; box-shadow: none !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-airline-summary-icon { background: #F6EBD3 !important; color: var(--pv-gold-ink) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy strong { font-family: var(--pv-display) !important; color: var(--pv-ink) !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle { background: var(--pv-twilight) !important; color: #fff !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-rule-card { border-color: var(--pv-line) !important; }
 
 /* ---------- Proof strip and how it works ---------- */
-body #homeView .proof-strip { background: transparent !important; border: 0 !important; gap: 14px !important; max-width: 1240px; margin-inline: auto !important; }
-body #homeView .proof-strip > div { background: var(--pv-card) !important; border: 1px solid var(--pv-line) !important; border-radius: 22px !important; box-shadow: none !important; }
-body #homeView .proof-strip span { color: var(--pv-gold-ink) !important; font-family: var(--pv-display) !important; }
-body #homeView .proof-strip strong { color: var(--pv-ink) !important; font-family: var(--pv-display) !important; }
-body #homeView .proof-strip small { color: var(--pv-muted) !important; }
+body :is(#homeView,#pvMemberJourney) .proof-strip { background: transparent !important; border: 0 !important; gap: 14px !important; max-width: 1240px; margin-inline: auto !important; }
+body :is(#homeView,#pvMemberJourney) .proof-strip > div { background: var(--pv-card) !important; border: 1px solid var(--pv-line) !important; border-radius: 22px !important; box-shadow: none !important; }
+body :is(#homeView,#pvMemberJourney) .proof-strip span { color: var(--pv-gold-ink) !important; font-family: var(--pv-display) !important; }
+body :is(#homeView,#pvMemberJourney) .proof-strip strong { color: var(--pv-ink) !important; font-family: var(--pv-display) !important; }
+body :is(#homeView,#pvMemberJourney) .proof-strip small { color: var(--pv-muted) !important; }
 
-body #homeView #how-steps { background: transparent !important; }
-body #homeView .pv-how-summary p { color: var(--pv-muted) !important; font-size: 18px; }
-body #homeView .pv-inline-panel { background: var(--pv-card) !important; border: 1px solid var(--pv-line) !important; box-shadow: none !important; }
-body #homeView .pv-inline-panel summary { background: transparent !important; color: var(--pv-ink) !important; }
-body #homeView .pv-inline-panel summary strong { color: var(--pv-ink) !important; font-family: var(--pv-display) !important; font-size: 18px; }
-body #homeView .pv-inline-panel .pv-panel-icon { background: #F6EBD3 !important; color: var(--pv-gold-ink) !important; border: 0 !important; }
-body #homeView .pv-inline-panel .pv-panel-toggle { color: var(--pv-twilight) !important; border-color: var(--pv-field) !important; background: transparent !important; }
-body #homeView .pv-inline-panel .pv-panel-content p { color: var(--pv-muted) !important; }
-body #homeView .primary-btn, body #homeView #ctaSignup {
+body :is(#homeView,#pvMemberJourney) #how-steps { background: transparent !important; }
+body :is(#homeView,#pvMemberJourney) .pv-how-summary p { color: var(--pv-muted) !important; font-size: 18px; }
+body :is(#homeView,#pvMemberJourney) .pv-inline-panel { background: var(--pv-card) !important; border: 1px solid var(--pv-line) !important; box-shadow: none !important; }
+body :is(#homeView,#pvMemberJourney) .pv-inline-panel summary { background: transparent !important; color: var(--pv-ink) !important; }
+body :is(#homeView,#pvMemberJourney) .pv-inline-panel summary strong { color: var(--pv-ink) !important; font-family: var(--pv-display) !important; font-size: 18px; }
+body :is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-icon { background: #F6EBD3 !important; color: var(--pv-gold-ink) !important; border: 0 !important; }
+body :is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-toggle { color: var(--pv-twilight) !important; border-color: var(--pv-field) !important; background: transparent !important; }
+body :is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-content p { color: var(--pv-muted) !important; }
+body :is(#homeView,#pvMemberJourney) .primary-btn, body :is(#homeView,#pvMemberJourney) #ctaSignup {
   background: var(--pv-gold) !important; color: var(--pv-deep) !important; border: 0 !important;
   box-shadow: 0 14px 30px rgba(217,174,95,.28) !important; font-family: var(--pv-text) !important; font-weight: 700 !important;
 }
-body #homeView .primary-btn:hover { background: var(--pv-gold-hover) !important; }
+body :is(#homeView,#pvMemberJourney) .primary-btn:hover { background: var(--pv-gold-hover) !important; }
 
 /* ---------- Mobile app section ---------- */
-body #homeView .mp-section { background: var(--pv-twilight) !important; color: var(--pv-on-dark) !important; }
-body #homeView .mp-section h2 { color: #F4F8FC !important; }
-body #homeView .mp-section h2 span { color: var(--pv-gold) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
-body #homeView .mp-section .eyebrow { color: var(--pv-gold) !important; }
-body #homeView .mp-section p { color: var(--pv-on-dark-muted); }
+body :is(#homeView,#pvMemberJourney) .mp-section { background: var(--pv-twilight) !important; color: var(--pv-on-dark) !important; }
+body :is(#homeView,#pvMemberJourney) .mp-section h2 { color: #F4F8FC !important; }
+body :is(#homeView,#pvMemberJourney) .mp-section h2 span { color: var(--pv-gold) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+body :is(#homeView,#pvMemberJourney) .mp-section .eyebrow { color: var(--pv-gold) !important; }
+body :is(#homeView,#pvMemberJourney) .mp-section p { color: var(--pv-on-dark-muted); }
 
 /* ---------- Contact ---------- */
-body #homeView .contact-section { background: var(--pv-ivory) !important; }
-body #homeView .contact-card { background: var(--pv-card) !important; border: 1px solid var(--pv-line) !important; box-shadow: 0 24px 60px rgba(21,43,71,.08) !important; }
-body #homeView .contact-card h2 { color: var(--pv-ink) !important; }
-body #homeView .contact-card h2 span { color: var(--pv-twilight) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
-body #homeView .contact-card .eyebrow { color: var(--pv-gold-ink) !important; }
-body #homeView .pv-email-link { background: var(--pv-twilight) !important; color: #fff !important; border: 0 !important; }
+body :is(#homeView,#pvMemberJourney) .contact-section { background: var(--pv-ivory) !important; }
+body :is(#homeView,#pvMemberJourney) .contact-card { background: var(--pv-card) !important; border: 1px solid var(--pv-line) !important; box-shadow: 0 24px 60px rgba(21,43,71,.08) !important; }
+body :is(#homeView,#pvMemberJourney) .contact-card h2 { color: var(--pv-ink) !important; }
+body :is(#homeView,#pvMemberJourney) .contact-card h2 span { color: var(--pv-twilight) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+body :is(#homeView,#pvMemberJourney) .contact-card .eyebrow { color: var(--pv-gold-ink) !important; }
+body :is(#homeView,#pvMemberJourney) .pv-email-link { background: var(--pv-twilight) !important; color: #fff !important; border: 0 !important; }
 
 /* ---------- Floating helpers ---------- */
 body .pv-scroll-guide { background: var(--pv-gold) !important; }
@@ -254,25 +254,25 @@ body .pv-back-to-top { background: var(--pv-twilight) !important; color: #fff !i
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  body #homeView .pv-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  body #homeView .pv-hero-media { max-width: 520px; }
-  body #homeView .pv-hero-card { inset-inline-start: 16px; bottom: 16px; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-media { max-width: 520px; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-card { inset-inline-start: 16px; bottom: 16px; }
 }
 @media (max-width: 600px) {
-  body #homeView .pv-hero-band { padding: 32px 18px 110px; }
-  body #homeView .pv-hero-lead { font-size: 17px; }
-  body #homeView .pv-hero-actions { flex-direction: column; }
-  body #homeView .pv-hero-cta, body #homeView .pv-hero-secondary { justify-content: center; width: 100%; }
-  body #homeView .pv-hero-media img { border-radius: 28px 28px 28px 90px; aspect-ratio: 4 / 3.4; object-position: 40% 50%; }
-  body #homeView .pv-hero-card { width: auto; inset-inline-end: 16px; }
-  body #homeView .hero > .pvj-explorer { width: calc(100% - 24px) !important; margin-top: -72px !important; border-radius: 26px !important; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-band { padding: 32px 18px 110px; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-lead { font-size: 17px; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-actions { flex-direction: column; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-cta, body :is(#homeView,#pvMemberJourney) .pv-hero-secondary { justify-content: center; width: 100%; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-media img { border-radius: 28px 28px 28px 90px; aspect-ratio: 4 / 3.4; object-position: 40% 50%; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-card { width: auto; inset-inline-end: 16px; }
+  body :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer { width: calc(100% - 24px) !important; margin-top: -72px !important; border-radius: 26px !important; }
 }
 
 /* ---------- Second pass: layout fixes and assistant ---------- */
-body #homeView .pvj-shell { align-items: start !important; }
-body #homeView .pvj-journey-side { align-self: start !important; border-radius: 28px !important; }
-body #homeView .pvj-airline-drawer,
-body #homeView .pvj-airline-summary {
+body :is(#homeView,#pvMemberJourney) .pvj-shell { align-items: start !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-journey-side { align-self: start !important; border-radius: 28px !important; }
+body :is(#homeView,#pvMemberJourney) .pvj-airline-drawer,
+body :is(#homeView,#pvMemberJourney) .pvj-airline-summary {
   background: var(--pv-card) !important; border: 1px solid var(--pv-line) !important; box-shadow: none !important;
 }
 body .pv-ai-toggle {
@@ -282,38 +282,38 @@ body .pv-ai-toggle {
 body .pv-ai-toggle:hover { background: var(--pv-raise) !important; }
 body .pv-ai-head { background: var(--pv-twilight) !important; color: #fff !important; }
 body .pv-ai-form button { background: var(--pv-gold) !important; color: var(--pv-deep) !important; border: 0 !important; }
-body #homeView .proof-strip { padding: 0 !important; box-shadow: none !important; margin-top: 28px !important; }
-body #homeView .proof-strip > div { padding: 18px 20px !important; }
-body #homeView .pv-social-link {
+body :is(#homeView,#pvMemberJourney) .proof-strip { padding: 0 !important; box-shadow: none !important; margin-top: 28px !important; }
+body :is(#homeView,#pvMemberJourney) .proof-strip > div { padding: 18px 20px !important; }
+body :is(#homeView,#pvMemberJourney) .pv-social-link {
   background: var(--pv-twilight) !important; color: #fff !important; border: 1px solid var(--pv-twilight) !important;
 }
-body #homeView .pv-social-link:hover { background: var(--pv-raise) !important; }
-body #homeView .pv-social-icon { background: rgba(255,255,255,.12) !important; color: var(--pv-gold) !important; }
-body #homeView .mp-ambient-one { background: var(--pv-raise) !important; opacity: .55; }
-body #homeView .mp-ambient-two { background: var(--pv-gold) !important; opacity: .18; }
-body #homeView .mp-highlights span, body #homeView .mp-highlights li { color: var(--pv-ink); }
+body :is(#homeView,#pvMemberJourney) .pv-social-link:hover { background: var(--pv-raise) !important; }
+body :is(#homeView,#pvMemberJourney) .pv-social-icon { background: rgba(255,255,255,.12) !important; color: var(--pv-gold) !important; }
+body :is(#homeView,#pvMemberJourney) .mp-ambient-one { background: var(--pv-raise) !important; opacity: .55; }
+body :is(#homeView,#pvMemberJourney) .mp-ambient-two { background: var(--pv-gold) !important; opacity: .18; }
+body :is(#homeView,#pvMemberJourney) .mp-highlights span, body :is(#homeView,#pvMemberJourney) .mp-highlights li { color: var(--pv-ink); }
 
 /* Back-to-top sits above the AI assistant button instead of under it */
 body .pv-back-to-top { bottom: 92px !important; right: 25px !important; }
 @media (max-width: 480px) { body .pv-back-to-top { bottom: 78px !important; right: 14px !important; } }
 
 /* ---------- 3D hero: Titi flying around the globe (hero-globe.js) ---------- */
-body #homeView .pv-hero-media-3d { align-self: center; }
-body #homeView .pv-hero-globe {
+body :is(#homeView,#pvMemberJourney) .pv-hero-media-3d { align-self: center; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-globe {
   position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 640px; margin-inline: auto;
   cursor: grab; touch-action: pan-y;
   background: radial-gradient(closest-side, rgba(91,155,227,.18), rgba(91,155,227,0) 72%);
 }
-body #homeView .pv-hero-globe:active { cursor: grabbing; }
-body #homeView .pv-hero-globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-globe:active { cursor: grabbing; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 @media (max-width: 960px) {
-  body #homeView .pv-hero-media-3d { max-width: 560px; width: 100%; margin-inline: auto; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-media-3d { max-width: 560px; width: 100%; margin-inline: auto; }
 }
 @media (max-width: 600px) {
-  body #homeView .pv-hero-globe { aspect-ratio: 1 / 1; }
+  body :is(#homeView,#pvMemberJourney) .pv-hero-globe { aspect-ratio: 1 / 1; }
 }
-body #homeView .hero h1 { font-size: clamp(42px, 5.4vw, 76px) !important; line-height: 1 !important; }
-html[lang="fa"] body #homeView .hero h1, html[lang="ar"] body #homeView .hero h1 { font-size: clamp(38px, 5vw, 66px) !important; line-height: 1.3 !important; }
+body :is(#homeView,#pvMemberJourney) .hero h1 { font-size: clamp(42px, 5.4vw, 76px) !important; line-height: 1 !important; }
+html[lang="fa"] body :is(#homeView,#pvMemberJourney) .hero h1, html[lang="ar"] body :is(#homeView,#pvMemberJourney) .hero h1 { font-size: clamp(38px, 5vw, 66px) !important; line-height: 1.3 !important; }
 
 /* Header controls: language, Log in and Menu share the gold "Create account" style */
 body .site-nav .pv-language-picker,
@@ -336,6 +336,30 @@ body .site-nav .desktop-nav.pv-mobile-open a { color: #fff !important; }
 body .site-nav .desktop-nav.pv-mobile-open a:hover,
 body .site-nav .desktop-nav.pv-mobile-open a:focus-visible { color: #fff !important; background: rgba(255,255,255,.08) !important; }
 /* Hero: white eyebrow, gold secondary button */
-body #homeView .hero .eyebrow { color: #fff !important; }
-body #homeView .pv-hero-secondary { background: var(--pv-gold) !important; color: var(--pv-deep) !important; border: 0 !important; box-shadow: 0 16px 36px rgba(0,0,0,.25); }
-body #homeView .pv-hero-secondary:hover { background: var(--pv-gold-hover) !important; }
+body :is(#homeView,#pvMemberJourney) .hero .eyebrow { color: #fff !important; }
+body :is(#homeView,#pvMemberJourney) .pv-hero-secondary { background: var(--pv-gold) !important; color: var(--pv-deep) !important; border: 0 !important; box-shadow: 0 16px 36px rgba(0,0,0,.25); }
+body :is(#homeView,#pvMemberJourney) .pv-hero-secondary:hover { background: var(--pv-gold-hover) !important; }
+
+/* Journey builder invitation (members-gate.js) */
+.pv-journey-invite { margin: 32px auto; max-width: 1180px; padding: clamp(24px, 4vw, 44px); border-radius: 28px;
+  background: linear-gradient(135deg, #14263D, #24456b); color: #fff; display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: center;
+  box-shadow: 0 24px 60px rgba(20,38,61,.18); }
+.pv-journey-invite .eyebrow { color: var(--pv-gold) !important; letter-spacing: .16em; font-weight: 800; font-size: 12px; }
+.pv-journey-invite h2 { color: #fff !important; margin: 8px 0 12px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; }
+.pv-journey-invite p { color: #d3deeb; margin: 0 0 14px; line-height: 1.6; }
+.pv-journey-invite ul { margin: 0; padding-inline-start: 20px; color: #fff; line-height: 1.9; }
+.pv-invite-actions { display: grid; gap: 12px; }
+.pv-invite-actions[hidden] { display: none; }
+.pv-invite-primary, .pv-invite-secondary { min-height: 52px; border-radius: 999px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; }
+.pv-invite-primary { background: var(--pv-gold); color: var(--pv-deep); border: 0; box-shadow: 0 12px 28px rgba(0,0,0,.2); }
+.pv-invite-primary:hover { background: var(--pv-gold-hover); }
+.pv-invite-secondary { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+.pv-journey-invite :focus-visible { outline: 3px solid var(--pv-gold); outline-offset: 3px; }
+#pvMemberJourney { margin-top: 24px; }
+#pvMemberJourney[hidden], #journey-lab[hidden] { display: none !important; }
+@media (max-width: 800px) { .pv-journey-invite { grid-template-columns: 1fr; margin: 24px 14px; } }
+#journey-invite .pv-invite-primary { background: var(--pv-gold) !important; color: var(--pv-deep) !important; border: 0 !important; width: 100%; }
+#journey-invite .pv-invite-primary:hover { background: var(--pv-gold-hover) !important; }
+#journey-invite .pv-invite-secondary { background: transparent !important; color: #fff !important; border: 1.5px solid rgba(255,255,255,.5) !important; box-shadow: none !important; width: 100%; }
+#journey-invite .eyebrow { color: var(--pv-gold) !important; }
+body :is(#homeView,#pvMemberJourney) #journey-invite .eyebrow { color: var(--pv-gold) !important; }

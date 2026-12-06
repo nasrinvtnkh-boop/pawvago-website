@@ -254,7 +254,7 @@
   function combinePlace(select, city) {
     const search = $(select.id + "-search");
     const row = search?.closest(".pvj-fields-two");
-    if (row) { row.hidden = true; row.style.display = "none"; }
+    row?.remove();
     if (search) { search.required = false; search.disabled = true; search.setCustomValidity(""); }
     city.required = true;
     city.dataset.combined = "1";

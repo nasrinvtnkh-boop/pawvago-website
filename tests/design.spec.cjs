@@ -1,5 +1,21 @@
 const { test, expect } = require('@playwright/test');
 
+// Members use the journey builder in the dashboard; tests stand in for a signed-in session.
+async function memberAtHome(page) {
+  await page.waitForFunction(() => window.PawVagoMembers);
+  await page.evaluate(() => { user = { id: 'test-member' }; window.PawVagoMembers.sync(); });
+}
+
+async function signInForTest(page) {
+  await page.waitForFunction(() => window.PawVagoMembers && document.querySelector('#pvj-origin-city'));
+  await page.evaluate(() => {
+    user = { id: 'test-member' };
+    dashboardSection = 'trip';
+    show('dashboard');
+    window.PawVagoMembers.sync();
+  });
+}
+
 test('hero states the brand promise and the account CTA opens sign-up', async ({ page }) => {
   await page.goto('/');
   const h1 = page.getByRole('heading', { level: 1 });
@@ -26,8 +42,8 @@ test('navigation and on-page anchors work', async ({ page }) => {
     await expect(page.locator(href)).toHaveCount(1);
   }
   await page.locator('.pv-hero-cta').click();
-  await expect(page).toHaveURL(/#journey-lab$/);
-  await expect(page.locator('#pvj-heading')).toBeVisible();
+  await expect(page.locator('#journey-invite')).toBeInViewport();
+  await expect(page.locator('#journey-lab')).toBeHidden();
 });
 
 test('mobile menu opens and closes accessibly', async ({ page }) => {
@@ -111,11 +127,11 @@ test('scroll line advances and back-to-top is clickable above the AI button', as
 test('travel tools are visible and the airline directory opens on demand', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#travel-tools')).toBeVisible();
-  await page.locator('#journey-lab').scrollIntoViewIfNeeded();
-  await expect(page.locator('#pvj-heading')).toBeVisible();
-  await expect(page.locator('.pvj-shell')).toBeVisible();
-  expect(await page.locator('.pvj-shell').evaluate(el => getComputedStyle(el).opacity)).toBe('1');
+  await expect(page.locator('#journey-invite')).toBeVisible();
+  await expect(page.locator('#journey-lab')).toBeHidden();
   const directory = page.locator('#airline-directory');
+  await expect(directory).toBeHidden();
+  await memberAtHome(page);
   await expect(directory).not.toHaveAttribute('open', '');
   await page.locator('.pvj-airline-summary').click();
   await expect(directory).toHaveAttribute('open', '');
@@ -124,18 +140,21 @@ test('travel tools are visible and the airline directory opens on demand', async
   await expect(page.locator('#pvj-directory-search')).toBeHidden();
 });
 
-test('deep link to the airline rules opens the directory', async ({ page }) => {
-  await page.goto('/#policy-library');
-  await expect(page.locator('#airline-directory')).toHaveAttribute('open', '');
-  await expect(page.locator('#pvj-directory-search')).toBeVisible();
+test('airline rules are for members: visitors are sent to the invitation', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.pv-hero-secondary').click();
+  await expect(page.locator('#journey-invite')).toBeInViewport();
+  await expect(page.locator('#airline-directory')).toBeHidden();
 });
 
 test('one city field per end of the route also sets the country', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('pawvago-language', 'fa'));
   await page.route('**/api/geocode?*', route => route.fulfill({ json: { results: [] } }));
-  await page.goto('/#journey-lab');
+  await page.goto('/');
+  await signInForTest(page);
 
-  await expect(page.locator('#pvj-from-search')).toBeHidden();
+  await expect(page.locator('#journey-lab')).toBeVisible();
+  await expect(page.locator('#pvj-from-search')).toHaveCount(0);
   const city = page.locator('#pvj-origin-city');
   const destination = page.locator('#pvj-dest-city');
   await city.fill('Na');
@@ -161,6 +180,7 @@ test('one city field per end of the route also sets the country', async ({ page 
 
 test('keyboard visitors can open and close the airline directory', async ({ page }) => {
   await page.goto('/');
+  await memberAtHome(page);
   const directory = page.locator('#airline-directory');
   await page.locator('.pvj-airline-summary').focus();
   await page.keyboard.press('Enter');
@@ -175,11 +195,12 @@ test('reduced-motion visitors get the full content without animation', async ({ 
   await expect(page.locator('.pv-scroll-guide')).toBeHidden();
   expect(await page.locator('.pv-reveal').count()).toBe(0);
   expect(await page.locator('.hero h1').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-  await expect(page.locator('.pvj-shell')).toBeVisible();
+  await expect(page.locator('#journey-invite')).toBeVisible();
 });
 
 test('airline catalogue loads and KLM can be found', async ({ page }) => {
   await page.goto('/');
+  await memberAtHome(page);
   await page.locator('.pvj-airline-summary').click();
   await expect(page.locator('#pvj-audit')).not.toContainText('Policy data unavailable', { timeout: 15000 });
   const search = page.locator('#pvj-directory-search');

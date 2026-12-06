@@ -2,6 +2,8 @@
 (() => {
   const dict={"en":["Trip checker","How it works","Mobile preview","Contact","Log in","Create account","Your AI-powered personal assistant for pet travel","Travel the world","with your best friend.","Tell PawVago who your pet is, where you're going and when. The platform organizes the requirements around that exact journey.","Try the product","Airline rules & pet policies","Search airlines","HIDE AIRLINES"],"fr":["Vérifier un voyage","Comment ça marche","Aperçu mobile","Contact","Connexion","Créer un compte","Votre assistant personnel de voyage pour animaux, propulsé par l’IA","Parcourez le monde","avec votre meilleur ami.","Indiquez à PawVago les informations sur votre animal, votre destination et votre date de départ. La plateforme organise les formalités de ce voyage.","Essayer le service","Règles des compagnies aériennes","Rechercher","MASQUER LES COMPAGNIES"],"es":["Comprobar viaje","Cómo funciona","Vista móvil","Contacto","Iniciar sesión","Crear cuenta","Tu asistente personal con IA para viajar con mascotas","Recorre el mundo","con tu mejor amigo.","Dile a PawVago quién es tu mascota, adónde vas y cuándo. La plataforma organiza los requisitos de ese viaje.","Probar el servicio","Normas de aerolíneas para mascotas","Buscar aerolíneas","OCULTAR AEROLÍNEAS"],"de":["Reise prüfen","So funktioniert's","Mobile Vorschau","Kontakt","Anmelden","Konto erstellen","Dein KI-gestützter persönlicher Assistent für Reisen mit Haustier","Entdecke die Welt","mit deinem besten Freund.","Sag PawVago, mit welchem Haustier du wohin und wann reist. Die Plattform organisiert die Anforderungen für diese Reise.","Produkt ausprobieren","Fluglinienregeln für Haustiere","Fluglinien suchen","FLUGLINIEN AUSBLENDEN"],"tr":["Seyahat kontrolü","Nasıl çalışır","Mobil önizleme","İletişim","Giriş yap","Hesap oluştur","Evcil dostunla seyahat için yapay zekâ destekli kişisel asistanın","Dünyayı gezin,","en iyi dostunuzla.","PawVago'ya evcil dostunu, nereye ve ne zaman seyahat edeceğini söyle. Platform yolculuğun gerekliliklerini tek yerde düzenler.","Ürünü dene","Havayolu evcil hayvan kuralları","Havayolu ara","HAVAYOLLARINI GİZLE"],"ar":["فحص الرحلة","كيف يعمل","معاينة التطبيق","اتصل بنا","تسجيل الدخول","إنشاء حساب","مساعدك الشخصي المدعوم بالذكاء الاصطناعي للسفر مع الحيوانات الأليفة","تجوّل في العالم","مع أفضل صديق لك.","أخبر PawVago عن حيوانك الأليف ووجهتك وموعد سفرك. تنظم المنصة المتطلبات المتعلقة بتلك الرحلة.","جرّب الخدمة","قواعد شركات الطيران للحيوانات","ابحث عن شركة طيران","إخفاء شركات الطيران"]};
   dict.fa=["بررسی سفر", "روش کار", "پیش‌نمایش اپلیکیشن", "تماس", "ورود", "ساخت حساب", "دستیار شخصی هوشمند شما برای سفر با حیوان خانگی", "دنیا را بگردید،", "همراه بهترین دوستتان.", "به پاواگو بگو حیوان خانگی‌ات کیست، مقصدت کجاست و چه زمانی سفر می‌کنی. پاواگو الزامات همان سفر را یک‌جا مرتب می‌کند.", "امتحان کنید", "قوانین ایرلاین‌ها برای حیوانات خانگی", "جست‌وجوی ایرلاین‌ها", "پنهان‌کردن ایرلاین‌ها"];
+  dict.zh=["行程检查", "使用方法", "移动版预览", "联系我们", "登录", "创建账户", "您的 AI 宠物出行私人助理", "与最好的朋友", "一起环游世界。", "告诉 PawVago 您的宠物信息、目的地和出发时间，平台会为这趟行程整理所需手续。", "试用产品", "航空公司宠物规定", "搜索航空公司", "隐藏航空公司"];
+  dict.hi=["यात्रा जाँच", "यह कैसे काम करता है", "मोबाइल प्रीव्यू", "संपर्क करें", "लॉग इन", "खाता बनाएँ", "पालतू यात्रा के लिए आपका AI निजी सहायक", "अपने सबसे अच्छे दोस्त के साथ", "दुनिया घूमें।", "PawVago को बताएँ कि आपका पालतू कौन है, आप कहाँ और कब जा रहे हैं। प्लेटफ़ॉर्म उसी यात्रा के लिए ज़रूरी नियम व्यवस्थित करता है।", "उत्पाद आज़माएँ", "एयरलाइन पालतू नियम", "एयरलाइन खोजें", "एयरलाइन छिपाएँ"];
   const selectors=[".desktop-nav a:nth-child(1)",".desktop-nav a:nth-child(2)",".desktop-nav a:nth-child(3)",".desktop-nav a:nth-child(4)","#loginBtn","#signupBtn",".hero .eyebrow",".hero h1",".hero h1 span",".pv-how-summary p","#ctaSignup",".pvj-airline-summary-copy strong",".pvj-airline-open-text"];
   const picker=document.getElementById('pvLanguage');
   const originals=selectors.map(q=>document.querySelector(q)?.innerHTML||'');
@@ -704,13 +706,37 @@
     [/^Reference data last manually reviewed (.+)\. Official sources may change without notice\. No live inventory, veterinarian assessment, border clearance or booking is provided\.$/,(_,d)=>`آخرین بررسی دستی اطلاعات مرجع: ${number(d)}. منابع رسمی ممکن است بدون اطلاع تغییر کنند. موجودی زنده، ارزیابی دامپزشکی، مجوز مرزی یا رزرو ارائه نمی‌شود.`],
     [/^(\d+) airlines? considered( for your search| from the current worldwide directory): (\d+) source-reviewed and (\d+) awaiting policy verification\. An unverified airline has no eligibility verdict\. (.+)$/,(_,a,scope,b,c,warning)=>`${number(a)} ایرلاین ${scope.includes('search')?'برای جست‌وجوی شما':'از فهرست جهانی فعلی'} بررسی شده‌اند: ${number(b)} دارای منبع بررسی‌شده و ${number(c)} در انتظار تأیید قوانین. دربارهٔ مجاز بودن ایرلاین تأییدنشده نتیجه‌ای داده نمی‌شود. ${translate(warning)}`]
   ];
+  // Language packs (i18n/<lang>.js) hold the UI strings for every language other than English.
+  const packs=window.PawVagoI18n=window.PawVagoI18n||{};
+  let currentLang='en', textMap=persianText, packPatterns=[], packToken=0;
+  const loadPack=lang=>new Promise(resolve=>{
+    if(packs[lang])return resolve(packs[lang]);
+    const script=document.createElement('script');
+    script.src='i18n/'+lang+'.js?v=1';
+    script.onload=()=>resolve(packs[lang]||null);
+    script.onerror=()=>resolve(null);
+    document.head.append(script);
+  });
+  const usePack=(lang,pack)=>{
+    textMap=lang==='fa'?Object.assign({},persianText,pack?.t||{}):(pack?.t||{});
+    packPatterns=(pack?.p||[]).map(([source,template])=>[new RegExp(source),template]);
+  };
   function translate(value) {
     const key=normalize(value);
-    let result=persianText[key];
-    if (!result) {
+    let result=textMap[key];
+    if (!result && currentLang==='fa') {
       for (const [pattern,replace] of patterns) {
         if (pattern.test(key)) { result=key.replace(pattern,replace); break; }
       }
+    }
+    if (!result) {
+      for (const [pattern,template] of packPatterns) {
+        if (pattern.test(key)) { result=key.replace(pattern,template); break; }
+      }
+    }
+    if (!result && key.startsWith('· ')) {
+      const rest=translate(key.slice(2));
+      if(rest!==key.slice(2))result='· '+rest;
     }
     // Several result reasons share one text node, separated by a middle dot.
     if (!result && key.includes(' · ')) {
@@ -722,7 +748,12 @@
   const translatedNodes=new Map(), translatedAttributes=new Map();
   const ignored='script,style,svg,code,pre,textarea,#pvLanguage,.pv-ai-user,.pvj-rule-card-name,.pvj-match-card-head h4,.pvj-card-code,.brand';
   const translatedAttrs=['placeholder','aria-label','title','alt','data-hide-label'];
-  const regionNames=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames(['fa'],{type:'region'}):null;
+  const regionCache=new Map();
+  const regionNameOf=code=>{
+    if(typeof Intl.DisplayNames!=='function')return null;
+    if(!regionCache.has(currentLang))regionCache.set(currentLang,new Intl.DisplayNames([currentLang],{type:'region'}));
+    try{return regionCache.get(currentLang).of(code);}catch(_){return null;}
+  };
   let active=false, translationTimer;
   const observer=new MutationObserver(()=>{
     if(!active)return;
@@ -747,8 +778,8 @@
         const source=node.nodeValue;
         let next=translate(source);
         const option=el.closest('option');
-        if(option&&option.parentElement?.matches('#pvj-from,#pvj-to')&&/^[A-Z]{2}$/.test(option.value)&&regionNames){
-          next=regionNames.of(option.value)||next;
+        if(option&&option.parentElement?.matches('#pvj-from,#pvj-to')&&/^[A-Z]{2}$/.test(option.value)){
+          next=regionNameOf(option.value)||next;
         }
         if(next!==source){
           // A label-only option otherwise changes its submitted value when translated.
@@ -798,7 +829,13 @@
     });
     const show= document.querySelector('.pvj-airline-drawer[open] .pvj-airline-open-text');
     if(show)show.setAttribute('data-hide-label',v[13]);
-    if(lang==='fa'){active=true;document.title=translate(originalTitle);translatePage();}
+    currentLang=lang;
+    const token=++packToken;
+    if(lang==='fa'){usePack('fa',packs.fa);active=true;document.title=translate(originalTitle);translatePage();}
+    if(lang!=='en')loadPack(lang).then(pack=>{
+      if(token!==packToken)return;
+      usePack(lang,pack);active=true;document.title=translate(originalTitle);translatePage();
+    });
     try{localStorage.setItem('pawvago-language',lang)}catch(_){}
   };
   picker?.addEventListener('change',()=>apply(picker.value));

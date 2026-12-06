@@ -19,21 +19,21 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="dashboard-premium.css">
   <link rel="stylesheet" href="mobile-preview.css">
-  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="motion.css?v=members-1">
   <link rel="stylesheet" href="journey.css?v=ground-modes-1">
   
-  <link rel="stylesheet" href="professional.css">
+  <link rel="stylesheet" href="professional.css?v=members-1">
   <link rel="stylesheet" href="travel-assistant.css">
-  <link rel="stylesheet" href="oval-controls.css?v=menu-blue-2">
+  <link rel="stylesheet" href="oval-controls.css?v=members-1">
   <link rel="stylesheet" href="city-autocomplete.css">
-  <link rel="stylesheet" href="redesign.css?v=hero-3d-6">
+  <link rel="stylesheet" href="redesign.css?v=members-2">
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
   <header class="site-nav">
     <a class="brand" href="#top" aria-label="PawVago"><img class="brand-mark" src="assets/logo.svg" alt="" width="50" height="42"><span class="brand-wordmark"><span>Paw</span><b>Vago</b></span></a>
     <nav class="desktop-nav" aria-label="Main navigation"><a href="#journey-lab">Trip checker</a><a href="#how">How it works</a><a href="#mobile-app">Mobile preview</a><a href="#contact">Contact</a></nav>
-    <div class="pv-language-picker"><label for="pvLanguage" class="pv-language-label">Language</label><select id="pvLanguage" aria-label="Language"><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="tr">🇹🇷 Türkçe</option><option value="ar">🇸🇦 العربية</option><option value="fa">پارسی</option></select></div>
+    <div class="pv-language-picker"><label for="pvLanguage" class="pv-language-label">Language</label><select id="pvLanguage" aria-label="Language"><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="tr">🇹🇷 Türkçe</option><option value="ar">🇸🇦 العربية</option><option value="zh">🇨🇳 中文</option><option value="hi">🇮🇳 हिन्दी</option><option value="fa">پارسی</option></select></div>
     <div id="authActions" class="auth-actions"><button class="nav-link-btn" id="loginBtn">Log in</button><button class="nav-cta" id="signupBtn">Create account</button></div>
   </header>
   <main id="top" tabindex="-1">
@@ -70,7 +70,7 @@
                 <div><label>To country<select id="pvj-to" required aria-label="Destination country"></select></label></div>
               </div>
               <div id="pvj-us-states" hidden><div class="pvj-fields-two"><div hidden><label>U.S. departure state<select id="pvj-from-state" aria-label="U.S. departure state"></select></label></div><div hidden><label>U.S. destination state<select id="pvj-to-state" aria-label="U.S. destination state"></select></label></div></div></div>
-              <div class="pvj-fields-two"><label>Departure city<input id="pvj-origin-city" maxlength="65" placeholder="Enter departure city" autocomplete="off" aria-label="Departure city"></label><label>Arrival city<input id="pvj-dest-city" maxlength="65" placeholder="Enter arrival city" autocomplete="off" aria-label="Arrival city"></label></div>
+              <div class="pvj-fields-two"><label>From<input id="pvj-origin-city" maxlength="65" placeholder="Enter departure city" autocomplete="off" aria-label="Departure city"></label><label>To<input id="pvj-dest-city" maxlength="65" placeholder="Enter arrival city" autocomplete="off" aria-label="Arrival city"></label></div>
               <div class="pvj-fields-two"><label>Pet type<select id="pvj-species" required><option value="" selected disabled>Select pet type</option><option value="dog">Dog</option><option value="cat">Cat</option></select></label><label>Travel date<input id="pvj-date" type="date" required></label></div>
               <div class="pvj-fields-two"><label>Pet weight (kg)<input id="pvj-weight" type="number" min="0.1" max="150" step="0.1" required placeholder="e.g. 6"></label><label><span id="pvj-carrier-label">Carrier weight (kg)</span><input id="pvj-bag" type="number" min="0.1" max="20" step="0.1" required placeholder="e.g. 1"></label></div>
               <details class="pvj-more"><summary id="pvj-dims-summary">Cabin bag dimensions <span>optional</span></summary><div class="pvj-fields-three"><label>Length (cm)<input id="pvj-length" type="number" min="1" max="200" step="1" placeholder="e.g. 42"></label><label>Width (cm)<input id="pvj-width" type="number" min="1" max="200" step="1" placeholder="e.g. 30"></label><label>Height (cm)<input id="pvj-height" type="number" min="1" max="200" step="1" placeholder="e.g. 21"></label></div><p>Measure the cabin bag in length × width × height; leave all three blank if unknown.</p></details>
@@ -251,8 +251,8 @@
   </main>
   <div class="modal hidden" id="authModal"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="modal-close" id="closeModal" type="button" aria-label="Close account dialog">×</button><div class="eyebrow">PAWVAGO ACCOUNT</div><h2 id="authTitle">Create your account</h2><p id="authSubtitle">Start building your pet travel plan.</p><form id="authForm"><label>Email<input id="email" type="email" required autocomplete="email"></label><label>Password<input id="password" type="password" required minlength="6" autocomplete="current-password"></label><p class="auth-form-help">Use at least 6 characters. New accounts may need email verification.</p><button class="primary-btn full" id="authSubmit" type="submit">Create account</button><div id="authNotice" class="notice"></div></form><button class="switch-btn" id="switchAuth" type="button">Already have an account? Log in</button><p style="text-align:center;margin:10px 0"><a href="/reset-password.html">Forgot password?</a></p></div></div>
   <div class="modal hidden" id="petModal"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="petModalTitle"><button class="modal-close" id="closePet" type="button" aria-label="Close pet profile dialog">×</button><div class="eyebrow">PET PROFILE</div><h2 id="petModalTitle">Add your travel companion</h2><form id="petForm"><label>Pet name<input id="petName" required></label><div class="form-row"><label>Species<select id="species"><option>Dog</option><option>Cat</option><option>Other</option></select></label><label>Weight (kg)<input id="weight" type="number" step="0.1" required></label></div><label>Breed<input id="breed"></label><button class="primary-btn full" type="submit">Save pet profile</button></form></div></div>
-  <script src="languages.js?v=modes-2" defer></script><script src="hero-globe.js?v=3" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="route-scope.js?v=americas-1"></script><script src="city-autocomplete.js?v=2"></script><script src="app.js?v=reviewed-guides-1"></script><script src="ui-fixes.js?v=modes-1"></script><script src="mobile-preview.js" defer></script><script src="motion.js" defer></script><script src="airline-matcher.js?v=airlines-verified-1" defer></script><script src="journey-ground.js?v=8" defer></script><script src="journey.js?v=one-place-1" defer></script>
+  <script src="languages.js?v=i18n-1" defer></script><script src="hero-globe.js?v=4" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="route-scope.js?v=americas-1"></script><script src="city-autocomplete.js?v=2"></script><script src="app.js?v=reviewed-guides-1"></script><script src="ui-fixes.js?v=modes-1"></script><script src="members-gate.js?v=2"></script><script src="mobile-preview.js" defer></script><script src="motion.js" defer></script><script src="airline-matcher.js?v=airlines-verified-1" defer></script><script src="journey-ground.js?v=8" defer></script><script src="journey.js?v=one-place-2" defer></script>
   <script src="travel-assistant.js?v=quota-20261129" defer></script>
 </body></html>
 
