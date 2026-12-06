@@ -174,7 +174,7 @@ body #homeView .pvj-explorer-jumps a {
   background: var(--pv-twilight) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important;
   font-family: var(--pv-text) !important;
 }
-body #homeView .pvj-explorer-jumps a:first-child { background: var(--pv-gold) !important; color: var(--pv-deep) !important; }
+body #homeView .pvj-explorer-jumps a { background: var(--pv-gold) !important; color: var(--pv-deep) !important; }
 body #homeView .pvj-explorer-jumps a:hover { filter: brightness(1.06); }
 
 /* Journey lab */
@@ -296,3 +296,46 @@ body #homeView .mp-highlights span, body #homeView .mp-highlights li { color: va
 /* Back-to-top sits above the AI assistant button instead of under it */
 body .pv-back-to-top { bottom: 92px !important; right: 25px !important; }
 @media (max-width: 480px) { body .pv-back-to-top { bottom: 78px !important; right: 14px !important; } }
+
+/* ---------- 3D hero: Titi flying around the globe (hero-globe.js) ---------- */
+body #homeView .pv-hero-media-3d { align-self: center; }
+body #homeView .pv-hero-globe {
+  position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 640px; margin-inline: auto;
+  cursor: grab; touch-action: pan-y;
+  background: radial-gradient(closest-side, rgba(91,155,227,.18), rgba(91,155,227,0) 72%);
+}
+body #homeView .pv-hero-globe:active { cursor: grabbing; }
+body #homeView .pv-hero-globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 960px) {
+  body #homeView .pv-hero-media-3d { max-width: 560px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 600px) {
+  body #homeView .pv-hero-globe { aspect-ratio: 1 / 1; }
+}
+body #homeView .hero h1 { font-size: clamp(42px, 5.4vw, 76px) !important; line-height: 1 !important; }
+html[lang="fa"] body #homeView .hero h1, html[lang="ar"] body #homeView .hero h1 { font-size: clamp(38px, 5vw, 66px) !important; line-height: 1.3 !important; }
+
+/* Header controls: language, Log in and Menu share the gold "Create account" style */
+body .site-nav .pv-language-picker,
+body .site-nav .auth-actions #loginBtn,
+body .site-nav .pv-menu-toggle {
+  background: var(--pv-gold) !important; color: var(--pv-deep) !important; border: 0 !important;
+  box-shadow: 0 10px 24px rgba(217,174,95,.25) !important; font-weight: 700 !important;
+}
+body .site-nav .pv-language-picker:hover,
+body .site-nav .auth-actions #loginBtn:hover,
+body .site-nav .pv-menu-toggle:hover { background: var(--pv-gold-hover) !important; }
+body .site-nav .pv-language-picker select,
+body .site-nav .pv-language-menu > summary,
+body .site-nav .pv-language-picker::after,
+body .site-nav .pv-menu-toggle .pv-menu-label { color: var(--pv-deep) !important; font-weight: 700 !important; }
+body .site-nav .pv-menu-toggle span { background: var(--pv-deep) !important; }
+body .site-nav .pv-language-options { color: var(--pv-on-dark); font-weight: 600; }
+/* Menu panel: white link text on the dark panel */
+body .site-nav .desktop-nav.pv-mobile-open a { color: #fff !important; }
+body .site-nav .desktop-nav.pv-mobile-open a:hover,
+body .site-nav .desktop-nav.pv-mobile-open a:focus-visible { color: #fff !important; background: rgba(255,255,255,.08) !important; }
+/* Hero: white eyebrow, gold secondary button */
+body #homeView .hero .eyebrow { color: #fff !important; }
+body #homeView .pv-hero-secondary { background: var(--pv-gold) !important; color: var(--pv-deep) !important; border: 0 !important; box-shadow: 0 16px 36px rgba(0,0,0,.25); }
+body #homeView .pv-hero-secondary:hover { background: var(--pv-gold-hover) !important; }

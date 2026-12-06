@@ -3,11 +3,11 @@ const { test, expect } = require('@playwright/test');
 test('hero states the brand promise and the account CTA opens sign-up', async ({ page }) => {
   await page.goto('/');
   const h1 = page.getByRole('heading', { level: 1 });
-  await expect(h1).toContainText('One pet.');
-  await expect(h1).toContainText('One identity. One journey.');
+  await expect(h1).toContainText('Travel the world');
+  await expect(h1).toContainText('with your best friend.');
   await expect(page.locator('.hero-copy .eyebrow')).toContainText('AI-powered personal assistant for pet travel');
   await expect(page.locator('.pv-hero-cta')).toHaveAttribute('href', '#journey-lab');
-  await expect(page.locator('.pv-hero-media img')).toHaveAttribute('alt', /Shih Tzu/);
+  await expect(page.locator('.pv-hero-globe')).toHaveAttribute('aria-label', /Globe/);
   expect(await page.locator('[id="beta"], #betaForm').count()).toBe(0);
   await page.locator('#signupBtn').click();
   await expect(page.locator('#authModal')).toBeVisible();
@@ -203,9 +203,9 @@ test('switching to Persian turns the page right-to-left and back', async ({ page
   await page.locator('.pv-language-menu summary').click();
   await page.getByRole('button', { name: 'پارسی' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.locator('.hero h1')).toContainText('یک هویت. یک سفر.');
+  await expect(page.locator('.hero h1')).toContainText('همراه بهترین دوستتان.');
   await page.locator('.pv-language-menu summary').click();
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  await expect(page.locator('.hero h1')).toContainText('One identity. One journey.');
+  await expect(page.locator('.hero h1')).toContainText('with your best friend.');
 });
