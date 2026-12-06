@@ -1,5 +1,5 @@
 // Pet services near a point from OpenStreetMap (Overpass API). Data © OpenStreetMap contributors (ODbL).
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+const OVERPASS = ['https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
 const km = (lat1, lon1, lat2, lon2) => {
   const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 +
@@ -40,7 +40,7 @@ export default async function handler(req, res) {
         data = JSON.parse(text);
         break;
       } catch (error) {
-        console.error('pet-places', endpoint, error?.name, error?.message);
+        console.error('pet-places', endpoint, error?.name, error?.message, error?.cause?.code || error?.cause?.message || '');
       }
     }
     if (!data) return res.status(502).json({ error: 'Places provider error', providerStatus: lastStatus });
