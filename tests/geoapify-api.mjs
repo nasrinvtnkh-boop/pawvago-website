@@ -7,6 +7,10 @@ globalThis.fetch = async url => {
   const body = u.pathname.endsWith('/routing') ? { features: [{ properties: { distance: 1054000, time: 37800 } }] }
     : u.pathname.endsWith('/autocomplete') ? { results: [{ city: 'Lyon', country_code: 'fr', state: 'Auvergne-Rhône-Alpes' }] }
     : u.pathname.endsWith('/search') ? { results: [{ formatted: 'Paris, France', lon: 2.35, lat: 48.85, country: 'France', city: 'Paris' }] }
+    : u.searchParams.get('categories') === 'accommodation.hotel' ? { features: [
+        { geometry: { coordinates: [2.36, 48.86] }, properties: { name: 'B&B HOTEL Paris Porte de Bagnolet', datasource: { raw: {} } } },
+        { geometry: { coordinates: [2.37, 48.86] }, properties: { name: 'ibis budget Paris', datasource: { raw: {} } } },
+        { geometry: { coordinates: [2.38, 48.86] }, properties: { name: 'Hotel Random', datasource: { raw: {} } } }] }
     : { features: [{ geometry: { coordinates: [2.36, 48.86] }, properties: { name: 'Clinique Vétérinaire', address_line2: '1 Rue X, Paris', datasource: { raw: { osm_type: 'n', osm_id: 1 } } } }] };
   return { ok: true, status: 200, json: async () => body };
 };
@@ -24,4 +28,5 @@ assert.equal(r.body.summary.distance, 1054000);
 assert.equal(calls.at(-1).searchParams.get('waypoints'), '48.85,2.35|52.52,13.4');
 const p = await run('../api/pet-places.js', { method: 'GET', query: { lat: '48.85', lon: '2.35' } });
 assert.equal(p.body.vets[0].name, 'Clinique Vétérinaire');
+assert.deepEqual(p.body.chain_hotels.map(h => h.chain), ['bb', 'ibis']);
 console.log('geoapify api: ok');

@@ -35,6 +35,18 @@ async function nominatim(lat, lon) {
   return { vets: v.filter(i => i.name).slice(0, 5), vets_total: v.length, dog_parks: d.slice(0, 5), dog_parks_total: d.length };
 }
 
+// Hotel chains whose official websites state a pet policy. Reviewed 2026-12-06.
+const CHAINS = [
+  { id: 'bb', name: 'B&B HOTELS', match: /\bB\s?&\s?B\s+HOTEL/i, all_hotels: true,
+    source: 'https://www.hotel-bb.com/en/inspiration/guide/hotel-pet-allowed',
+    note: 'All B&B HOTELS accept pets in the room for a small nightly fee per pet (guide dogs free).',
+    note_fa: 'همهٔ هتل‌های B&B HOTELS حیوان را با هزینهٔ کم شبانه در اتاق می‌پذیرند (سگ راهنما رایگان).' },
+  { id: 'ibis', name: 'ibis (Accor)', match: /\bibis\b/i, all_hotels: false,
+    source: 'https://all.accor.com/a/en/destination/country/hotels-brazil-pbr/pet-friendly.html',
+    note: 'Many ibis, ibis Styles and ibis budget hotels accept pets for a fee, but not all (some state "Pets not allowed"). Check the hotel page on all.accor.com.',
+    note_fa: 'بسیاری از هتل‌های ibis با هزینه حیوان می‌پذیرند، اما نه همه؛ صفحهٔ همان هتل را در all.accor.com چک کنید.' }
+];
+
 // Preferred provider when GEOAPIFY_API_KEY is set (Geoapify Places, OpenStreetMap-based, free tier).
 async function geoapify(lat, lon, key) {
   const get = async (categories, extra = {}) => {
@@ -57,10 +69,18 @@ async function geoapify(lat, lon, key) {
       osm: raw.osm_id ? `https://www.openstreetmap.org/${raw.osm_type === 'w' ? 'way' : raw.osm_type === 'r' ? 'relation' : 'node'}/${Math.abs(raw.osm_id)}` : 'https://www.openstreetmap.org/'
     };
   }).sort((m, n) => m.distance_km - n.distance_km);
-  const [vets, parks, stays] = await Promise.all([get('pet.veterinary'), get('pet.dog_park'), get('accommodation', { conditions: 'dogs' })]);
+  const [vets, parks, stays, hotels] = await Promise.all([get('pet.veterinary'), get('pet.dog_park'),
+    get('accommodation', { conditions: 'dogs' }), get('accommodation.hotel', { limit: '200' })]);
   const v = map(vets), d = map(parks), st = map(stays);
+  // Hotel chains with an official pet policy (see CHAINS); matched by name.
+  const chainHotels = map(hotels).flatMap(h => {
+    const chain = CHAINS.find(c => c.match.test(h.name || ''));
+    return chain ? [{ ...h, chain: chain.id }] : [];
+  });
   return { vets: v.filter(i => i.name).slice(0, 5), vets_total: v.length, dog_parks: d.slice(0, 5), dog_parks_total: d.length,
-    stays: st.filter(i => i.name).slice(0, 5), stays_total: st.length, attribution: 'Powered by Geoapify · © OpenStreetMap contributors' };
+    stays: st.filter(i => i.name).slice(0, 5), stays_total: st.length,
+    chain_hotels: chainHotels.slice(0, 6), chain_hotels_total: chainHotels.length, chains: CHAINS.map(({ match, ...c }) => c),
+    attribution: 'Powered by Geoapify · © OpenStreetMap contributors' };
 }
 
 export default async function handler(req, res) {

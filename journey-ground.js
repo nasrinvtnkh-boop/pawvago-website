@@ -170,6 +170,17 @@
         placeList(places.vets, t("No veterinary clinic is mapped within 10 km.", "هیچ دامپزشکی در شعاع ۱۰ کیلومتر روی نقشه ثبت نشده است.")));
       if (!places.stays_unavailable) parts.push('<h5>' + t("Pet-friendly places to stay", "اقامتگاه‌های پذیرای حیوان") + ' <small>(' + num(places.stays_total) + ')</small></h5>' +
         placeList(places.stays, t("No accommodation is tagged as dog-friendly nearby on OpenStreetMap; ask the hotel directly.", "هیچ اقامتگاهی در نزدیکی در OpenStreetMap به‌عنوان پذیرای سگ ثبت نشده؛ مستقیم از هتل بپرسید.")));
+      if (Array.isArray(places.chain_hotels)) {
+        const chainInfo = id => (places.chains || []).find(c => c.id === id) || {};
+        parts.push('<h5>' + t("Hotel chains with a pet policy", "زنجیره‌های هتل با قانون پذیرش حیوان") + ' <small>(B&amp;B HOTELS, ibis)</small></h5>' +
+          (places.chain_hotels.length ? '<ul class="pvj-ground-places">' + places.chain_hotels.map(h => {
+            const c = chainInfo(h.chain);
+            return '<li><strong>' + safe(h.name) + '</strong> · ' + num(h.distance_km, 1) + t(" km", " کیلومتر") +
+              ' <em>' + safe(c.all_hotels ? t("Chain accepts pets", "زنجیره حیوان می‌پذیرد") : t("Check this hotel", "این هتل را چک کنید")) + '</em>' +
+              (h.address ? '<br><small>' + safe(h.address) + '</small>' : '') + '</li>';
+          }).join("") + '</ul>' : '<p>' + t("No B&B HOTELS or ibis hotel is mapped within 10 km.", "هیچ هتل B&B یا ibis در شعاع ۱۰ کیلومتر ثبت نشده است.") + '</p>') +
+          (places.chains || []).map(c => '<p class="pvj-docs-footnote">' + safe(fa() ? c.note_fa : c.note) + ' ' + link(c.source, t(c.name + " pet policy ↗", "قانون حیوان " + c.name + " ↗")) + '</p>').join(""));
+      }
       parts.push('<h5>' + t("Dog parks", "پارک‌های سگ") + ' <small>(' + (places.dog_parks_total >= 20 ? num(20) + "+" : num(places.dog_parks_total)) + ')</small></h5>' +
         placeList(places.dog_parks, t("No dog park is mapped nearby.", "پارک سگی در نزدیکی ثبت نشده است.")));
       parts.push('<p class="pvj-docs-footnote">' + safe(places.attribution || "© OpenStreetMap contributors") + '. ' + t("Listings can be incomplete or out of date; call ahead.",
