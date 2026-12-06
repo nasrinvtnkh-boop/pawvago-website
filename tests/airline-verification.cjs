@@ -1,0 +1,45 @@
+// Every airline in the catalog must show a definite official status; new matcher fields must be enforced.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),d=JSON.parse(fs.readFileSync(path.join(root,'data/pet-policy-snapshot.json'),'utf8'));
+const c={window:{},Intl};vm.runInNewContext(fs.readFileSync(path.join(root,'airline-matcher.js'),'utf8'),c);
+const find=id=>d.airlines.find(a=>a.id===id);
+const base={species:'dog',petKg:4,cabinKg:1,crateKg:5,cabinDims:[40,25,20],crateDims:[70,50,50],breed:'Labrador',snub:false,from:'FR',to:'PT',placement:'any'};
+const ev=(id,extra={})=>c.window.PawVagoAirMatcher.evaluate([find(id)],{...base,...extra}).entries[0];
+
+assert.equal(d.airlines.length,164);
+for(const a of d.airlines){
+  assert.ok(['reviewed','unverified','ceased_operations'].includes(a.policy_status),a.id);
+  if(a.policy_status==='reviewed'){
+    assert.match(a.source||'',/^https?:\/\//,a.id+' source');
+    assert.ok(a.reviewed_on,a.id+' reviewed_on');
+    assert.ok(a.notes&&a.notes_fa,a.id+' notes');
+  }
+  if(a.policy_status==='unverified') assert.ok(a.verification_note,a.id+' must explain why it is unverified');
+}
+const ci=d.catalog_info;
+assert.equal(ci.reviewed,d.airlines.filter(a=>a.policy_status==='reviewed').length);
+assert.equal(ci.unverified,d.airlines.filter(a=>a.policy_status==='unverified').length);
+
+// cabin_species / hold.species
+assert.equal(ev('ET',{species:'cat'}).cabin.kind!=='blocked',true);
+assert.equal(ev('HX',{species:'rabbit',from:'HK',to:'JP'}).cabin.kind,'blocked');
+assert.equal(ev('JX',{species:'rabbit'}).hold.kind,'blocked');
+// hold.country_allowlist (Akasa: India domestic only)
+assert.notEqual(ev('QP',{from:'IN',to:'IN'}).hold.kind,'blocked');
+assert.equal(ev('QP',{from:'IN',to:'AE'}).hold.kind,'blocked');
+assert.equal(ev('QP',{from:'IN',to:'AE'}).cabin.kind,'blocked');
+// Hong Kong Airlines: no pets imported into HK
+assert.equal(ev('HX',{from:'JP',to:'HK'}).hold.kind,'blocked');
+assert.equal(ev('HX',{from:'JP',to:'HK'}).cabin.kind,'blocked');
+// No-pet airlines
+for(const id of ['IX','UO','MM','ID']){const e=ev(id,{from:'IN',to:'IN'});assert.equal(e.cabin.kind,'blocked',id);assert.equal(e.hold.kind,'blocked',id);}
+// Pobeda: cabin only, not to the UAE
+assert.equal(ev('DP',{from:'RU',to:'RU'}).hold.kind,'blocked');
+assert.equal(ev('DP',{from:'RU',to:'AE'}).cabin.kind,'blocked');
+// EL AL: 9 kg cabin, London/Dubai cargo only
+assert.equal(ev('LY',{from:'IL',to:'FR',petKg:8.5,cabinKg:1}).cabin.kind,'blocked');
+assert.equal(ev('LY',{from:'IL',to:'AE'}).hold.kind,'blocked');
+// Partial policies show their caveat; unverified airlines show the reason
+assert.ok(ev('GQ',{from:'GR',to:'GR'}).hold.reasons.some(r=>r.includes('SKY express')));
+assert.ok(ev('S7',{from:'RU',to:'RU'}).cabin.reasons[0].includes('S7'));
+console.log('airline verification: ok');

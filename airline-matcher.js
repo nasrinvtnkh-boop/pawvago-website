@@ -56,6 +56,8 @@
     const reject = msg => ({kind:"blocked",reasons:[msg],max,method:"cabin"});
     if (p.enteringGB) return reject("Standard commercial flights into Great Britain normally require cargo, not cabin pet travel.");
     if (airline.cabin_allowed === false) return reject("The airline does not accept ordinary pets in the passenger cabin.");
+    if (Array.isArray(airline.cabin_species) && p.species && !airline.cabin_species.includes(p.species))
+      return reject("The published cabin policy does not accept this type of pet.");
     if (p.snub && (airline.cabin_snub_restricted===true || shortNosedPolicy(airline,"cabin",p.species,p.breed).status==="blocked")) return reject("The published cabin policy excludes short-nosed breeds.");
     if (cabinRouteBlocked(airline,p)) return reject("The published cabin policy excludes this country pair; check the airline's route restrictions.");
     if (airline.cabin_allowed !== true) return {kind:"review",reasons:["Cabin pet acceptance has not been confirmed in PawVago."],max,method:"cabin"};
@@ -91,8 +93,13 @@
     const reject = msg => ({kind:"blocked",reasons:[msg],max,method:"hold"});
     if (p.enteringGB) return reject("Checked hold baggage is not the normal option for commercial flights into Great Britain; ask a cargo provider.");
     if (hold.allowed === false) return reject("The airline does not carry ordinary pets as checked-in hold baggage.");
+    if (Array.isArray(hold.species) && p.species && !hold.species.includes(p.species))
+      return reject("The published checked-hold policy does not accept this type of pet.");
+    if (Array.isArray(hold.country_allowlist) && (!hold.country_allowlist.includes(p.from) || !hold.country_allowlist.includes(p.to)))
+      return reject("The published checked-hold service only covers specific countries; this country pair is not included.");
     if ((hold.blocked_countries||[]).some(code=>code===p.from||code===p.to) ||
-        (hold.blocked_destinations||[]).includes(p.to))
+        (hold.blocked_destinations||[]).includes(p.to) ||
+        (hold.blocked_origins||[]).includes(p.from))
       return reject("The published checked-hold policy excludes this country pair; confirm with the airline.");
     if (airline.route_rule==="hold_domestic_tr_only" && !(p.from==="TR"&&p.to==="TR"))
       return reject("Checked hold service is restricted to eligible Turkish domestic / North Cyprus journeys; this route is not verified as eligible.");
@@ -135,6 +142,13 @@
     return {kind:couldPass?"potential":"review",reasons,max,method:"hold"};
   }
 
+  // Partially published policies keep their official caveat visible in "Needs more checks" results.
+  function withNote(airline,result) {
+    if (result.kind==="review" && airline.verification_note && !result.reasons.includes(airline.verification_note))
+      result.reasons=result.reasons.concat(airline.verification_note);
+    return result;
+  }
+
   function evaluate(airlines,options) {
     const p={...options};
     p.petKg=Number(p.petKg);
@@ -155,14 +169,14 @@
         return {airline,cabin,hold,best:p.placement==="hold"?hold:cabin};
       }
       if (airline.policy_status !== "reviewed") {
-        const reason = "PawVago has not verified this airline’s cabin or checked-hold pet policy. Eligibility, route and pet acceptance are unknown; contact the operating airline.";
+        const reason = "PawVago has not verified this airline’s cabin or checked-hold pet policy. " + (airline.verification_note ? airline.verification_note + " " : "") + "Eligibility, route and pet acceptance are unknown; contact the operating airline.";
         const cabin = {kind:"unverified",reasons:[reason],max:null,method:"cabin"};
         const hold = {kind:"unverified",reasons:[reason],max:null,method:"hold"};
         const best = p.placement==="hold" ? hold : cabin;
         return {airline,cabin,hold,best};
       }
-      const cabin=testCabin(airline,p);
-      const hold=testHold(airline,p);
+      const cabin=withNote(airline,testCabin(airline,p));
+      const hold=withNote(airline,testHold(airline,p));
       const candidates=p.placement==="cabin"?[cabin]:p.placement==="hold"?[hold]:[cabin,hold];
       const best=candidates.slice().sort((a,b)=>rank(b.kind)-rank(a.kind)|| (a.method==="cabin"?-1:1))[0];
       return {airline,cabin,hold,best};
