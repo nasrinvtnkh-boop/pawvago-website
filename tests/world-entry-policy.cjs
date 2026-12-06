@@ -10,7 +10,9 @@ for(const code of eu)assert.equal(byCode[code]?.region,'EU',code+' is an EU memb
 // New EU third-country rules (Regulation (EU) 2026/131): listed countries skip the titre test.
 const exempt=data.eu_requirements.titre_exempt_origins;
 for(const code of ['US','CA','GB','JP','AE','AU','NZ','MX','SG','CH','NO'])assert.ok(exempt.includes(code),code+' listed for EU');
-for(const code of ['IR','TR','RU','BY','IN','CN','EG','MA','IL','ZA','BR'])assert.ok(!exempt.includes(code),code+' not listed for EU');
+for(const code of ['IR','TR','RU','BY','IN','CN','EG','MA','IL','ZA','BR','UA'])assert.ok(!exempt.includes(code),code+' not listed for EU');
+for(const code of ['RS','ME'])assert.ok(exempt.includes(code),code+' added to EU list in June 2026');
+assert.equal(byCode.TN?.region,'Africa','Tunisia selectable');
 assert.match(data.eu_requirements.titre_exempt_source,/^https:\/\/eur-lex\.europa\.eu\//);
 
 // Great Britain listed countries (gov.uk): Russia and Belarus are listed for GB but not for the EU.
@@ -20,7 +22,7 @@ for(const code of ['IR','TR','IN','CN','IL','EG'])assert.ok(!gb.includes(code),c
 assert.match(data.gb_requirements.source,/^https:\/\/www\.gov\.uk\//);
 
 // Middle East, Asia, Oceania and Africa destinations carry sourced, dated checklists.
-const regions={'Middle East':'IL AE QA SA IR JO OM',Asia:'JP KR CN HK SG TH IN',Oceania:'AU NZ',Africa:'ZA MA KE EG'};
+const regions={'Middle East':'IL AE QA SA IR JO OM KW BH',Asia:'JP KR CN HK SG TH IN MY ID PH VN TW AM GE AZ',Oceania:'AU NZ',Africa:'ZA MA KE EG','Europe (non-EU)':'UA RS'};
 for(const [region,codes] of Object.entries(regions))for(const code of codes.split(' ')){
   const c=byCode[code];assert.equal(c?.region,region,code+' region');
   const e=c.pet_entry;assert.ok(e?.checklist?.length,code+' checklist');

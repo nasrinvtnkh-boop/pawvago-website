@@ -425,7 +425,7 @@
     // Guadeloupe, Martinique, French Guiana and French Saint-Martin are part of the EU for pet travel.
     const euZone = country => country.region === "EU" || Boolean(country.eu_territory);
     // Destinations outside the EU, Great Britain and North America use their own official checklist.
-    const regionalEntry = (['Caribbean','South America','Central America','Middle East','Asia','Oceania','Africa'].includes(to.region) ||
+    const regionalEntry = (['Caribbean','South America','Central America','Middle East','Asia','Oceania','Africa','Europe (non-EU)'].includes(to.region) ||
       to.code === "TR") && !to.eu_territory;
     const internationalRegionalEntry = regionalEntry && from.code !== to.code;
     const entry = to.pet_entry;
@@ -666,6 +666,7 @@
     if (notes.length) pieces.push('<div class="pvj-diagnostic pvj-caution"><strong>Before you book</strong><p>' + notes.map(safe).join("<br>") + '</p></div>');
     const regionalLabel = !source ? "" : /aphis\.usda\.gov/.test(source) ? "USDA guidance for " + to.name + " ↗"
       : /micor\.agriculture\.gov\.au/.test(source) ? "Australian government summary of " + to.name + " import rules ↗"
+      : /mpi\.govt\.nz/.test(source) && to.code !== "NZ" ? "New Zealand government guidance for " + to.name + " ↗"
       : /publishing\.service\.gov\.uk/.test(source) ? "UK government export guidance for " + to.name + " ↗"
       : source === entry?.source ? to.name + " official entry guidance ↗" : "USDA guidance for " + to.name + " ↗";
     if (source) pieces.push(sourceLink(source, regionalEntry ? regionalLabel : northAmerica ? "Destination official pet entry rules ↗" : to.region === "GB" ? "Great Britain official entry rules ↗" : "EU official pet travel rules ↗"));

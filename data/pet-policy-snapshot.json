@@ -5551,6 +5551,195 @@
         ],
         "reviewed_on": "2026-12-06"
       }
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://assets.publishing.service.gov.uk/media/68efcacee7b6794c076bbefa/3909EHC-guidance.pdf",
+        "extra_sources": [
+          "https://micor.agriculture.gov.au/live-animals/kuwait/cats"
+        ],
+        "checklist": [
+          "Obtain an import permit from Kuwait's Public Authority for Agriculture Affairs and Fish Resources (PAAAFR) before export.",
+          "Carry an international health certificate endorsed by the departure country's official veterinary service."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://assets.publishing.service.gov.uk/media/5bc5ba61e5274a360bba79a5/3889NFG.pdf",
+        "extra_sources": [
+          "https://www.navsea.navy.mil/Home/RMC/FDRMC/Bahrain/MovingToBahrain/Prepping/YourPets/"
+        ],
+        "checklist": [
+          "Obtain a Bahrain import permit before travel; no dog or cat may be imported without one.",
+          "Pets from countries not considered rabies-free need a valid rabies antibody titre test (FAVN or FAVN-equivalent)."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.kln.gov.my/web/aus_canberra/other_information/-/asset_publisher/2TQe/content/import-of-animal-cats-and-dogs-to-malaysia",
+        "extra_sources": [
+          "https://micor.agriculture.gov.au/live-animals/Pages/malaysia/dog.aspx"
+        ],
+        "checklist": [
+          "Obtain an import permit from Malaysia's Department of Veterinary Services (Peninsular Malaysia); Sabah and Sarawak have separate rules.",
+          "Carry a valid veterinary health certificate from the departure country.",
+          "Since 28 December 2024, dogs and cats are placed in approved quarantine for at least 14 days on arrival (per the Australian government's Malaysia entry). Restricted dog breeds need prior written approval."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://assets.publishing.service.gov.uk/media/6579eb5f254aaa000d050cba/3905NFG.pdf",
+        "extra_sources": [
+          "https://micor.agriculture.gov.au/live-animals/indonesia/dogs"
+        ],
+        "checklist": [
+          "Obtain an Indonesian import permit before travel; no dog or cat may be imported without one.",
+          "Importing pets into some rabies-free territories (including Madura and several provinces) is prohibited; Bali does not accept pets from abroad. Confirm the destination province with Indonesia's quarantine agency."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines"
+        ],
+        "checklist": [
+          "Obtain an approved Sanitary and Phytosanitary Import Clearance (SPSIC) from the Bureau of Animal Industry before travel.",
+          "On arrival, show the printed SPSIC and the original export/international veterinary health certificate to the BAI Veterinary Quarantine Officer.",
+          "Pets must be at least 4 months old and dewormed for internal and external parasites."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.mpi.govt.nz/dmsdocument/59488/direct",
+        "extra_sources": [
+          "https://micor.agriculture.gov.au/live-animals/vietnam/dogs"
+        ],
+        "checklist": [
+          "Carry an official zoosanitary (health) certificate from the departure country's veterinary authority.",
+          "New Zealand's government guidance states that no import permit is needed for fewer than 2 animals; confirm with Vietnam's Department of Animal Health for larger groups."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-taiwan",
+        "extra_sources": [
+          "https://www.taiwanembassy.org/uploads/sites/116/2026/03/Quarantine-Requirements-for-the-Importation-of-Dogs-and-Cats.pdf"
+        ],
+        "checklist": [
+          "Apply to APHIA for an import quarantine permit before arrival; rules differ for rabies-free and rabies-infected origins.",
+          "From rabies-infected countries: microchip, inactivated rabies vaccine, and a rabies antibody titre of at least 0.5 IU/ml from a WOAH or APHIA-designated laboratory. Quarantine applies unless the exemption conditions are met."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-armenia",
+        "checklist": [
+          "Travellers may bring at most 5 dogs and/or cats without special permission or import quarantine.",
+          "From the U.S., the health certificate must be issued and USDA-endorsed within 5 days of travel."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-georgia",
+        "checklist": [
+          "No import permit is needed for personal dogs, cats or ferrets travelling from the U.S.; at most 5 pets per traveller.",
+          "Dogs must be treated for internal parasites before travel; follow the model health certificate (rabies titre test or Annex 3 as stated there)."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/unknown-requirements",
+        "checklist": [
+          "USDA has not been officially told Azerbaijan's pet import requirements. Contact Azerbaijan's veterinary authority before booking; carry proof of current rabies vaccination and an endorsed health certificate."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ukraine",
+        "extra_sources": [
+          "https://dpss.gov.ua/mizhnarodne-spivrobitnictv/veterinariya-ta-bezpechnist/sertifikati-na-import-v-ukrayin"
+        ],
+        "checklist": [
+          "Carry an official health certificate on Ukraine's model; pets must have an ISO-compliant microchip.",
+          "Rabies vaccination at 12 weeks of age or older and at least 21 days before travel; the model certificate also requires a rabies antibody titre test or one of its listed exemptions."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://welcometoserbia.gov.rs/putovanje-sa-kucnim-ljubimcem",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-serbia"
+        ],
+        "checklist": [
+          "The pet must be permanently identified with a microchip and have a valid rabies vaccination.",
+          "Requirements differ for pets from most European countries and from other countries; check the Serbian guidance for your departure country."
+        ],
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "code": "TN",
+      "name": "Tunisia",
+      "region": "Africa"
     }
   ],
   "official_sources": {
@@ -5610,6 +5799,7 @@
       "LC",
       "LI",
       "MC",
+      "ME",
       "MK",
       "MP",
       "MS",
@@ -5622,6 +5812,7 @@
       "PF",
       "PM",
       "PR",
+      "RS",
       "SG",
       "SH",
       "SM",
@@ -5636,7 +5827,8 @@
       "VU",
       "WF"
     ],
-    "reviewed_on": "2026-12-06"
+    "reviewed_on": "2026-12-06",
+    "titre_exempt_update_source": "https://www.gov.si/novice/2026-06-12-premik-hisnih-zivali-iz-srbije-in-crne-gore-poslej-brez-testa-titracije-protiteles-proti-steklini/"
   },
   "cargo_info": {
     "clarification": "Freight / cargo is a separate shipment booked through a specialist air cargo provider, not the same as checked-in hold baggage on a passenger booking.",
