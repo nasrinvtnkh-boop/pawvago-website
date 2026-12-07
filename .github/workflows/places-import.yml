@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       city:
-        description: 'City id from data/places-cities.json'
-        default: 'paris'
+        description: 'City id from data/places-cities.json (paris, london…) or all'
+        default: 'all'
         required: true
       dry_run:
         description: 'Only count, do not write to Supabase'
@@ -38,9 +38,20 @@ jobs:
         env:
           SUPABASE_URL: https://zlwxnycvdihxnfsoobjl.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          CITY: ${{ inputs.city || 'paris' }}
+          CITY: ${{ inputs.city || 'all' }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: node scripts/import-osm-places.mjs "$CITY" $DRY_RUN
+        run: |
+          if [ "$CITY" = "all" ]; then
+            CITIES=$(node -e "console.log(Object.keys(require('./data/places-cities.json')).join(' '))")
+          else
+            CITIES="$CITY"
+          fi
+          for c in $CITIES; do
+            echo "::group::$c"
+            node scripts/import-osm-places.mjs "$c" $DRY_RUN
+            echo "::endgroup::"
+            sleep 30 # be polite to the public Overpass servers between cities
+          done
       - name: Upload summary
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

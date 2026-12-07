@@ -7,7 +7,8 @@ const SITE = 'https://www.pawvago.com';
 // Keep in sync with data/places-cities.json (tests/places-page.test.mjs checks this).
 // Inlined: Vercel bundles api/*.js as CommonJS, so file URLs relative to the module do not work here.
 export const CITIES = {
-  paris: { name: 'Paris', country_code: 'FR', country_name: 'France', language: 'fr', center: [48.8566, 2.3522], zoom: 12 }
+  paris: { name: 'Paris', country_code: 'FR', country_name: 'France', language: 'fr', center: [48.8566, 2.3522], zoom: 12 },
+  london: { name: 'London', country_code: 'GB', country_name: 'United Kingdom', language: 'en', center: [51.5072, -0.1276], zoom: 11 }
 };
 
 const CATS = ['vet', 'pet_shop', 'grooming', 'boarding', 'hotel', 'dog_park', 'pet_sitter', 'pet_taxi'];
