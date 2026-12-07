@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { buildEmail, replyAddress, tokenFromAddress, LEGAL } from '../scripts/outreach-templates.mjs';
+const load = async file => import(`data:text/javascript;base64,${Buffer.from(await readFile(new URL(file, import.meta.url), 'utf8')).toString('base64')}`);
+
+const args = { name: 'Clinique <Bastille>', pageUrl: 'https://www.pawvago.com/places/paris/vet/x-75011', unsubscribeUrl: 'https://www.pawvago.com/unsubscribe?t=abc' };
+
+test('every template is short and carries the page, unsubscribe link and legal footer', () => {
+  for (const category of ['vet', 'pet_shop', 'grooming', 'hotel', 'boarding']) for (const kind of ['first', 'followup']) {
+    const m = buildEmail({ ...args, category, kind });
+    const body = m.text.split('\n—\n')[0];
+    assert.ok(body.split(/\s+/).length <= 120, `${category}/${kind} too long`);
+    for (const part of [args.pageUrl, args.unsubscribeUrl, 'SIREN 133 507 962', '44240 La Chapelle-sur-Erdre']) {
+      assert.ok(m.text.includes(part) && m.html.includes(part.replace(/'/g, "'")), `${category}/${kind} misses ${part}`);
+    }
+    assert.ok(!m.html.includes('<Bastille>'), 'name must be escaped in HTML');
+    if (kind === 'followup') assert.match(m.subject, /^Re : /);
+  }
+  assert.match(LEGAL, /contact@pawvago\.com/);
+});
+
+test('reply address round-trips the token', () => {
+  const t = '33333333-3333-3333-3333-333333333333';
+  assert.equal(tokenFromAddress(replyAddress(t)), t);
+  assert.equal(tokenFromAddress('r-nothex@reply.pawvago.com'), null);
+  assert.equal(tokenFromAddress(`r-${t}@evil.com`), null);
+});
+
+test('inbound webhook rejects a wrong key and finds the token in recipients', async () => {
+  const mod = await load('../api/outreach-inbound.js');
+  const t = '33333333-3333-3333-3333-333333333333';
+  assert.equal(mod.tokenFrom({ Recipients: [`r-${t}@reply.pawvago.com`] }), t);
+  assert.equal(mod.tokenFrom({ To: [{ Address: `R-${t.toUpperCase()}@reply.pawvago.com` }] }), t);
+  const old = process.env.OUTREACH_INBOUND_SECRET; process.env.OUTREACH_INBOUND_SECRET = 'x'.repeat(40);
+  const res = { code: 0, setHeader() {}, status(n) { this.code = n; return this; }, json() { return this; }, end() { return this; } };
+  await mod.default({ method: 'POST', query: { key: 'wrong' }, body: { items: [] } }, res);
+  assert.equal(res.code, 403);
+  await mod.default({ method: 'POST', query: { key: 'x'.repeat(40) }, body: { items: [] } }, res);
+  assert.equal(res.code, 200);
+  if (old === undefined) delete process.env.OUTREACH_INBOUND_SECRET; else process.env.OUTREACH_INBOUND_SECRET = old;
+});

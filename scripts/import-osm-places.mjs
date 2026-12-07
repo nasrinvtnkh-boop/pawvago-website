@@ -62,8 +62,11 @@ for (let i = 0; i < rows.length; i += 200) {
   const saved = await rest('service_providers?on_conflict=osm_key&select=id,osm_key', { method: 'POST', prefer: 'resolution=merge-duplicates,return=representation',
     body: batch.map(({ _private, ...r }) => ({ ...r, osm_synced_at: now, updated_at: now })) });
   const ids = new Map(saved.map(s => [s.osm_key, s.id]));
-  await rest('place_private?on_conflict=place_id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
-    body: batch.map(r => ({ place_id: ids.get(r.osm_key), ...r._private, updated_at: now })).filter(r => r.place_id) });
+  // Rows without an OSM email must not erase an address found later on the business's own website.
+  const priv = batch.map(r => ({ place_id: ids.get(r.osm_key), ...r._private, updated_at: now })).filter(r => r.place_id);
+  const withEmail = priv.filter(r => r.email_kind === 'generic'), withoutEmail = priv.filter(r => r.email_kind !== 'generic').map(({ place_id, osm_tags, updated_at }) => ({ place_id, osm_tags, updated_at }));
+  for (const body of [withEmail, withoutEmail]) if (body.length)
+    await rest('place_private?on_conflict=place_id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body });
   written += saved.length;
 }
 console.log(`Saved ${written} places for ${city.name} (${locked.size} locked rows left untouched).`);

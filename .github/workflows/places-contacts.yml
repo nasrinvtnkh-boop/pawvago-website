@@ -1,0 +1,44 @@
+name: Find business emails on their websites
+
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: 'City name as stored (e.g. Paris)'
+        default: 'Paris'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pawvago-places-contacts
+  cancel-in-progress: false
+
+jobs:
+  contacts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Test email logic
+        run: node --test tests/contact-email.test.mjs tests/places-core.test.mjs
+      - name: Read contact pages and save business emails
+        env:
+          SUPABASE_URL: https://zlwxnycvdihxnfsoobjl.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CITY: ${{ inputs.city }}
+        run: node scripts/find-contact-emails.mjs "$CITY"
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: contact-emails
+          path: .places-import/contact-emails.json
+          include-hidden-files: true
+          if-no-files-found: warn
