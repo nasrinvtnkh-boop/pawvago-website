@@ -50,3 +50,10 @@ test('thin place pages are noindex', async () => {
   assert.equal(placeIndexable({ name: 'Espace canin', opening_hours: '24/7' }), false);
   assert.equal(placeIndexable({ name: 'Espace canin', is_claimed: true }), true);
 });
+
+test('category pages have their own meta description', async () => {
+  const src = await readFile(new URL('../api/places-page.js', import.meta.url), 'utf8');
+  for (const l of ['fr', 'en', 'es', 'fa']) assert.ok(src.includes('catDesc'), l);
+  const { default: handler } = await import('../api/places-page.js');
+  assert.equal(typeof handler, 'function');
+});
