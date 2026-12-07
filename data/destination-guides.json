@@ -915,6 +915,136 @@
      "source": "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_en.htm"
     }
    ]
+  },
+  {
+   "code": "LU",
+   "slug": "luxembourg",
+   "slug_fr": "luxembourg",
+   "name_en": "Luxembourg",
+   "name_fr": "Luxembourg",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "au "
+  },
+  {
+   "code": "HU",
+   "slug": "hungary",
+   "slug_fr": "hongrie",
+   "name_en": "Hungary",
+   "name_fr": "Hongrie",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "RO",
+   "slug": "romania",
+   "slug_fr": "roumanie",
+   "name_en": "Romania",
+   "name_fr": "Roumanie",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "BG",
+   "slug": "bulgaria",
+   "slug_fr": "bulgarie",
+   "name_en": "Bulgaria",
+   "name_fr": "Bulgarie",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "SI",
+   "slug": "slovenia",
+   "slug_fr": "slovenie",
+   "name_en": "Slovenia",
+   "name_fr": "Slovénie",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "SK",
+   "slug": "slovakia",
+   "slug_fr": "slovaquie",
+   "name_en": "Slovakia",
+   "name_fr": "Slovaquie",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "EE",
+   "slug": "estonia",
+   "slug_fr": "estonie",
+   "name_en": "Estonia",
+   "name_fr": "Estonie",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "LV",
+   "slug": "latvia",
+   "slug_fr": "lettonie",
+   "name_en": "Latvia",
+   "name_fr": "Lettonie",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "LT",
+   "slug": "lithuania",
+   "slug_fr": "lituanie",
+   "name_en": "Lithuania",
+   "name_fr": "Lituanie",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "CY",
+   "slug": "cyprus",
+   "slug_fr": "chypre",
+   "name_en": "Cyprus",
+   "name_fr": "Chypre",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "à "
   }
  ]
 }

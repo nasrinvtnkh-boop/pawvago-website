@@ -97,6 +97,9 @@ function euRules(c, lang, src) {
   if (!c.young_animals_allowed) r.push([en ? 'Young puppies and kittens' : 'Chiots et chatons',
     en ? `Animals under 12 weeks without rabies vaccination, or 12 to 16 weeks old and not yet protected, cannot enter ${c.name_en}.`
       : `Les animaux de moins de 12 semaines non vaccinés, ou de 12 à 16 semaines pas encore protégés, ne peuvent pas entrer ${c.fr_prep}${c.name_fr}.`]);
+  else r.push([en ? 'Young puppies and kittens' : 'Chiots et chatons',
+    en ? `${cap(bare(c.name_en))} accepts animals under 12 weeks without rabies vaccination, or 12 to 16 weeks old and not yet protected, if the passport has a declaration that they had no contact with wild animals likely to carry rabies, or if they travel with their vaccinated mother.`
+      : `${cap(c.name_fr)} accepte les animaux de moins de 12 semaines non vaccinés, ou de 12 à 16 semaines pas encore protégés, si le passeport contient une déclaration d\u2019absence de contact avec des animaux sauvages susceptibles d\u2019avoir la rage, ou s\u2019ils voyagent avec leur mère vaccinée.`]);
   r.push([en ? 'Up to five pets' : 'Cinq animaux maximum',
     en ? 'You can travel with up to five pets. More than five is only allowed for a competition, exhibition or sporting event, with animals over 6 months old.'
       : 'Vous pouvez voyager avec cinq animaux au maximum. Au-delà, seulement pour un concours, une exposition ou un événement sportif, avec des animaux de plus de 6 mois.']);
