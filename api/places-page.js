@@ -1,0 +1,224 @@
+// Server-rendered pet places directory: /places/:city[/:category[/:slug]].
+// Public data only (service_providers where is_active). Data © OpenStreetMap contributors (ODbL) + businesses.
+import { readFileSync } from 'node:fs';
+
+const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
+const ANON = 'sb_publishable_xMRGDw5Z8nLRBDLOMFTCFw_Yu3yB7BV';
+const SITE = 'https://www.pawvago.com';
+let CITIES = {};
+try { CITIES = JSON.parse(readFileSync(new URL('../data/places-cities.json', import.meta.url), 'utf8')); } catch { /* bundled below */ }
+if (!CITIES.paris) CITIES = { paris: { name: 'Paris', country_code: 'FR', country_name: 'France', language: 'fr', center: [48.8566, 2.3522], zoom: 12 } };
+
+const CATS = ['vet', 'pet_shop', 'grooming', 'boarding', 'hotel', 'dog_park', 'pet_sitter', 'pet_taxi'];
+const SPECIES = ['dog', 'cat', 'bird', 'small_mammal', 'reptile', 'fish', 'horse'];
+const LANGS = ['fr', 'en', 'fa'];
+
+const T = {
+  fr: {
+    cat: { vet: 'Vétérinaires', pet_shop: 'Animaleries', grooming: 'Toiletteurs', boarding: 'Pensions pour animaux', hotel: 'Hôtels acceptant les animaux', dog_park: 'Espaces canins', pet_sitter: 'Pet-sitters', pet_taxi: 'Taxis animaliers' },
+    one: { vet: 'Vétérinaire', pet_shop: 'Animalerie', grooming: 'Toiletteur', boarding: 'Pension pour animaux', hotel: 'Hôtel', dog_park: 'Espace canin', pet_sitter: 'Pet-sitter', pet_taxi: 'Taxi animalier' },
+    sp: { dog: 'Chiens', cat: 'Chats', bird: 'Oiseaux', small_mammal: 'Petits mammifères (NAC)', reptile: 'Reptiles', fish: 'Poissons', horse: 'Chevaux' },
+    cityTitle: c => `${c} avec son animal : vétérinaires, animaleries, hôtels et pensions`,
+    cityDesc: (c, n) => `${n} adresses pour chiens, chats, oiseaux et NAC à ${c} : vétérinaires, animaleries, toiletteurs, pensions et hôtels qui acceptent les animaux.`,
+    catTitle: (k, c) => `${k} à ${c}`,
+    all: 'Tout', species: 'Animal', places: 'adresses', map: 'Carte', list: 'Liste', call: 'Appeler', site: 'Site web', directions: 'Itinéraire',
+    hours: 'Horaires', address: 'Adresse', accepts: 'Animaux acceptés', notStated: 'Non précisé — appelez avant de venir',
+    policy: { yes: 'Animaux acceptés', leashed: 'Chiens acceptés en laisse', unknown: 'Politique non confirmée', no: 'Animaux non acceptés' },
+    claimQ: 'Cet établissement est à vous ?', claimP: 'Complétez votre fiche gratuitement : photos, horaires, animaux acceptés.', claimBtn: 'Revendiquer cette fiche',
+    fixQ: 'Une information est fausse ?', fixBtn: 'Signaler une correction',
+    suggestQ: 'Vous connaissez une adresse qui manque ?', suggestBtn: 'Proposer un lieu',
+    name: 'Nom', yourName: 'Votre nom', role: 'Votre fonction', proof: 'Comment pouvons-nous vérifier ? (e-mail pro, téléphone…)', note: 'Votre message', send: 'Envoyer',
+    signIn: 'Connectez-vous à PawVago pour envoyer ce formulaire.', signInBtn: 'Se connecter', thanks: 'Merci ! Nous vérifions et revenons vers vous.', error: 'Envoi impossible. Réessayez plus tard.',
+    source: 'Données : © les contributeurs d’OpenStreetMap et les établissements.', checked: 'Vérifié',
+    back: 'Tous les lieux', home: 'Accueil', none: 'Aucune adresse pour ce filtre.', category: 'Catégorie', petsTitle: 'Pour quels animaux ?'
+  },
+  en: {
+    cat: { vet: 'Vets', pet_shop: 'Pet shops', grooming: 'Groomers', boarding: 'Pet boarding', hotel: 'Pet-friendly hotels', dog_park: 'Dog parks', pet_sitter: 'Pet sitters', pet_taxi: 'Pet taxis' },
+    one: { vet: 'Vet', pet_shop: 'Pet shop', grooming: 'Groomer', boarding: 'Pet boarding', hotel: 'Hotel', dog_park: 'Dog park', pet_sitter: 'Pet sitter', pet_taxi: 'Pet taxi' },
+    sp: { dog: 'Dogs', cat: 'Cats', bird: 'Birds', small_mammal: 'Small mammals', reptile: 'Reptiles', fish: 'Fish', horse: 'Horses' },
+    cityTitle: c => `${c} with your pet: vets, pet shops, hotels and boarding`,
+    cityDesc: (c, n) => `${n} places for dogs, cats, birds and exotic pets in ${c}: vets, pet shops, groomers, boarding and pet-friendly hotels.`,
+    catTitle: (k, c) => `${k} in ${c}`,
+    all: 'All', species: 'Pet', places: 'places', map: 'Map', list: 'List', call: 'Call', site: 'Website', directions: 'Directions',
+    hours: 'Opening hours', address: 'Address', accepts: 'Pets accepted', notStated: 'Not stated — call before you go',
+    policy: { yes: 'Pets accepted', leashed: 'Dogs accepted on a leash', unknown: 'Pet policy not confirmed', no: 'Pets not accepted' },
+    claimQ: 'Is this your business?', claimP: 'Complete your listing for free: photos, opening hours, pets you accept.', claimBtn: 'Claim this listing',
+    fixQ: 'Something wrong?', fixBtn: 'Suggest a correction',
+    suggestQ: 'Know a place that is missing?', suggestBtn: 'Suggest a place',
+    name: 'Name', yourName: 'Your name', role: 'Your role', proof: 'How can we verify? (work email, phone…)', note: 'Your message', send: 'Send',
+    signIn: 'Sign in to PawVago to send this form.', signInBtn: 'Sign in', thanks: 'Thank you! We will check and get back to you.', error: 'Could not send. Please try again later.',
+    source: 'Data: © OpenStreetMap contributors and the businesses.', checked: 'Verified',
+    back: 'All places', home: 'Home', none: 'No places for this filter.', category: 'Category', petsTitle: 'Which pets?'
+  },
+  fa: {
+    cat: { vet: 'دامپزشک‌ها', pet_shop: 'پت‌شاپ‌ها', grooming: 'آرایشگاه‌های حیوانات', boarding: 'پانسیون‌ها', hotel: 'هتل‌های پت‌فرندلی', dog_park: 'پارک‌های سگ', pet_sitter: 'پت‌سیترها', pet_taxi: 'تاکسی حیوانات' },
+    one: { vet: 'دامپزشک', pet_shop: 'پت‌شاپ', grooming: 'آرایشگاه حیوانات', boarding: 'پانسیون حیوانات', hotel: 'هتل', dog_park: 'پارک سگ', pet_sitter: 'پت‌سیتر', pet_taxi: 'تاکسی حیوانات' },
+    sp: { dog: 'سگ', cat: 'گربه', bird: 'پرنده', small_mammal: 'جوندگان و پستانداران کوچک', reptile: 'خزندگان', fish: 'ماهی', horse: 'اسب' },
+    cityTitle: c => `${c} با حیوان خانگی: دامپزشک، پت‌شاپ، هتل و پانسیون`,
+    cityDesc: (c, n) => `${n} مکان برای سگ، گربه، پرنده و حیوانات خاص در ${c}: دامپزشک، پت‌شاپ، آرایشگاه، پانسیون و هتل‌های پت‌فرندلی.`,
+    catTitle: (k, c) => `${k} در ${c}`,
+    all: 'همه', species: 'حیوان', places: 'مکان', map: 'نقشه', list: 'فهرست', call: 'تماس', site: 'وب‌سایت', directions: 'مسیریابی',
+    hours: 'ساعت کاری', address: 'آدرس', accepts: 'حیوانات پذیرفته‌شده', notStated: 'مشخص نشده؛ قبل از رفتن تماس بگیرید',
+    policy: { yes: 'حیوان خانگی پذیرفته می‌شود', leashed: 'سگ با قلاده پذیرفته می‌شود', unknown: 'سیاست پذیرش تأیید نشده', no: 'حیوان خانگی پذیرفته نمی‌شود' },
+    claimQ: 'این کسب‌وکار مال شماست؟', claimP: 'پروفایلتان را رایگان کامل کنید: عکس، ساعت کاری و حیواناتی که می‌پذیرید.', claimBtn: 'ثبت مالکیت این صفحه',
+    fixQ: 'اطلاعات اشتباه است؟', fixBtn: 'پیشنهاد اصلاح',
+    suggestQ: 'جایی را می‌شناسید که اینجا نیست؟', suggestBtn: 'پیشنهاد یک مکان',
+    name: 'نام', yourName: 'نام شما', role: 'سمت شما', proof: 'چطور تأیید کنیم؟ (ایمیل کاری، تلفن…)', note: 'پیام شما', send: 'ارسال',
+    signIn: 'برای ارسال این فرم وارد PawVago شوید.', signInBtn: 'ورود', thanks: 'ممنون! بررسی می‌کنیم و خبر می‌دهیم.', error: 'ارسال نشد. بعداً دوباره امتحان کنید.',
+    source: 'داده‌ها: © مشارکت‌کنندگان OpenStreetMap و خود کسب‌وکارها.', checked: 'تأییدشده',
+    back: 'همه‌ی مکان‌ها', home: 'خانه', none: 'برای این فیلتر مکانی پیدا نشد.', category: 'دسته', petsTitle: 'برای کدام حیوان؟'
+  }
+};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const json = v => JSON.stringify(v).replace(/</g, '\\u003c').replace(/[\u2028\u2029]/g, '');
+const COLS = 'id,name,category,slug,district,address,latitude,longitude,phone,website_url,opening_hours,species,pet_policy,plan,is_claimed,verified_at,description,osm_key,updated_at';
+
+async function load(cityName, filter = '') {
+  const url = `${SB}/rest/v1/service_providers?select=${COLS}&city_name=eq.${encodeURIComponent(cityName)}&is_active=eq.true${filter}&order=name.asc&limit=5000`;
+  const r = await fetch(url, { headers: { apikey: ANON, Authorization: `Bearer ${ANON}` }, signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error('supabase ' + r.status);
+  const rank = { featured: 0, founding: 1, free: 2 };
+  return (await r.json()).sort((a, b) => (rank[a.plan] ?? 2) - (rank[b.plan] ?? 2));
+}
+
+const path = (city, cat, slug) => `/places/${city}${cat ? '/' + cat : ''}${slug ? '/' + encodeURIComponent(slug) : ''}`;
+const withHl = (p, hl, def) => hl === def ? p : `${p}?hl=${hl}`;
+
+function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data }) {
+  const L = T[hl];
+  const alt = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${withHl(canonicalPath, l, def)}">`).join('') +
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${canonicalPath}">`;
+  const switcher = LANGS.map(l => `<a href="${esc(withHl(canonicalPath, l, def))}"${l === hl ? ' aria-current="true"' : ''} lang="${l}">${{ fr: 'FR', en: 'EN', fa: 'فا' }[l]}</a>`).join('');
+  return `<!doctype html><html lang="${hl}" dir="${hl === 'fa' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title>
+<meta name="description" content="${esc(desc)}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#1E3A5F">
+<link rel="canonical" href="${SITE}${esc(withHl(canonicalPath, hl, def))}">${alt}
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="/places.css?v=1">
+${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
+</head><body class="pvp">
+<header class="pvp-top"><a class="pvp-brand" href="/"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher}</nav></header>
+<main class="pvp-main">${body}</main>
+<footer class="pvp-foot"><p>${esc(L.source)} <a href="https://www.openstreetmap.org/copyright" rel="noopener">ODbL</a></p></footer>
+<script type="application/json" id="pvp-data">${json({ hl, ...data, t: { thanks: L.thanks, error: L.error, signIn: L.signIn, signInBtn: L.signInBtn, call: L.call, site: L.site, none: L.none, cat: L.one, sp: L.sp } })}</script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/places.js?v=1" defer></script></body></html>`;
+}
+
+const chips = (L, counts) => `<div class="pvp-filters" role="group" aria-label="${esc(L.species)}">
+<span class="pvp-filter-label">${esc(L.petsTitle)}</span>
+<button type="button" class="pvp-chip" data-species="" aria-pressed="true">${esc(L.all)}</button>
+${SPECIES.filter(s => counts[s]).map(s => `<button type="button" class="pvp-chip" data-species="${s}" aria-pressed="false">${esc(L.sp[s])}</button>`).join('')}</div>`;
+
+function card(p, L, cityId, hl, def) {
+  const href = withHl(path(cityId, p.category, p.slug), hl, def);
+  const sp = (p.species || []).map(s => L.sp[s]).join(' · ');
+  return `<li class="pvp-card" data-id="${esc(p.id)}" data-cat="${esc(p.category)}" data-species="${esc((p.species || []).join(' '))}">
+<a href="${esc(href)}"><span class="pvp-dot pvp-c-${esc(p.category)}" aria-hidden="true"></span><strong>${esc(p.name)}</strong>
+${p.plan !== 'free' || p.verified_at ? `<span class="pvp-badge">${esc(L.checked)}</span>` : ''}
+<small>${esc(L.one[p.category])}${p.district ? ' · ' + esc(p.district) : ''}</small>${sp ? `<small class="pvp-sp">${esc(sp)}</small>` : ''}</a></li>`;
+}
+
+const form = (kind, L, extra = '') => `<form class="pvp-form" data-form="${kind}" hidden>
+${extra}<label>${esc(L.note)}<textarea name="note" maxlength="600" rows="3"></textarea></label>
+<button type="submit">${esc(L.send)}</button><p class="pvp-msg" role="status"></p></form>`;
+
+function cityPage(cityId, city, rows, hl, def, cat) {
+  const L = T[hl];
+  const shown = cat ? rows.filter(r => r.category === cat) : rows;
+  const counts = {}; for (const r of shown) for (const s of r.species || []) counts[s] = (counts[s] || 0) + 1;
+  const byCat = Object.fromEntries(CATS.map(c => [c, rows.filter(r => r.category === c).length]));
+  const title = cat ? L.catTitle(L.cat[cat], city.name) : L.cityTitle(city.name);
+  const desc = L.cityDesc(city.name, rows.length);
+  const tabs = `<nav class="pvp-cats" aria-label="${esc(L.category)}"><a href="${esc(withHl(path(cityId), hl, def))}"${!cat ? ' aria-current="page"' : ''}>${esc(L.all)} <span>${rows.length}</span></a>${CATS.filter(c => byCat[c]).map(c =>
+    `<a href="${esc(withHl(path(cityId, c), hl, def))}"${c === cat ? ' aria-current="page"' : ''}><span class="pvp-dot pvp-c-${c}" aria-hidden="true"></span>${esc(L.cat[c])} <span>${byCat[c]}</span></a>`).join('')}</nav>`;
+  const suggest = `<section class="pvp-cta"><h2>${esc(L.suggestQ)}</h2><button type="button" class="pvp-btn" data-open="suggest">${esc(L.suggestBtn)}</button>
+${form('suggest', L, `<label>${esc(L.name)}<input name="name" required maxlength="160"></label>
+<label>${esc(L.category)}<select name="category">${CATS.filter(c => c !== 'pet_sitter').map(c => `<option value="${c}">${esc(L.one[c])}</option>`).join('')}</select></label>
+<label>${esc(L.address)}<input name="address" maxlength="300"></label>
+<fieldset><legend>${esc(L.accepts)}</legend>${SPECIES.map(s => `<label class="pvp-check"><input type="checkbox" name="species" value="${s}">${esc(L.sp[s])}</label>`).join('')}</fieldset>`)}</section>`;
+  const body = `<nav class="pvp-crumbs"><a href="/">${esc(L.home)}</a> / ${cat ? `<a href="${esc(withHl(path(cityId), hl, def))}">${esc(city.name)}</a> / ${esc(L.cat[cat])}` : esc(city.name)}</nav>
+<h1>${esc(title)}</h1><p class="pvp-lead">${esc(desc)}</p>${tabs}${chips(L, counts)}
+<div class="pvp-split"><div id="pvp-map" class="pvp-map" role="region" aria-label="${esc(L.map)}"></div>
+<ul class="pvp-list" aria-label="${esc(L.list)}">${shown.map(p => card(p, L, cityId, hl, def)).join('') || `<li class="pvp-empty">${esc(L.none)}</li>`}</ul></div>${suggest}`;
+  const points = shown.map(p => [p.id, p.latitude, p.longitude, p.category, p.name, withHl(path(cityId, p.category, p.slug), hl, def), (p.species || []).join(' ')]);
+  return layout({ hl, def, title, desc, canonicalPath: path(cityId, cat), body, data: { mode: 'city', city: city.name, center: city.center, zoom: city.zoom, points },
+    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url: SITE + path(cityId, cat) } });
+}
+
+const SCHEMA = { vet: 'VeterinaryCare', pet_shop: 'PetStore', grooming: 'LocalBusiness', boarding: 'LocalBusiness', hotel: 'Hotel', dog_park: 'Park', pet_sitter: 'LocalBusiness', pet_taxi: 'LocalBusiness' };
+
+function placePage(cityId, city, p, hl, def) {
+  const L = T[hl];
+  const sp = (p.species || []).map(s => `<li>${esc(L.sp[s])}</li>`).join('');
+  const dir = `https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`;
+  const title = `${p.name} — ${L.one[p.category]}, ${city.name}`;
+  const desc = [L.one[p.category], p.district || city.name, (p.species || []).map(s => L.sp[s]).join(', ')].filter(Boolean).join(' · ');
+  const osm = p.osm_key ? `https://www.openstreetmap.org/${p.osm_key}` : null;
+  const body = `<nav class="pvp-crumbs"><a href="/">${esc(L.home)}</a> / <a href="${esc(withHl(path(cityId), hl, def))}">${esc(city.name)}</a> / <a href="${esc(withHl(path(cityId, p.category), hl, def))}">${esc(L.cat[p.category])}</a></nav>
+<article class="pvp-place" data-id="${esc(p.id)}">
+<p class="pvp-kicker"><span class="pvp-dot pvp-c-${esc(p.category)}" aria-hidden="true"></span>${esc(L.one[p.category])}${p.district ? ' · ' + esc(p.district) : ''}</p>
+<h1>${esc(p.name)}</h1>${p.verified_at ? `<p class="pvp-badge">${esc(L.checked)}</p>` : ''}
+${p.description ? `<p class="pvp-lead">${esc(p.description)}</p>` : ''}
+<div class="pvp-actions">${p.phone ? `<a class="pvp-btn" data-track="phone" href="tel:${esc(p.phone)}">${esc(L.call)}</a>` : ''}
+${p.website_url ? `<a class="pvp-btn pvp-ghost" data-track="website" href="${esc(p.website_url)}" rel="nofollow noopener" target="_blank">${esc(L.site)}</a>` : ''}
+<a class="pvp-btn pvp-ghost" data-track="directions" href="${esc(dir)}" rel="noopener" target="_blank">${esc(L.directions)}</a></div>
+<dl class="pvp-facts">${p.category === 'hotel' ? `<dt>🐾</dt><dd>${esc(L.policy[p.pet_policy] || L.policy.unknown)}</dd>` : ''}
+<dt>${esc(L.accepts)}</dt><dd>${sp ? `<ul class="pvp-tags">${sp}</ul>` : esc(L.notStated)}</dd>
+${p.address ? `<dt>${esc(L.address)}</dt><dd>${esc(p.address)}</dd>` : ''}
+${p.opening_hours ? `<dt>${esc(L.hours)}</dt><dd dir="ltr">${esc(p.opening_hours)}</dd>` : ''}</dl>
+<div id="pvp-map" class="pvp-map pvp-map-small" role="region" aria-label="${esc(L.map)}"></div>
+${p.is_claimed ? '' : `<section class="pvp-cta"><h2>${esc(L.claimQ)}</h2><p>${esc(L.claimP)}</p><button type="button" class="pvp-btn" data-open="claim">${esc(L.claimBtn)}</button>
+${form('claim', L, `<label>${esc(L.yourName)}<input name="contact_name" required minlength="2" maxlength="120"></label><label>${esc(L.role)}<input name="role" maxlength="80"></label><label>${esc(L.proof)}<input name="proof" maxlength="600"></label>`)}</section>`}
+<section class="pvp-cta pvp-quiet"><h2>${esc(L.fixQ)}</h2><button type="button" class="pvp-btn pvp-ghost" data-open="fix">${esc(L.fixBtn)}</button>${form('fix', L)}</section>
+<p class="pvp-source">${osm ? `<a href="${esc(osm)}" rel="noopener">OpenStreetMap</a> · ` : ''}${esc(L.checked)} ${esc(String(p.updated_at || '').slice(0, 10))}</p>
+<p><a href="${esc(withHl(path(cityId, p.category), hl, def))}">← ${esc(L.cat[p.category])}</a></p></article>`;
+  const ld = { '@context': 'https://schema.org', '@type': SCHEMA[p.category] || 'LocalBusiness', name: p.name, url: SITE + path(cityId, p.category, p.slug),
+    geo: { '@type': 'GeoCoordinates', latitude: p.latitude, longitude: p.longitude } };
+  if (p.address) ld.address = p.address;
+  if (p.phone) ld.telephone = p.phone;
+  if (p.opening_hours) ld.openingHours = p.opening_hours;
+  if (p.category === 'hotel' && ['yes', 'leashed'].includes(p.pet_policy)) ld.petsAllowed = true;
+  return layout({ hl, def, title, desc, canonicalPath: path(cityId, p.category, p.slug), body, jsonld: ld,
+    data: { mode: 'place', city: city.name, id: p.id, name: p.name, category: p.category, center: [p.latitude, p.longitude], zoom: 16, points: [[p.id, p.latitude, p.longitude, p.category, p.name, '', '']] } });
+}
+
+function notFound(res, hl = 'fr') {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, s-maxage=300');
+  return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/places.css?v=1"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.setHeader('Allow', 'GET, HEAD'); return res.status(405).end(); }
+  const q = req.query || {};
+  const cityId = String(q.city || '').toLowerCase();
+  const city = Object.hasOwn(CITIES, cityId) ? CITIES[cityId] : null;
+  const def = city?.language && LANGS.includes(city.language) ? city.language : 'en';
+  const hl = LANGS.includes(q.hl) ? q.hl : def;
+  if (!city) return notFound(res, hl);
+  const cat = q.category ? String(q.category) : null;
+  if (cat && !CATS.includes(cat)) return notFound(res, hl);
+  const slug = q.slug ? String(q.slug).slice(0, 120) : null;
+  try {
+    let html;
+    if (slug) {
+      const rows = await load(city.name, `&category=eq.${cat}&slug=eq.${encodeURIComponent(slug)}`);
+      if (!rows.length) return notFound(res, hl);
+      html = placePage(cityId, city, rows[0], hl, def);
+    } else {
+      html = cityPage(cityId, city, await load(city.name), hl, def, cat);
+    }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).send(html);
+  } catch (error) {
+    console.error('places-page', error?.message);
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(503).send('<!doctype html><meta charset="utf-8"><title>PawVago</title><p>Temporarily unavailable. Please retry.</p>');
+  }
+}

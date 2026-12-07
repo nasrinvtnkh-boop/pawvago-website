@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { normalize, hotelPolicy, species, emailKind, phoneE164, slugify, overpassQuery } from '../scripts/places-core.mjs';
+
+const city = { name: 'Paris', country_code: 'FR', country_name: 'France' };
+const node = (id, tags, lat = 48.86, lon = 2.35) => ({ type: 'node', id, lat, lon, tags });
+
+test('query covers every category and both dog keys', () => {
+  const q = overpassQuery('area["wikidata"="Q90"]');
+  for (const s of ['veterinary', 'pet_grooming', 'animal_boarding', 'dog_park', '["dog"]', '["dogs"]', '["cat"]', '["pets"]']) assert.ok(q.includes(s), s);
+});
+
+test('hotels are public only when OSM says pets are accepted', () => {
+  const rows = normalize([
+    node(1, { tourism: 'hotel', name: 'Hôtel A', dog: 'yes' }),
+    node(2, { tourism: 'hotel', name: 'Hôtel B', dogs: 'no' }),
+    node(3, { tourism: 'hotel', name: 'Hôtel C', pets: 'unknown' }),
+    node(4, { tourism: 'hotel', name: 'Hôtel D', cat: 'yes' })
+  ], city);
+  assert.deepEqual(rows.map(r => r.is_active), [true, false, false, true]);
+  assert.deepEqual(rows[3].species, ['cat']);
+  assert.equal(hotelPolicy({ dog: 'leashed' }), 'leashed');
+});
+
+test('species: exotic vets, boarding lists, cats and birds', () => {
+  assert.deepEqual(species({ name: 'Clinique vétérinaire NAC Paris' }, 'vet'), ['dog', 'cat', 'bird', 'small_mammal', 'reptile']);
+  assert.deepEqual(species({ animal_boarding: 'cat;bird;rabbit' }, 'boarding'), ['cat', 'bird', 'small_mammal']);
+  assert.deepEqual(species({ name: 'Aquarium Shop' }, 'pet_shop'), ['fish']);
+  assert.deepEqual(species({ name: 'Nacional' }, 'pet_shop'), []);
+});
+
+test('only generic business addresses are eligible for outreach', () => {
+  assert.equal(emailKind('contact@vet-paris.fr'), 'generic');
+  assert.equal(emailKind('accueil.paris11@clinique.fr'), 'generic');
+  assert.equal(emailKind('marie.dupont@gmail.com'), 'personal');
+  assert.equal(emailKind('not-an-email'), null);
+});
+
+test('phones, slugs, closed places and duplicates', () => {
+  assert.equal(phoneE164('01 43 55 22 11'), '+33143552211');
+  assert.equal(phoneE164('+33 1 43 55 22 11; 06 00 00 00 00'), '+33143552211');
+  assert.equal(slugify('Clinique Vétérinaire des Batignolles & Co', '75017'), 'clinique-veterinaire-des-batignolles-et-co-75017');
+  const rows = normalize([
+    node(5, { amenity: 'veterinary', name: 'Véto Bastille', 'addr:postcode': '75011' }),
+    node(6, { amenity: 'veterinary', name: 'Véto Bastille', 'addr:postcode': '75011' }, 48.86001, 2.35001),
+    node(7, { shop: 'pet', name: 'Old shop', 'disused:shop': 'pet' }),
+    node(8, { amenity: 'veterinary' })
+  ], city);
+  assert.equal(rows[0].district, 'Paris 11e');
+  assert.notEqual(rows[0].slug, rows[1].slug);
+  assert.match(rows[1].review_reason, /possible_duplicate/);
+  assert.equal(rows[2].is_active, false);
+  assert.equal(rows[3].is_active, false);
+  assert.match(rows[3].review_reason, /missing_name/);
+});

@@ -1,0 +1,73 @@
+/* PawVago places directory — mobile first, uses the site palette. */
+:root { --ink: #152B47; --muted: #4A5E73; --ivory: #F6F3EE; --card: #fff; --line: #E8E2D8; --gold: #D9AE5F; --gold-ink: #7A5414; --navy: #1E3A5F; }
+* { box-sizing: border-box; }
+body.pvp { margin: 0; background: var(--ivory); color: var(--ink); font: 16px/1.55 "Figtree", "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system-ui, sans-serif; }
+.pvp a { color: var(--navy); }
+.pvp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--navy); color: #EAF2FA; }
+.pvp-brand { display: inline-flex; gap: 8px; align-items: center; color: #fff !important; font-weight: 800; text-decoration: none; letter-spacing: -.01em; }
+.pvp-lang { display: flex; gap: 4px; }
+.pvp-lang a { color: #B7C8DA !important; text-decoration: none; padding: 6px 10px; border-radius: 999px; font-weight: 600; font-size: 14px; min-height: 32px; }
+.pvp-lang a[aria-current] { background: rgba(255,255,255,.14); color: #fff !important; }
+.pvp-main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+.pvp-crumbs { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.pvp h1 { font-family: "Bricolage Grotesque", "Manrope", ui-sans-serif, system-ui, sans-serif; font-size: clamp(26px, 5vw, 40px); line-height: 1.12; margin: 4px 0 8px; letter-spacing: -.02em; }
+.pvp h2 { font-size: 20px; margin: 0 0 8px; }
+.pvp-lead { color: var(--muted); max-width: 70ch; margin: 0 0 16px; }
+.pvp-cats { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: thin; }
+.pvp-cats a { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; min-height: 40px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; }
+.pvp-cats a span:last-child { color: var(--muted); font-weight: 500; }
+.pvp-cats a[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pvp-cats a[aria-current] span:last-child { color: #B7C8DA; }
+.pvp-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 14px; }
+.pvp-filter-label { font-weight: 700; font-size: 14px; margin-inline-end: 4px; }
+.pvp-chip { font: inherit; font-size: 14px; padding: 6px 12px; min-height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.pvp-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #3B2A08; font-weight: 700; }
+.pvp-chip:focus-visible, .pvp-btn:focus-visible, .pvp a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.pvp-split { display: grid; gap: 12px; }
+.pvp-map { height: 52vh; min-height: 300px; border-radius: 16px; border: 1px solid var(--line); background: #e9e5dc; z-index: 0; }
+.pvp-map-small { height: 260px; min-height: 0; margin: 16px 0; }
+.pvp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+.pvp-card a { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); }
+.pvp-card a:hover { border-color: var(--gold); }
+.pvp-card strong { grid-column: 2; }
+.pvp-card small { grid-column: 2; color: var(--muted); font-size: 13px; }
+.pvp-card .pvp-sp { color: var(--gold-ink); }
+.pvp-card .pvp-badge { grid-column: 3; grid-row: 1; }
+.pvp-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.pvp-card .pvp-dot { grid-row: 1 / span 3; }
+.pvp-c-vet { background: #C0392B; } .pvp-c-pet_shop { background: #1E3A5F; } .pvp-c-grooming { background: #8E44AD; } .pvp-c-boarding { background: #B9770E; }
+.pvp-c-hotel { background: #117A65; } .pvp-c-dog_park { background: #2E86C1; } .pvp-c-pet_sitter { background: #7A5414; } .pvp-c-pet_taxi { background: #566573; }
+.pvp-badge { display: inline-block; font-size: 12px; font-weight: 700; color: #0B5E43; background: #DDF5EA; border-radius: 999px; padding: 2px 8px; margin: 0; }
+.pvp-empty { color: var(--muted); padding: 12px; }
+.pvp-kicker { display: flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; margin: 8px 0 0; }
+.pvp-place { max-width: 760px; }
+.pvp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.pvp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--navy); color: #fff !important; border: 1px solid var(--navy); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.pvp-ghost { background: var(--card); color: var(--navy) !important; }
+.pvp-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.pvp-facts dt { font-weight: 700; } .pvp-facts dd { margin: 0; }
+.pvp-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.pvp-tags li { background: #FBF3E3; color: var(--gold-ink); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 600; }
+.pvp-cta { margin: 20px 0; padding: 18px; background: var(--card); border: 1px solid var(--line); border-inline-start: 4px solid var(--gold); border-radius: 16px; }
+.pvp-cta p { margin: 0 0 12px; color: var(--muted); }
+.pvp-quiet { border-inline-start-color: var(--line); }
+.pvp-form { display: grid; gap: 10px; margin-top: 14px; }
+.pvp-form label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+.pvp-form input, .pvp-form textarea, .pvp-form select { font: inherit; padding: 10px 12px; min-height: 44px; border: 1px solid #E0D9CD; border-radius: 10px; background: #fff; color: var(--ink); }
+.pvp-form fieldset { border: 1px solid var(--line); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.pvp-form .pvp-check { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; font-weight: 500; }
+.pvp-form .pvp-check input { min-height: 0; }
+.pvp-msg { margin: 0; font-weight: 600; }
+.pvp-source { font-size: 13px; color: var(--muted); }
+.pvp-foot { padding: 20px 16px 32px; text-align: center; font-size: 13px; color: var(--muted); }
+@media (min-width: 900px) {
+  .pvp-main { padding: 24px; }
+  .pvp-split { grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); }
+  .pvp-map:not(.pvp-map-small) { height: 70vh; position: sticky; top: 16px; }
+  .pvp-list { max-height: 70vh; overflow: auto; padding-inline-end: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+.pvp-form[hidden], .pvp [hidden] { display: none !important; }
+.pvp-form button[type="submit"] { justify-self: start; min-height: 44px; padding: 10px 22px; border-radius: 999px; background: var(--gold); color: #3B2A08; border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+.pvp-form button[disabled] { opacity: .6; cursor: progress; }

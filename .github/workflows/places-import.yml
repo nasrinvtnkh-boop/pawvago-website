@@ -1,0 +1,51 @@
+name: Import pet places from OpenStreetMap
+
+on:
+  schedule:
+    - cron: '41 3 2 * *' # monthly, 2nd day at 03:41 UTC
+  workflow_dispatch:
+    inputs:
+      city:
+        description: 'City id from data/places-cities.json'
+        default: 'paris'
+        required: true
+      dry_run:
+        description: 'Only count, do not write to Supabase'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pawvago-places-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Test import logic
+        run: node --test tests/places-core.test.mjs
+      - name: Import places
+        env:
+          SUPABASE_URL: https://zlwxnycvdihxnfsoobjl.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CITY: ${{ inputs.city || 'paris' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/import-osm-places.mjs "$CITY" $DRY_RUN
+      - name: Upload summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: places-import-summary
+          path: .places-import/summary.json
+          include-hidden-files: true
+          if-no-files-found: warn

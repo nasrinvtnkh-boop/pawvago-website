@@ -1,0 +1,11 @@
+{
+  "paris": {
+    "name": "Paris",
+    "country_code": "FR",
+    "country_name": "France",
+    "language": "fr",
+    "overpass_area": "area[\"wikidata\"=\"Q90\"]",
+    "center": [48.8566, 2.3522],
+    "zoom": 12
+  }
+}
