@@ -10,7 +10,7 @@ test('privacy pages exist in FR and EN with reciprocal hreflang', () => {
     assert.match(h, /hreflang="en" href="https:\/\/www\.pawvago\.com\/privacy"/);
     assert.match(h, /SIREN 133 507 962/);
     assert.match(h, /contact@pawvago\.com/);
-    for (const p of ['Supabase', 'Vercel', 'OpenAI', 'Brevo', 'Google Fonts', 'CNIL']) assert.ok(h.includes(p), p);
+    for (const p of ['Supabase', 'Vercel', 'OpenAI', 'Brevo', 'CNIL']) assert.ok(h.includes(p), p);
   }
 });
 

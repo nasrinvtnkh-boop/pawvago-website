@@ -55,3 +55,11 @@ test('security headers and pinned GitHub Actions', async () => {
     for (const m of s.matchAll(/uses:\s*([^\s#]+)/g)) assert.match(m[1], /@[0-9a-f]{40}$/, `${f}: ${m[1]} must be pinned to a commit`);
   }
 });
+
+test('fonts are self-hosted: no Google Fonts requests from pages or CSP', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const f of ['index.html', 'fr/index.html', 'vercel.json']) {
+    const s = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+    if (/fonts\.(googleapis|gstatic)\.com/.test(s)) throw new Error(f + ' still references Google Fonts');
+  }
+});
