@@ -1,0 +1,8 @@
+# PawVago: all public pages are open to search engines.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /reset-password
+Disallow: /unsubscribe
+
+Sitemap: https://www.pawvago.com/sitemap.xml

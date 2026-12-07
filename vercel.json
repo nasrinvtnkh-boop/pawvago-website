@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/api/(.*)",
+      "source": "/api/((?!places-page|airline-page|sitemap).*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -63,6 +63,18 @@
     {
       "source": "/places",
       "destination": "/api/places-page"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/airlines/:slug",
+      "destination": "/api/airline-page?slug=:slug"
+    },
+    {
+      "source": "/airlines",
+      "destination": "/api/airline-page"
     }
   ]
 }

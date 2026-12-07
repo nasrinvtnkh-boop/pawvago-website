@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const snap = JSON.parse(await readFile(new URL('../data/pet-policy-snapshot.json', import.meta.url), 'utf8'));
+const load = async f => import('data:text/javascript;base64,' + Buffer.from(
+  (await readFile(new URL(`../api/${f}`, import.meta.url), 'utf8')).replace("from './places-page.js'", `from '${new URL('../api/places-page.js', import.meta.url)}'`)
+    .replace("from './airline-page.js'", `from '${new URL('../api/airline-page.js', import.meta.url)}'`)).toString('base64'));
+
+test('airline pages are server-rendered with the full policy text', async () => {
+  const { airlinePage, indexPage, airlineSlug } = await import('../api/airline-page.js');
+  const af = snap.airlines.find(a => a.name === 'Air France') || snap.airlines[0];
+  const html = airlinePage(af, snap);
+  assert.match(html, new RegExp(`<h1>${af.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} pet policy</h1>`));
+  assert.match(html, /Pets in the cabin/);
+  assert.match(html, /rel="canonical" href="https:\/\/www\.pawvago\.com\/airlines\//);
+  assert.match(html, /index,follow/);
+  const idx = indexPage(snap);
+  assert.ok(idx.includes(`/airlines/${airlineSlug(af.name)}`));
+  const slugs = snap.airlines.map(a => airlineSlug(a.name));
+  assert.equal(new Set(slugs).size, slugs.length, 'airline slugs are unique');
+});
+
+test('sitemap lists home, airlines and public places', async () => {
+  const { buildSitemap } = await load('sitemap.js');
+  const xml = buildSitemap([{ category: 'vet', slug: 'clinique-a-75011', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z' }], snap);
+  assert.match(xml, /<loc>https:\/\/www\.pawvago\.com\/<\/loc>/);
+  assert.match(xml, /\/places\/paris\/vet\/clinique-a-75011/);
+  assert.match(xml, /\/places\/paris<\/loc>/);
+  assert.match(xml, /\/airlines\/[a-z0-9-]+<\/loc>/);
+});
+
+test('robots.txt allows crawling and points to the sitemap', async () => {
+  const robots = await readFile(new URL('../robots.txt', import.meta.url), 'utf8');
+  assert.match(robots, /Allow: \//);
+  assert.doesNotMatch(robots, /Disallow: \/\s*$/m);
+  assert.match(robots, /Sitemap: https:\/\/www\.pawvago\.com\/sitemap\.xml/);
+});
