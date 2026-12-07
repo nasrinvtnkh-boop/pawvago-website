@@ -1,7 +1,7 @@
 // /sitemap.xml: every page that should be in Google.
 // Home, the airline guides (reviewed only), the places index, each city, its category pages and each public place.
 
-import { CITIES } from './places-page.js';
+import { CITIES, placeIndexable } from './places-page.js';
 import { loadSnapshot, airlineSlug, indexable } from './airline-page.js';
 
 const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
@@ -13,7 +13,7 @@ const day = d => (d ? new Date(d) : new Date()).toISOString().slice(0, 10);
 async function allPlaces() {
   const out = [];
   for (let from = 0; from < 100000; from += 1000) {
-    const r = await fetch(`${SB}/rest/v1/service_providers?select=category,slug,city_name,updated_at&is_active=eq.true&order=id.asc`,
+    const r = await fetch(`${SB}/rest/v1/service_providers?select=category,slug,city_name,updated_at,name,website_url,phone,opening_hours,is_claimed&is_active=eq.true&order=id.asc`,
       { headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, Range: `${from}-${from + 999}` }, signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error('supabase ' + r.status);
     const rows = await r.json();
@@ -37,7 +37,7 @@ export function buildSitemap(places, snap) {
     if (!id || !p.slug) continue;
     cityLast[id] = cityLast[id] > p.updated_at ? cityLast[id] : p.updated_at;
     cats.add(`${id}/${p.category}`);
-    urls.push({ loc: `/places/${id}/${p.category}/${encodeURIComponent(p.slug)}`, lastmod: p.updated_at, priority: '0.5' });
+    if (placeIndexable(p)) urls.push({ loc: `/places/${id}/${p.category}/${encodeURIComponent(p.slug)}`, lastmod: p.updated_at, priority: '0.5' });
   }
   for (const id of Object.keys(cityLast)) urls.push({ loc: `/places/${id}`, lastmod: cityLast[id], priority: '0.7', changefreq: 'weekly' });
   for (const c of cats) urls.push({ loc: `/places/${c}`, lastmod: cityLast[c.split('/')[0]], priority: '0.6', changefreq: 'weekly' });

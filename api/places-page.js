@@ -165,17 +165,23 @@ async function load(cityName, filter = '') {
   return (await r.json()).sort((a, b) => (rank[a.plan] ?? 2) - (rank[b.plan] ?? 2));
 }
 
+// A place page goes to Google only when it says something useful: a real name plus a website, phone or opening hours,
+// or a business that claimed it. Thin pages stay on the map and city lists but are noindex and left out of the sitemap.
+const GENERIC_NAMES = new Set(['espace canin', 'dog park', 'parque para perros', 'unnamed', 'lieu']);
+export const placeIndexable = p => !!p.is_claimed ||
+  (!GENERIC_NAMES.has(String(p.name || '').trim().toLowerCase()) && !!(p.website_url || p.phone || p.opening_hours));
+
 const path = (city, cat, slug) => `/places/${city}${cat ? '/' + cat : ''}${slug ? '/' + encodeURIComponent(slug) : ''}`;
 const withHl = (p, hl, def) => hl === def ? p : `${p}?hl=${hl}`;
 
-function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data }) {
+function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robots = 'index,follow' }) {
   const L = T[hl];
   const alt = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${withHl(canonicalPath, l, def)}">`).join('') +
     `<link rel="alternate" hreflang="x-default" href="${SITE}${canonicalPath}">`;
   const switcher = LANGS.map(l => `<a href="${esc(withHl(canonicalPath, l, def))}"${l === hl ? ' aria-current="true"' : ''} lang="${l}">${{ fr: 'FR', en: 'EN', es: 'ES', fa: 'فا' }[l]}</a>`).join('');
   return `<!doctype html><html lang="${hl}" dir="${hl === 'fa' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title>
-<meta name="description" content="${esc(desc)}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#1E3A5F">
+<meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}"><meta name="theme-color" content="#1E3A5F">
 <link rel="canonical" href="${SITE}${esc(withHl(canonicalPath, hl, def))}">${alt}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -283,7 +289,7 @@ ${form('claim', L, `<label>${esc(L.yourName)}<input name="contact_name" required
   if (p.phone) ld.telephone = p.phone;
   if (p.opening_hours) ld.openingHours = p.opening_hours;
   if (p.category === 'hotel' && ['yes', 'leashed'].includes(p.pet_policy)) ld.petsAllowed = true;
-  return layout({ hl, def, title, desc, canonicalPath: path(cityId, p.category, p.slug), body, jsonld: ld,
+  return layout({ hl, def, title, desc, canonicalPath: path(cityId, p.category, p.slug), body, jsonld: ld, robots: placeIndexable(p) ? 'index,follow' : 'noindex,follow',
     data: { mode: 'place', city: city.name, id: p.id, name: p.name, category: p.category, center: [p.latitude, p.longitude], zoom: 16, points: [[p.id, p.latitude, p.longitude, p.category, p.name, '', '']] } });
 }
 
