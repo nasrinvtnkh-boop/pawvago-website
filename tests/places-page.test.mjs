@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import handler from '../api/places-page.js';
-import unsubscribe from '../api/unsubscribe.js';
+import { readFile } from 'node:fs/promises';
+// api/*.js are ESM without "type":"module"; load them like tests/api-hardening.test.mjs does.
+const load = async file => (await import(`data:text/javascript;base64,${Buffer.from(await readFile(new URL(file, import.meta.url), 'utf8')).toString('base64')}`)).default;
+const handler = await load('../api/places-page.js');
+const unsubscribe = await load('../api/unsubscribe.js');
 
 const rows = [
   { id: '11111111-1111-1111-1111-111111111111', name: 'Clinique <script>alert(1)</script>', category: 'vet', slug: 'clinique-75011', district: 'Paris 11e',
