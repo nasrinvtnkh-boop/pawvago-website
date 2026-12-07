@@ -31,7 +31,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const places = await rest(`service_providers?select=id,name,website_url,place_private(outreach_email,email_kind,email_checked_at)` +
   `&city_name=eq.${encodeURIComponent(city)}&is_active=eq.true&is_claimed=eq.false&website_url=not.is.null` +
   `&category=in.(vet,pet_shop,grooming,boarding,hotel)&limit=2000`);
-const todo = places.filter(p => p.place_private?.email_kind !== 'generic');
+// Skip places already found, and sites checked in the last 30 days (so a long run can be continued later).
+const recent = Date.now() - 30 * 864e5;
+const todo = places.filter(p => p.place_private?.email_kind !== 'generic' &&
+  !(p.place_private?.email_checked_at && Date.parse(p.place_private.email_checked_at) > recent));
 console.log(`${todo.length} of ${places.length} places with a website need a business email.`);
 
 const found = [], none = [];
@@ -63,5 +66,5 @@ for (const p of todo) {
 const summary = { city, checked: todo.length, found: found.length, not_found: none.length, unreachable: none.filter(n => !n.reachable).length,
   found_list: found, not_found_list: none };
 mkdirSync('.places-import', { recursive: true });
-writeFileSync('.places-import/contact-emails.json', JSON.stringify(summary, null, 2));
+writeFileSync(`.places-import/contact-emails-${city.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`, JSON.stringify(summary, null, 2));
 console.log(JSON.stringify({ ...summary, found_list: undefined, not_found_list: undefined }, null, 2));
