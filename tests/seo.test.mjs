@@ -99,5 +99,5 @@ test('destination guides: every rule has an official source, EN + FR with hrefla
     }
     for (const r of [...(c.rules || []), ...(c.extra || [])]) assert.ok(r.en && r.fr && r.source, c.code);
   }
-  assert.match(guidesIndex(data, 'fr'), /Royaume-Uni/);
+  assert.match(guidesIndex(data, 'fr'), /Grande-Bretagne/);
 });
