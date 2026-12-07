@@ -55,10 +55,10 @@
   }));
 
   // ---- Aggregate counters (no personal data) ----
-  const track = kind => fetch(`${SB}/rest/v1/rpc/record_place_event`, {
+  const track = kind => fetch('/api/place-event', {
     method: 'POST', keepalive: true,
-    headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_place: D.id, p_kind: kind })
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ place: D.id, kind })
   }).catch(() => {});
   if (D.mode === 'place' && D.id) {
     try {

@@ -54,6 +54,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/place-event",
+      "destination": "/api/pet-places?action=event"
+    },
+    {
       "source": "/places/:city/:category/:slug",
       "destination": "/api/places-page?city=:city&category=:category&slug=:slug"
     },

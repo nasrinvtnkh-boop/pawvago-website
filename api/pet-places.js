@@ -1,4 +1,5 @@
 import { allow } from '../lib/rate-limit.js';
+import { placeEvent } from '../lib/place-event.js';
 // Pet services near a point from OpenStreetMap (Overpass API). Data © OpenStreetMap contributors (ODbL).
 const OVERPASS = ['https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
@@ -95,6 +96,7 @@ async function geoapify(lat, lon, key) {
 }
 
 export default async function handler(req, res) {
+  if (req.query?.action === 'event') return placeEvent(req, res);
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({ error: 'Method not allowed' });

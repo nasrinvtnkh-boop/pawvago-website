@@ -235,7 +235,7 @@ ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script type="application/json" id="pvp-data">${json({ hl, ...data, t: { thanks: L.thanks, error: L.error, signIn: L.signIn, signInBtn: L.signInBtn, call: L.call, site: L.site, none: L.none, cat: L.one, sp: L.sp } })}</script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="/vendor/supabase.js?v=1"></script>
-<script src="/places.js?v=1" defer></script></body></html>`;
+<script src="/places.js?v=2" defer></script></body></html>`;
 }
 
 const chips = (L, counts) => `<div class="pvp-filters" role="group" aria-label="${esc(L.species)}">
