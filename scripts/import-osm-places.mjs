@@ -31,7 +31,8 @@ async function rest(path, { method = 'GET', body, prefer } = {}) {
   const r = await fetch(`${SB}/rest/v1/${path}`, { method, body: body && JSON.stringify(body),
     headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...(prefer ? { Prefer: prefer } : {}) } });
   if (!r.ok) throw new Error(`${method} ${path.split('?')[0]} → ${r.status} ${(await r.text()).slice(0, 300)}`);
-  return r.status === 204 ? null : r.json();
+  const text = await r.text(); // return=minimal answers 201 with an empty body
+  return text ? JSON.parse(text) : null;
 }
 
 const elements = await overpass(overpassQuery(city.overpass_area));
