@@ -2,7 +2,7 @@
 // Home, the airline guides (reviewed only), the places index, each city, its category pages and each public place.
 
 import { CITIES, placeIndexable } from './places-page.js';
-import { loadSnapshot, airlineSlug, indexable } from './airline-page.js';
+import { loadSnapshot, airlineSlug, indexable, BASE } from './airline-page.js';
 
 const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
 const ANON = 'sb_publishable_xMRGDw5Z8nLRBDLOMFTCFw_Yu3yB7BV';
@@ -26,8 +26,10 @@ async function allPlaces() {
 export function buildSitemap(places, snap) {
   const urls = [{ loc: '/', priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/mentions-legales', priority: '0.2' }];
   if (snap) {
-    urls.push({ loc: '/airlines', lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
-    for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `/airlines/${airlineSlug(a.name)}`, lastmod: a.reviewed_on || snap.reviewed_on, priority: '0.8' });
+    for (const base of Object.values(BASE)) {
+      urls.push({ loc: base, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
+      for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, lastmod: a.reviewed_on || snap.reviewed_on, priority: '0.8' });
+    }
   }
   urls.push({ loc: '/places', priority: '0.8', changefreq: 'weekly' });
   const idByName = Object.fromEntries(Object.entries(CITIES).map(([id, c]) => [c.name, id]));
