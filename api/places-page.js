@@ -80,6 +80,16 @@ const LANGS = ['fr', 'en', 'es', 'fa'];
 
 const T = {
   fr: {
+    catDesc: {
+      vet: (c, n) => `${n} vétérinaires à ${c} pour chiens, chats et NAC : adresses, téléphones, horaires et carte.`,
+      pet_shop: (c, n) => `${n} animaleries à ${c} : nourriture, accessoires et soins pour chiens, chats et autres animaux, sur la carte.`,
+      grooming: (c, n) => `${n} toiletteurs pour chiens et chats à ${c} : adresses, contacts et carte.`,
+      boarding: (c, n) => `${n} pensions et gardes pour animaux à ${c} : où faire garder votre chien ou votre chat pendant le voyage.`,
+      hotel: (c, n) => `${n} hôtels qui acceptent les animaux à ${c}, avec leur politique chiens et chats et la carte.`,
+      dog_park: (c, n) => `${n} espaces canins et parcs à chiens à ${c}, sur la carte.`
+    },
+    placeDesc: (name, one, where, sp, has) => `${name}, ${one.toLowerCase()} à ${where}.${sp ? ` Animaux : ${sp.toLowerCase()}.` : ''}${has.length ? ` ${has.join(', ')} et itinéraire.` : ' Adresse et itinéraire.'}`,
+    hasWords: { phone: 'Téléphone', site: 'site web', hours: 'horaires' },
     cat: { vet: 'Vétérinaires', pet_shop: 'Animaleries', grooming: 'Toiletteurs', boarding: 'Pensions pour animaux', hotel: 'Hôtels acceptant les animaux', dog_park: 'Espaces canins', pet_sitter: 'Pet-sitters', pet_taxi: 'Taxis animaliers' },
     one: { vet: 'Vétérinaire', pet_shop: 'Animalerie', grooming: 'Toiletteur', boarding: 'Pension pour animaux', hotel: 'Hôtel', dog_park: 'Espace canin', pet_sitter: 'Pet-sitter', pet_taxi: 'Taxi animalier' },
     sp: { dog: 'Chiens', cat: 'Chats', bird: 'Oiseaux', small_mammal: 'Petits mammifères (NAC)', reptile: 'Reptiles', fish: 'Poissons', horse: 'Chevaux' },
@@ -98,6 +108,16 @@ const T = {
     back: 'Tous les lieux', home: 'Accueil', none: 'Aucune adresse pour ce filtre.', category: 'Catégorie', petsTitle: 'Pour quels animaux ?'
   },
   en: {
+    catDesc: {
+      vet: (c, n) => `${n} vets in ${c} for dogs, cats and exotic pets: addresses, phone numbers, opening hours and map.`,
+      pet_shop: (c, n) => `${n} pet shops in ${c}: food, accessories and care for dogs, cats and other pets, on the map.`,
+      grooming: (c, n) => `${n} dog and cat groomers in ${c}: addresses, contacts and map.`,
+      boarding: (c, n) => `${n} pet boarding places in ${c}: where to leave your dog or cat while you travel.`,
+      hotel: (c, n) => `${n} pet-friendly hotels in ${c}, with their dog and cat policy and the map.`,
+      dog_park: (c, n) => `${n} dog parks and off-leash areas in ${c}, on the map.`
+    },
+    placeDesc: (name, one, where, sp, has) => `${name}, ${one.toLowerCase()} in ${where}.${sp ? ` Pets: ${sp.toLowerCase()}.` : ''}${has.length ? ` ${has.join(', ')} and directions.` : ' Address and directions.'}`,
+    hasWords: { phone: 'Phone', site: 'website', hours: 'opening hours' },
     cat: { vet: 'Vets', pet_shop: 'Pet shops', grooming: 'Groomers', boarding: 'Pet boarding', hotel: 'Pet-friendly hotels', dog_park: 'Dog parks', pet_sitter: 'Pet sitters', pet_taxi: 'Pet taxis' },
     one: { vet: 'Vet', pet_shop: 'Pet shop', grooming: 'Groomer', boarding: 'Pet boarding', hotel: 'Hotel', dog_park: 'Dog park', pet_sitter: 'Pet sitter', pet_taxi: 'Pet taxi' },
     sp: { dog: 'Dogs', cat: 'Cats', bird: 'Birds', small_mammal: 'Small mammals', reptile: 'Reptiles', fish: 'Fish', horse: 'Horses' },
@@ -116,6 +136,16 @@ const T = {
     back: 'All places', home: 'Home', none: 'No places for this filter.', category: 'Category', petsTitle: 'Which pets?'
   },
   es: {
+    catDesc: {
+      vet: (c, n) => `${n} veterinarios en ${c} para perros, gatos y exóticos: direcciones, teléfonos, horarios y mapa.`,
+      pet_shop: (c, n) => `${n} tiendas de mascotas en ${c}: comida, accesorios y cuidados para perros, gatos y otras mascotas, en el mapa.`,
+      grooming: (c, n) => `${n} peluquerías caninas y felinas en ${c}: direcciones, contactos y mapa.`,
+      boarding: (c, n) => `${n} residencias para mascotas en ${c}: dónde dejar a tu perro o gato mientras viajas.`,
+      hotel: (c, n) => `${n} hoteles que admiten mascotas en ${c}, con su política para perros y gatos y el mapa.`,
+      dog_park: (c, n) => `${n} parques para perros en ${c}, en el mapa.`
+    },
+    placeDesc: (name, one, where, sp, has) => `${name}, ${one.toLowerCase()} en ${where}.${sp ? ` Mascotas: ${sp.toLowerCase()}.` : ''}${has.length ? ` ${has.join(', ')} y cómo llegar.` : ' Dirección y cómo llegar.'}`,
+    hasWords: { phone: 'Teléfono', site: 'web', hours: 'horario' },
     cat: { vet: 'Veterinarios', pet_shop: 'Tiendas de mascotas', grooming: 'Peluquerías caninas', boarding: 'Residencias para mascotas', hotel: 'Hoteles que admiten mascotas', dog_park: 'Parques para perros', pet_sitter: 'Cuidadores de mascotas', pet_taxi: 'Taxis para mascotas' },
     one: { vet: 'Veterinario', pet_shop: 'Tienda de mascotas', grooming: 'Peluquería canina', boarding: 'Residencia para mascotas', hotel: 'Hotel', dog_park: 'Parque para perros', pet_sitter: 'Cuidador de mascotas', pet_taxi: 'Taxi para mascotas' },
     sp: { dog: 'Perros', cat: 'Gatos', bird: 'Aves', small_mammal: 'Pequeños mamíferos', reptile: 'Reptiles', fish: 'Peces', horse: 'Caballos' },
@@ -134,6 +164,16 @@ const T = {
     back: 'Todos los lugares', home: 'Inicio', none: 'No hay lugares para este filtro.', category: 'Categoría', petsTitle: '¿Para qué mascota?'
   },
   fa: {
+    catDesc: {
+      vet: (c, n) => `${n} دامپزشک در ${c} برای سگ، گربه و حیوانات خاص: آدرس، تلفن، ساعت کاری و نقشه.`,
+      pet_shop: (c, n) => `${n} پت‌شاپ در ${c}: غذا، لوازم و مراقبت برای سگ، گربه و حیوانات دیگر، روی نقشه.`,
+      grooming: (c, n) => `${n} آرایشگاه سگ و گربه در ${c}: آدرس، تماس و نقشه.`,
+      boarding: (c, n) => `${n} پانسیون حیوانات در ${c}: جایی برای نگه‌داری سگ یا گربه‌تان در سفر.`,
+      hotel: (c, n) => `${n} هتل پت‌فرندلی در ${c}، با قوانین پذیرش سگ و گربه و نقشه.`,
+      dog_park: (c, n) => `${n} پارک سگ در ${c}، روی نقشه.`
+    },
+    placeDesc: (name, one, where, sp, has) => `${name}، ${one} در ${where}.${sp ? ` حیوانات: ${sp}.` : ''}${has.length ? ` ${has.join('، ')} و مسیریابی.` : ' آدرس و مسیریابی.'}`,
+    hasWords: { phone: 'تلفن', site: 'وب‌سایت', hours: 'ساعت کاری' },
     cat: { vet: 'دامپزشک‌ها', pet_shop: 'پت‌شاپ‌ها', grooming: 'آرایشگاه‌های حیوانات', boarding: 'پانسیون‌ها', hotel: 'هتل‌های پت‌فرندلی', dog_park: 'پارک‌های سگ', pet_sitter: 'پت‌سیترها', pet_taxi: 'تاکسی حیوانات' },
     one: { vet: 'دامپزشک', pet_shop: 'پت‌شاپ', grooming: 'آرایشگاه حیوانات', boarding: 'پانسیون حیوانات', hotel: 'هتل', dog_park: 'پارک سگ', pet_sitter: 'پت‌سیتر', pet_taxi: 'تاکسی حیوانات' },
     sp: { dog: 'سگ', cat: 'گربه', bird: 'پرنده', small_mammal: 'جوندگان و پستانداران کوچک', reptile: 'خزندگان', fish: 'ماهی', horse: 'اسب' },
@@ -222,7 +262,7 @@ function cityPage(cityId, city, rows, hl, def, cat) {
   const counts = {}; for (const r of shown) for (const s of r.species || []) counts[s] = (counts[s] || 0) + 1;
   const byCat = Object.fromEntries(CATS.map(c => [c, rows.filter(r => r.category === c).length]));
   const title = cat ? L.catTitle(L.cat[cat], city.name) : L.cityTitle(city.name);
-  const desc = L.cityDesc(city.name, rows.length);
+  const desc = cat && L.catDesc[cat] ? L.catDesc[cat](city.name, shown.length) : L.cityDesc(city.name, rows.length);
   const tabs = `<nav class="pvp-cats" aria-label="${esc(L.category)}"><a href="${esc(withHl(path(cityId), hl, def))}"${!cat ? ' aria-current="page"' : ''}>${esc(L.all)} <span>${rows.length}</span></a>${CATS.filter(c => byCat[c]).map(c =>
     `<a href="${esc(withHl(path(cityId, c), hl, def))}"${c === cat ? ' aria-current="page"' : ''}><span class="pvp-dot pvp-c-${c}" aria-hidden="true"></span>${esc(L.cat[c])} <span>${byCat[c]}</span></a>`).join('')}</nav>`;
   const suggest = `<section class="pvp-cta"><h2>${esc(L.suggestQ)}</h2><button type="button" class="pvp-btn" data-open="suggest">${esc(L.suggestBtn)}</button>
@@ -263,7 +303,9 @@ function placePage(cityId, city, p, hl, def) {
   const sp = (p.species || []).map(s => `<li>${esc(L.sp[s])}</li>`).join('');
   const dir = `https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`;
   const title = `${p.name} — ${L.one[p.category]}, ${city.name}`;
-  const desc = [L.one[p.category], p.district || city.name, (p.species || []).map(s => L.sp[s]).join(', ')].filter(Boolean).join(' · ');
+  const has = [p.phone && L.hasWords.phone, p.website_url && L.hasWords.site, p.opening_hours && L.hasWords.hours].filter(Boolean);
+  const where = p.district && p.district !== city.name ? `${p.district}, ${city.name}` : city.name;
+  const desc = L.placeDesc(p.name, L.one[p.category], where, (p.species || []).map(s => L.sp[s]).join(', '), has);
   const osm = p.osm_key ? `https://www.openstreetmap.org/${p.osm_key}` : null;
   const body = `<nav class="pvp-crumbs"><a href="/">${esc(L.home)}</a> / <a href="${esc(withHl(path(cityId), hl, def))}">${esc(city.name)}</a> / <a href="${esc(withHl(path(cityId, p.category), hl, def))}">${esc(L.cat[p.category])}</a></nav>
 <article class="pvp-place" data-id="${esc(p.id)}">
