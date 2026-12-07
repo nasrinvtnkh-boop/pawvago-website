@@ -7,7 +7,7 @@ Front-matter fields read from social/posts/*.md:
   card_sub:   one short line under the headline (optional)
   card_items: list items separated by " | " (list style only)
   card_photo: path to a real photo (e.g. social/photos/titi-beach.jpg); makes a photo card
-  card_text_pos: top | bottom (photo cards only, default bottom)
+  card_photo_pos: CSS position of the photo in its frame, e.g. center top (photo cards only)
 
 The PNG is written to social/images/<post name>.png and the post gets an
 `image:` line pointing to it. Needs Google Chrome (headless) on PATH.
@@ -75,68 +75,51 @@ def parse(raw):
     return meta, m.group(1), m.group(2)
 
 
+GOLD = "#D9AE5F"
+CHIPS = {"tip": "Travel tip", "list": "Checklist", "question": "Your turn", "titi": "Meet Titi"}
+BASE_CSS = f"""*{{box-sizing:border-box;margin:0;padding:0}}
+body{{width:1080px;height:1350px;font-family:Montserrat,'DM Sans',sans-serif;color:#fff;background:{NAVY};position:relative;overflow:hidden}}
+.pill{{display:inline-block;background:{GOLD};color:{NAVY};font-weight:800;font-size:28px;padding:12px 26px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}}
+h1{{font-weight:800;line-height:1.05;letter-spacing:-.02em}}
+.sub{{font-weight:500;font-size:38px;line-height:1.4;color:#C9D7E6;margin-top:26px}}
+.brand{{position:absolute;left:84px;right:84px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:30px;color:{GOLD}}}
+.brand .mark{{display:flex;align-items:center;gap:16px;font-weight:800;font-size:40px}}
+.brand svg{{height:78px;width:auto}}"""
+
+
+def brand_html():
+    return f'<div class="brand"><span class="mark">{logo_svg(GOLD)}PawVago</span><span>pawvago.com</span></div>'
+
+
 def card_html(meta):
-    s = STYLES.get(meta.get("card_style", "tip"), STYLES["tip"])
+    """Design B, no photo: full navy card, gold pill, big headline, gold bar, sub or checklist."""
+    chip = CHIPS.get(meta.get("card_style", "tip"), "Travel tip")
     title = html.escape(meta.get("card_title", ""))
     sub = html.escape(meta.get("card_sub", ""))
     items = [html.escape(i.strip()) for i in meta.get("card_items", "").split("|") if i.strip()]
     items_html = "".join(f'<li><span class="tick">✓</span>{i}</li>' for i in items)
-    big = meta.get("card_style") == "question"
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{{font-family:'DM Sans';src:local('DM Sans');}}
-*{{box-sizing:border-box;margin:0;padding:0}}
-body{{width:1080px;height:1350px;background:{s['bg']};color:{s['fg']};font-family:'DM Sans',sans-serif;position:relative;overflow:hidden}}
-.paws{{position:absolute;color:{s['fg']};opacity:.07}}
-.wrap{{position:absolute;inset:90px 90px 0 90px;display:flex;flex-direction:column}}
-.chip{{align-self:flex-start;background:{TAN};color:{NAVY};font-weight:700;font-size:34px;padding:14px 30px;border-radius:999px;letter-spacing:.5px}}
-h1{{font-weight:800;font-size:{'96' if big else '84'}px;line-height:1.08;letter-spacing:-1.5px;margin-top:56px}}
-.sub{{font-size:44px;line-height:1.35;color:{s['sub']};margin-top:30px;font-weight:500}}
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{BASE_CSS}
+.wrap{{position:absolute;left:84px;right:84px;top:130px}}
+h1{{font-size:{'92' if items else '108'}px;margin-top:56px}}
+.bar{{width:120px;height:12px;background:{GOLD};border-radius:6px;margin-top:56px}}
 ul{{list-style:none;margin-top:44px}}
-li{{font-size:42px;font-weight:600;margin:0 0 24px;display:flex;gap:22px;align-items:center}}
-.tick{{flex:none;width:56px;height:56px;border-radius:50%;background:{ACCENT};color:#fff;display:grid;place-items:center;font-size:32px}}
-.titi{{position:absolute;right:40px;bottom:100px;width:{'380' if items else '560'}px}}
-.foot{{position:absolute;left:90px;right:90px;bottom:56px;display:flex;align-items:center;gap:18px;font-size:34px;font-weight:700}}
-.foot svg{{height:62px;width:auto}}
-.url{{margin-left:auto;opacity:.85;font-weight:600}}
-</style></head><body>
-<div class="paws" style="width:160px;left:-30px;top:620px;transform:rotate(-20deg)">{PAW}</div>
-<div class="paws" style="width:120px;left:820px;top:60px;transform:rotate(18deg)">{PAW}</div>
-<div class="paws" style="width:90px;left:120px;top:1080px;transform:rotate(10deg)">{PAW}</div>
-<div class="wrap">
-  <div class="chip">{s['chip']}</div>
-  <h1>{title}</h1>
-  {f'<p class="sub">{sub}</p>' if sub else ''}
-  {f'<ul>{items_html}</ul>' if items else ''}
-</div>
-<div class="titi">{TITI}</div>
-<div class="foot">{logo_svg(s['fg'])}<span>PawVago</span><span class="url">pawvago.com</span></div>
-</body></html>"""
+li{{font-size:40px;font-weight:600;margin:0 0 26px;display:flex;gap:22px;align-items:center}}
+.tick{{flex:none;width:54px;height:54px;border-radius:50%;background:{GOLD};color:{NAVY};display:grid;place-items:center;font-size:30px;font-weight:800}}
+</style></head><body><div class="wrap"><span class="pill">{chip}</span><h1>{title}</h1><div class="bar"></div>
+{f'<p class="sub">{sub}</p>' if sub else ''}{f'<ul>{items_html}</ul>' if items else ''}</div>{brand_html()}</body></html>"""
 
 
 def photo_html(meta):
-    s = STYLES.get(meta.get("card_style", "tip"), STYLES["tip"])
+    """Design B, photo: photo on top, navy panel with gold pill and headline, real logo. No text over the photo."""
+    chip = CHIPS.get(meta.get("card_style", "tip"), "Travel tip")
     title = html.escape(meta.get("card_title", ""))
-    sub = html.escape(meta.get("card_sub", ""))
-    top = meta.get("card_text_pos", "bottom") == "top"
     photo = "file://" + os.path.join(ROOT, meta["card_photo"])
-    grad = ("linear-gradient(180deg, rgba(10,20,35,.82) 0%, rgba(10,20,35,.55) 38%, rgba(10,20,35,0) 62%)" if top
-            else "linear-gradient(0deg, rgba(10,20,35,.88) 0%, rgba(10,20,35,.6) 34%, rgba(10,20,35,0) 60%)")
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-*{{box-sizing:border-box;margin:0;padding:0}}
-body{{width:1080px;height:1350px;font-family:'DM Sans',sans-serif;color:#fff;position:relative;overflow:hidden;
-background:#14263D url('{photo}') center/cover no-repeat}}
-.shade{{position:absolute;inset:0;background:{grad}}}
-.text{{position:absolute;left:80px;right:80px;{'top:80px' if top else 'bottom:150px'}}}
-.chip{{display:inline-block;background:{TAN};color:{NAVY};font-weight:700;font-size:34px;padding:14px 30px;border-radius:999px}}
-h1{{font-weight:800;font-size:84px;line-height:1.08;letter-spacing:-1.5px;margin-top:34px;text-shadow:0 2px 18px rgba(0,0,0,.35)}}
-.sub{{font-size:42px;line-height:1.35;margin-top:22px;font-weight:500;color:#E6EEF6;text-shadow:0 2px 12px rgba(0,0,0,.4)}}
-.foot{{position:absolute;left:0;right:0;bottom:0;height:110px;padding:0 80px;display:flex;align-items:center;gap:18px;
-font-size:34px;font-weight:700;background:rgba(20,38,61,.92)}}
-.foot svg{{height:58px;width:auto}} .url{{margin-left:auto;opacity:.9;font-weight:600}}
-</style></head><body><div class="shade"></div>
-<div class="text"><span class="chip">{s['chip']}</span><h1>{title}</h1>{f'<p class="sub">{sub}</p>' if sub else ''}</div>
-<div class="foot">{logo_svg('#FFFFFF')}<span>PawVago</span><span class="url">pawvago.com</span></div>
-</body></html>"""
+    pos = html.escape(meta.get("card_photo_pos", "center"))  # e.g. "center top" when the face is high in the photo
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{BASE_CSS}
+.ph{{position:absolute;left:0;right:0;top:0;height:800px;background:url('{photo}') {pos}/cover no-repeat}}
+.panel{{position:absolute;left:0;right:0;bottom:0;height:550px;padding:56px 84px}}
+h1{{font-size:84px;margin-top:30px}}
+</style></head><body><div class="ph"></div><div class="panel"><span class="pill">{chip}</span><h1>{title}</h1></div>{brand_html()}</body></html>"""
 
 
 def render(meta, out_png):
