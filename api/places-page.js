@@ -30,7 +30,7 @@ const T = {
     suggestQ: 'Vous connaissez une adresse qui manque ?', suggestBtn: 'Proposer un lieu',
     name: 'Nom', yourName: 'Votre nom', role: 'Votre fonction', proof: 'Comment pouvons-nous vérifier ? (e-mail pro, téléphone…)', note: 'Votre message', send: 'Envoyer',
     signIn: 'Connectez-vous à PawVago pour envoyer ce formulaire.', signInBtn: 'Se connecter', thanks: 'Merci ! Nous vérifions et revenons vers vous.', error: 'Envoi impossible. Réessayez plus tard.',
-    source: 'Données : © les contributeurs d’OpenStreetMap et les établissements.', checked: 'Vérifié',
+    source: 'Données : © les contributeurs d’OpenStreetMap et les établissements.', checked: 'Vérifié', updated: 'Mis à jour',
     back: 'Tous les lieux', home: 'Accueil', none: 'Aucune adresse pour ce filtre.', category: 'Catégorie', petsTitle: 'Pour quels animaux ?'
   },
   en: {
@@ -48,7 +48,7 @@ const T = {
     suggestQ: 'Know a place that is missing?', suggestBtn: 'Suggest a place',
     name: 'Name', yourName: 'Your name', role: 'Your role', proof: 'How can we verify? (work email, phone…)', note: 'Your message', send: 'Send',
     signIn: 'Sign in to PawVago to send this form.', signInBtn: 'Sign in', thanks: 'Thank you! We will check and get back to you.', error: 'Could not send. Please try again later.',
-    source: 'Data: © OpenStreetMap contributors and the businesses.', checked: 'Verified',
+    source: 'Data: © OpenStreetMap contributors and the businesses.', checked: 'Verified', updated: 'Updated',
     back: 'All places', home: 'Home', none: 'No places for this filter.', category: 'Category', petsTitle: 'Which pets?'
   },
   fa: {
@@ -66,7 +66,7 @@ const T = {
     suggestQ: 'جایی را می‌شناسید که اینجا نیست؟', suggestBtn: 'پیشنهاد یک مکان',
     name: 'نام', yourName: 'نام شما', role: 'سمت شما', proof: 'چطور تأیید کنیم؟ (ایمیل کاری، تلفن…)', note: 'پیام شما', send: 'ارسال',
     signIn: 'برای ارسال این فرم وارد PawVago شوید.', signInBtn: 'ورود', thanks: 'ممنون! بررسی می‌کنیم و خبر می‌دهیم.', error: 'ارسال نشد. بعداً دوباره امتحان کنید.',
-    source: 'داده‌ها: © مشارکت‌کنندگان OpenStreetMap و خود کسب‌وکارها.', checked: 'تأییدشده',
+    source: 'داده‌ها: © مشارکت‌کنندگان OpenStreetMap و خود کسب‌وکارها.', checked: 'تأییدشده', updated: 'به‌روزرسانی',
     back: 'همه‌ی مکان‌ها', home: 'خانه', none: 'برای این فیلتر مکانی پیدا نشد.', category: 'دسته', petsTitle: 'برای کدام حیوان؟'
   }
 };
@@ -176,7 +176,7 @@ ${p.opening_hours ? `<dt>${esc(L.hours)}</dt><dd dir="ltr">${esc(p.opening_hours
 ${p.is_claimed ? '' : `<section class="pvp-cta"><h2>${esc(L.claimQ)}</h2><p>${esc(L.claimP)}</p><button type="button" class="pvp-btn" data-open="claim">${esc(L.claimBtn)}</button>
 ${form('claim', L, `<label>${esc(L.yourName)}<input name="contact_name" required minlength="2" maxlength="120"></label><label>${esc(L.role)}<input name="role" maxlength="80"></label><label>${esc(L.proof)}<input name="proof" maxlength="600"></label>`)}</section>`}
 <section class="pvp-cta pvp-quiet"><h2>${esc(L.fixQ)}</h2><button type="button" class="pvp-btn pvp-ghost" data-open="fix">${esc(L.fixBtn)}</button>${form('fix', L)}</section>
-<p class="pvp-source">${osm ? `<a href="${esc(osm)}" rel="noopener">OpenStreetMap</a> · ` : ''}${esc(L.checked)} ${esc(String(p.updated_at || '').slice(0, 10))}</p>
+<p class="pvp-source">${osm ? `<a href="${esc(osm)}" rel="noopener">OpenStreetMap</a> · ` : ''}${esc(L.updated)} ${esc(String(p.updated_at || '').slice(0, 10))}</p>
 <p><a href="${esc(withHl(path(cityId, p.category), hl, def))}">← ${esc(L.cat[p.category])}</a></p></article>`;
   const ld = { '@context': 'https://schema.org', '@type': SCHEMA[p.category] || 'LocalBusiness', name: p.name, url: SITE + path(cityId, p.category, p.slug),
     geo: { '@type': 'GeoCoordinates', latitude: p.latitude, longitude: p.longitude } };
