@@ -24,7 +24,7 @@ async function allPlaces() {
 }
 
 export function buildSitemap(places, snap) {
-  const urls = [{ loc: '/', priority: '1.0', changefreq: 'weekly' }];
+  const urls = [{ loc: '/', priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/mentions-legales', priority: '0.2' }];
   if (snap) {
     urls.push({ loc: '/airlines', lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
     for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `/airlines/${airlineSlug(a.name)}`, lastmod: a.reviewed_on || snap.reviewed_on, priority: '0.8' });

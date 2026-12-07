@@ -75,6 +75,14 @@
     {
       "source": "/airlines",
       "destination": "/api/airline-page"
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "/mentions-legales.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
     }
   ]
 }
