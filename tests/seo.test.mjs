@@ -23,7 +23,13 @@ test('airline pages are server-rendered with the full policy text', async () => 
 
 test('sitemap lists home, airlines and public places', async () => {
   const { buildSitemap } = await load('sitemap.js');
-  const xml = buildSitemap([{ category: 'vet', slug: 'clinique-a-75011', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z' }], snap);
+  const xml = buildSitemap([
+    { category: 'vet', slug: 'clinique-a-75011', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z', name: 'Clinique A', phone: '+33100000000' },
+    { category: 'dog_park', slug: 'espace-canin-12345', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z', name: 'Espace canin' },
+    { category: 'pet_shop', slug: 'boutique-b-75012', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z', name: 'Boutique B' }], snap);
+  assert.doesNotMatch(xml, /espace-canin-12345/, 'generic-name place left out');
+  assert.doesNotMatch(xml, /boutique-b-75012/, 'place with no website, phone or hours left out');
+  assert.match(xml, /\/places\/paris\/dog_park<\/loc>/, 'category page still listed');
   assert.match(xml, /<loc>https:\/\/www\.pawvago\.com\/<\/loc>/);
   assert.match(xml, /\/places\/paris\/vet\/clinique-a-75011/);
   assert.match(xml, /\/places\/paris<\/loc>/);
@@ -35,4 +41,12 @@ test('robots.txt allows crawling and points to the sitemap', async () => {
   assert.match(robots, /Allow: \//);
   assert.doesNotMatch(robots, /Disallow: \/\s*$/m);
   assert.match(robots, /Sitemap: https:\/\/www\.pawvago\.com\/sitemap\.xml/);
+});
+
+test('thin place pages are noindex', async () => {
+  const { placeIndexable } = await import('../api/places-page.js');
+  assert.equal(placeIndexable({ name: 'Domvet' }), false);
+  assert.equal(placeIndexable({ name: 'Domvet', phone: '+331' }), true);
+  assert.equal(placeIndexable({ name: 'Espace canin', opening_hours: '24/7' }), false);
+  assert.equal(placeIndexable({ name: 'Espace canin', is_claimed: true }), true);
 });
