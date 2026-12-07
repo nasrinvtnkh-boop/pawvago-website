@@ -21,7 +21,8 @@ const bare = n => n.replace(/^the /, '');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const CITY_NAMES = { paris: 'Paris', lyon: 'Lyon', marseille: 'Marseille', nice: 'Nice', madrid: 'Madrid', barcelona: 'Barcelona', rome: 'Rome',
   milan: 'Milan', lisbon: 'Lisbon', berlin: 'Berlin', munich: 'Munich', hamburg: 'Hamburg', amsterdam: 'Amsterdam', brussels: 'Brussels',
-  dublin: 'Dublin', zurich: 'Zurich', geneva: 'Geneva', london: 'London' };
+  dublin: 'Dublin', zurich: 'Zurich', geneva: 'Geneva', london: 'London', vienna: 'Vienna', athens: 'Athens', stockholm: 'Stockholm',
+  copenhagen: 'Copenhagen', prague: 'Prague' };
 
 const T = {
   en: {
@@ -65,6 +66,8 @@ const T = {
 };
 let YEAR = '2026';
 
+// Tapeworm-free destinations (dogs travelling directly between them need no treatment).
+const TW = [['FI', 'Finland', 'la Finlande'], ['IE', 'Ireland', 'l\u2019Irlande'], ['MT', 'Malta', 'Malte'], ['NO', 'Norway', 'la Norvège'], ['XI', 'Northern Ireland', 'l\u2019Irlande du Nord']];
 // Shared EU rules (Regulation (EU) 576/2013), as published on Your Europe.
 function euRules(c, lang, src) {
   const en = lang === 'en';
@@ -85,8 +88,8 @@ function euRules(c, lang, src) {
         : 'Depuis la plupart des pays hors UE, une prise de sang est nécessaire : au moins 30 jours après le vaccin, par un vétérinaire habilité et un laboratoire agréé. Il faut ensuite attendre 3 mois après la prise de sang avant de voyager.'],
   ];
   if (c.tapeworm) r.push([en ? 'Tapeworm treatment for dogs' : 'Traitement contre le ténia pour les chiens',
-    en ? `Dogs travelling to ${c.name_en} must be treated against tapeworm 24 to 120 hours (1 to 5 days) before arrival. Not needed for direct travel from Finland, Malta, Norway or Northern Ireland.`
-      : `Les chiens qui voyagent ${c.fr_prep}${c.name_fr} doivent être traités contre le ténia 24 à 120 heures (1 à 5 jours) avant l\u2019arrivée. Inutile en voyage direct depuis la Finlande, Malte, la Norvège ou l\u2019Irlande du Nord.`]);
+    en ? `Dogs travelling to ${c.name_en} must be treated against tapeworm 24 to 120 hours (1 to 5 days) before arrival. Not needed for direct travel from ${TW.filter(x => x[0] !== c.code).map(x => x[1]).join(', ')}.`
+      : `Les chiens qui voyagent ${c.fr_prep}${c.name_fr} doivent être traités contre le ténia 24 à 120 heures (1 à 5 jours) avant l\u2019arrivée. Inutile en voyage direct depuis ${TW.filter(x => x[0] !== c.code).map(x => x[2]).join(', ')}.`]);
   if (!c.young_animals_allowed) r.push([en ? 'Young puppies and kittens' : 'Chiots et chatons',
     en ? `Animals under 12 weeks without rabies vaccination, or 12 to 16 weeks old and not yet protected, cannot enter ${c.name_en}.`
       : `Les animaux de moins de 12 semaines non vaccinés, ou de 12 à 16 semaines pas encore protégés, ne peuvent pas entrer ${c.fr_prep}${c.name_fr}.`]);
