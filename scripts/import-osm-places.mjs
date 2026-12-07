@@ -11,10 +11,11 @@ const city = cities[cityId];
 if (!city) { console.error(`Unknown city "${cityId}". Add it to data/places-cities.json.`); process.exit(1); }
 
 const UA = 'PawVago/1.0 (+https://www.pawvago.com; contact@pawvago.com)';
-const MIRRORS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+const MIRRORS = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
+  'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 
 async function overpass(query) {
-  for (const url of [...MIRRORS, ...MIRRORS]) { // two rounds: public servers are often busy for a moment
+  for (const url of [...MIRRORS, ...MIRRORS, ...MIRRORS]) { // three rounds: public servers are often busy for a moment
     try {
       const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA },
         body: 'data=' + encodeURIComponent(query), signal: AbortSignal.timeout(200000) });

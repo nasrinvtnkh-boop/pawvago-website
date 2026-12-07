@@ -46,12 +46,23 @@ jobs:
           else
             CITIES=$(echo "$CITY" | tr ',' ' ')
           fi
+          FAILED=""
           for c in $CITIES; do
             echo "::group::$c"
-            node scripts/import-osm-places.mjs "$c" $DRY_RUN
+            node scripts/import-osm-places.mjs "$c" $DRY_RUN || FAILED="$FAILED $c"
             echo "::endgroup::"
             sleep 30 # be polite to the public Overpass servers between cities
           done
+          # One city failing must not stop the others: retry the failed ones once at the end.
+          if [ -n "$FAILED" ]; then
+            echo "Retrying after a pause:$FAILED"; sleep 120
+            STILL=""
+            for c in $FAILED; do
+              node scripts/import-osm-places.mjs "$c" $DRY_RUN || STILL="$STILL $c"
+              sleep 30
+            done
+            if [ -n "$STILL" ]; then echo "::warning::Cities not imported this time (run again with these names):$STILL"; fi
+          fi
       - name: Upload summary
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
