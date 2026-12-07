@@ -3,18 +3,20 @@
 export const SPECIES = ['dog', 'cat', 'bird', 'small_mammal', 'reptile', 'fish', 'horse'];
 const STAY = 'hotel|guest_house|hostel|motel|apartment';
 
-export function overpassQuery(area) {
-  return `[out:json][timeout:180];
-${area}->.a;
+/** area: an Overpass area filter, or bbox: [south, west, north, east] (faster for big cities). */
+export function overpassQuery(area, bbox) {
+  const where = bbox ? `(${bbox.join(',')})` : '(area.a)';
+  const head = bbox ? '[out:json][timeout:180];' : `[out:json][timeout:180];\n${area}->.a;`;
+  return `${head}
 (
-  nwr["amenity"="veterinary"](area.a);
-  nwr["shop"~"^(pet|pet_grooming)$"](area.a);
-  nwr["amenity"="animal_boarding"](area.a);
-  nwr["leisure"="dog_park"](area.a);
-  nwr["tourism"~"^(${STAY})$"]["dog"](area.a);
-  nwr["tourism"~"^(${STAY})$"]["dogs"](area.a);
-  nwr["tourism"~"^(${STAY})$"]["cat"](area.a);
-  nwr["tourism"~"^(${STAY})$"]["pets"](area.a);
+  nwr["amenity"="veterinary"]${where};
+  nwr["shop"~"^(pet|pet_grooming)$"]${where};
+  nwr["amenity"="animal_boarding"]${where};
+  nwr["leisure"="dog_park"]${where};
+  nwr["tourism"~"^(${STAY})$"]["dog"]${where};
+  nwr["tourism"~"^(${STAY})$"]["dogs"]${where};
+  nwr["tourism"~"^(${STAY})$"]["cat"]${where};
+  nwr["tourism"~"^(${STAY})$"]["pets"]${where};
 );
 out center tags;`;
 }

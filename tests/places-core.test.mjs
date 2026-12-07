@@ -66,3 +66,9 @@ test('London: UK phones, outward-code districts and clean slugs', () => {
   assert.equal(park.name, 'Dog park');
   assert.equal(slugify('Véto', '75011'), 'veto-75011');
 });
+
+test('bbox queries for big cities', () => {
+  const q = overpassQuery(null, [51.28, -0.51, 51.7, 0.34]);
+  assert.ok(q.includes('["amenity"="veterinary"](51.28,-0.51,51.7,0.34)'));
+  assert.ok(!q.includes('area.a'));
+});
