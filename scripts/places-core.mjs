@@ -70,7 +70,8 @@ export function species(t, cat) {
 export function slugify(name, postcode) {
   const base = String(name || 'lieu').normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .toLowerCase().replace(/&/g, ' et ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'lieu';
-  return postcode ? `${base}-${postcode}` : base;
+  const pc = String(postcode || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  return pc ? `${base}-${pc}` : base;
 }
 
 export function phoneE164(raw, country = 'FR') {
@@ -79,6 +80,7 @@ export function phoneE164(raw, country = 'FR') {
   let d = first.replace(/[^\d+]/g, '');
   if (d.startsWith('00')) d = '+' + d.slice(2);
   if (country === 'FR' && /^0\d{9}$/.test(d)) d = '+33' + d.slice(1);
+  if (country === 'GB' && /^0\d{9,10}$/.test(d)) d = '+44' + d.slice(1);
   return /^\+\d{8,15}$/.test(d) ? d : null;
 }
 
@@ -94,6 +96,9 @@ export function emailKind(email) {
 export function district(t) {
   const pc = t['addr:postcode'];
   if (/^750(\d\d)$/.test(pc || '')) return `Paris ${Number(pc.slice(3))}e`;
+  // London: the outward code (SW1A, E8, NW3…) is how people name the area.
+  const uk = /^([A-Z]{1,2}\d[A-Z\d]?)\s*\d[A-Z]{2}$/i.exec(String(pc || '').trim());
+  if (uk) return uk[1].toUpperCase();
   return t['addr:suburb'] || t['addr:district'] || null;
 }
 
@@ -117,7 +122,7 @@ export function normalize(elements, city) {
     const address = [[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:postcode'], t['addr:city'] || city.name].filter(Boolean).join(', ') || null;
     rows.push({
       osm_key: `${el.type}/${el.id}`,
-      name: name || (cat === 'dog_park' ? 'Espace canin' : 'Sans nom'),
+      name: name || (cat === 'dog_park' ? (city.language === 'fr' ? 'Espace canin' : 'Dog park') : 'Unnamed'),
       category: cat,
       slug: slugify(name || (cat === 'dog_park' ? 'espace-canin' : 'lieu'), t['addr:postcode'] || String(el.id).slice(-5)),
       city_name: city.name, country_code: city.country_code, country_name: city.country_name,

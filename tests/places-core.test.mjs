@@ -53,3 +53,16 @@ test('phones, slugs, closed places and duplicates', () => {
   assert.equal(rows[3].is_active, false);
   assert.match(rows[3].review_reason, /missing_name/);
 });
+
+test('London: UK phones, outward-code districts and clean slugs', () => {
+  const london = { name: 'London', country_code: 'GB', country_name: 'United Kingdom', language: 'en' };
+  assert.equal(phoneE164('020 7946 0018', 'GB'), '+442079460018');
+  assert.equal(phoneE164('+44 20 7946 0018', 'GB'), '+442079460018');
+  const [vet] = normalize([node(9, { amenity: 'veterinary', name: 'Camden Vets', 'addr:postcode': 'NW1 8NH', phone: '020 7946 0018' }, 51.54, -0.14)], london);
+  assert.equal(vet.district, 'NW1');
+  assert.equal(vet.slug, 'camden-vets-nw18nh');
+  assert.equal(vet.phone, '+442079460018');
+  const [park] = normalize([node(10, { leisure: 'dog_park' }, 51.5, -0.1)], london);
+  assert.equal(park.name, 'Dog park');
+  assert.equal(slugify('Véto', '75011'), 'veto-75011');
+});

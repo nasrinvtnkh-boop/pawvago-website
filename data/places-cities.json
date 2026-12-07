@@ -5,7 +5,22 @@
     "country_name": "France",
     "language": "fr",
     "overpass_area": "area[\"wikidata\"=\"Q90\"]",
-    "center": [48.8566, 2.3522],
+    "center": [
+      48.8566,
+      2.3522
+    ],
     "zoom": 12
+  },
+  "london": {
+    "name": "London",
+    "country_code": "GB",
+    "country_name": "United Kingdom",
+    "language": "en",
+    "overpass_area": "area[\"wikidata\"~\"^(Q84|Q23306)$\"][\"boundary\"=\"administrative\"]",
+    "center": [
+      51.5072,
+      -0.1276
+    ],
+    "zoom": 11
   }
 }
