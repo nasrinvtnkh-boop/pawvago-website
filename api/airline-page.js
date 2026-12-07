@@ -40,7 +40,7 @@ ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 </head><body class="pvp">
 <header class="pvp-top"><a class="pvp-brand" href="/"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Sections"><a href="/airlines">Airlines</a><a href="/places">Places</a></nav></header>
 <main class="pvp-main">${body}</main>
-<footer class="pvp-foot"><p>Rules summarised from official airline pages. Always confirm with the airline before you book.</p><p>PawVago · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>
+<footer class="pvp-foot"><p>Rules summarised from official airline pages. Always confirm with the airline before you book.</p><p><a href="/about">PawVago</a> · <a href="/mentions-legales">Mentions légales</a> · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>
 </body></html>`;
 }
 
