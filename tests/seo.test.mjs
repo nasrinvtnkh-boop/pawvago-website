@@ -57,3 +57,16 @@ test('category pages have their own meta description', async () => {
   const { default: handler } = await import('../api/places-page.js');
   assert.equal(typeof handler, 'function');
 });
+
+test('French airline pages with hreflang', async () => {
+  const { airlinePage, indexPage } = await import('../api/airline-page.js');
+  const af = snap.airlines.find(a => a.name === 'Air France') || snap.airlines[0];
+  const fr = airlinePage(af, snap, 'fr');
+  assert.match(fr, /<html lang="fr"/);
+  assert.match(fr, /Animaux en cabine/);
+  assert.match(fr, /rel="canonical" href="https:\/\/www\.pawvago\.com\/fr\/compagnies-aeriennes\//);
+  assert.match(fr, /hreflang="en" href="https:\/\/www\.pawvago\.com\/airlines\//);
+  assert.match(fr, /hreflang="fr"/);
+  assert.match(airlinePage(af, snap, 'en'), /hreflang="fr" href="https:\/\/www\.pawvago\.com\/fr\/compagnies-aeriennes\//);
+  assert.match(indexPage(snap, 'fr'), /Compagnies aériennes/);
+});
