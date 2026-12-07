@@ -23,7 +23,7 @@ const CITY_NAMES = { paris: 'Paris', lyon: 'Lyon', marseille: 'Marseille', nice:
   milan: 'Milan', lisbon: 'Lisbon', berlin: 'Berlin', munich: 'Munich', hamburg: 'Hamburg', amsterdam: 'Amsterdam', brussels: 'Brussels',
   dublin: 'Dublin', zurich: 'Zurich', geneva: 'Geneva', london: 'London', 'new-york': 'New York', 'los-angeles': 'Los Angeles', chicago: 'Chicago', miami: 'Miami', 'san-francisco': 'San Francisco',
   washington: 'Washington', sydney: 'Sydney', melbourne: 'Melbourne', brisbane: 'Brisbane', perth: 'Perth', auckland: 'Auckland', wellington: 'Wellington',
-  tokyo: 'Tokyo', osaka: 'Osaka', dubai: 'Dubai', 'abu-dhabi': 'Abu Dhabi', 'mexico-city': 'Mexico City', cancun: 'Cancún', istanbul: 'Istanbul', 'hong-kong': 'Hong Kong', 'buenos-aires': 'Buenos Aires', doha: 'Doha', vienna: 'Vienna', athens: 'Athens', stockholm: 'Stockholm',
+  tokyo: 'Tokyo', osaka: 'Osaka', dubai: 'Dubai', 'abu-dhabi': 'Abu Dhabi', 'mexico-city': 'Mexico City', cancun: 'Cancún', istanbul: 'Istanbul', 'hong-kong': 'Hong Kong', 'buenos-aires': 'Buenos Aires', doha: 'Doha', 'sao-paulo': 'São Paulo', 'rio-de-janeiro': 'Rio de Janeiro', 'kuwait-city': 'Kuwait City', vienna: 'Vienna', athens: 'Athens', stockholm: 'Stockholm',
   copenhagen: 'Copenhagen', prague: 'Prague' };
 
 const T = {
