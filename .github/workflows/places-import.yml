@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       city:
-        description: 'City id from data/places-cities.json (paris, london…) or all'
+        description: 'City ids from data/places-cities.json, comma-separated (paris,london…), or all'
         default: 'all'
         required: true
       dry_run:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -44,7 +44,7 @@ jobs:
           if [ "$CITY" = "all" ]; then
             CITIES=$(node -e "console.log(Object.keys(require('./data/places-cities.json')).join(' '))")
           else
-            CITIES="$CITY"
+            CITIES=$(echo "$CITY" | tr ',' ' ')
           fi
           for c in $CITIES; do
             echo "::group::$c"

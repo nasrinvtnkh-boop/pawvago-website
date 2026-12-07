@@ -83,6 +83,8 @@ export function phoneE164(raw, country = 'FR') {
   if (d.startsWith('00')) d = '+' + d.slice(2);
   if (country === 'FR' && /^0\d{9}$/.test(d)) d = '+33' + d.slice(1);
   if (country === 'GB' && /^0\d{9,10}$/.test(d)) d = '+44' + d.slice(1);
+  if (country === 'ES' && /^[6789]\d{8}$/.test(d)) d = '+34' + d;
+  if (country === 'US' && /^1?\d{10}$/.test(d)) d = '+1' + d.slice(-10);
   return /^\+\d{8,15}$/.test(d) ? d : null;
 }
 
@@ -95,13 +97,14 @@ export function emailKind(email) {
   return 'unknown';
 }
 
-export function district(t) {
+export function district(t, cityName) {
   const pc = t['addr:postcode'];
   if (/^750(\d\d)$/.test(pc || '')) return `Paris ${Number(pc.slice(3))}e`;
   // London: the outward code (SW1A, E8, NW3…) is how people name the area.
   const uk = /^([A-Z]{1,2}\d[A-Z\d]?)\s*\d[A-Z]{2}$/i.exec(String(pc || '').trim());
   if (uk) return uk[1].toUpperCase();
-  return t['addr:suburb'] || t['addr:district'] || null;
+  const town = t['addr:city'] && t['addr:city'] !== cityName ? t['addr:city'] : null; // e.g. Brooklyn in New York
+  return t['addr:suburb'] || t['addr:district'] || t['addr:neighbourhood'] || town || null;
 }
 
 const httpsUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : null; } catch { return null; } };
@@ -124,11 +127,11 @@ export function normalize(elements, city) {
     const address = [[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:postcode'], t['addr:city'] || city.name].filter(Boolean).join(', ') || null;
     rows.push({
       osm_key: `${el.type}/${el.id}`,
-      name: name || (cat === 'dog_park' ? (city.language === 'fr' ? 'Espace canin' : 'Dog park') : 'Unnamed'),
+      name: name || (cat === 'dog_park' ? ({ fr: 'Espace canin', es: 'Parque para perros' }[city.language] || 'Dog park') : 'Unnamed'),
       category: cat,
       slug: slugify(name || (cat === 'dog_park' ? 'espace-canin' : 'lieu'), t['addr:postcode'] || String(el.id).slice(-5)),
       city_name: city.name, country_code: city.country_code, country_name: city.country_name,
-      district: district(t), address,
+      district: district(t, city.name), address,
       latitude: Math.round(lat * 1e6) / 1e6, longitude: Math.round(lng * 1e6) / 1e6,
       phone: phoneE164(t.phone || t['contact:phone'], city.country_code),
       website_url: httpsUrl(t.website || t['contact:website']),
