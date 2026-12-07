@@ -1307,6 +1307,179 @@
      "source": "https://micor.agriculture.gov.au/live-animals/qatar/dogs"
     }
    ]
+  },
+  {
+   "code": "BR",
+   "slug": "brazil",
+   "slug_fr": "bresil",
+   "name_en": "Brazil",
+   "name_fr": "Brésil",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [
+    "sao-paulo",
+    "rio-de-janeiro"
+   ],
+   "answer_en": "Yes, with an International Zoosanitary Certificate issued or endorsed by the official veterinary service of the departure country, and a rabies vaccination certificate for animals 90 days or older.",
+   "answer_fr": "Oui, avec un certificat zoosanitaire international délivré ou visé par le service vétérinaire officiel du pays de départ, et un certificat de vaccination antirabique pour les animaux de 90 jours ou plus.",
+   "rules": [
+    {
+     "title_en": "International Zoosanitary Certificate",
+     "title_fr": "Certificat zoosanitaire international",
+     "en": "Bring the original International Zoosanitary Certificate (CZI) issued, or endorsed, by the official veterinary service of the country of origin, meeting Brazil's requirements for dogs and cats.",
+     "fr": "Présentez l'original du certificat zoosanitaire international (CZI) délivré ou visé par le service vétérinaire officiel du pays d'origine, conforme aux exigences brésiliennes pour chiens et chats.",
+     "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/tratamento-administrativo/area-animal/secao-i-animais-vivos-domesticos-de-companhia-caninos-e-felinos.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination from 90 days",
+     "title_fr": "Vaccin antirabique dès 90 jours",
+     "en": "Animals aged 90 days or more need a rabies vaccination certificate, valid for one year.",
+     "fr": "Les animaux de 90 jours ou plus ont besoin d'un certificat de vaccination antirabique valable un an.",
+     "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/tratamento-administrativo/area-animal/secao-i-animais-vivos-domesticos-de-companhia-caninos-e-felinos.pdf"
+    },
+    {
+     "title_en": "Going back from Brazil",
+     "title_fr": "Repartir du Brésil",
+     "en": "To leave Brazil with your pet, you need a Brazilian International Veterinary Certificate (CVI), requested online through gov.br according to the destination's rules.",
+     "fr": "Pour quitter le Brésil avec votre animal, il faut un certificat vétérinaire international brésilien (CVI), demandé en ligne sur gov.br selon les règles du pays de destination.",
+     "source": "https://www.gov.br/pt-br/servicos/solicitar-certificado-veterinario-internacional-para-viajar-com-seu-cao-ou-gato-para-o-eua"
+    },
+    {
+     "title_en": "Returning Brazilian pets",
+     "title_fr": "Retour des animaux brésiliens",
+     "en": "A Brazilian exit CVI is valid for returning to Brazil for 60 days, as long as the rabies vaccination remains valid.",
+     "fr": "Un CVI de sortie brésilien reste valable 60 jours pour revenir au Brésil, tant que le vaccin antirabique est valide.",
+     "source": "https://www.gov.br/pt-br/servicos/solicitar-certificado-veterinario-internacional-para-viajar-com-seu-cao-ou-gato-para-o-eua"
+    }
+   ]
+  },
+  {
+   "code": "KW",
+   "slug": "kuwait",
+   "slug_fr": "koweit",
+   "name_en": "Kuwait",
+   "name_fr": "Koweït",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [
+    "kuwait-city"
+   ],
+   "answer_en": "Possible with an import permit and an international health certificate. The rabies vaccination must be given between 30 days and 1 year before arrival.",
+   "answer_fr": "Possible avec un permis d'importation et un certificat sanitaire international. Le vaccin antirabique doit être fait entre 30 jours et 1 an avant l'arrivée.",
+   "rules": [
+    {
+     "title_en": "Import permit and health certificate",
+     "title_fr": "Permis et certificat sanitaire",
+     "en": "An import permit and an international health certificate are required to bring a dog or cat into Kuwait. The authority is the Public Authority for Agriculture Affairs and Fish Resources (PAAF).",
+     "fr": "Un permis d'importation et un certificat sanitaire international sont exigés pour un chien ou un chat. L'autorité compétente est la PAAF (agriculture et ressources halieutiques).",
+     "source": "https://micor.agriculture.gov.au/live-animals/kuwait/dogs"
+    },
+    {
+     "title_en": "Rabies vaccination timing",
+     "title_fr": "Délai du vaccin antirabique",
+     "en": "The rabies vaccination must be given between 30 days and 1 year before arrival.",
+     "fr": "Le vaccin antirabique doit être fait entre 30 jours et 1 an avant l'arrivée.",
+     "source": "https://www.aphis.usda.gov/print/pdf/node/3662"
+    },
+    {
+     "title_en": "Health certificate date",
+     "title_fr": "Date du certificat",
+     "en": "The veterinary health certificate should be dated within 30 days before arrival in Kuwait.",
+     "fr": "Le certificat sanitaire vétérinaire doit dater de moins de 30 jours avant l'arrivée au Koweït.",
+     "source": "https://www.aphis.usda.gov/print/pdf/node/3662"
+    },
+    {
+     "title_en": "Check breed and number limits",
+     "title_fr": "Vérifiez races et nombre d'animaux",
+     "en": "Kuwait limits the number of pets per permit and restricts some dog breeds; confirm with PAAF before booking.",
+     "fr": "Le Koweït limite le nombre d'animaux par permis et restreint certaines races de chiens ; vérifiez auprès de la PAAF avant de réserver.",
+     "source": "https://micor.agriculture.gov.au/live-animals/kuwait/dogs"
+    }
+   ]
+  },
+  {
+   "code": "IL",
+   "slug": "israel",
+   "slug_fr": "israel",
+   "name_en": "Israel",
+   "name_fr": "Israël",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Dogs and cats need a microchip, a current rabies vaccination and a rabies antibody test of at least 0.5 IU/ml from an approved lab. Up to two pets travelling on the same flight as their owner can apply for an import licence exemption.",
+   "answer_fr": "Oui. Chiens et chats ont besoin d'une puce, d'un vaccin antirabique à jour et d'un titrage antirabique d'au moins 0,5 UI/ml dans un laboratoire agréé. Jusqu'à deux animaux voyageant sur le même vol que leur propriétaire peuvent demander une exemption de licence d'importation.",
+   "rules": [
+    {
+     "title_en": "Import licence exemption",
+     "title_fr": "Exemption de licence",
+     "en": "You can apply for an exemption if you bring up to two dogs or cats, on the same flight as you, that have been in your care for at least 90 days, meet the health requirements and are not of a restricted breed.",
+     "fr": "Vous pouvez demander une exemption si vous venez avec deux chiens ou chats au maximum, sur le même vol que vous, sous votre garde depuis au moins 90 jours, conformes aux exigences sanitaires et pas d'une race restreinte.",
+     "source": "https://www.gov.il/en/service/import_pets_cats_dogs"
+    },
+    {
+     "title_en": "Rabies antibody test",
+     "title_fr": "Titrage antirabique",
+     "en": "The veterinary certificate must show a rabies antibody test from an EU or WOAH-approved laboratory with a result of at least 0.5 IU/ml.",
+     "fr": "Le certificat vétérinaire doit indiquer un titrage antirabique d'un laboratoire agréé par l'UE ou l'OMSA, avec un résultat d'au moins 0,5 UI/ml.",
+     "source": "https://www.gov.il/BlobFolder/policy/moag-pro-061/en/annex%20a%20-%20veterinary%20certificate%20for%20domestic%20dogs%20and%20cats.pdf"
+    },
+    {
+     "title_en": "Minimum age",
+     "title_fr": "Âge minimum",
+     "en": "Dogs and cats must be at least 4 months old on arrival, or 3 months from some listed countries.",
+     "fr": "Chiens et chats doivent avoir au moins 4 mois à l'arrivée, ou 3 mois depuis certains pays listés.",
+     "source": "https://embassies.gov.il/tokyo/ConsularServices/Documents/%E3%82%A4%E3%82%B9%E3%83%A9%E3%82%A8%E3%83%AB%E3%81%B8%E3%81%AE%E5%8B%95%E7%89%A9%E8%BC%B8%E5%85%A5%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%20(%E3%83%98%E3%83%96%E3%83%A9%E3%82%A4%E8%AA%9E%E3%83%BB%E8%8B%B1%E8%AA%9E%E7%89%88).doc"
+    },
+    {
+     "title_en": "Dangerous breeds",
+     "title_fr": "Races dangereuses",
+     "en": "Dogs of dangerous breeds, their crosses or dogs that look like them need a specific import permit from Israel's Veterinary Services.",
+     "fr": "Les chiens de races dangereuses, leurs croisements ou les chiens qui leur ressemblent ont besoin d'un permis d'importation spécifique des services vétérinaires israéliens.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/guidance-information-for-pets-to-israel_1.pdf"
+    }
+   ]
+  },
+  {
+   "code": "IN",
+   "slug": "india",
+   "slug_fr": "inde",
+   "name_en": "India",
+   "name_fr": "Inde",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Possible with a health certificate from the country of origin and a No Objection Certificate (NOC) from India's Animal Quarantine and Certification Service, obtained before landing. Up to two pets per passenger.",
+   "answer_fr": "Possible avec un certificat sanitaire du pays d'origine et un certificat de non-objection (NOC) du service indien de quarantaine animale, obtenu avant l'arrivée. Deux animaux maximum par passager.",
+   "rules": [
+    {
+     "title_en": "Two pets per passenger",
+     "title_fr": "Deux animaux par passager",
+     "en": "Up to two dogs or cats per passenger can be imported at one time, with the required health certificate from the country of origin and an examination by the quarantine officer.",
+     "fr": "Jusqu'à deux chiens ou chats par passager peuvent être importés à la fois, avec le certificat sanitaire du pays d'origine et un examen par l'agent de quarantaine.",
+     "source": "https://cgisf.gov.in/page/pet"
+    },
+    {
+     "title_en": "No Objection Certificate",
+     "title_fr": "Certificat de non-objection",
+     "en": "All pets entering India need a No Objection Certificate (NOC) from the Animal Quarantine and Certification Station before landing; airlines will not carry the pet without it.",
+     "fr": "Tout animal entrant en Inde a besoin d'un NOC de la station de quarantaine animale avant l'arrivée ; les compagnies ne le transportent pas sans.",
+     "source": "https://www.aphis.usda.gov/print/pdf/node/3652"
+    },
+    {
+     "title_en": "On arrival",
+     "title_fr": "À l'arrivée",
+     "en": "The quarantine officer examines the dog or cat and checks the veterinary certificate and vaccination records before release.",
+     "fr": "L'agent de quarantaine examine le chien ou le chat et vérifie le certificat vétérinaire et le carnet de vaccination avant la sortie.",
+     "source": "https://www.aphis.usda.gov/print/pdf/node/3652"
+    },
+    {
+     "title_en": "Moving to India",
+     "title_fr": "S'installer en Inde",
+     "en": "Under the baggage rule for owners, importing a pet dog or cat (up to 2) requires proof of two years of stay abroad and of transfer of residence to India.",
+     "fr": "Selon la règle des bagages pour les propriétaires, importer un chien ou un chat (2 maximum) exige la preuve de deux ans de séjour à l'étranger et du transfert de résidence en Inde.",
+     "source": "https://www.cial.aero/ckeditor/upload/pets.pdf"
+    }
+   ]
   }
  ]
 }
