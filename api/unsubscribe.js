@@ -25,6 +25,6 @@ export default async function handler(req, res) {
     return res.status(200).send(page('C’est fait / Done', '<p>Vous êtes désinscrit(e). You are unsubscribed.</p>'));
   } catch (e) {
     console.error('unsubscribe', e?.message);
-    return res.status(502).send(page('Erreur / Error', '<p>Réessayez plus tard ou répondez « STOP » à notre e-mail. Please retry later or reply "STOP".</p>'));
+    return res.status(502).send(page('Erreur / Error', '<p>Réessayez plus tard ou écrivez « STOP » à <a href="mailto:contact@pawvago.com">contact@pawvago.com</a>. Please retry later or email "STOP" to contact@pawvago.com.</p>'));
   }
 }

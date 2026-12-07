@@ -9,6 +9,8 @@ Rules (GDPR / French CNIL B2B practice):
 - After sending, set `status='sent', sent_at=now()`; after the follow-up `status='followed_up'`.
 - Do not mention view counts until `place_stats` has real numbers for that place. Never invent numbers.
 
+Sender: `PawVago <contact@pawvago.com>` (From and Reply-To). Replies, "STOP" and questions arrive there.
+
 Placeholders: `{{name}}`, `{{page_url}}`, `{{unsubscribe_url}}`, `{{postal_address}}` (required — PawVago's legal address), `{{views}}` (only in the stats version).
 
 ---
@@ -26,7 +28,7 @@ Vous pouvez revendiquer votre fiche gratuitement pour corriger les horaires, pr�
 Bonne journée,
 L’équipe PawVago
 
-*Vous recevez ce message car votre adresse professionnelle est publique. Ne plus recevoir nos e-mails : {{unsubscribe_url}} — PawVago, {{postal_address}}*
+*Vous recevez ce message car votre adresse professionnelle est publique. Ne plus recevoir nos e-mails : {{unsubscribe_url}} — PawVago, contact@pawvago.com, {{postal_address}}*
 
 ## FR — Animalerie / Toiletteur (`pet_shop`, `grooming`)
 **Objet :** {{name}} apparaît sur la carte PawVago de Paris
@@ -41,7 +43,7 @@ Revendiquez votre fiche, c’est gratuit : photos, horaires, animaux concernés.
 Bien à vous,
 L’équipe PawVago
 
-*Message envoyé à votre adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, {{postal_address}}*
+*Message envoyé à votre adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, contact@pawvago.com, {{postal_address}}*
 
 ## FR — Hôtel (`hotel`)
 **Objet :** {{name}} listé comme hôtel acceptant les animaux à Paris
@@ -56,7 +58,7 @@ Pouvez-vous confirmer ou corriger vos conditions (taille, supplément, nombre d�
 Cordialement,
 L’équipe PawVago
 
-*Adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, {{postal_address}}*
+*Adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, contact@pawvago.com, {{postal_address}}*
 
 ## FR — Pension (`boarding`)
 **Objet :** Votre pension sur PawVago
@@ -71,19 +73,19 @@ Indiquez gratuitement les animaux que vous accueillez (chiens, chats, oiseaux, r
 Bonne journée,
 L’équipe PawVago
 
-*Adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, {{postal_address}}*
+*Adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, contact@pawvago.com, {{postal_address}}*
 
 ## FR — Relance J+7 (toutes catégories)
 **Objet :** Re : {{name}} sur PawVago
 
 Bonjour, un petit rappel : votre fiche gratuite vous attend ici {{page_url}}. Si cela ne vous intéresse pas, aucun souci, nous ne vous écrirons plus.
-L’équipe PawVago — Désinscription : {{unsubscribe_url}} — {{postal_address}}
+L’équipe PawVago — Désinscription : {{unsubscribe_url}} — contact@pawvago.com, {{postal_address}}
 
 ## FR — Version avec statistiques (seulement quand `place_stats` a des vues réelles)
 **Objet :** {{views}} propriétaires d’animaux ont vu {{name}} ce mois-ci
 
 Bonjour, ce mois-ci, {{views}} personnes ont consulté votre fiche PawVago : {{page_url}}. Complétez-la gratuitement pour qu’elles vous contactent plus facilement.
-L’équipe PawVago — Désinscription : {{unsubscribe_url}} — {{postal_address}}
+L’équipe PawVago — Désinscription : {{unsubscribe_url}} — contact@pawvago.com, {{postal_address}}
 
 ---
 
@@ -100,4 +102,4 @@ Claim your listing for free to update your hours, the pets you welcome and your 
 Best regards,
 The PawVago team
 
-*Sent to your public business address. Unsubscribe: {{unsubscribe_url}} — PawVago, {{postal_address}}*
+*Sent to your public business address. Unsubscribe: {{unsubscribe_url}} — PawVago, contact@pawvago.com, {{postal_address}}*
