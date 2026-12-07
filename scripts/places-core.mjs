@@ -1,0 +1,161 @@
+/* Pure helpers for the PawVago partner map import. Data © OpenStreetMap contributors (ODbL). */
+
+export const SPECIES = ['dog', 'cat', 'bird', 'small_mammal', 'reptile', 'fish', 'horse'];
+const STAY = 'hotel|guest_house|hostel|motel|apartment';
+
+export function overpassQuery(area) {
+  return `[out:json][timeout:180];
+${area}->.a;
+(
+  nwr["amenity"="veterinary"](area.a);
+  nwr["shop"~"^(pet|pet_grooming)$"](area.a);
+  nwr["amenity"="animal_boarding"](area.a);
+  nwr["leisure"="dog_park"](area.a);
+  nwr["tourism"~"^(${STAY})$"]["dog"](area.a);
+  nwr["tourism"~"^(${STAY})$"]["dogs"](area.a);
+  nwr["tourism"~"^(${STAY})$"]["cat"](area.a);
+  nwr["tourism"~"^(${STAY})$"]["pets"](area.a);
+);
+out center tags;`;
+}
+
+const yes = v => /^(yes|leashed|outside|designated)$/i.test(v || '');
+
+export function category(t) {
+  if (t.amenity === 'veterinary') return 'vet';
+  if (t.shop === 'pet_grooming') return 'grooming';
+  if (t.shop === 'pet') return 'pet_shop';
+  if (t.amenity === 'animal_boarding') return 'boarding';
+  if (t.leisure === 'dog_park') return 'dog_park';
+  if (new RegExp(`^(${STAY})$`).test(t.tourism || '')) return 'hotel';
+  return null;
+}
+
+// Hotels: OSM key is `dog` (documented); `dogs` and `pets` also appear in the wild.
+export function hotelPolicy(t) {
+  const d = t.dog || t.dogs, p = t.pets;
+  if (/^no$/i.test(d) && !yes(t.cat) && !/^yes$/i.test(p || '')) return 'no';
+  if (/^leashed$/i.test(d)) return 'leashed';
+  if (yes(d) || yes(t.cat) || /^yes$/i.test(p || '')) return 'yes';
+  return 'unknown';
+}
+
+const SPECIES_WORDS = [
+  [/\b(nac\b|exoti|exotic|reptil|serpent|l[ée]zard|tortue)/i, ['reptile', 'small_mammal', 'bird']],
+  [/\b(oiseau|aviaire|avian|bird|perroquet)/i, ['bird']],
+  [/\b(lapin|rongeur|rabbit|rodent|furet)/i, ['small_mammal']],
+  [/\b(aquari|poisson|fish)/i, ['fish']],
+  [/\b(chat|f[ée]lin|cat)\b/i, ['cat']],
+  [/\b(chien|canin|dog)\b/i, ['dog']],
+  [/\b([ée]quin|cheval|horse)/i, ['horse']]
+];
+const BOARDING = { dog: 'dog', cat: 'cat', bird: 'bird', horse: 'horse', rabbit: 'small_mammal', rodent: 'small_mammal', small_animal: 'small_mammal', reptile: 'reptile', fish: 'fish' };
+
+/** Which pet species the place is known to accept or treat. Empty = not stated. */
+export function species(t, cat) {
+  const out = new Set();
+  const text = [t.name, t.description, t['description:fr'], t['veterinary:speciality']].filter(Boolean).join(' ');
+  for (const [re, list] of SPECIES_WORDS) if (re.test(text)) list.forEach(s => out.add(s));
+  if (cat === 'vet' || cat === 'grooming') { out.add('dog'); out.add('cat'); }
+  if (cat === 'dog_park') out.add('dog');
+  if (cat === 'boarding') String(t.animal_boarding || '').split(/[;,]\s*/).forEach(v => BOARDING[v.toLowerCase()] && out.add(BOARDING[v.toLowerCase()]));
+  if (cat === 'hotel') {
+    if (yes(t.dog || t.dogs)) out.add('dog');
+    if (yes(t.cat)) out.add('cat');
+    if (/^yes$/i.test(t.pets || '')) { out.add('dog'); out.add('cat'); }
+  }
+  return SPECIES.filter(s => out.has(s));
+}
+
+export function slugify(name, postcode) {
+  const base = String(name || 'lieu').normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().replace(/&/g, ' et ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'lieu';
+  return postcode ? `${base}-${postcode}` : base;
+}
+
+export function phoneE164(raw, country = 'FR') {
+  if (!raw) return null;
+  const first = String(raw).split(/[;,]/)[0].trim();
+  let d = first.replace(/[^\d+]/g, '');
+  if (d.startsWith('00')) d = '+' + d.slice(2);
+  if (country === 'FR' && /^0\d{9}$/.test(d)) d = '+33' + d.slice(1);
+  return /^\+\d{8,15}$/.test(d) ? d : null;
+}
+
+const GENERIC = /^(contact|info|infos|information|accueil|reception|hello|bonjour|clinique|clinic|cabinet|secretariat|booking|bookings|reservation|reservations|resa|hotel|office|admin|mail|service|services|sav|commande|commandes|shop|boutique|magasin|veto|vet|veterinaire|direction|equipe|team|sales|ventes|rdv|urgences?)([.\-_]?[a-z0-9]*)?$/i;
+export function emailKind(email) {
+  if (!email || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) return null;
+  const local = email.split('@')[0];
+  if (GENERIC.test(local)) return 'generic';
+  if (/^[a-z]+[.\-_][a-z]+$/i.test(local)) return 'personal';
+  return 'unknown';
+}
+
+export function district(t) {
+  const pc = t['addr:postcode'];
+  if (/^750(\d\d)$/.test(pc || '')) return `Paris ${Number(pc.slice(3))}e`;
+  return t['addr:suburb'] || t['addr:district'] || null;
+}
+
+const httpsUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : null; } catch { return null; } };
+
+/** Convert Overpass elements to rows for service_providers + place_private. */
+export function normalize(elements, city) {
+  const rows = [];
+  for (const el of elements || []) {
+    const t = el.tags || {};
+    const cat = category(t);
+    const lat = el.lat ?? el.center?.lat, lng = el.lon ?? el.center?.lon;
+    if (!cat || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    const disused = Object.keys(t).some(k => /^(disused|abandoned|was):/.test(k));
+    const name = (t.name || '').trim().replace(/\s+/g, ' ');
+    const pet_policy = cat === 'hotel' ? hotelPolicy(t) : (cat === 'dog_park' ? 'yes' : 'unknown');
+    const email = (t.email || t['contact:email'] || '').split(/[;,]/)[0].trim().toLowerCase() || null;
+    const reasons = [];
+    if (!name && cat !== 'dog_park') reasons.push('missing_name');
+    if (disused) reasons.push('maybe_closed');
+    const address = [[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:postcode'], t['addr:city'] || city.name].filter(Boolean).join(', ') || null;
+    rows.push({
+      osm_key: `${el.type}/${el.id}`,
+      name: name || (cat === 'dog_park' ? 'Espace canin' : 'Sans nom'),
+      category: cat,
+      slug: slugify(name || (cat === 'dog_park' ? 'espace-canin' : 'lieu'), t['addr:postcode'] || String(el.id).slice(-5)),
+      city_name: city.name, country_code: city.country_code, country_name: city.country_name,
+      district: district(t), address,
+      latitude: Math.round(lat * 1e6) / 1e6, longitude: Math.round(lng * 1e6) / 1e6,
+      phone: phoneE164(t.phone || t['contact:phone'], city.country_code),
+      website_url: httpsUrl(t.website || t['contact:website']),
+      opening_hours: t.opening_hours || null,
+      species: species(t, cat), pet_policy, source: 'osm',
+      // Hotels are public only when OSM says pets are accepted; never on a guess.
+      is_active: !disused && !reasons.includes('missing_name') && !(cat === 'hotel' && !['yes', 'leashed'].includes(pet_policy)),
+      needs_review: reasons.length > 0, review_reason: reasons.join(',') || null,
+      _private: { outreach_email: email, email_kind: emailKind(email), osm_tags: t }
+    });
+  }
+  return markDuplicates(dedupeSlugs(rows));
+}
+
+function dedupeSlugs(rows) {
+  const seen = new Map();
+  for (const r of rows) {
+    const k = `${r.category}|${r.slug}`;
+    const n = (seen.get(k) || 0) + 1; seen.set(k, n);
+    if (n > 1) r.slug = `${r.slug}-${n}`;
+  }
+  return rows;
+}
+
+const meters = (a, b) => {
+  const r = Math.PI / 180, x = (b.longitude - a.longitude) * r * Math.cos((a.latitude + b.latitude) * r / 2), y = (b.latitude - a.latitude) * r;
+  return Math.sqrt(x * x + y * y) * 6371000;
+};
+function markDuplicates(rows) {
+  for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
+    const a = rows[i], b = rows[j];
+    if (a.name && a.name === b.name && meters(a, b) < 50) {
+      b.needs_review = true; b.review_reason = [b.review_reason, 'possible_duplicate'].filter(Boolean).join(',');
+    }
+  }
+  return rows;
+}

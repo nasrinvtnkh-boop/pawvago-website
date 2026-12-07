@@ -1592,6 +1592,10 @@ function renderServices() {
 
     <div class="pv-grid">
 
+      ${serviceData.some(s => s.slug && String(s.city_name).toLowerCase() === 'paris')
+        ? '<p class="pv-muted"><a href="/places/paris">See all pet places in Paris on the map →</a></p>'
+        : ''}
+
       ${serviceData
         .slice(0, 12)
         .map(service => `
@@ -1606,6 +1610,7 @@ function renderServices() {
 
             <div class="pv-pill">
               ${escapeHtml(
+                ({ vet: 'Vet', pet_shop: 'Pet shop', grooming: 'Groomer', boarding: 'Pet boarding', hotel: 'Pet-friendly hotel', dog_park: 'Dog park', pet_sitter: 'Pet sitter', pet_taxi: 'Pet taxi' })[service.category] ||
                 service.category ||
                 'Pet service'
               )}
