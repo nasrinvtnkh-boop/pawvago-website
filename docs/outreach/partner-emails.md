@@ -28,7 +28,7 @@ Vous pouvez revendiquer votre fiche gratuitement pour corriger les horaires, pr�
 Bonne journée,
 L’équipe PawVago
 
-*Vous recevez ce message car votre adresse professionnelle est publique. Ne plus recevoir nos e-mails : {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, 006, 44240 — SIREN 133 507 962*
+*Vous recevez ce message car votre adresse professionnelle est publique. Ne plus recevoir nos e-mails : {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, appt 006, 44240 — SIREN 133 507 962*
 
 ## FR — Animalerie / Toiletteur (`pet_shop`, `grooming`)
 **Objet :** {{name}} apparaît sur la carte PawVago de Paris
@@ -43,7 +43,7 @@ Revendiquez votre fiche, c’est gratuit : photos, horaires, animaux concernés.
 Bien à vous,
 L’équipe PawVago
 
-*Message envoyé à votre adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, 006, 44240 — SIREN 133 507 962*
+*Message envoyé à votre adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, appt 006, 44240 — SIREN 133 507 962*
 
 ## FR — Hôtel (`hotel`)
 **Objet :** {{name}} listé comme hôtel acceptant les animaux à Paris
@@ -58,7 +58,7 @@ Pouvez-vous confirmer ou corriger vos conditions (taille, supplément, nombre d�
 Cordialement,
 L’équipe PawVago
 
-*Adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, 006, 44240 — SIREN 133 507 962*
+*Adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, appt 006, 44240 — SIREN 133 507 962*
 
 ## FR — Pension (`boarding`)
 **Objet :** Votre pension sur PawVago
@@ -73,19 +73,19 @@ Indiquez gratuitement les animaux que vous accueillez (chiens, chats, oiseaux, r
 Bonne journée,
 L’équipe PawVago
 
-*Adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, 006, 44240 — SIREN 133 507 962*
+*Adresse professionnelle publique. Désinscription : {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, appt 006, 44240 — SIREN 133 507 962*
 
 ## FR — Relance J+7 (toutes catégories)
 **Objet :** Re : {{name}} sur PawVago
 
 Bonjour, un petit rappel : votre fiche gratuite vous attend ici {{page_url}}. Si cela ne vous intéresse pas, aucun souci, nous ne vous écrirons plus.
-L’équipe PawVago — Désinscription : {{unsubscribe_url}} — contact@pawvago.com, 24 rue du Château d'Eau, 006, 44240 — SIREN 133 507 962
+L’équipe PawVago — Désinscription : {{unsubscribe_url}} — contact@pawvago.com, 24 rue du Château d'Eau, appt 006, 44240 — SIREN 133 507 962
 
 ## FR — Version avec statistiques (seulement quand `place_stats` a des vues réelles)
 **Objet :** {{views}} propriétaires d’animaux ont vu {{name}} ce mois-ci
 
 Bonjour, ce mois-ci, {{views}} personnes ont consulté votre fiche PawVago : {{page_url}}. Complétez-la gratuitement pour qu’elles vous contactent plus facilement.
-L’équipe PawVago — Désinscription : {{unsubscribe_url}} — contact@pawvago.com, 24 rue du Château d'Eau, 006, 44240 — SIREN 133 507 962
+L’équipe PawVago — Désinscription : {{unsubscribe_url}} — contact@pawvago.com, 24 rue du Château d'Eau, appt 006, 44240 — SIREN 133 507 962
 
 ---
 
@@ -102,4 +102,4 @@ Claim your listing for free to update your hours, the pets you welcome and your 
 Best regards,
 The PawVago team
 
-*Sent to your public business address. Unsubscribe: {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, 006, 44240 — SIREN 133 507 962*
+*Sent to your public business address. Unsubscribe: {{unsubscribe_url}} — PawVago, contact@pawvago.com, 24 rue du Château d'Eau, appt 006, 44240 — SIREN 133 507 962*
