@@ -1,7 +1,7 @@
 // Downloads a fixed version of supabase-js into vendor/ so the site no longer loads it from a CDN
 // (a compromised CDN could steal login sessions). Run by .github/workflows/vendor-libs.yml.
 // Usage: node scripts/vendor-libs.mjs [version]   (default: latest 2.x from npm)
-import { writeFile } from 'node:fs/promises';
+import { writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const version = process.argv[2] || (await (await fetch('https://registry.npmjs.org/@supabase/supabase-js/latest')).json()).version;
@@ -10,6 +10,7 @@ const res = await fetch(`https://cdn.jsdelivr.net/npm/@supabase/supabase-js@${ve
 if (!res.ok) throw new Error('Download ' + res.status);
 const code = await res.text();
 if (code.length < 50000 || !code.includes('createClient')) throw new Error('File does not look like supabase-js');
+await mkdir(new URL('../vendor/', import.meta.url), { recursive: true });
 const sha384 = createHash('sha384').update(code).digest('base64');
 await writeFile(new URL('../vendor/supabase.js', import.meta.url), `/*! @supabase/supabase-js ${version} (MIT). Vendored by scripts/vendor-libs.mjs */\n` + code);
 await writeFile(new URL('../vendor/versions.json', import.meta.url), JSON.stringify({ '@supabase/supabase-js': { version, source_sha384: sha384, fetched: new Date().toISOString().slice(0, 10) } }, null, 2) + '\n');
