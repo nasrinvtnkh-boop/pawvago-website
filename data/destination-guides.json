@@ -284,6 +284,183 @@
      "source": "https://www.gov.uk/bring-pet-to-great-britain"
     }
    ]
+  },
+  {
+   "code": "AT",
+   "slug": "austria",
+   "slug_fr": "autriche",
+   "name_en": "Austria",
+   "name_fr": "Autriche",
+   "system": "EU",
+   "cities": [
+    "vienna"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "GR",
+   "slug": "greece",
+   "slug_fr": "grece",
+   "name_en": "Greece",
+   "name_fr": "Grèce",
+   "system": "EU",
+   "cities": [
+    "athens"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "SE",
+   "slug": "sweden",
+   "slug_fr": "suede",
+   "name_en": "Sweden",
+   "name_fr": "Suède",
+   "system": "EU",
+   "cities": [
+    "stockholm"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "DK",
+   "slug": "denmark",
+   "slug_fr": "danemark",
+   "name_en": "Denmark",
+   "name_fr": "Danemark",
+   "system": "EU",
+   "cities": [
+    "copenhagen"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [
+    {
+     "title_en": "13 dog breeds are banned, also for tourists",
+     "title_fr": "13 races de chiens interdites, y compris pour les touristes",
+     "en": "Denmark bans 13 dog breeds and their crosses, and tourists may not bring them on holiday: Pit Bull Terrier, Tosa Inu, American Staffordshire Terrier, Fila Brasileiro, Dogo Argentino, American Bulldog, Boerboel, Kangal, Central Asian Ovtcharka, Caucasian Ovtcharka, South Russian Ovtcharka, Tornjak and Sarplaninac.",
+     "fr": "Le Danemark interdit 13 races de chiens et leurs croisements, et les touristes ne peuvent pas les amener en vacances : Pit Bull Terrier, Tosa Inu, American Staffordshire Terrier, Fila Brasileiro, Dogo Argentino, American Bulldog, Boerboel, Kangal, Berger d'Asie centrale, Berger du Caucase, Berger de Russie méridionale, Tornjak et Sarplaninac.",
+     "source": "https://en.foedevarestyrelsen.dk/animals/animal-welfare/danish-legislation-on-dogs"
+    },
+    {
+     "title_en": "The Danish Act on Dogs applies to visitors",
+     "title_fr": "La loi danoise sur les chiens s'applique aux visiteurs",
+     "en": "The duties of dog owners under the Danish Act on Dogs also apply to tourists who bring their dog to Denmark.",
+     "fr": "Les obligations de la loi danoise sur les chiens s'appliquent aussi aux touristes qui viennent avec leur chien.",
+     "source": "https://en.foedevarestyrelsen.dk/animals/animal-welfare/danish-legislation-on-dogs"
+    }
+   ],
+   "fr_prep": "au "
+  },
+  {
+   "code": "NO",
+   "slug": "norway",
+   "slug_fr": "norvege",
+   "name_en": "Norway",
+   "name_fr": "Norvège",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [
+    {
+     "title_en": "Tapeworm treatment for all dogs",
+     "title_fr": "Traitement contre le ténia pour tous les chiens",
+     "en": "All dogs entering Norway must be treated by a vet against fox dwarf tapeworm (Echinococcus) 24 to 120 hours before arrival, recorded in the pet passport, except dogs coming directly from Ireland, Northern Ireland, Malta or Finland. Dogs that travel often can follow a regular treatment every 28 days at most instead.",
+     "fr": "Tous les chiens qui entrent en Norvège doivent être traités par un vétérinaire contre le ténia du renard (Echinococcus) 24 à 120 heures avant l'arrivée, avec mention dans le passeport, sauf s'ils arrivent directement d'Irlande, d'Irlande du Nord, de Malte ou de Finlande. Les chiens qui voyagent souvent peuvent suivre un traitement régulier tous les 28 jours au maximum.",
+     "source": "https://mattilsynet.no/en/animals/mandatory-treatment-for-echinococcosis-for-dogs-imported-to-norway"
+    },
+    {
+     "title_en": "Dangerous breeds need a police permit",
+     "title_fr": "Races dangereuses : permis de la police",
+     "en": "Some dog breeds considered dangerous cannot be brought into Norway without a special permit from the police.",
+     "fr": "Certaines races jugées dangereuses ne peuvent entrer en Norvège qu'avec une autorisation spéciale de la police.",
+     "source": "https://www.toll.no/en/goods/animals/travelling-with-pets-to-and-from-norway"
+    },
+    {
+     "title_en": "From outside the EU/EEA: two entry points",
+     "title_fr": "Hors UE/EEE : deux points d'entrée",
+     "en": "Pets arriving from outside the EU/EEA can only enter via Oslo Airport Gardermoen or Storskog (Kirkenes), and you must use the red customs channel.",
+     "fr": "Les animaux venant de l'extérieur de l'UE/EEE ne peuvent entrer que par l'aéroport d'Oslo-Gardermoen ou Storskog (Kirkenes), en passant par le couloir rouge de la douane.",
+     "source": "https://www.toll.no/en/goods/animals/travelling-with-pets-to-and-from-norway"
+    }
+   ],
+   "fr_prep": "en "
+  },
+  {
+   "code": "FI",
+   "slug": "finland",
+   "slug_fr": "finlande",
+   "name_en": "Finland",
+   "name_fr": "Finlande",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": true,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "PL",
+   "slug": "poland",
+   "slug_fr": "pologne",
+   "name_en": "Poland",
+   "name_fr": "Pologne",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "CZ",
+   "slug": "czechia",
+   "slug_fr": "tchequie",
+   "name_en": "Czechia",
+   "name_fr": "Tchéquie",
+   "system": "EU",
+   "cities": [
+    "prague"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "HR",
+   "slug": "croatia",
+   "slug_fr": "croatie",
+   "name_en": "Croatia",
+   "name_fr": "Croatie",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": false,
+   "young_animals_allowed": true,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "MT",
+   "slug": "malta",
+   "slug_fr": "malte",
+   "name_en": "Malta",
+   "name_fr": "Malte",
+   "system": "EU",
+   "cities": [],
+   "tapeworm": true,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "à "
   }
  ]
 }
