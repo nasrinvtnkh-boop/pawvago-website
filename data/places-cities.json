@@ -316,5 +316,800 @@
       -81.37
     ],
     "zoom": 11
+  },
+  "berlin": {
+    "name": "Berlin",
+    "country_code": "DE",
+    "country_name": "Germany",
+    "language": "en",
+    "overpass_bbox": [
+      52.358,
+      13.138,
+      52.682,
+      13.672
+    ],
+    "center": [
+      52.52,
+      13.405
+    ],
+    "zoom": 11
+  },
+  "munich": {
+    "name": "Munich",
+    "country_code": "DE",
+    "country_name": "Germany",
+    "language": "en",
+    "overpass_bbox": [
+      48.02,
+      11.4,
+      48.254,
+      11.75
+    ],
+    "center": [
+      48.137,
+      11.575
+    ],
+    "zoom": 12
+  },
+  "hamburg": {
+    "name": "Hamburg",
+    "country_code": "DE",
+    "country_name": "Germany",
+    "language": "en",
+    "overpass_bbox": [
+      53.415,
+      9.763,
+      53.685,
+      10.217
+    ],
+    "center": [
+      53.55,
+      9.99
+    ],
+    "zoom": 11
+  },
+  "amsterdam": {
+    "name": "Amsterdam",
+    "country_code": "NL",
+    "country_name": "Netherlands",
+    "language": "en",
+    "overpass_bbox": [
+      52.271,
+      4.738,
+      52.469,
+      5.062
+    ],
+    "center": [
+      52.37,
+      4.9
+    ],
+    "zoom": 12
+  },
+  "brussels": {
+    "name": "Brussels",
+    "country_code": "BE",
+    "country_name": "Belgium",
+    "language": "fr",
+    "overpass_bbox": [
+      50.76,
+      4.207,
+      50.94,
+      4.493
+    ],
+    "center": [
+      50.85,
+      4.35
+    ],
+    "zoom": 12
+  },
+  "rome": {
+    "name": "Rome",
+    "country_code": "IT",
+    "country_name": "Italy",
+    "language": "en",
+    "overpass_bbox": [
+      41.765,
+      12.318,
+      42.035,
+      12.682
+    ],
+    "center": [
+      41.9,
+      12.5
+    ],
+    "zoom": 11
+  },
+  "milan": {
+    "name": "Milan",
+    "country_code": "IT",
+    "country_name": "Italy",
+    "language": "en",
+    "overpass_bbox": [
+      45.365,
+      9.049,
+      45.563,
+      9.331
+    ],
+    "center": [
+      45.464,
+      9.19
+    ],
+    "zoom": 12
+  },
+  "lisbon": {
+    "name": "Lisbon",
+    "country_code": "PT",
+    "country_name": "Portugal",
+    "language": "en",
+    "overpass_bbox": [
+      38.63,
+      -9.255,
+      38.81,
+      -9.025
+    ],
+    "center": [
+      38.72,
+      -9.14
+    ],
+    "zoom": 12
+  },
+  "vienna": {
+    "name": "Vienna",
+    "country_code": "AT",
+    "country_name": "Austria",
+    "language": "en",
+    "overpass_bbox": [
+      48.093,
+      16.194,
+      48.327,
+      16.546
+    ],
+    "center": [
+      48.21,
+      16.37
+    ],
+    "zoom": 12
+  },
+  "zurich": {
+    "name": "Zurich",
+    "country_code": "CH",
+    "country_name": "Switzerland",
+    "language": "en",
+    "overpass_bbox": [
+      47.289,
+      8.42,
+      47.451,
+      8.66
+    ],
+    "center": [
+      47.37,
+      8.54
+    ],
+    "zoom": 12
+  },
+  "geneva": {
+    "name": "Geneva",
+    "country_code": "CH",
+    "country_name": "Switzerland",
+    "language": "fr",
+    "overpass_bbox": [
+      46.128,
+      6.036,
+      46.272,
+      6.244
+    ],
+    "center": [
+      46.2,
+      6.14
+    ],
+    "zoom": 12
+  },
+  "prague": {
+    "name": "Prague",
+    "country_code": "CZ",
+    "country_name": "Czechia",
+    "language": "en",
+    "overpass_bbox": [
+      49.963,
+      14.257,
+      50.197,
+      14.623
+    ],
+    "center": [
+      50.08,
+      14.44
+    ],
+    "zoom": 12
+  },
+  "copenhagen": {
+    "name": "Copenhagen",
+    "country_code": "DK",
+    "country_name": "Denmark",
+    "language": "en",
+    "overpass_bbox": [
+      55.581,
+      12.394,
+      55.779,
+      12.746
+    ],
+    "center": [
+      55.68,
+      12.57
+    ],
+    "zoom": 12
+  },
+  "stockholm": {
+    "name": "Stockholm",
+    "country_code": "SE",
+    "country_name": "Sweden",
+    "language": "en",
+    "overpass_bbox": [
+      59.222,
+      17.858,
+      59.438,
+      18.282
+    ],
+    "center": [
+      59.33,
+      18.07
+    ],
+    "zoom": 12
+  },
+  "dublin": {
+    "name": "Dublin",
+    "country_code": "IE",
+    "country_name": "Ireland",
+    "language": "en",
+    "overpass_bbox": [
+      53.242,
+      -6.441,
+      53.458,
+      -6.079
+    ],
+    "center": [
+      53.35,
+      -6.26
+    ],
+    "zoom": 12
+  },
+  "lyon": {
+    "name": "Lyon",
+    "country_code": "FR",
+    "country_name": "France",
+    "language": "fr",
+    "overpass_bbox": [
+      45.679,
+      4.724,
+      45.841,
+      4.956
+    ],
+    "center": [
+      45.76,
+      4.84
+    ],
+    "zoom": 12
+  },
+  "marseille": {
+    "name": "Marseille",
+    "country_code": "FR",
+    "country_name": "France",
+    "language": "fr",
+    "overpass_bbox": [
+      43.192,
+      5.221,
+      43.408,
+      5.519
+    ],
+    "center": [
+      43.3,
+      5.37
+    ],
+    "zoom": 12
+  },
+  "nice": {
+    "name": "Nice",
+    "country_code": "FR",
+    "country_name": "France",
+    "language": "fr",
+    "overpass_bbox": [
+      43.637,
+      7.183,
+      43.763,
+      7.357
+    ],
+    "center": [
+      43.7,
+      7.27
+    ],
+    "zoom": 12
+  },
+  "athens": {
+    "name": "Athens",
+    "country_code": "GR",
+    "country_name": "Greece",
+    "language": "en",
+    "overpass_bbox": [
+      37.872,
+      23.593,
+      38.088,
+      23.867
+    ],
+    "center": [
+      37.98,
+      23.73
+    ],
+    "zoom": 12,
+    "name_lang": "en"
+  },
+  "istanbul": {
+    "name": "Istanbul",
+    "country_code": "TR",
+    "country_name": "Türkiye",
+    "language": "en",
+    "overpass_bbox": [
+      40.812,
+      28.717,
+      41.208,
+      29.243
+    ],
+    "center": [
+      41.01,
+      28.98
+    ],
+    "zoom": 11
+  },
+  "tokyo": {
+    "name": "Tokyo",
+    "country_code": "JP",
+    "country_name": "Japan",
+    "language": "en",
+    "overpass_bbox": [
+      35.5,
+      139.468,
+      35.86,
+      139.912
+    ],
+    "center": [
+      35.68,
+      139.69
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "osaka": {
+    "name": "Osaka",
+    "country_code": "JP",
+    "country_name": "Japan",
+    "language": "en",
+    "overpass_bbox": [
+      34.582,
+      135.369,
+      34.798,
+      135.631
+    ],
+    "center": [
+      34.69,
+      135.5
+    ],
+    "zoom": 12,
+    "name_lang": "en"
+  },
+  "beijing": {
+    "name": "Beijing",
+    "country_code": "CN",
+    "country_name": "China",
+    "language": "en",
+    "overpass_bbox": [
+      39.72,
+      116.165,
+      40.08,
+      116.635
+    ],
+    "center": [
+      39.9,
+      116.4
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "shanghai": {
+    "name": "Shanghai",
+    "country_code": "CN",
+    "country_name": "China",
+    "language": "en",
+    "overpass_bbox": [
+      31.05,
+      121.259,
+      31.41,
+      121.681
+    ],
+    "center": [
+      31.23,
+      121.47
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "shenzhen": {
+    "name": "Shenzhen",
+    "country_code": "CN",
+    "country_name": "China",
+    "language": "en",
+    "overpass_bbox": [
+      22.378,
+      113.884,
+      22.702,
+      114.236
+    ],
+    "center": [
+      22.54,
+      114.06
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "guangzhou": {
+    "name": "Guangzhou",
+    "country_code": "CN",
+    "country_name": "China",
+    "language": "en",
+    "overpass_bbox": [
+      22.968,
+      113.084,
+      23.292,
+      113.436
+    ],
+    "center": [
+      23.13,
+      113.26
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "hong-kong": {
+    "name": "Hong Kong",
+    "country_code": "HK",
+    "country_name": "Hong Kong",
+    "language": "en",
+    "overpass_bbox": [
+      22.185,
+      114.024,
+      22.455,
+      114.316
+    ],
+    "center": [
+      22.32,
+      114.17
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "dubai": {
+    "name": "Dubai",
+    "country_code": "AE",
+    "country_name": "United Arab Emirates",
+    "language": "en",
+    "overpass_bbox": [
+      24.975,
+      55.021,
+      25.425,
+      55.519
+    ],
+    "center": [
+      25.2,
+      55.27
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "abu-dhabi": {
+    "name": "Abu Dhabi",
+    "country_code": "AE",
+    "country_name": "United Arab Emirates",
+    "language": "en",
+    "overpass_bbox": [
+      24.288,
+      54.202,
+      24.612,
+      54.558
+    ],
+    "center": [
+      24.45,
+      54.38
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "kuwait-city": {
+    "name": "Kuwait City",
+    "country_code": "KW",
+    "country_name": "Kuwait",
+    "language": "en",
+    "overpass_bbox": [
+      29.15,
+      47.773,
+      29.51,
+      48.187
+    ],
+    "center": [
+      29.33,
+      47.98
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "doha": {
+    "name": "Doha",
+    "country_code": "QA",
+    "country_name": "Qatar",
+    "language": "en",
+    "overpass_bbox": [
+      25.128,
+      51.351,
+      25.452,
+      51.709
+    ],
+    "center": [
+      25.29,
+      51.53
+    ],
+    "zoom": 11,
+    "name_lang": "en"
+  },
+  "tehran": {
+    "name": "Tehran",
+    "country_code": "IR",
+    "country_name": "Iran",
+    "language": "fa",
+    "overpass_bbox": [
+      35.51,
+      51.168,
+      35.87,
+      51.612
+    ],
+    "center": [
+      35.69,
+      51.39
+    ],
+    "zoom": 11,
+    "name_lang": "fa"
+  },
+  "sydney": {
+    "name": "Sydney",
+    "country_code": "AU",
+    "country_name": "Australia",
+    "language": "en",
+    "overpass_bbox": [
+      -34.095,
+      150.939,
+      -33.645,
+      151.481
+    ],
+    "center": [
+      -33.87,
+      151.21
+    ],
+    "zoom": 11
+  },
+  "melbourne": {
+    "name": "Melbourne",
+    "country_code": "AU",
+    "country_name": "Australia",
+    "language": "en",
+    "overpass_bbox": [
+      -38.035,
+      144.675,
+      -37.585,
+      145.245
+    ],
+    "center": [
+      -37.81,
+      144.96
+    ],
+    "zoom": 11
+  },
+  "brisbane": {
+    "name": "Brisbane",
+    "country_code": "AU",
+    "country_name": "Australia",
+    "language": "en",
+    "overpass_bbox": [
+      -27.632,
+      152.847,
+      -27.308,
+      153.213
+    ],
+    "center": [
+      -27.47,
+      153.03
+    ],
+    "zoom": 11
+  },
+  "perth": {
+    "name": "Perth",
+    "country_code": "AU",
+    "country_name": "Australia",
+    "language": "en",
+    "overpass_bbox": [
+      -32.13,
+      115.648,
+      -31.77,
+      116.072
+    ],
+    "center": [
+      -31.95,
+      115.86
+    ],
+    "zoom": 11
+  },
+  "auckland": {
+    "name": "Auckland",
+    "country_code": "NZ",
+    "country_name": "New Zealand",
+    "language": "en",
+    "overpass_bbox": [
+      -37.03,
+      174.535,
+      -36.67,
+      174.985
+    ],
+    "center": [
+      -36.85,
+      174.76
+    ],
+    "zoom": 11
+  },
+  "wellington": {
+    "name": "Wellington",
+    "country_code": "NZ",
+    "country_name": "New Zealand",
+    "language": "en",
+    "overpass_bbox": [
+      -41.398,
+      174.636,
+      -41.182,
+      174.924
+    ],
+    "center": [
+      -41.29,
+      174.78
+    ],
+    "zoom": 12
+  },
+  "mexico-city": {
+    "name": "Mexico City",
+    "country_code": "MX",
+    "country_name": "Mexico",
+    "language": "es",
+    "overpass_bbox": [
+      19.25,
+      -99.321,
+      19.61,
+      -98.939
+    ],
+    "center": [
+      19.43,
+      -99.13
+    ],
+    "zoom": 11
+  },
+  "cancun": {
+    "name": "Cancún",
+    "country_code": "MX",
+    "country_name": "Mexico",
+    "language": "es",
+    "overpass_bbox": [
+      21.052,
+      -86.966,
+      21.268,
+      -86.734
+    ],
+    "center": [
+      21.16,
+      -86.85
+    ],
+    "zoom": 12
+  },
+  "sao-paulo": {
+    "name": "São Paulo",
+    "country_code": "BR",
+    "country_name": "Brazil",
+    "language": "en",
+    "overpass_bbox": [
+      -23.775,
+      -46.876,
+      -23.325,
+      -46.384
+    ],
+    "center": [
+      -23.55,
+      -46.63
+    ],
+    "zoom": 11
+  },
+  "rio-de-janeiro": {
+    "name": "Rio de Janeiro",
+    "country_code": "BR",
+    "country_name": "Brazil",
+    "language": "en",
+    "overpass_bbox": [
+      -23.108,
+      -43.515,
+      -22.712,
+      -43.085
+    ],
+    "center": [
+      -22.91,
+      -43.3
+    ],
+    "zoom": 11
+  },
+  "buenos-aires": {
+    "name": "Buenos Aires",
+    "country_code": "AR",
+    "country_name": "Argentina",
+    "language": "es",
+    "overpass_bbox": [
+      -34.744,
+      -58.615,
+      -34.456,
+      -58.265
+    ],
+    "center": [
+      -34.6,
+      -58.44
+    ],
+    "zoom": 11
+  },
+  "santiago": {
+    "name": "Santiago",
+    "country_code": "CL",
+    "country_name": "Chile",
+    "language": "es",
+    "overpass_bbox": [
+      -33.612,
+      -70.844,
+      -33.288,
+      -70.456
+    ],
+    "center": [
+      -33.45,
+      -70.65
+    ],
+    "zoom": 11
+  },
+  "bogota": {
+    "name": "Bogotá",
+    "country_code": "CO",
+    "country_name": "Colombia",
+    "language": "es",
+    "overpass_bbox": [
+      4.506,
+      -74.225,
+      4.794,
+      -73.935
+    ],
+    "center": [
+      4.65,
+      -74.08
+    ],
+    "zoom": 11
+  },
+  "lima": {
+    "name": "Lima",
+    "country_code": "PE",
+    "country_name": "Peru",
+    "language": "es",
+    "overpass_bbox": [
+      -12.232,
+      -77.196,
+      -11.908,
+      -76.864
+    ],
+    "center": [
+      -12.07,
+      -77.03
+    ],
+    "zoom": 11
   }
 }

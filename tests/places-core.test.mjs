@@ -88,3 +88,27 @@ test('US: phone numbers and borough as district', () => {
   assert.equal(v.district, 'Brooklyn');
   assert.equal(v.slug, 'park-slope-vet-11215');
 });
+
+test('world cities: phones, English names for non-Latin scripts, stable slugs', () => {
+  assert.equal(phoneE164('030 1234567', 'DE'), '+49301234567');
+  assert.equal(phoneE164('06 1234 5678', 'IT'), '+390612345678');
+  assert.equal(phoneE164('03-1234-5678', 'JP'), '+81312345678');
+  assert.equal(phoneE164('04 123 4567', 'AE'), '+97141234567');
+  assert.equal(phoneE164('021 8888 7777', 'IR'), '+982188887777');
+  assert.equal(phoneE164('(02) 9123 4567', 'AU'), '+61291234567');
+  assert.equal(phoneE164('11 4321 1234', 'AR'), '+541143211234');
+  const tokyo = { name: 'Tokyo', country_code: 'JP', language: 'en', name_lang: 'en' };
+  const [a, b] = normalize([
+    node(123456, { amenity: 'veterinary', name: '渋谷動物病院', 'name:en': 'Shibuya Animal Hospital' }, 35.66, 139.70),
+    node(654321, { amenity: 'veterinary', name: '新宿動物病院' }, 35.69, 139.70)], tokyo);
+  assert.equal(a.name, 'Shibuya Animal Hospital');
+  assert.equal(a.slug, 'shibuya-animal-hospital-23456');
+  assert.equal(b.name, '新宿動物病院');
+  assert.equal(b.slug, 'vet-54321');
+  const tehran = { name: 'Tehran', country_code: 'IR', language: 'fa', name_lang: 'fa' };
+  const [c] = normalize([node(777, { amenity: 'veterinary', name: 'Pet Clinic', 'name:fa': 'کلینیک دامپزشکی', 'name:en': 'Pet Clinic' }, 35.7, 51.4)], tehran);
+  assert.equal(c.name, 'کلینیک دامپزشکی');
+  assert.equal(c.slug, 'pet-clinic-777');
+  const paris = { name: 'Paris', country_code: 'FR', language: 'fr' };
+  assert.equal(normalize([node(98765, { amenity: 'veterinary', name: 'Gwendog' })], paris)[0].slug, 'gwendog-98765');
+});
