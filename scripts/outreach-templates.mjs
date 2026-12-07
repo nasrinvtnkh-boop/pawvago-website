@@ -3,8 +3,9 @@ export const SENDER = { name: 'Nasrin – PawVago', email: 'contact@pawvago.com'
 export const REPLY_DOMAIN = 'reply.pawvago.com';
 export const LEGAL = "PawVago — 24 rue du Château d'Eau, appt 006, 44240 La Chapelle-sur-Erdre — SIREN 133 507 962 — contact@pawvago.com";
 
-const INTRO = 'Je m’appelle Nasrin et je lance PawVago à Paris : une plateforme qui aide les propriétaires de chiens, chats, oiseaux et NAC à voyager sereinement (règles des compagnies aériennes, conditions d’entrée par pays, documents) et à trouver les bonnes adresses sur place, en plusieurs langues.';
-const PERKS = 'C’est gratuit et sans engagement, avec un lien direct vers votre site et votre téléphone, visible par des voyageurs du monde entier.';
+const INTRO = 'Je m’appelle Nasrin et je lance PawVago à Paris : une plateforme qui aide les propriétaires de chiens, chats, oiseaux et NAC à voyager sereinement (règles des compagnies, entrée par pays, documents) et à trouver les bonnes adresses sur place, en plusieurs langues.';
+const PRICE = 'Votre fiche est gratuite et le restera, sans engagement.';
+const PERKS = 'Elle inclut un lien direct vers votre site et votre téléphone, visible par des voyageurs du monde entier.';
 const REPLY = 'Pour compléter ou corriger votre fiche, répondez simplement à cet e-mail';
 
 const BODY = {
@@ -12,28 +13,28 @@ const BODY = {
     subject: `${n} est sur PawVago — votre fiche est prête`,
     lines: [INTRO,
       'Ces voyageurs ont souvent besoin d’un vétérinaire avant le départ, pour un certificat ou un passeport européen. Votre clinique apparaît déjà sur notre carte :',
-      '{{page}}', PERKS,
+      '{{page}}', PRICE, PERKS,
       `${REPLY} : horaires, animaux que vous soignez (NAC, oiseaux…), documents de voyage.`]
   }),
   pet_shop: n => ({
     subject: `${n} apparaît sur la carte PawVago de Paris`,
     lines: [INTRO,
       'Les voyageurs et les nouveaux arrivants cherchent des commerces de confiance près de chez eux. Votre boutique apparaît déjà sur notre carte :',
-      '{{page}}', PERKS,
-      `${REPLY} : horaires, animaux concernés, photos. Les 50 premiers partenaires parisiens pourront ensuite être mis en avant au tarif fondateur de 7 €/mois.`]
+      '{{page}}', PRICE, PERKS,
+      `${REPLY} : horaires, animaux concernés, photos.`]
   }),
   hotel: n => ({
     subject: `${n} listé comme hôtel acceptant les animaux à Paris`,
     lines: [INTRO,
       'Les voyageurs avec un animal cherchent des hôtels qui annoncent clairement leurs conditions. D’après OpenStreetMap, votre établissement accepte les animaux ; il apparaît donc sur notre carte :',
-      '{{page}}', PERKS,
+      '{{page}}', PRICE, PERKS,
       `${REPLY} : vos conditions (taille, supplément, nombre d’animaux), services, photos.`]
   }),
   boarding: n => ({
     subject: 'Votre pension sur PawVago',
     lines: [INTRO,
       `Ceux qui partent sans leur animal cherchent une pension de confiance. ${n} apparaît déjà sur notre carte :`,
-      '{{page}}', PERKS,
+      '{{page}}', PRICE, PERKS,
       `${REPLY} : animaux accueillis (chiens, chats, oiseaux, rongeurs…), disponibilités, tarifs.`]
   })
 };
