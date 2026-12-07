@@ -1045,6 +1045,268 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "à "
+  },
+  {
+   "code": "SG",
+   "slug": "singapore",
+   "slug_fr": "singapour",
+   "name_en": "Singapore",
+   "name_fr": "Singapour",
+   "fr_prep": "à ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Possible with licences from NParks. Rules depend on the rabies-risk category of your departure country: from most countries a rabies vaccination and a blood test are needed, and some pets must go into quarantine.",
+   "answer_fr": "Possible avec des licences de NParks. Les règles dépendent de la catégorie de risque de rage du pays de départ : depuis la plupart des pays, il faut un vaccin antirabique et une prise de sang, et certains animaux passent en quarantaine.",
+   "rules": [
+    {
+     "title_en": "Find your country's category",
+     "title_fr": "Trouvez la catégorie de votre pays",
+     "en": "Countries are grouped by rabies risk (Schedule I, II, III) and each group has its own conditions. Dogs and cats from Schedule I countries need no quarantine if fully compliant.",
+     "fr": "Les pays sont classés par risque de rage (Schedule I, II, III), chaque groupe ayant ses conditions. Les chiens et chats des pays Schedule I n'ont pas de quarantaine s'ils sont en règle.",
+     "source": "https://avs.nparks.gov.sg/pets/importing-exporting-a-pet/import/dogs-and-cats/"
+    },
+    {
+     "title_en": "Minimum age",
+     "title_fr": "Âge minimum",
+     "en": "Your dog or cat must be at least 12 weeks old at the time of export.",
+     "fr": "Votre chien ou chat doit avoir au moins 12 semaines au moment de l'export.",
+     "source": "https://avs.nparks.gov.sg/pets/importing-exporting-a-pet/import/dogs-and-cats/"
+    },
+    {
+     "title_en": "Rabies vaccine and blood test",
+     "title_fr": "Vaccin antirabique et prise de sang",
+     "en": "From Schedule II and III countries: a valid rabies vaccination, then a blood sample for rabies serology at least 28 days after vaccination, taken at least 90 days and within 12 months before export. Schedule I countries are exempt.",
+     "fr": "Depuis les pays Schedule II et III : vaccin antirabique valide, puis prise de sang pour sérologie au moins 28 jours après, entre 90 jours et 12 mois avant l'export. Les pays Schedule I en sont exemptés.",
+     "source": "https://www.nparks.gov.sg/avs/pets/bringing-animals-into-singapore-and-exporting/bringing-in-and-transshipping-dogs-and-cats/preparing-to-bring-dogs-and-cats-into-singapore"
+    },
+    {
+     "title_en": "Quarantine",
+     "title_fr": "Quarantaine",
+     "en": "Pets from Schedule III countries spend 30 days in quarantine at the Animal Quarantine Centre; some Schedule II imports need at least 10 days of home or centre quarantine. You also need a cat or dog licence and an import licence.",
+     "fr": "Les animaux des pays Schedule III font 30 jours de quarantaine au centre de quarantaine animale ; certaines importations Schedule II exigent au moins 10 jours à domicile ou au centre. Il faut aussi une licence chat/chien et une licence d'importation.",
+     "source": "https://www.nparks.gov.sg/-/media/flowchart-for-schedule-i-to-iii-(004).docx",
+     "source2": "https://www.nparks.gov.sg/avs/pets/bringing-animals-into-singapore-and-exporting/bringing-in-and-transshipping-dogs-and-cats/preparing-to-bring-dogs-and-cats-into-singapore"
+    }
+   ]
+  },
+  {
+   "code": "KR",
+   "slug": "south-korea",
+   "slug_fr": "coree-du-sud",
+   "name_en": "South Korea",
+   "name_fr": "Corée du Sud",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Dogs and cats need a health certificate from the exporting country's authority showing the microchip number and, for animals 90 days or older from countries that are not rabies-free, a rabies antibody result of at least 0.5 IU/ml.",
+   "answer_fr": "Oui. Chiens et chats ont besoin d'un certificat sanitaire de l'autorité du pays d'export indiquant le numéro de puce et, pour les animaux de 90 jours ou plus venant de pays non indemnes de rage, un titrage antirabique d'au moins 0,5 UI/ml.",
+   "rules": [
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "An animal health certificate issued by the authorities of the exporting country is required for dogs and cats brought into Korea. It must show the microchip number and the rabies antibody result.",
+     "fr": "Un certificat sanitaire délivré par les autorités du pays d'export est exigé pour les chiens et chats entrant en Corée. Il doit indiquer le numéro de puce et le résultat du titrage antirabique.",
+     "source": "https://aim.koca.go.kr/eaipPub/Package/2024-10-17/html/eAIP/KR-GEN-1.4-en-GB.html"
+    },
+    {
+     "title_en": "Rabies antibody test",
+     "title_fr": "Titrage antirabique",
+     "en": "The result must be 0.5 IU/ml or higher. Pets under 90 days old or coming from rabies-free countries are exempt.",
+     "fr": "Le résultat doit être d'au moins 0,5 UI/ml. Les animaux de moins de 90 jours ou venant de pays indemnes de rage en sont exemptés.",
+     "source": "https://aim.koca.go.kr/eaipPub/Package/2024-10-17/html/eAIP/KR-GEN-1.4-en-GB.html"
+    },
+    {
+     "title_en": "Microchip and rabies vaccine",
+     "title_fr": "Puce et vaccin antirabique",
+     "en": "Pets need an ISO-compliant microchip and a current rabies vaccination given before arrival; the vaccine is not required for pets under 90 days old.",
+     "fr": "Les animaux doivent avoir une puce ISO et un vaccin antirabique à jour fait avant l'arrivée ; le vaccin n'est pas exigé avant 90 jours.",
+     "source": "https://www.aphis.usda.gov/print/pdf/node/3661"
+    },
+    {
+     "title_en": "Australia or Malaysia",
+     "title_fr": "Australie ou Malaisie",
+     "en": "Dogs or cats coming from Australia or Malaysia need an additional certificate: contact Korea's Animal and Plant Quarantine Agency (APQA) first.",
+     "fr": "Les chiens et chats venant d'Australie ou de Malaisie ont besoin d'un certificat supplémentaire : contactez d'abord l'agence coréenne de quarantaine (APQA).",
+     "source": "https://aim.koca.go.kr/eaipPub/Package/2024-10-17/html/eAIP/KR-GEN-1.4-en-GB.html"
+    }
+   ]
+  },
+  {
+   "code": "HK",
+   "slug": "hong-kong",
+   "slug_fr": "hong-kong",
+   "name_en": "Hong Kong",
+   "name_fr": "Hong Kong",
+   "fr_prep": "à ",
+   "system": "OTHER",
+   "cities": [
+    "hong-kong"
+   ],
+   "answer_en": "Possible only with a Special Permit from AFCD obtained in advance. Quarantine depends on the country group: none for most Group I and II countries if fully compliant, at least 30 days from Group IIIA and at least 4 months from Group IIIB.",
+   "answer_fr": "Possible uniquement avec un permis spécial de l'AFCD obtenu à l'avance. La quarantaine dépend du groupe du pays : aucune pour la plupart des pays des groupes I et II en règle, au moins 30 jours depuis le groupe IIIA et au moins 4 mois depuis le groupe IIIB.",
+   "rules": [
+    {
+     "title_en": "Special Permit first",
+     "title_fr": "D'abord le permis spécial",
+     "en": "Dogs and cats must not be brought into Hong Kong, even in transit, unless a Special Permit is obtained in advance from AFCD. Do not book travel until the permit is granted.",
+     "fr": "Aucun chien ni chat ne peut entrer à Hong Kong, même en transit, sans permis spécial obtenu à l'avance auprès de l'AFCD. Ne réservez pas le voyage avant d'avoir le permis.",
+     "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+     "source2": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc_Group_I.html"
+    },
+    {
+     "title_en": "Group I and II countries",
+     "title_fr": "Pays des groupes I et II",
+     "en": "Dogs and cats imported directly from Group I countries (UK, Ireland, Australia, New Zealand, Fiji, Hawaii, Japan, Jersey) are normally exempt from quarantine if they meet all permit conditions; Group II countries can also be exempt.",
+     "fr": "Les chiens et chats importés directement des pays du groupe I (Royaume-Uni, Irlande, Australie, Nouvelle-Zélande, Fidji, Hawaï, Japon, Jersey) sont normalement exemptés de quarantaine s'ils respectent le permis ; ceux du groupe II peuvent aussi l'être.",
+     "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc_Group_I.html",
+     "source2": "https://www.afcd.gov.hk/english/quarantine/qua_ie/files/G125_Guideline_to_Import_Animals_Birds_Nov24E.pdf"
+    },
+    {
+     "title_en": "Group IIIA and IIIB",
+     "title_fr": "Groupes IIIA et IIIB",
+     "en": "From Group IIIA countries quarantine is at least 30 days; from all other countries (Group IIIB) at least 4 months.",
+     "fr": "Depuis les pays du groupe IIIA, la quarantaine dure au moins 30 jours ; depuis tous les autres (groupe IIIB), au moins 4 mois.",
+     "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/files/G125_Guideline_to_Import_Animals_Birds_Nov24E.pdf"
+    },
+    {
+     "title_en": "Book quarantine early",
+     "title_fr": "Réservez la quarantaine tôt",
+     "en": "The average waiting time for the government quarantine facility is about 3 months for dogs and 6 months for cats.",
+     "fr": "Le délai d'attente moyen pour la station de quarantaine publique est d'environ 3 mois pour les chiens et 6 mois pour les chats.",
+     "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc_Group_IIIa.html"
+    }
+   ]
+  },
+  {
+   "code": "AR",
+   "slug": "argentina",
+   "slug_fr": "argentine",
+   "name_en": "Argentina",
+   "name_fr": "Argentine",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [
+    "buenos-aires"
+   ],
+   "answer_en": "Yes, with an International Veterinary Certificate (CVI) or a legalised official passport from the departure country, a health certificate from an authorised vet and a valid rabies vaccination.",
+   "answer_fr": "Oui, avec un certificat vétérinaire international (CVI) ou un passeport officiel légalisé du pays de départ, un certificat de santé d'un vétérinaire habilité et un vaccin antirabique valide.",
+   "rules": [
+    {
+     "title_en": "International Veterinary Certificate",
+     "title_fr": "Certificat vétérinaire international",
+     "en": "To enter Argentina with a dog or cat you need an International Veterinary Certificate (CVI) or a legalised official passport, meeting the health rules of resolution GMC 17/15.",
+     "fr": "Pour entrer en Argentine avec un chien ou un chat, il faut un certificat vétérinaire international (CVI) ou un passeport officiel légalisé, conforme aux règles sanitaires de la résolution GMC 17/15.",
+     "source": "https://argentina.gob.ar/sites/default/files/2018/08/preguntas_y_respuestas_mascotas.pdf"
+    },
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat de santé",
+     "en": "An authorised vet in the departure country issues a health certificate before boarding; English is accepted.",
+     "fr": "Un vétérinaire habilité du pays de départ délivre un certificat de santé avant l'embarquement ; l'anglais est accepté.",
+     "source": "https://argentina.gob.ar/sites/default/files/2018/08/preguntas_y_respuestas_mascotas.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "Dogs and cats must be vaccinated against rabies with vaccines approved by the veterinary authority of the departure country.",
+     "fr": "Chiens et chats doivent être vaccinés contre la rage avec des vaccins agréés par l'autorité vétérinaire du pays de départ.",
+     "source": "https://argentina.gob.ar/sites/default/files/2018/08/preguntas_y_respuestas_mascotas.pdf"
+    },
+    {
+     "title_en": "Going back",
+     "title_fr": "Le retour",
+     "en": "To return to your country you need a new CVI from SENASA, unless the CVI used to enter says it is valid for the return.",
+     "fr": "Pour rentrer, il faut un nouveau CVI du SENASA, sauf si le CVI d'entrée indique qu'il est valable pour le retour.",
+     "source": "https://www.argentina.gob.ar/node/103227"
+    }
+   ]
+  },
+  {
+   "code": "IS",
+   "slug": "iceland",
+   "slug_fr": "islande",
+   "name_en": "Iceland",
+   "name_fr": "Islande",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Possible with an import permit from MAST, vaccinations and tests, and at least 14 days in one of Iceland's two quarantine stations. Home quarantine is not allowed.",
+   "answer_fr": "Possible avec un permis d'importation du MAST, des vaccins et des tests, et au moins 14 jours dans l'une des deux stations de quarantaine islandaises. La quarantaine à domicile n'est pas autorisée.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d'importation",
+     "en": "Apply to MAST for an import permit; the pet must also meet the health requirements (vaccinations and testing). Apply preferably at least 30 days before import; the permit is valid one year.",
+     "fr": "Demandez un permis d'importation au MAST ; l'animal doit aussi respecter les exigences sanitaires (vaccins et tests). Faites la demande de préférence au moins 30 jours avant ; le permis est valable un an.",
+     "source": "https://www.mast.is/en/moya/adverts/173",
+     "source2": "https://www.mast.is/static/files/innflutningur_hdkt20/leidbein_d1_en.pdf"
+    },
+    {
+     "title_en": "14 days of quarantine",
+     "title_fr": "14 jours de quarantaine",
+     "en": "All cats and dogs stay at least 14 days in one of the two quarantine stations; home quarantine is not possible (except for certified assistance dogs).",
+     "fr": "Tous les chats et chiens restent au moins 14 jours dans l'une des deux stations de quarantaine ; pas de quarantaine à domicile (sauf chiens d'assistance certifiés).",
+     "source": "https://www.mast.is/en/import-export/import-of-live-animals/frequently-asked-questions"
+    },
+    {
+     "title_en": "Leptospirosis vaccine",
+     "title_fr": "Vaccin contre la leptospirose",
+     "en": "Every dog or cat entering Iceland must be vaccinated against leptospirosis at least 14 days before arrival.",
+     "fr": "Chaque chien ou chat entrant en Islande doit être vacciné contre la leptospirose au moins 14 jours avant l'arrivée.",
+     "source": "https://www.mast.is/en/import-export/import-of-live-animals/frequently-asked-questions"
+    },
+    {
+     "title_en": "Arrival days",
+     "title_fr": "Jours d'arrivée",
+     "en": "Pets arrive on the quarantine stations' set admission days, between 6:00 and 17:00.",
+     "fr": "Les animaux arrivent aux jours d'admission fixés par les stations de quarantaine, entre 6 h et 17 h.",
+     "source": "https://www.mast.is/en/moya/adverts/173"
+    }
+   ]
+  },
+  {
+   "code": "QA",
+   "slug": "qatar",
+   "slug_fr": "qatar",
+   "name_en": "Qatar",
+   "name_fr": "Qatar",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [
+    "doha"
+   ],
+   "answer_en": "Possible with an import permit from Qatar's Ministry of Municipality, a rabies vaccination and a rabies antibody test report. Many dog breeds are banned, and dangerous breeds need a Ministry of Interior permit.",
+   "answer_fr": "Possible avec un permis d'importation du ministère de la Municipalité du Qatar, un vaccin antirabique et un rapport de titrage antirabique. De nombreuses races de chiens sont interdites, et les races dangereuses exigent une autorisation du ministère de l'Intérieur.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d'importation",
+     "en": "An import permit is required and can be obtained online or from Qatar's Ministry of Municipality.",
+     "fr": "Un permis d'importation est obligatoire ; il s'obtient en ligne ou auprès du ministère de la Municipalité du Qatar.",
+     "source": "https://micor.agriculture.gov.au/live-animals/qatar/dogs"
+    },
+    {
+     "title_en": "Rabies vaccine and antibody test",
+     "title_fr": "Vaccin et titrage antirabique",
+     "en": "The permit process asks for proof of rabies vaccination and a laboratory report of a rabies antibody test.",
+     "fr": "La demande de permis exige une preuve de vaccination antirabique et un rapport de laboratoire de titrage des anticorps antirabiques.",
+     "source": "https://www.mpi.govt.nz/dmsdocument/64350/direct"
+    },
+    {
+     "title_en": "Banned dog breeds",
+     "title_fr": "Races de chiens interdites",
+     "en": "Qatar publishes a list of dog breeds that cannot enter, including American Staffordshire Terrier, Boxer, Bull Terrier, Bulldog, Shar-Pei and Doberman. Check the full list before travelling.",
+     "fr": "Le Qatar publie une liste de races interdites, dont American Staffordshire Terrier, Boxer, Bull Terrier, Bouledogue, Shar-Pei et Dobermann. Vérifiez la liste complète avant de partir.",
+     "source": "https://www.mpi.govt.nz/dmsdocument/64350/direct"
+    },
+    {
+     "title_en": "Dangerous breeds",
+     "title_fr": "Races dangereuses",
+     "en": "Dangerous and aggressive dog breeds need a special permit from the Ministry of Interior.",
+     "fr": "Les races de chiens dangereuses et agressives exigent une autorisation spéciale du ministère de l'Intérieur.",
+     "source": "https://micor.agriculture.gov.au/live-animals/qatar/dogs"
+    }
+   ]
   }
  ]
 }
