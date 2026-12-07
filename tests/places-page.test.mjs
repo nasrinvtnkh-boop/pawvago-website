@@ -60,3 +60,14 @@ test('unsubscribe validates token and only acts on POST', async () => {
   const post = await run({ t: '33333333-3333-3333-3333-333333333333' }, true, unsubscribe, 'POST');
   assert.equal(post.r.code, 200); assert.match(post.calls[0].url, /outreach_unsubscribe/);
 });
+
+test('page cities match data/places-cities.json and API files avoid import.meta', async () => {
+  const json = JSON.parse(await readFile(new URL('../data/places-cities.json', import.meta.url), 'utf8'));
+  const src = await readFile(new URL('../api/places-page.js', import.meta.url), 'utf8');
+  for (const [id, c] of Object.entries(json)) {
+    assert.ok(src.includes(`${id}: { name: '${c.name}'`), `city ${id} missing in api/places-page.js`);
+  }
+  for (const f of ['../api/places-page.js', '../api/unsubscribe.js']) {
+    assert.ok(!(await readFile(new URL(f, import.meta.url), 'utf8')).includes('import.meta'), f);
+  }
+});
