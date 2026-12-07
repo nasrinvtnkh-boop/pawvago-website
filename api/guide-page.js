@@ -21,7 +21,9 @@ const bare = n => n.replace(/^the /, '');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const CITY_NAMES = { paris: 'Paris', lyon: 'Lyon', marseille: 'Marseille', nice: 'Nice', madrid: 'Madrid', barcelona: 'Barcelona', rome: 'Rome',
   milan: 'Milan', lisbon: 'Lisbon', berlin: 'Berlin', munich: 'Munich', hamburg: 'Hamburg', amsterdam: 'Amsterdam', brussels: 'Brussels',
-  dublin: 'Dublin', zurich: 'Zurich', geneva: 'Geneva', london: 'London', vienna: 'Vienna', athens: 'Athens', stockholm: 'Stockholm',
+  dublin: 'Dublin', zurich: 'Zurich', geneva: 'Geneva', london: 'London', 'new-york': 'New York', 'los-angeles': 'Los Angeles', chicago: 'Chicago', miami: 'Miami', 'san-francisco': 'San Francisco',
+  washington: 'Washington', sydney: 'Sydney', melbourne: 'Melbourne', brisbane: 'Brisbane', perth: 'Perth', auckland: 'Auckland', wellington: 'Wellington',
+  tokyo: 'Tokyo', osaka: 'Osaka', vienna: 'Vienna', athens: 'Athens', stockholm: 'Stockholm',
   copenhagen: 'Copenhagen', prague: 'Prague' };
 
 const T = {
@@ -29,11 +31,11 @@ const T = {
     h1: c => `Travelling to ${c.name_en} with a dog or cat (${YEAR} rules)`,
     title: c => `Bring a dog or cat to ${c.name_en}: ${YEAR} entry rules`,
     desc: c => `Entry rules for dogs and cats travelling to ${c.name_en}: microchip, rabies vaccine, documents, tapeworm and breed restrictions, with official sources.`,
-    answer: c => c.system === 'EU'
+    answer: c => c.answer_en || (c.system === 'EU'
       ? `Yes, dogs, cats and ferrets can travel to ${c.name_en} if they are microchipped, vaccinated against rabies at least 21 days before travel, and carry an EU pet passport (from the EU) or an EU animal health certificate (from outside the EU).`
       : c.system === 'GB'
         ? `Yes, if your pet is microchipped, vaccinated against rabies at least 21 days before travel and has the right document; dogs also need a tapeworm treatment 1 to 5 days before arrival.`
-        : `Yes, from the EU with a microchip, a valid rabies vaccination and a recognised pet passport. From outside the EU, rules depend on the rabies risk of the departure country.`,
+        : `Yes, from the EU with a microchip, a valid rabies vaccination and a recognised pet passport. From outside the EU, rules depend on the rabies risk of the departure country.`),
     rules: 'Entry requirements', extras: c => `Specific rules in ${bare(c.name_en)}`, source: 'Official source', colon: ':', checklist: 'Checklist before you go',
     arrive: c => `On arrival in ${bare(c.name_en)}`, arriveP: 'Vets, pet shops, pet-friendly hotels and dog parks:', airlines: 'Which airlines accept pets?',
     airlinesP: 'Cabin and hold rules, weight limits and carrier sizes for 160 airlines:', airlinesLink: 'Airline pet policies', airlinesHref: '/airlines',
@@ -41,6 +43,7 @@ const T = {
     confirm: 'Rules can change and can depend on where you travel from. Always confirm with the official authority or your vet before travelling.',
     idxH1: 'Pet travel guides by destination',
     idxLead: 'Entry rules for dogs, cats and ferrets, country by country, from official government sources.', home: 'Guides',
+    checkOther: ['Check the official rules for your departure country (links above)', 'Microchip and rabies vaccination at the right time', 'Import permit, notification or forms if required', 'Official veterinary certificate', 'Airline booking for your pet'],
     check: ['Microchip (before the rabies vaccine)', 'Rabies vaccine at least 21 days before travel', 'Pet passport or animal health certificate', 'Tapeworm treatment if required', 'Airline booking for your pet'],
     date: 'en-GB'
   },
@@ -48,11 +51,11 @@ const T = {
     h1: c => `Voyager ${c.fr_prep}${c.name_fr} avec son chien ou son chat (règles ${YEAR})`,
     title: c => `Chien ou chat ${c.fr_prep}${c.name_fr} : règles d'entrée ${YEAR}`,
     desc: c => `Règles d'entrée ${c.fr_prep}${c.name_fr} pour les chiens et les chats : puce, vaccin antirabique, documents, ténia et races interdites, avec les sources officielles.`,
-    answer: c => c.system === 'EU'
+    answer: c => c.answer_fr || (c.system === 'EU'
       ? `Oui, chiens, chats et furets peuvent voyager ${c.fr_prep}${c.name_fr} s'ils sont pucés, vaccinés contre la rage au moins 21 jours avant le départ, avec un passeport européen pour animaux (depuis l'UE) ou un certificat sanitaire de l'UE (hors UE).`
       : c.system === 'GB'
         ? `Oui, si votre animal est pucé, vacciné contre la rage au moins 21 jours avant le départ et muni du bon document ; les chiens doivent aussi être traités contre le ténia 1 à 5 jours avant l'arrivée.`
-        : `Oui, depuis l'UE avec une puce, un vaccin antirabique valide et un passeport pour animaux reconnu. Hors UE, les règles dépendent du risque de rage du pays de départ.`,
+        : `Oui, depuis l'UE avec une puce, un vaccin antirabique valide et un passeport pour animaux reconnu. Hors UE, les règles dépendent du risque de rage du pays de départ.`),
     rules: 'Conditions d\u2019entrée', extras: c => `Règles spécifiques : ${c.name_fr}`, source: 'Source officielle', colon: ' :',
     checklist: 'Avant de partir', arrive: c => `À l'arrivée`, arriveP: 'Vétérinaires, animaleries, hôtels qui acceptent les animaux et parcs à chiens :',
     airlines: 'Quelles compagnies acceptent les animaux ?', airlinesP: 'Règles cabine et soute, poids maximum et dimensions du sac pour 160 compagnies :',
@@ -60,6 +63,7 @@ const T = {
     reviewed: d => `Règles vérifiées le ${d} à partir des sources officielles citées sur cette page.`,
     confirm: 'Les règles peuvent changer et dépendre du pays de départ. Confirmez toujours auprès de l\u2019autorité officielle ou de votre vétérinaire avant de partir.',
     idxH1: 'Guides de voyage avec son animal, par destination', idxLead: 'Conditions d\u2019entrée pour chiens, chats et furets, pays par pays, à partir des sources officielles.', home: 'Guides',
+    checkOther: ['Vérifiez les règles officielles pour votre pays de départ (liens ci-dessus)', 'Puce et vaccin antirabique au bon moment', 'Permis d\u2019importation, notification ou formulaires si demandés', 'Certificat vétérinaire officiel', 'Réservation de l\u2019animal auprès de la compagnie'],
     check: ['Puce électronique (avant le vaccin antirabique)', 'Vaccin antirabique au moins 21 jours avant le départ', 'Passeport pour animaux ou certificat sanitaire', 'Traitement contre le ténia si demandé', 'Réservation de l\u2019animal auprès de la compagnie'],
     date: 'fr-FR'
   }
@@ -145,7 +149,7 @@ export function guidePage(c, data, lang = 'en') {
 <h2>${esc(L.rules)}</h2>
 ${rules.map(r => ruleHtml(r, L)).join('')}
 ${extras.length ? `<h2>${esc(L.extras(c))}</h2>${extras.map(r => ruleHtml(r, L)).join('')}` : ''}
-<h2>${esc(L.checklist)}</h2><ul>${L.check.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+<h2>${esc(L.checklist)}</h2><ul>${(c.system === 'OTHER' ? L.checkOther : L.check).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 <h2>${esc(L.airlines)}</h2><p>${esc(L.airlinesP)} <a href="${L.airlinesHref}">${esc(L.airlinesLink)}</a></p>
 ${cities ? `<h2>${esc(L.arrive(c))}</h2><p>${esc(L.arriveP)}</p><ul class="pva-list">${cities}</ul>` : ''}
 <p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(L.cta)}</a></p>

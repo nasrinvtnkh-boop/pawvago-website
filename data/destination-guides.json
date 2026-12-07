@@ -461,6 +461,241 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "à "
+  },
+  {
+   "code": "US",
+   "slug": "united-states",
+   "slug_fr": "etats-unis",
+   "name_en": "the United States",
+   "name_fr": "États-Unis",
+   "fr_prep": "aux ",
+   "system": "OTHER",
+   "cities": [
+    "new-york",
+    "los-angeles",
+    "chicago",
+    "miami",
+    "san-francisco",
+    "washington"
+   ],
+   "answer_en": "Dogs can enter the United States if they meet CDC rules, which depend on whether the dog was in a high-risk dog rabies country in the last 6 months. From rabies-free or low-risk countries: at least 6 months old, microchipped, healthy, with a CDC Dog Import Form receipt.",
+   "answer_fr": "Les chiens peuvent entrer aux États-Unis s'ils respectent les règles du CDC, qui dépendent d'un séjour dans un pays à haut risque de rage canine au cours des 6 derniers mois. Depuis un pays indemne ou à faible risque : au moins 6 mois, puce électronique, bonne santé et reçu du formulaire d'importation du CDC.",
+   "rules": [
+    {
+     "title_en": "Rules depend on the last 6 months",
+     "title_fr": "Les règles dépendent des 6 derniers mois",
+     "en": "Requirements depend on whether your dog was in a high-risk dog rabies country in the 6 months before entry, and on where it was vaccinated.",
+     "fr": "Les exigences dépendent d'un séjour du chien dans un pays à haut risque de rage canine dans les 6 mois avant l'entrée, et du lieu de vaccination.",
+     "source": "https://www.cdc.gov/importation/dogs/index.html"
+    },
+    {
+     "title_en": "From rabies-free or low-risk countries",
+     "title_fr": "Depuis un pays indemne ou à faible risque",
+     "en": "Your dog must be at least 6 months old, have a microchip readable by a universal scanner, look healthy on arrival and travel with a CDC Dog Import Form receipt (valid 6 months, on paper or phone).",
+     "fr": "Votre chien doit avoir au moins 6 mois, une puce lisible par un lecteur universel, être en bonne santé à l'arrivée et voyager avec le reçu du formulaire d'importation du CDC (valable 6 mois, papier ou téléphone).",
+     "source": "https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html"
+    },
+    {
+     "title_en": "From high-risk countries",
+     "title_fr": "Depuis un pays à haut risque",
+     "en": "A dog that has been in a high-risk country in the past 6 months and is not vaccinated against rabies will not be allowed in. Separate rules apply to U.S.-vaccinated and foreign-vaccinated dogs.",
+     "fr": "Un chien ayant séjourné dans un pays à haut risque au cours des 6 derniers mois et non vacciné contre la rage sera refusé. Des règles distinctes s'appliquent aux chiens vaccinés aux États-Unis et à l'étranger.",
+     "source": "https://www.cdc.gov/importation/dogs/index.html"
+    },
+    {
+     "title_en": "USDA and state rules",
+     "title_fr": "Règles de l'USDA et des États",
+     "en": "Dogs must also meet USDA rules and the rules of the destination state or city. The CDC page above covers dogs; check cat rules separately.",
+     "fr": "Les chiens doivent aussi respecter les règles de l'USDA et de l'État ou de la ville de destination. La page du CDC ci-dessus concerne les chiens ; vérifiez séparément les règles pour les chats.",
+     "source": "https://www.cdc.gov/importation/dogs/index.html"
+    }
+   ]
+  },
+  {
+   "code": "CA",
+   "slug": "canada",
+   "slug_fr": "canada",
+   "name_en": "Canada",
+   "name_fr": "Canada",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. For a personal pet, the main requirement is a valid rabies vaccination certificate for dogs and cats aged 3 months or more. Rules differ for younger animals and for dogs that are not personal pets.",
+   "answer_fr": "Oui. Pour un animal de compagnie personnel, l'exigence principale est un certificat de vaccination antirabique valide pour les chiens et chats de 3 mois et plus. Les règles diffèrent pour les jeunes animaux et pour les chiens qui ne sont pas des animaux personnels.",
+   "rules": [
+    {
+     "title_en": "Rabies vaccination from 3 months",
+     "title_fr": "Vaccin antirabique dès 3 mois",
+     "en": "Canada requires proof of rabies vaccination for cats and dogs over 3 months of age entering the country.",
+     "fr": "Le Canada exige une preuve de vaccination antirabique pour les chats et chiens de plus de 3 mois.",
+     "source": "https://inspection.canada.ca/importing-food-plants-animals/pets"
+    },
+    {
+     "title_en": "Personal dogs 8 months or older",
+     "title_fr": "Chiens personnels de 8 mois et plus",
+     "en": "Personal dogs aged 8 months or more need a valid rabies vaccination certificate; no import permit is required for them. Use the CFIA's online tool to check your exact case by age and country.",
+     "fr": "Les chiens personnels de 8 mois et plus ont besoin d'un certificat de vaccination antirabique valide, sans permis d'importation. Vérifiez votre cas exact selon l'âge et le pays avec l'outil en ligne de l'ACIA.",
+     "source": "https://inspection.canada.ca/importing-food-plants-animals/pets"
+    },
+    {
+     "title_en": "Commercial dogs from high-risk countries",
+     "title_fr": "Chiens commerciaux des pays à haut risque",
+     "en": "Commercial dogs from countries at high risk for dog rabies are no longer allowed into Canada. A personal dog must live with its owner and not be transferred to someone else on arrival.",
+     "fr": "Les chiens commerciaux venant de pays à haut risque de rage canine ne sont plus admis au Canada. Un chien personnel doit vivre avec son propriétaire et ne pas être cédé à une autre personne à l'arrivée.",
+     "source": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports"
+    },
+    {
+     "title_en": "Declare your pet",
+     "title_fr": "Déclarez votre animal",
+     "en": "Travellers must declare all animals they bring into Canada; the animal is inspected at the first port of entry.",
+     "fr": "Les voyageurs doivent déclarer tous les animaux qu'ils apportent au Canada ; l'animal est inspecté au premier point d'entrée.",
+     "source": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports"
+    }
+   ]
+  },
+  {
+   "code": "AU",
+   "slug": "australia",
+   "slug_fr": "australie",
+   "name_en": "Australia",
+   "name_fr": "Australie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [
+    "sydney",
+    "melbourne",
+    "brisbane",
+    "perth"
+   ],
+   "answer_en": "Possible, but strict: cats and dogs must come directly from an approved country, with an import permit, months of preparation and a stay in the government quarantine facility in Mickleham, Melbourne (minimum 10 or 30 days from Group 3 countries).",
+   "answer_fr": "Possible, mais strict : chats et chiens doivent venir directement d'un pays agréé, avec un permis d'importation, des mois de préparation et un séjour à la station de quarantaine de Mickleham, Melbourne (10 ou 30 jours minimum depuis les pays du groupe 3).",
+   "rules": [
+    {
+     "title_en": "Approved countries only",
+     "title_fr": "Uniquement depuis un pays agréé",
+     "en": "Cats and dogs can only be imported from a country approved by Australia, and must meet strict import conditions.",
+     "fr": "Les chats et chiens ne peuvent être importés que depuis un pays agréé par l'Australie, avec des conditions strictes.",
+     "source": "https://www.agriculture.gov.au/cats-dogs/rabies-neutralising-antibody"
+    },
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d'importation",
+     "en": "Cats and dogs must arrive in Australia with a valid biosecurity import permit and meet all import requirements.",
+     "fr": "Les chats et chiens doivent arriver avec un permis d'importation de biosécurité valide et respecter toutes les exigences.",
+     "source": "https://www.agriculture.gov.au/import/goods/cats-dogs"
+    },
+    {
+     "title_en": "Group 3 countries (most of Europe, USA…)",
+     "title_fr": "Pays du groupe 3 (la plupart de l'Europe, les États-Unis…)",
+     "en": "From Group 3 countries (rabies present but well controlled): continuous residence in an approved country for at least 180 days before export, current rabies vaccination, a valid rabies antibody test (RNATT) and a declaration from the authority of the exporting country.",
+     "fr": "Depuis les pays du groupe 3 (rage présente mais bien contrôlée) : résidence continue d'au moins 180 jours dans un pays agréé avant l'export, vaccin antirabique à jour, titrage des anticorps antirabiques (RNATT) valide et déclaration de l'autorité du pays d'export.",
+     "source": "https://www.agriculture.gov.au/cats-dogs/rabies-neutralising-antibody"
+    },
+    {
+     "title_en": "Quarantine: 10 or 30 days",
+     "title_fr": "Quarantaine : 10 ou 30 jours",
+     "en": "Cats and dogs from Group 3 countries spend at least 30 days in quarantine, or at least 10 days if an official identity check was done before the blood sample.",
+     "fr": "Les chats et chiens des pays du groupe 3 passent au moins 30 jours en quarantaine, ou au moins 10 jours si une vérification officielle d'identité a été faite avant la prise de sang.",
+     "source": "https://www.agriculture.gov.au/cats-dogs/frequently-asked-questions"
+    },
+    {
+     "title_en": "Where",
+     "title_fr": "Où",
+     "en": "Quarantine takes place in the government post-entry quarantine facility in Mickleham, Melbourne, Victoria.",
+     "fr": "La quarantaine a lieu à la station gouvernementale de Mickleham, Melbourne, Victoria.",
+     "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/quarantine-in-australia"
+    }
+   ]
+  },
+  {
+   "code": "NZ",
+   "slug": "new-zealand",
+   "slug_fr": "nouvelle-zelande",
+   "name_en": "New Zealand",
+   "name_fr": "Nouvelle-Zélande",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [
+    "auckland",
+    "wellington"
+   ],
+   "answer_en": "Possible from approved countries, with an import permit (except from Australia) and at least 10 days of quarantine for cats and dogs from rabies-free and well-controlled countries. The rules are changing: a new import standard applies from 1 July 2026 and becomes the only one on 1 April 2027.",
+   "answer_fr": "Possible depuis les pays agréés, avec un permis d'importation (sauf depuis l'Australie) et au moins 10 jours de quarantaine pour les chats et chiens venant de pays indemnes ou où la rage est bien contrôlée. Les règles changent : une nouvelle norme s'applique depuis le 1er juillet 2026 et devient la seule au 1er avril 2027.",
+   "rules": [
+    {
+     "title_en": "New import standard in 2026",
+     "title_fr": "Nouvelle norme en 2026",
+     "en": "A revised Import Health Standard for cats and dogs takes effect on 1 July 2026, with a 9-month transition; from 1 April 2027 all cats and dogs must meet the 2026 standard. Ask the authority of your departure country or your pet transporter which one applies.",
+     "fr": "Une nouvelle norme sanitaire d'importation pour chats et chiens s'applique depuis le 1er juillet 2026, avec 9 mois de transition ; à partir du 1er avril 2027, tous doivent respecter la norme 2026. Demandez à l'autorité de votre pays de départ ou à votre transporteur laquelle s'applique.",
+     "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz/"
+    },
+    {
+     "title_en": "Three country categories",
+     "title_fr": "Trois catégories de pays",
+     "en": "Category 1 is Australia, category 2 are rabies-free countries and category 3 are countries where rabies is absent or well controlled. Each has its own requirements.",
+     "fr": "La catégorie 1 est l'Australie, la catégorie 2 les pays indemnes de rage et la catégorie 3 les pays où la rage est absente ou bien contrôlée. Chacune a ses exigences.",
+     "source": "https://www.mpi.govt.nz/dmsdocument/1575/direct"
+    },
+    {
+     "title_en": "Import permit and quarantine",
+     "title_fr": "Permis et quarantaine",
+     "en": "An import permit is required from all approved countries except Australia, and cats and dogs from category 2 countries go into post-arrival quarantine for at least 10 days.",
+     "fr": "Un permis d'importation est exigé depuis tous les pays agréés sauf l'Australie, et les chats et chiens des pays de catégorie 2 font au moins 10 jours de quarantaine à l'arrivée.",
+     "source": "https://www.mpi.govt.nz/dmsdocument/1575/direct"
+    },
+    {
+     "title_en": "Banned breeds",
+     "title_fr": "Races interdites",
+     "en": "Some cat and dog types or breeds cannot enter New Zealand; MPI publishes the list.",
+     "fr": "Certains types ou races de chats et de chiens ne peuvent pas entrer en Nouvelle-Zélande ; le MPI publie la liste.",
+     "source": "https://www.govt.nz/browse/immigration-and-visas/bringing-things-into-nz/bringing-pets-into-new-zealand"
+    }
+   ]
+  },
+  {
+   "code": "JP",
+   "slug": "japan",
+   "slug_fr": "japon",
+   "name_en": "Japan",
+   "name_fr": "Japon",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [
+    "tokyo",
+    "osaka"
+   ],
+   "answer_en": "Possible, but plan at least 7 months ahead from most countries: microchip, two rabies vaccinations, an antibody test, then 180 days of waiting, and notification at least 40 days before arrival.",
+   "answer_fr": "Possible, mais prévoyez au moins 7 mois depuis la plupart des pays : puce, deux vaccins antirabiques, un titrage d'anticorps, puis 180 jours d'attente, et une notification au moins 40 jours avant l'arrivée.",
+   "rules": [
+    {
+     "title_en": "Microchip and two rabies vaccinations",
+     "title_fr": "Puce et deux vaccins antirabiques",
+     "en": "An ISO microchip (15 digits) before the first rabies vaccination; at least two vaccinations, the first at 91 days old or older, the second at least 30 days later and within the first one's validity.",
+     "fr": "Une puce ISO (15 chiffres) avant le premier vaccin antirabique ; au moins deux vaccins, le premier à 91 jours ou plus, le second au moins 30 jours plus tard et pendant la validité du premier.",
+     "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
+    },
+    {
+     "title_en": "Antibody test and 180 days",
+     "title_fr": "Titrage et 180 jours",
+     "en": "After the second vaccination, a blood test at a designated lab must show at least 0.5 IU/ml. The pet can arrive no earlier than 180 days after the blood sample.",
+     "fr": "Après le second vaccin, une prise de sang dans un laboratoire agréé doit montrer au moins 0,5 UI/ml. L'animal ne peut arriver que 180 jours après la prise de sang.",
+     "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
+    },
+    {
+     "title_en": "Notify 40 days ahead",
+     "title_fr": "Notification 40 jours avant",
+     "en": "Submit an advance notification at least 40 days before arrival. A clinical inspection within 10 days before boarding and government export certificates are also required.",
+     "fr": "Envoyez une notification préalable au moins 40 jours avant l'arrivée. Un examen clinique dans les 10 jours avant l'embarquement et des certificats officiels d'exportation sont aussi exigés.",
+     "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
+    },
+    {
+     "title_en": "If the rules are not met",
+     "title_fr": "Si les règles ne sont pas respectées",
+     "en": "Animals that do not meet the requirements can be held for up to 180 days or sent back. Dogs can only enter through 19 designated ports.",
+     "fr": "Les animaux qui ne respectent pas les exigences peuvent être retenus jusqu'à 180 jours ou renvoyés. Les chiens n'entrent que par 19 ports désignés.",
+     "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
+    }
+   ]
   }
  ]
 }
