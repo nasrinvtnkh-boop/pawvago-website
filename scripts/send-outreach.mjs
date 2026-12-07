@@ -18,6 +18,9 @@ async function rest(path, { method = 'GET', body, prefer } = {}) {
   return text ? JSON.parse(text) : null;
 }
 
+const [settings] = await rest('outreach_settings?select=sending_enabled,note&id=eq.1');
+if (!settings?.sending_enabled && !DRY) { console.log(`Sending is switched off in outreach_settings: ${settings?.note || ''}`); process.exit(0); }
+
 const queued = await rest('rpc/queue_outreach', { method: 'POST', body: { p_city: CITY, p_language: 'fr' } });
 console.log(`Newly queued: ${queued}`);
 
