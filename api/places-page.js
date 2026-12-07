@@ -1,13 +1,14 @@
 // Server-rendered pet places directory: /places/:city[/:category[/:slug]].
 // Public data only (service_providers where is_active). Data © OpenStreetMap contributors (ODbL) + businesses.
-import { readFileSync } from 'node:fs';
 
 const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
 const ANON = 'sb_publishable_xMRGDw5Z8nLRBDLOMFTCFw_Yu3yB7BV';
 const SITE = 'https://www.pawvago.com';
-let CITIES = {};
-try { CITIES = JSON.parse(readFileSync(new URL('../data/places-cities.json', import.meta.url), 'utf8')); } catch { /* bundled below */ }
-if (!CITIES.paris) CITIES = { paris: { name: 'Paris', country_code: 'FR', country_name: 'France', language: 'fr', center: [48.8566, 2.3522], zoom: 12 } };
+// Keep in sync with data/places-cities.json (tests/places-page.test.mjs checks this).
+// Inlined: Vercel bundles api/*.js as CommonJS, so file URLs relative to the module do not work here.
+export const CITIES = {
+  paris: { name: 'Paris', country_code: 'FR', country_name: 'France', language: 'fr', center: [48.8566, 2.3522], zoom: 12 }
+};
 
 const CATS = ['vet', 'pet_shop', 'grooming', 'boarding', 'hotel', 'dog_park', 'pet_sitter', 'pet_taxi'];
 const SPECIES = ['dog', 'cat', 'bird', 'small_mammal', 'reptile', 'fish', 'horse'];
