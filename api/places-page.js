@@ -25,7 +25,53 @@ export const CITIES = {
   atlanta: { name: 'Atlanta', country_code: 'US', country_name: 'United States', language: 'en', center: [33.765, -84.42], zoom: 11 },
   'san-diego': { name: 'San Diego', country_code: 'US', country_name: 'United States', language: 'en', center: [32.82, -117.095], zoom: 11 },
   philadelphia: { name: 'Philadelphia', country_code: 'US', country_name: 'United States', language: 'en', center: [40.005, -75.12], zoom: 11 },
-  orlando: { name: 'Orlando', country_code: 'US', country_name: 'United States', language: 'en', center: [28.485, -81.37], zoom: 11 }
+  orlando: { name: 'Orlando', country_code: 'US', country_name: 'United States', language: 'en', center: [28.485, -81.37], zoom: 11 },
+  berlin: { name: 'Berlin', country_code: 'DE', country_name: 'Germany', language: 'en', center: [52.52, 13.405], zoom: 11 },
+  munich: { name: 'Munich', country_code: 'DE', country_name: 'Germany', language: 'en', center: [48.137, 11.575], zoom: 12 },
+  hamburg: { name: 'Hamburg', country_code: 'DE', country_name: 'Germany', language: 'en', center: [53.55, 9.99], zoom: 11 },
+  amsterdam: { name: 'Amsterdam', country_code: 'NL', country_name: 'Netherlands', language: 'en', center: [52.37, 4.9], zoom: 12 },
+  brussels: { name: 'Brussels', country_code: 'BE', country_name: 'Belgium', language: 'fr', center: [50.85, 4.35], zoom: 12 },
+  rome: { name: 'Rome', country_code: 'IT', country_name: 'Italy', language: 'en', center: [41.9, 12.5], zoom: 11 },
+  milan: { name: 'Milan', country_code: 'IT', country_name: 'Italy', language: 'en', center: [45.464, 9.19], zoom: 12 },
+  lisbon: { name: 'Lisbon', country_code: 'PT', country_name: 'Portugal', language: 'en', center: [38.72, -9.14], zoom: 12 },
+  vienna: { name: 'Vienna', country_code: 'AT', country_name: 'Austria', language: 'en', center: [48.21, 16.37], zoom: 12 },
+  zurich: { name: 'Zurich', country_code: 'CH', country_name: 'Switzerland', language: 'en', center: [47.37, 8.54], zoom: 12 },
+  geneva: { name: 'Geneva', country_code: 'CH', country_name: 'Switzerland', language: 'fr', center: [46.2, 6.14], zoom: 12 },
+  prague: { name: 'Prague', country_code: 'CZ', country_name: 'Czechia', language: 'en', center: [50.08, 14.44], zoom: 12 },
+  copenhagen: { name: 'Copenhagen', country_code: 'DK', country_name: 'Denmark', language: 'en', center: [55.68, 12.57], zoom: 12 },
+  stockholm: { name: 'Stockholm', country_code: 'SE', country_name: 'Sweden', language: 'en', center: [59.33, 18.07], zoom: 12 },
+  dublin: { name: 'Dublin', country_code: 'IE', country_name: 'Ireland', language: 'en', center: [53.35, -6.26], zoom: 12 },
+  lyon: { name: 'Lyon', country_code: 'FR', country_name: 'France', language: 'fr', center: [45.76, 4.84], zoom: 12 },
+  marseille: { name: 'Marseille', country_code: 'FR', country_name: 'France', language: 'fr', center: [43.3, 5.37], zoom: 12 },
+  nice: { name: 'Nice', country_code: 'FR', country_name: 'France', language: 'fr', center: [43.7, 7.27], zoom: 12 },
+  athens: { name: 'Athens', country_code: 'GR', country_name: 'Greece', language: 'en', center: [37.98, 23.73], zoom: 12 },
+  istanbul: { name: 'Istanbul', country_code: 'TR', country_name: 'Türkiye', language: 'en', center: [41.01, 28.98], zoom: 11 },
+  tokyo: { name: 'Tokyo', country_code: 'JP', country_name: 'Japan', language: 'en', center: [35.68, 139.69], zoom: 11 },
+  osaka: { name: 'Osaka', country_code: 'JP', country_name: 'Japan', language: 'en', center: [34.69, 135.5], zoom: 12 },
+  beijing: { name: 'Beijing', country_code: 'CN', country_name: 'China', language: 'en', center: [39.9, 116.4], zoom: 11 },
+  shanghai: { name: 'Shanghai', country_code: 'CN', country_name: 'China', language: 'en', center: [31.23, 121.47], zoom: 11 },
+  shenzhen: { name: 'Shenzhen', country_code: 'CN', country_name: 'China', language: 'en', center: [22.54, 114.06], zoom: 11 },
+  guangzhou: { name: 'Guangzhou', country_code: 'CN', country_name: 'China', language: 'en', center: [23.13, 113.26], zoom: 11 },
+  'hong-kong': { name: 'Hong Kong', country_code: 'HK', country_name: 'Hong Kong', language: 'en', center: [22.32, 114.17], zoom: 11 },
+  dubai: { name: 'Dubai', country_code: 'AE', country_name: 'United Arab Emirates', language: 'en', center: [25.2, 55.27], zoom: 11 },
+  'abu-dhabi': { name: 'Abu Dhabi', country_code: 'AE', country_name: 'United Arab Emirates', language: 'en', center: [24.45, 54.38], zoom: 11 },
+  'kuwait-city': { name: 'Kuwait City', country_code: 'KW', country_name: 'Kuwait', language: 'en', center: [29.33, 47.98], zoom: 11 },
+  doha: { name: 'Doha', country_code: 'QA', country_name: 'Qatar', language: 'en', center: [25.29, 51.53], zoom: 11 },
+  tehran: { name: 'Tehran', country_code: 'IR', country_name: 'Iran', language: 'fa', center: [35.69, 51.39], zoom: 11 },
+  sydney: { name: 'Sydney', country_code: 'AU', country_name: 'Australia', language: 'en', center: [-33.87, 151.21], zoom: 11 },
+  melbourne: { name: 'Melbourne', country_code: 'AU', country_name: 'Australia', language: 'en', center: [-37.81, 144.96], zoom: 11 },
+  brisbane: { name: 'Brisbane', country_code: 'AU', country_name: 'Australia', language: 'en', center: [-27.47, 153.03], zoom: 11 },
+  perth: { name: 'Perth', country_code: 'AU', country_name: 'Australia', language: 'en', center: [-31.95, 115.86], zoom: 11 },
+  auckland: { name: 'Auckland', country_code: 'NZ', country_name: 'New Zealand', language: 'en', center: [-36.85, 174.76], zoom: 11 },
+  wellington: { name: 'Wellington', country_code: 'NZ', country_name: 'New Zealand', language: 'en', center: [-41.29, 174.78], zoom: 12 },
+  'mexico-city': { name: 'Mexico City', country_code: 'MX', country_name: 'Mexico', language: 'es', center: [19.43, -99.13], zoom: 11 },
+  cancun: { name: 'Cancún', country_code: 'MX', country_name: 'Mexico', language: 'es', center: [21.16, -86.85], zoom: 12 },
+  'sao-paulo': { name: 'São Paulo', country_code: 'BR', country_name: 'Brazil', language: 'en', center: [-23.55, -46.63], zoom: 11 },
+  'rio-de-janeiro': { name: 'Rio de Janeiro', country_code: 'BR', country_name: 'Brazil', language: 'en', center: [-22.91, -43.3], zoom: 11 },
+  'buenos-aires': { name: 'Buenos Aires', country_code: 'AR', country_name: 'Argentina', language: 'es', center: [-34.6, -58.44], zoom: 11 },
+  santiago: { name: 'Santiago', country_code: 'CL', country_name: 'Chile', language: 'es', center: [-33.45, -70.65], zoom: 11 },
+  bogota: { name: 'Bogotá', country_code: 'CO', country_name: 'Colombia', language: 'es', center: [4.65, -74.08], zoom: 11 },
+  lima: { name: 'Lima', country_code: 'PE', country_name: 'Peru', language: 'es', center: [-12.07, -77.03], zoom: 11 }
 };
 
 const CATS = ['vet', 'pet_shop', 'grooming', 'boarding', 'hotel', 'dog_park', 'pet_sitter', 'pet_taxi'];
@@ -187,6 +233,23 @@ ${form('suggest', L, `<label>${esc(L.name)}<input name="name" required maxlength
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url: SITE + path(cityId, cat) } });
 }
 
+
+const INDEX_T = {
+  fr: { title: 'Voyager avec son animal : villes', lead: 'Vétérinaires, animaleries, toiletteurs, pensions, hôtels et parcs, ville par ville.' },
+  en: { title: 'Pet-friendly places by city', lead: 'Vets, pet shops, groomers, boarding, hotels and dog parks, city by city.' },
+  es: { title: 'Lugares para mascotas por ciudad', lead: 'Veterinarios, tiendas, peluquerías, residencias, hoteles y parques, ciudad por ciudad.' },
+  fa: { title: 'مکان‌های مخصوص حیوانات خانگی در هر شهر', lead: 'دامپزشک، پت‌شاپ، آرایشگاه، پانسیون، هتل و پارک سگ، شهر به شهر.' }
+};
+function indexPage(hl) {
+  const L = INDEX_T[hl];
+  const byCountry = {};
+  for (const [id, c] of Object.entries(CITIES)) (byCountry[c.country_name] ||= []).push([id, c]);
+  const body = `<h1>${esc(L.title)}</h1><p class="pvp-lead">${esc(L.lead)}</p>` + Object.entries(byCountry).map(([country, list]) =>
+    `<h2>${esc(country)}</h2><nav class="pvp-cats">${list.map(([id, c]) => `<a href="${esc(withHl(path(id), hl, 'en'))}">${esc(c.name)}</a>`).join('')}</nav>`).join('');
+  return layout({ hl, def: 'en', title: L.title, desc: L.lead, canonicalPath: '/places', body, data: { mode: 'index', center: [0, 0], zoom: 2, points: [] },
+    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.title, url: SITE + '/places' } });
+}
+
 const SCHEMA = { vet: 'VeterinaryCare', pet_shop: 'PetStore', grooming: 'LocalBusiness', boarding: 'LocalBusiness', hotel: 'Hotel', dog_park: 'Park', pet_sitter: 'LocalBusiness', pet_taxi: 'LocalBusiness' };
 
 function placePage(cityId, city, p, hl, def) {
@@ -233,6 +296,12 @@ function notFound(res, hl = 'fr') {
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.setHeader('Allow', 'GET, HEAD'); return res.status(405).end(); }
   const q = req.query || {};
+  if (!q.city) {
+    const hl = LANGS.includes(q.hl) ? q.hl : 'en';
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).send(indexPage(hl));
+  }
   const cityId = String(q.city || '').toLowerCase();
   const city = Object.hasOwn(CITIES, cityId) ? CITIES[cityId] : null;
   const def = city?.language && LANGS.includes(city.language) ? city.language : 'en';

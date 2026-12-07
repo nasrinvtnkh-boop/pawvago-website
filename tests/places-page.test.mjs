@@ -79,3 +79,11 @@ test('Barcelona page opens in Spanish', async () => {
   assert.match(r.body, /Barcelona con tu mascota/);
   assert.match(r.body, /hreflang="es"/);
 });
+
+test('index page lists every city by country, and Tehran opens in Persian', async () => {
+  const { r, calls } = await run({});
+  assert.equal(r.code, 200); assert.equal(calls.length, 0);
+  for (const name of ['Paris', 'London', 'Tokyo', 'Tehran', 'São Paulo', 'Auckland']) assert.ok(r.body.includes(name), name);
+  const t = await run({ city: 'tehran' });
+  assert.match(t.r.body, /lang="fa" dir="rtl"/);
+});

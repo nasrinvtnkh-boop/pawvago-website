@@ -76,16 +76,35 @@ export function slugify(name, postcode) {
   return pc ? `${base}-${pc}` : base;
 }
 
+// Calling code and whether national numbers start with a trunk "0" that is dropped after the code.
+const DIAL = { FR: ['33', 1], GB: ['44', 1], ES: ['34', 0], US: ['1', 0], DE: ['49', 1], NL: ['31', 1], BE: ['32', 1], IT: ['39', 0],
+  PT: ['351', 0], AT: ['43', 1], CH: ['41', 1], CZ: ['420', 0], DK: ['45', 0], SE: ['46', 1], IE: ['353', 1], GR: ['30', 0], TR: ['90', 1],
+  JP: ['81', 1], CN: ['86', 1], HK: ['852', 0], AE: ['971', 1], KW: ['965', 0], QA: ['974', 0], IR: ['98', 1], AU: ['61', 1], NZ: ['64', 1],
+  MX: ['52', 0], BR: ['55', 1], AR: ['54', 1], CL: ['56', 0], CO: ['57', 0], PE: ['51', 1] };
+
 export function phoneE164(raw, country = 'FR') {
   if (!raw) return null;
-  const first = String(raw).split(/[;,]/)[0].trim();
+  const first = String(raw).split(/[;,/]/)[0].trim();
   let d = first.replace(/[^\d+]/g, '');
   if (d.startsWith('00')) d = '+' + d.slice(2);
-  if (country === 'FR' && /^0\d{9}$/.test(d)) d = '+33' + d.slice(1);
-  if (country === 'GB' && /^0\d{9,10}$/.test(d)) d = '+44' + d.slice(1);
-  if (country === 'ES' && /^[6789]\d{8}$/.test(d)) d = '+34' + d;
-  if (country === 'US' && /^1?\d{10}$/.test(d)) d = '+1' + d.slice(-10);
+  if (!d.startsWith('+')) {
+    const [code, trunk] = DIAL[country] || [];
+    if (!code) return null;
+    if (country === 'US') { if (!/^1?\d{10}$/.test(d)) return null; d = d.slice(-10); }
+    else if (d.startsWith(code) && d.length > code.length + 7) d = d.slice(code.length); // written without "+"
+    if (trunk && d.startsWith('0')) d = d.slice(1);
+    d = '+' + code + d;
+  }
   return /^\+\d{8,15}$/.test(d) ? d : null;
+}
+
+const LATIN = /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}&'’+]+$/u;
+/** Display name: the local name, or its English/Persian form where the city asks for it (Tokyo, Dubai, Tehran…). */
+export function displayName(t, city) {
+  const local = (t.name || '').trim();
+  const pref = city.name_lang ? (t[`name:${city.name_lang}`] || '').trim() : '';
+  if (city.name_lang === 'fa') return pref || local;
+  return pref || (t['name:en'] && local && !LATIN.test(local) ? t['name:en'].trim() : local);
 }
 
 const GENERIC = /^(contact|info|infos|information|accueil|reception|hello|bonjour|clinique|clinic|cabinet|secretariat|booking|bookings|reservation|reservations|resa|hotel|office|admin|mail|service|services|sav|commande|commandes|shop|boutique|magasin|veto|vet|veterinaire|direction|equipe|team|sales|ventes|rdv|urgences?)([.\-_]?[a-z0-9]*)?$/i;
@@ -118,7 +137,8 @@ export function normalize(elements, city) {
     const lat = el.lat ?? el.center?.lat, lng = el.lon ?? el.center?.lon;
     if (!cat || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
     const disused = Object.keys(t).some(k => /^(disused|abandoned|was):/.test(k));
-    const name = (t.name || '').trim().replace(/\s+/g, ' ');
+    const name = displayName(t, city).replace(/\s+/g, ' ');
+    const latinForSlug = LATIN.test(name) ? name : (t['name:en'] || t['name:latin'] || '').trim();
     const pet_policy = cat === 'hotel' ? hotelPolicy(t) : (cat === 'dog_park' ? 'yes' : 'unknown');
     const email = (t.email || t['contact:email'] || '').split(/[;,]/)[0].trim().toLowerCase() || null;
     const reasons = [];
@@ -129,7 +149,8 @@ export function normalize(elements, city) {
       osm_key: `${el.type}/${el.id}`,
       name: name || (cat === 'dog_park' ? ({ fr: 'Espace canin', es: 'Parque para perros' }[city.language] || 'Dog park') : 'Unnamed'),
       category: cat,
-      slug: slugify(name || (cat === 'dog_park' ? 'espace-canin' : 'lieu'), t['addr:postcode'] || String(el.id).slice(-5)),
+      // Keep slugs stable across imports: links in sent emails and posts depend on them.
+      slug: slugify(latinForSlug || (cat === 'dog_park' ? (city.language === 'fr' ? 'espace-canin' : 'dog-park') : (city.language === 'fr' ? 'lieu' : cat.replace('_', '-'))), (latinForSlug && t['addr:postcode']) || String(el.id).slice(-5)),
       city_name: city.name, country_code: city.country_code, country_name: city.country_name,
       district: district(t, city.name), address,
       latitude: Math.round(lat * 1e6) / 1e6, longitude: Math.round(lng * 1e6) / 1e6,

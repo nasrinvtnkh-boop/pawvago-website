@@ -59,6 +59,10 @@
     {
       "source": "/unsubscribe",
       "destination": "/api/unsubscribe"
+    },
+    {
+      "source": "/places",
+      "destination": "/api/places-page"
     }
   ]
 }
