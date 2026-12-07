@@ -761,7 +761,7 @@
     try {
       // Relative URL works both at a domain root and under a Vercel preview path.
       // If an edge rewrite returns HTML instead of JSON, try the bundled snapshot.
-      const urls = ["/data/pet-policy-snapshot.json", "https://raw.githubusercontent.com/nasrinvtnkh-boop/pawvago-website/main/data/pet-policy-snapshot.json"];
+      const urls = ["data/pet-policy-snapshot.json", "https://raw.githubusercontent.com/nasrinvtnkh-boop/pawvago-website/main/data/pet-policy-snapshot.json"];
       let data = null, lastError = null;
       for (const url of urls) {
         try {
