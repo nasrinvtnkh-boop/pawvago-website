@@ -35,9 +35,10 @@ test('hero states the brand promise and the account CTA opens sign-up', async ({
 test('navigation and on-page anchors work', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('nav[aria-label="Main navigation"] a');
-  await expect(links).toHaveCount(4);
+  await expect(links).toHaveCount(5);
   for (const item of await links.all()) {
     const href = await item.getAttribute('href');
+    if (href === '/places') continue; // the pet places directory is its own page
     expect(href).toMatch(/^#[\w-]+$/);
     await expect(page.locator(href)).toHaveCount(1);
   }
