@@ -8,12 +8,29 @@ const SITE = 'https://www.pawvago.com';
 // Inlined: Vercel bundles api/*.js as CommonJS, so file URLs relative to the module do not work here.
 export const CITIES = {
   paris: { name: 'Paris', country_code: 'FR', country_name: 'France', language: 'fr', center: [48.8566, 2.3522], zoom: 12 },
-  london: { name: 'London', country_code: 'GB', country_name: 'United Kingdom', language: 'en', center: [51.5072, -0.1276], zoom: 11 }
+  london: { name: 'London', country_code: 'GB', country_name: 'United Kingdom', language: 'en', center: [51.5072, -0.1276], zoom: 11 },
+  barcelona: { name: 'Barcelona', country_code: 'ES', country_name: 'Spain', language: 'es', center: [41.3874, 2.1686], zoom: 12 },
+  madrid: { name: 'Madrid', country_code: 'ES', country_name: 'Spain', language: 'es', center: [40.4168, -3.7038], zoom: 12 },
+  'new-york': { name: 'New York', country_code: 'US', country_name: 'United States', language: 'en', center: [40.705, -73.98], zoom: 11 },
+  'los-angeles': { name: 'Los Angeles', country_code: 'US', country_name: 'United States', language: 'en', center: [34.02, -118.41], zoom: 11 },
+  chicago: { name: 'Chicago', country_code: 'US', country_name: 'United States', language: 'en', center: [41.835, -87.73], zoom: 11 },
+  houston: { name: 'Houston', country_code: 'US', country_name: 'United States', language: 'en', center: [29.815, -95.405], zoom: 11 },
+  miami: { name: 'Miami', country_code: 'US', country_name: 'United States', language: 'en', center: [25.78, -80.22], zoom: 11 },
+  'san-francisco': { name: 'San Francisco', country_code: 'US', country_name: 'United States', language: 'en', center: [37.765, -122.435], zoom: 11 },
+  seattle: { name: 'Seattle', country_code: 'US', country_name: 'United States', language: 'en', center: [47.615, -122.34], zoom: 11 },
+  boston: { name: 'Boston', country_code: 'US', country_name: 'United States', language: 'en', center: [42.31, -71.09], zoom: 11 },
+  washington: { name: 'Washington', country_code: 'US', country_name: 'United States', language: 'en', center: [38.895, -77.015], zoom: 11 },
+  'las-vegas': { name: 'Las Vegas', country_code: 'US', country_name: 'United States', language: 'en', center: [36.195, -115.205], zoom: 11 },
+  dallas: { name: 'Dallas', country_code: 'US', country_name: 'United States', language: 'en', center: [32.82, -96.77], zoom: 11 },
+  atlanta: { name: 'Atlanta', country_code: 'US', country_name: 'United States', language: 'en', center: [33.765, -84.42], zoom: 11 },
+  'san-diego': { name: 'San Diego', country_code: 'US', country_name: 'United States', language: 'en', center: [32.82, -117.095], zoom: 11 },
+  philadelphia: { name: 'Philadelphia', country_code: 'US', country_name: 'United States', language: 'en', center: [40.005, -75.12], zoom: 11 },
+  orlando: { name: 'Orlando', country_code: 'US', country_name: 'United States', language: 'en', center: [28.485, -81.37], zoom: 11 }
 };
 
 const CATS = ['vet', 'pet_shop', 'grooming', 'boarding', 'hotel', 'dog_park', 'pet_sitter', 'pet_taxi'];
 const SPECIES = ['dog', 'cat', 'bird', 'small_mammal', 'reptile', 'fish', 'horse'];
-const LANGS = ['fr', 'en', 'fa'];
+const LANGS = ['fr', 'en', 'es', 'fa'];
 
 const T = {
   fr: {
@@ -51,6 +68,24 @@ const T = {
     signIn: 'Sign in to PawVago to send this form.', signInBtn: 'Sign in', thanks: 'Thank you! We will check and get back to you.', error: 'Could not send. Please try again later.',
     source: 'Data: © OpenStreetMap contributors and the businesses.', checked: 'Verified', updated: 'Updated',
     back: 'All places', home: 'Home', none: 'No places for this filter.', category: 'Category', petsTitle: 'Which pets?'
+  },
+  es: {
+    cat: { vet: 'Veterinarios', pet_shop: 'Tiendas de mascotas', grooming: 'Peluquerías caninas', boarding: 'Residencias para mascotas', hotel: 'Hoteles que admiten mascotas', dog_park: 'Parques para perros', pet_sitter: 'Cuidadores de mascotas', pet_taxi: 'Taxis para mascotas' },
+    one: { vet: 'Veterinario', pet_shop: 'Tienda de mascotas', grooming: 'Peluquería canina', boarding: 'Residencia para mascotas', hotel: 'Hotel', dog_park: 'Parque para perros', pet_sitter: 'Cuidador de mascotas', pet_taxi: 'Taxi para mascotas' },
+    sp: { dog: 'Perros', cat: 'Gatos', bird: 'Aves', small_mammal: 'Pequeños mamíferos', reptile: 'Reptiles', fish: 'Peces', horse: 'Caballos' },
+    cityTitle: c => `${c} con tu mascota: veterinarios, tiendas, hoteles y residencias`,
+    cityDesc: (c, n) => `${n} lugares para perros, gatos, aves y mascotas exóticas en ${c}: veterinarios, tiendas, peluquerías, residencias y hoteles que admiten mascotas.`,
+    catTitle: (k, c) => `${k} en ${c}`,
+    all: 'Todo', species: 'Mascota', places: 'lugares', map: 'Mapa', list: 'Lista', call: 'Llamar', site: 'Web', directions: 'Cómo llegar',
+    hours: 'Horario', address: 'Dirección', accepts: 'Mascotas admitidas', notStated: 'No indicado: llama antes de ir',
+    policy: { yes: 'Admite mascotas', leashed: 'Admite perros con correa', unknown: 'Política no confirmada', no: 'No admite mascotas' },
+    claimQ: '¿Es tu negocio?', claimP: 'Completa tu ficha gratis: fotos, horario, mascotas que aceptas.', claimBtn: 'Reclamar esta ficha',
+    fixQ: '¿Algo no es correcto?', fixBtn: 'Sugerir una corrección',
+    suggestQ: '¿Conoces un lugar que falta?', suggestBtn: 'Sugerir un lugar',
+    name: 'Nombre', yourName: 'Tu nombre', role: 'Tu cargo', proof: '¿Cómo podemos verificarlo? (email profesional, teléfono…)', note: 'Tu mensaje', send: 'Enviar',
+    signIn: 'Inicia sesión en PawVago para enviar este formulario.', signInBtn: 'Iniciar sesión', thanks: '¡Gracias! Lo revisamos y te respondemos.', error: 'No se pudo enviar. Inténtalo más tarde.',
+    source: 'Datos: © colaboradores de OpenStreetMap y los propios negocios.', checked: 'Verificado', updated: 'Actualizado',
+    back: 'Todos los lugares', home: 'Inicio', none: 'No hay lugares para este filtro.', category: 'Categoría', petsTitle: '¿Para qué mascota?'
   },
   fa: {
     cat: { vet: 'دامپزشک‌ها', pet_shop: 'پت‌شاپ‌ها', grooming: 'آرایشگاه‌های حیوانات', boarding: 'پانسیون‌ها', hotel: 'هتل‌های پت‌فرندلی', dog_park: 'پارک‌های سگ', pet_sitter: 'پت‌سیترها', pet_taxi: 'تاکسی حیوانات' },
@@ -91,7 +126,7 @@ function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data }) {
   const L = T[hl];
   const alt = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${withHl(canonicalPath, l, def)}">`).join('') +
     `<link rel="alternate" hreflang="x-default" href="${SITE}${canonicalPath}">`;
-  const switcher = LANGS.map(l => `<a href="${esc(withHl(canonicalPath, l, def))}"${l === hl ? ' aria-current="true"' : ''} lang="${l}">${{ fr: 'FR', en: 'EN', fa: 'فا' }[l]}</a>`).join('');
+  const switcher = LANGS.map(l => `<a href="${esc(withHl(canonicalPath, l, def))}"${l === hl ? ' aria-current="true"' : ''} lang="${l}">${{ fr: 'FR', en: 'EN', es: 'ES', fa: 'فا' }[l]}</a>`).join('');
   return `<!doctype html><html lang="${hl}" dir="${hl === 'fa' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title>
 <meta name="description" content="${esc(desc)}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#1E3A5F">

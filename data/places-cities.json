@@ -27,5 +27,294 @@
       51.7,
       0.34
     ]
+  },
+  "barcelona": {
+    "name": "Barcelona",
+    "country_code": "ES",
+    "country_name": "Spain",
+    "language": "es",
+    "overpass_bbox": [
+      41.32,
+      2.05,
+      41.47,
+      2.23
+    ],
+    "center": [
+      41.3874,
+      2.1686
+    ],
+    "zoom": 12
+  },
+  "madrid": {
+    "name": "Madrid",
+    "country_code": "ES",
+    "country_name": "Spain",
+    "language": "es",
+    "overpass_bbox": [
+      40.31,
+      -3.89,
+      40.57,
+      -3.52
+    ],
+    "center": [
+      40.4168,
+      -3.7038
+    ],
+    "zoom": 12
+  },
+  "new-york": {
+    "name": "New York",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      40.49,
+      -74.26,
+      40.92,
+      -73.7
+    ],
+    "center": [
+      40.705,
+      -73.98
+    ],
+    "zoom": 11
+  },
+  "los-angeles": {
+    "name": "Los Angeles",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      33.7,
+      -118.67,
+      34.34,
+      -118.15
+    ],
+    "center": [
+      34.02,
+      -118.41
+    ],
+    "zoom": 11
+  },
+  "chicago": {
+    "name": "Chicago",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      41.64,
+      -87.94,
+      42.03,
+      -87.52
+    ],
+    "center": [
+      41.835,
+      -87.73
+    ],
+    "zoom": 11
+  },
+  "houston": {
+    "name": "Houston",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      29.52,
+      -95.8,
+      30.11,
+      -95.01
+    ],
+    "center": [
+      29.815,
+      -95.405
+    ],
+    "zoom": 11
+  },
+  "miami": {
+    "name": "Miami",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      25.7,
+      -80.32,
+      25.86,
+      -80.12
+    ],
+    "center": [
+      25.78,
+      -80.22
+    ],
+    "zoom": 11
+  },
+  "san-francisco": {
+    "name": "San Francisco",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      37.7,
+      -122.52,
+      37.83,
+      -122.35
+    ],
+    "center": [
+      37.765,
+      -122.435
+    ],
+    "zoom": 11
+  },
+  "seattle": {
+    "name": "Seattle",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      47.49,
+      -122.44,
+      47.74,
+      -122.24
+    ],
+    "center": [
+      47.615,
+      -122.34
+    ],
+    "zoom": 11
+  },
+  "boston": {
+    "name": "Boston",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      42.22,
+      -71.19,
+      42.4,
+      -70.99
+    ],
+    "center": [
+      42.31,
+      -71.09
+    ],
+    "zoom": 11
+  },
+  "washington": {
+    "name": "Washington",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      38.79,
+      -77.12,
+      39.0,
+      -76.91
+    ],
+    "center": [
+      38.895,
+      -77.015
+    ],
+    "zoom": 11
+  },
+  "las-vegas": {
+    "name": "Las Vegas",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      36.06,
+      -115.35,
+      36.33,
+      -115.06
+    ],
+    "center": [
+      36.195,
+      -115.205
+    ],
+    "zoom": 11
+  },
+  "dallas": {
+    "name": "Dallas",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      32.62,
+      -96.99,
+      33.02,
+      -96.55
+    ],
+    "center": [
+      32.82,
+      -96.77
+    ],
+    "zoom": 11
+  },
+  "atlanta": {
+    "name": "Atlanta",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      33.64,
+      -84.55,
+      33.89,
+      -84.29
+    ],
+    "center": [
+      33.765,
+      -84.42
+    ],
+    "zoom": 11
+  },
+  "san-diego": {
+    "name": "San Diego",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      32.53,
+      -117.28,
+      33.11,
+      -116.91
+    ],
+    "center": [
+      32.82,
+      -117.095
+    ],
+    "zoom": 11
+  },
+  "philadelphia": {
+    "name": "Philadelphia",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      39.87,
+      -75.28,
+      40.14,
+      -74.96
+    ],
+    "center": [
+      40.005,
+      -75.12
+    ],
+    "zoom": 11
+  },
+  "orlando": {
+    "name": "Orlando",
+    "country_code": "US",
+    "country_name": "United States",
+    "language": "en",
+    "overpass_bbox": [
+      28.35,
+      -81.51,
+      28.62,
+      -81.23
+    ],
+    "center": [
+      28.485,
+      -81.37
+    ],
+    "zoom": 11
   }
 }

@@ -65,9 +65,17 @@ test('page cities match data/places-cities.json and API files avoid import.meta'
   const json = JSON.parse(await readFile(new URL('../data/places-cities.json', import.meta.url), 'utf8'));
   const src = await readFile(new URL('../api/places-page.js', import.meta.url), 'utf8');
   for (const [id, c] of Object.entries(json)) {
-    assert.ok(src.includes(`${id}: { name: '${c.name}'`), `city ${id} missing in api/places-page.js`);
+    assert.ok(src.includes(`${/^[a-z]+$/.test(id) ? id : `'${id}'`}: { name: '${c.name}'`), `city ${id} missing in api/places-page.js`);
   }
   for (const f of ['../api/places-page.js', '../api/unsubscribe.js']) {
     assert.ok(!(await readFile(new URL(f, import.meta.url), 'utf8')).includes('import.meta'), f);
   }
+});
+
+test('Barcelona page opens in Spanish', async () => {
+  const { r } = await run({ city: 'barcelona' });
+  assert.equal(r.code, 200);
+  assert.match(r.body, /lang="es"/);
+  assert.match(r.body, /Barcelona con tu mascota/);
+  assert.match(r.body, /hreflang="es"/);
 });

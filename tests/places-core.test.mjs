@@ -72,3 +72,19 @@ test('bbox queries for big cities', () => {
   assert.ok(q.includes('["amenity"="veterinary"](51.28,-0.51,51.7,0.34)'));
   assert.ok(!q.includes('area.a'));
 });
+
+test('Spain: phone numbers and Spanish dog-park name', () => {
+  const bcn = { name: 'Barcelona', country_code: 'ES', country_name: 'Spain', language: 'es' };
+  assert.equal(phoneE164('933 12 34 56', 'ES'), '+34933123456');
+  assert.equal(phoneE164('+34 933 12 34 56', 'ES'), '+34933123456');
+  assert.equal(normalize([node(11, { leisure: 'dog_park' }, 41.39, 2.17)], bcn)[0].name, 'Parque para perros');
+});
+
+test('US: phone numbers and borough as district', () => {
+  const ny = { name: 'New York', country_code: 'US', country_name: 'United States', language: 'en' };
+  assert.equal(phoneE164('(212) 555-0147', 'US'), '+12125550147');
+  assert.equal(phoneE164('+1 212-555-0147', 'US'), '+12125550147');
+  const [v] = normalize([node(12, { amenity: 'veterinary', name: 'Park Slope Vet', 'addr:city': 'Brooklyn', 'addr:postcode': '11215' }, 40.67, -73.98)], ny);
+  assert.equal(v.district, 'Brooklyn');
+  assert.equal(v.slug, 'park-slope-vet-11215');
+});
