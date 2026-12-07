@@ -17,6 +17,8 @@ export function overpassQuery(area, bbox) {
   nwr["tourism"~"^(${STAY})$"]["dogs"]${where};
   nwr["tourism"~"^(${STAY})$"]["cat"]${where};
   nwr["tourism"~"^(${STAY})$"]["pets"]${where};
+  nwr["tourism"="hotel"]["brand"~"${CHAIN_RE}",i]${where};
+  nwr["tourism"="hotel"]["name"~"${CHAIN_NAME_RE}",i]${where};
 );
 out center tags;`;
 }
@@ -34,11 +36,22 @@ export function category(t) {
 }
 
 // Hotels: OSM key is `dog` (documented); `dogs` and `pets` also appear in the wild.
-export function hotelPolicy(t) {
+// Hotel chains whose published policy welcomes pets (for a fee) in Europe:
+// B&B HOTELS (hotel-bb.com "hotel accepte chien") and ibis / ibis Styles / ibis budget (Accor pet-friendly pages).
+// Shown as "generally accepted, confirm with the hotel", never as confirmed.
+const CHAIN_RE = '^(ibis|ibis styles|ibis budget|b&b hotels?|b&b hotel)$';
+const CHAIN_NAME_RE = '^(ibis|b&b hotel)';
+const CHAIN_COUNTRIES = new Set(['FR','GB','ES','PT','DE','IT','BE','NL','LU','CH','AT','IE','PL','CZ','HU','GR','DK','SE','NO','FI']);
+export function isPetChain(t) {
+  return new RegExp(CHAIN_RE, 'i').test(t.brand || '') || new RegExp(CHAIN_NAME_RE, 'i').test(t.name || '');
+}
+
+export function hotelPolicy(t, countryCode) {
   const d = t.dog || t.dogs, p = t.pets;
   if (/^no$/i.test(d) && !yes(t.cat) && !/^yes$/i.test(p || '')) return 'no';
   if (/^leashed$/i.test(d)) return 'leashed';
   if (yes(d) || yes(t.cat) || /^yes$/i.test(p || '')) return 'yes';
+  if (CHAIN_COUNTRIES.has(countryCode) && isPetChain(t)) return 'chain';
   return 'unknown';
 }
 
@@ -139,7 +152,7 @@ export function normalize(elements, city) {
     const disused = Object.keys(t).some(k => /^(disused|abandoned|was):/.test(k));
     const name = displayName(t, city).replace(/\s+/g, ' ');
     const latinForSlug = LATIN.test(name) ? name : (t['name:en'] || t['name:latin'] || '').trim();
-    const pet_policy = cat === 'hotel' ? hotelPolicy(t) : (cat === 'dog_park' ? 'yes' : 'unknown');
+    const pet_policy = cat === 'hotel' ? hotelPolicy(t, city.country_code) : (cat === 'dog_park' ? 'yes' : 'unknown');
     const email = (t.email || t['contact:email'] || '').split(/[;,]/)[0].trim().toLowerCase() || null;
     const reasons = [];
     if (!name && cat !== 'dog_park') reasons.push('missing_name');
@@ -159,7 +172,7 @@ export function normalize(elements, city) {
       opening_hours: t.opening_hours || null,
       species: species(t, cat), pet_policy, source: 'osm',
       // Hotels are public only when OSM says pets are accepted; never on a guess.
-      is_active: !disused && !reasons.includes('missing_name') && !(cat === 'hotel' && !['yes', 'leashed'].includes(pet_policy)),
+      is_active: !disused && !reasons.includes('missing_name') && !(cat === 'hotel' && !['yes', 'leashed', 'chain'].includes(pet_policy)),
       needs_review: reasons.length > 0, review_reason: reasons.join(',') || null,
       _private: { outreach_email: email, email_kind: emailKind(email), osm_tags: t }
     });

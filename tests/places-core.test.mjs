@@ -112,3 +112,13 @@ test('world cities: phones, English names for non-Latin scripts, stable slugs', 
   const paris = { name: 'Paris', country_code: 'FR', language: 'fr' };
   assert.equal(normalize([node(98765, { amenity: 'veterinary', name: 'Gwendog' })], paris)[0].slug, 'gwendog-98765');
 });
+
+test('pet-friendly hotel chains are shown as "chain" in Europe only', async () => {
+  const { hotelPolicy, overpassQuery } = await import('../scripts/places-core.mjs');
+  assert.equal(hotelPolicy({ brand: 'ibis Styles', name: 'ibis Styles Paris Gare' }, 'FR'), 'chain');
+  assert.equal(hotelPolicy({ name: 'B&B HOTEL Paris 17 Batignolles' }, 'FR'), 'chain');
+  assert.equal(hotelPolicy({ brand: 'ibis' }, 'JP'), 'unknown');
+  assert.equal(hotelPolicy({ brand: 'ibis', dogs: 'no' }, 'FR'), 'no');
+  assert.equal(hotelPolicy({ brand: 'Novotel' }, 'FR'), 'unknown');
+  assert.match(overpassQuery(null, [1, 2, 3, 4]), /\["brand"~"\^\(ibis/);
+});
