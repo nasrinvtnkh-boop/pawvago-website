@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       city:
-        description: 'City name as stored (e.g. Paris)'
+        description: 'City name (e.g. Paris), several separated by commas, or "outreach" for every city that sends emails'
         default: 'Paris'
         required: true
 
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   contacts:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -33,12 +33,23 @@ jobs:
           SUPABASE_URL: https://zlwxnycvdihxnfsoobjl.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           CITY: ${{ inputs.city }}
-        run: node scripts/find-contact-emails.mjs "$CITY"
+        run: |
+          if [ "$CITY" = "outreach" ]; then
+            LIST=$(curl -s "$SUPABASE_URL/rest/v1/outreach_settings?select=cities&id=eq.1" -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d)[0].cities.join('\n')))")
+          else
+            LIST=$(echo "$CITY" | tr ',' '\n' | sed 's/^ *//;s/ *$//')
+          fi
+          echo "$LIST" | while IFS= read -r c; do
+            [ -z "$c" ] && continue
+            echo "::group::$c"
+            node scripts/find-contact-emails.mjs "$c" || echo "::warning::$c stopped early (run it again to continue)"
+            echo "::endgroup::"
+          done
       - name: Upload result
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: contact-emails
-          path: .places-import/contact-emails.json
+          path: .places-import/contact-emails-*.json
           include-hidden-files: true
           if-no-files-found: warn
