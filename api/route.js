@@ -1,3 +1,4 @@
+import { allow } from '../lib/rate-limit.js';
 export default async function handler(req, res) {
   // GET ?start=lon,lat&end=lon,lat is accepted for simple checks; the site uses POST.
   if (req.method === 'GET' && req.query?.start && req.query?.end) {
@@ -18,6 +19,7 @@ export default async function handler(req, res) {
   if (!allowedProfiles.has(profile)) {
     return res.status(400).json({ error: 'Unsupported routing profile' });
   }
+  if (!(await allow(req, res, 'route', { perIp: 40, globalPerDay: 3000 }))) return;
 
   const geoKey = process.env.GEOAPIFY_API_KEY;
   if (geoKey && profile === 'driving-car') {

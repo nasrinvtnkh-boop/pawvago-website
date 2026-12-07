@@ -1,3 +1,4 @@
+import { allow } from '../lib/rate-limit.js';
 export default async function handler(req, res) {
   if (req.query?.mode === 'city') return suggestCities(req, res);
   if (req.method !== 'GET') {
@@ -6,6 +7,7 @@ export default async function handler(req, res) {
   }
   const text = String(req.query?.text || '').trim();
   if (!text || text.length > 120) return res.status(400).json({ error: 'Enter a place name up to 120 characters' });
+  if (!(await allow(req, res, 'geocode', { perIp: 120, globalPerDay: 20000 }))) return;
   const geoKey = process.env.GEOAPIFY_API_KEY;
   if (geoKey) {
     try {
@@ -82,6 +84,7 @@ async function suggestCities(req, res) {
   if (text.length < 2 || text.length > 65 || (country && !/^[A-Z]{2}$/.test(country))) {
     return res.status(400).json({ results: [] });
   }
+  if (!(await allow(req, res, 'cities', { perIp: 300, globalPerDay: 40000 }))) return;
   const geoKey = process.env.GEOAPIFY_API_KEY;
   if (geoKey) {
     try {
