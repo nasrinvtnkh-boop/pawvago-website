@@ -1,3 +1,4 @@
+import { allow } from '../lib/rate-limit.js';
 // Pet services near a point from OpenStreetMap (Overpass API). Data © OpenStreetMap contributors (ODbL).
 const OVERPASS = ['https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
@@ -102,6 +103,7 @@ export default async function handler(req, res) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
     return res.status(400).json({ error: 'lat and lon are required' });
   }
+  if (!(await allow(req, res, 'pet-places', { perIp: 60, globalPerDay: 5000 }))) return;
   const geoKey = process.env.GEOAPIFY_API_KEY;
   if (geoKey) {
     try {
