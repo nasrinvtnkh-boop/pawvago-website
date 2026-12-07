@@ -77,6 +77,18 @@ const countryCodes = new Map(
     .split(/\s+/).map(code => [code.slice(0, 3), code.slice(3)])
 );
 
+// Providers often return the same city several times (city, district, postcode areas): keep one per name + country + region.
+export function uniqueCities(list, max = 7) {
+  const seen = new Set(), out = [];
+  for (const c of list) {
+    const k = [c.name, c.code, c.region].map(v => String(v || '').trim().toLowerCase()).join('|');
+    if (seen.has(k)) continue;
+    seen.add(k); out.push(c);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
 async function suggestCities(req, res) {
   const text = String(req.query?.text || '').trim();
   const country = String(req.query?.country || '').toUpperCase();
@@ -89,7 +101,7 @@ async function suggestCities(req, res) {
   if (geoKey) {
     try {
       const url = new URL('https://api.geoapify.com/v1/geocode/autocomplete');
-      for (const [k, v] of Object.entries({ text, type: 'city', format: 'json', limit: '7', apiKey: geoKey })) url.searchParams.set(k, v);
+      for (const [k, v] of Object.entries({ text, type: 'city', format: 'json', limit: '15', apiKey: geoKey })) url.searchParams.set(k, v);
       if (country) url.searchParams.set('filter', 'countrycode:' + country.toLowerCase());
       const response = await fetch(url, { signal: AbortSignal.timeout(4500) });
       if (!response.ok) return res.status(502).json({ results: [], providerStatus: response.status });
@@ -100,7 +112,7 @@ async function suggestCities(req, res) {
         return typeof name === 'string' && /^[A-Z]{2}$/.test(code) ? [{ name, code, region: r.state || '' }] : [];
       });
       res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=300');
-      return res.status(200).json({ results });
+      return res.status(200).json({ results: uniqueCities(results) });
     } catch (_) {
       return res.status(502).json({ results: [] });
     }
@@ -111,7 +123,7 @@ async function suggestCities(req, res) {
   url.searchParams.set('text', text);
   url.searchParams.set('api_key', apiKey);
   url.searchParams.set('layers', 'locality,localadmin');
-  url.searchParams.set('size', '7');
+  url.searchParams.set('size', '15');
   if (country) url.searchParams.set('boundary.country', country);
 
   try {
@@ -127,7 +139,7 @@ async function suggestCities(req, res) {
         ? [{name, code, region: properties.region || ''}] : [];
     });
     res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=300');
-    return res.status(200).json({ results });
+    return res.status(200).json({ results: uniqueCities(results) });
   } catch (_) {
     return res.status(502).json({ results: [] });
   }
