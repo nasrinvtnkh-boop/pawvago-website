@@ -85,6 +85,14 @@
       "destination": "/about.html"
     },
     {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/confidentialite",
+      "destination": "/confidentialite.html"
+    },
+    {
       "source": "/fr/compagnies-aeriennes/:slug",
       "destination": "/api/airline-page?lang=fr&slug=:slug"
     },

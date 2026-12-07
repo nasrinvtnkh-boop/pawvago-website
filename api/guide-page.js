@@ -133,7 +133,7 @@ function layout({ lang, title, desc, path, body, jsonld }) {
 </head><body class="pvp">
 <header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/fr/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${sw}</nav></header>
 <main class="pvp-main">${body}</main>
-<footer class="pvp-foot"><p><a href="/about">PawVago</a> · <a href="/mentions-legales">Mentions légales</a> · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>
+<footer class="pvp-foot"><p><a href="/about">PawVago</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité / Privacy</a> · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>
 </body></html>`;
 }
 
