@@ -5,7 +5,8 @@ import { readFile } from 'node:fs/promises';
 const snap = JSON.parse(await readFile(new URL('../data/pet-policy-snapshot.json', import.meta.url), 'utf8'));
 const load = async f => import('data:text/javascript;base64,' + Buffer.from(
   (await readFile(new URL(`../api/${f}`, import.meta.url), 'utf8')).replace("from './places-page.js'", `from '${new URL('../api/places-page.js', import.meta.url)}'`)
-    .replace("from './airline-page.js'", `from '${new URL('../api/airline-page.js', import.meta.url)}'`)).toString('base64'));
+    .replace("from './airline-page.js'", `from '${new URL('../api/airline-page.js', import.meta.url)}'`)
+    .replace("from './guide-page.js'", `from '${new URL('../api/guide-page.js', import.meta.url)}'`)).toString('base64'));
 
 test('airline pages are server-rendered with the full policy text', async () => {
   const { airlinePage, indexPage, airlineSlug } = await import('../api/airline-page.js');
@@ -81,4 +82,22 @@ test('French homepage is built with French text and hreflang', async () => {
   assert.match(en, /hreflang="fr" href="https:\/\/www\.pawvago\.com\/fr\/"/);
   assert.match(fr, /Lieux pour animaux/);
   assert.doesNotMatch(fr, /(src|href)="(?!https?:|\/|#|mailto:|data:)[a-z]/i, 'asset paths are absolute');
+});
+
+test('destination guides: every rule has an official source, EN + FR with hreflang', async () => {
+  const { guidePage, guidesIndex } = await import('../api/guide-page.js');
+  const data = JSON.parse(await readFile(new URL('../data/destination-guides.json', import.meta.url), 'utf8'));
+  assert.ok(data.countries.length >= 10);
+  for (const c of data.countries) {
+    for (const lang of ['en', 'fr']) {
+      const html = guidePage(c, data, lang);
+      assert.match(html, new RegExp(`<html lang="${lang}"`));
+      assert.match(html, /hreflang="fr"/); assert.match(html, /hreflang="en"/);
+      const boxes = (html.match(/<section class="pva-box">[\s\S]*?<\/section>/g) || []);
+      assert.ok(boxes.length >= 4, `${c.code} ${lang} has rules`);
+      for (const b of boxes) assert.match(b, /href="https:\/\//, `${c.code} ${lang}: rule without source`);
+    }
+    for (const r of [...(c.rules || []), ...(c.extra || [])]) assert.ok(r.en && r.fr && r.source, c.code);
+  }
+  assert.match(guidesIndex(data, 'fr'), /Royaume-Uni/);
 });

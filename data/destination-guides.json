@@ -1,0 +1,289 @@
+{
+ "reviewed_on": "2026-12-07",
+ "sources": {
+  "EU": "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_en.htm"
+ },
+ "countries": [
+  {
+   "code": "FR",
+   "slug": "france",
+   "slug_fr": "france",
+   "name_en": "France",
+   "name_fr": "France",
+   "system": "EU",
+   "cities": [
+    "paris",
+    "lyon",
+    "marseille",
+    "nice"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [
+    {
+     "title_en": "Category 1 dogs cannot enter",
+     "title_fr": "Les chiens de 1re catégorie ne peuvent pas entrer",
+     "en": "Bringing a category 1 'attack dog' into France is an offence punishable by 6 months in prison and a €15,000 fine. Category 1 covers dogs without pedigree that look like an American Staffordshire terrier (pit-bull type), a Mastiff (boerbull type) or a Tosa.",
+     "fr": "Faire entrer en France un chien de 1re catégorie (« chien d'attaque ») est puni de 6 mois de prison et 15 000 € d'amende. Il s'agit des chiens sans pedigree ressemblant à l'American Staffordshire terrier (type pit-bull), au Mastiff (type boerbull) ou au Tosa.",
+     "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1839"
+    },
+    {
+     "title_en": "Category 2 dogs: muzzle and permit",
+     "title_fr": "Chiens de 2e catégorie : muselière et permis",
+     "en": "Pedigree American Staffordshire terriers, Rottweilers and Tosas, and Rottweiler-type dogs, are category 2: leash and muzzle in public places and on public transport, rabies vaccination, civil liability insurance and a detention permit from the town hall for residents.",
+     "fr": "Les American Staffordshire terriers, Rottweilers et Tosas avec pedigree, et les chiens de type Rottweiler, sont en 2e catégorie : laisse et muselière dans les lieux publics et les transports, vaccin antirabique, assurance responsabilité civile et, pour les résidents, permis de détention délivré par la mairie.",
+     "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1839"
+    }
+   ],
+   "fr_prep": "en "
+  },
+  {
+   "code": "ES",
+   "slug": "spain",
+   "slug_fr": "espagne",
+   "name_en": "Spain",
+   "name_fr": "Espagne",
+   "system": "EU",
+   "cities": [
+    "madrid",
+    "barcelona"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "IT",
+   "slug": "italy",
+   "slug_fr": "italie",
+   "name_en": "Italy",
+   "name_fr": "Italie",
+   "system": "EU",
+   "cities": [
+    "rome",
+    "milan"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "PT",
+   "slug": "portugal",
+   "slug_fr": "portugal",
+   "name_en": "Portugal",
+   "name_fr": "Portugal",
+   "system": "EU",
+   "cities": [
+    "lisbon"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "au "
+  },
+  {
+   "code": "DE",
+   "slug": "germany",
+   "slug_fr": "allemagne",
+   "name_en": "Germany",
+   "name_fr": "Allemagne",
+   "system": "EU",
+   "cities": [
+    "berlin",
+    "munich",
+    "hamburg"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [
+    {
+     "title_en": "Import ban on four dog breeds",
+     "title_fr": "Quatre races de chiens interdites d'entrée",
+     "en": "German law bans bringing Pit Bull terriers, American Staffordshire terriers, Staffordshire Bull terriers and Bull terriers, and their crosses, into Germany. Visitors staying no longer than four weeks are exempt, as are dogs from the existing German stock coming back.",
+     "fr": "La loi allemande interdit l'entrée des Pit Bull terriers, American Staffordshire terriers, Staffordshire Bull terriers et Bull terriers, et de leurs croisements. Les visiteurs qui restent quatre semaines maximum sont exemptés, ainsi que les chiens déjà détenus en Allemagne qui y reviennent.",
+     "source": "https://zoll.de/EN/Private-individuals/Travel/Entering-Germany/Restrictions/Dangerous-dogs/dangerous-dogs.html",
+     "source2": "https://dublin.diplo.de/ie-en/2398582-2398582"
+    },
+    {
+     "title_en": "Puppies: 15 weeks minimum from outside the EU",
+     "title_fr": "Chiots : 15 semaines minimum hors UE",
+     "en": "Puppies from a listed non-EU country can enter Germany at 15 weeks at the earliest (rabies vaccination at 12 weeks plus 21 days for immunity).",
+     "fr": "Les chiots venant d'un pays tiers listé peuvent entrer en Allemagne à 15 semaines au plus tôt (vaccin antirabique à 12 semaines + 21 jours d'immunité).",
+     "source": "https://dublin.diplo.de/ie-en/2398582-2398582"
+    },
+    {
+     "title_en": "Each German state has its own list",
+     "title_fr": "Chaque Land a sa propre liste",
+     "en": "German states can ban more breeds for dogs kept there permanently; the local authority can grant an authorisation. Check the rules of the state where you will live.",
+     "fr": "Les Länder peuvent interdire d'autres races pour les chiens qui y vivent ; l'autorité locale peut accorder une autorisation. Vérifiez les règles du Land où vous vivrez.",
+     "source": "https://www.zoll.de/EN/Private-individuals/Travel/Entering-Germany/Restrictions/Dangerous-dogs/provisions_imposed_by_individual_federal_states.html"
+    }
+   ],
+   "fr_prep": "en "
+  },
+  {
+   "code": "NL",
+   "slug": "netherlands",
+   "slug_fr": "pays-bas",
+   "name_en": "the Netherlands",
+   "name_fr": "Pays-Bas",
+   "system": "EU",
+   "cities": [
+    "amsterdam"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "aux "
+  },
+  {
+   "code": "BE",
+   "slug": "belgium",
+   "slug_fr": "belgique",
+   "name_en": "Belgium",
+   "name_fr": "Belgique",
+   "system": "EU",
+   "cities": [
+    "brussels"
+   ],
+   "tapeworm": false,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "IE",
+   "slug": "ireland",
+   "slug_fr": "irlande",
+   "name_en": "Ireland",
+   "name_fr": "Irlande",
+   "system": "EU",
+   "cities": [
+    "dublin"
+   ],
+   "tapeworm": true,
+   "young_animals_allowed": false,
+   "extra": [],
+   "fr_prep": "en "
+  },
+  {
+   "code": "CH",
+   "slug": "switzerland",
+   "slug_fr": "suisse",
+   "name_en": "Switzerland",
+   "name_fr": "Suisse",
+   "system": "CH",
+   "cities": [
+    "zurich",
+    "geneva"
+   ],
+   "fr_prep": "en ",
+   "extra": [],
+   "rules": [
+    {
+     "title_en": "From the EU",
+     "title_fr": "Depuis l'UE",
+     "en": "Dogs, cats and ferrets need a microchip, a valid rabies vaccination and a recognised pet passport. The first rabies vaccination can be given from 12 weeks and takes effect 21 days later.",
+     "fr": "Chiens, chats et furets doivent avoir une puce électronique, un vaccin antirabique valide et un passeport pour animaux reconnu. Le premier vaccin antirabique peut être fait dès 12 semaines et devient valable 21 jours plus tard.",
+     "source": "https://www.blv.admin.ch/blv/en/home/tiere/reisen-mit-heimtieren/hunde-katzen-und-frettchen.html"
+    },
+    {
+     "title_en": "From outside the EU",
+     "title_fr": "Hors UE",
+     "en": "Rules depend on the rabies risk of the departure country and an entry control is always required. From high-risk countries, a rabies antibody test and waiting periods apply, animals under seven months are not allowed, and direct arrival by plane needs an FSVO import authorisation.",
+     "fr": "Les règles dépendent du risque de rage du pays de départ et un contrôle à l'entrée est toujours obligatoire. Depuis les pays à risque élevé : titrage des anticorps antirabiques et délais d'attente, animaux de moins de sept mois refusés, et autorisation d'importation de l'OSAV pour une arrivée directe en avion.",
+     "source": "https://www.blv.admin.ch/blv/en/home/tiere/reisen-mit-heimtieren/hunde-katzen-und-frettchen.html"
+    },
+    {
+     "title_en": "Docked ears or tails",
+     "title_fr": "Oreilles ou queue coupées",
+     "en": "Importing dogs with docked ears and/or tails into Switzerland is prohibited.",
+     "fr": "L'importation en Suisse de chiens aux oreilles et/ou à la queue coupées est interdite.",
+     "source": "https://www.blv.admin.ch/blv/en/home/tiere/reisen-mit-heimtieren/hunde-katzen-und-frettchen.html"
+    },
+    {
+     "title_en": "Up to five pets",
+     "title_fr": "Cinq animaux maximum",
+     "en": "A private vehicle may carry up to five dogs, cats and ferrets. More are allowed only temporarily for competitions, exhibitions or sporting events, for animals at least six months old.",
+     "fr": "Un véhicule privé peut transporter jusqu'à cinq chiens, chats et furets. Au-delà, seulement temporairement pour des concours, expositions ou événements sportifs, avec des animaux d'au moins six mois.",
+     "source": "https://www.blv.admin.ch/blv/en/home/tiere/reisen-mit-heimtieren/hunde-katzen-und-frettchen.html"
+    }
+   ]
+  },
+  {
+   "code": "GB",
+   "slug": "great-britain",
+   "slug_fr": "grande-bretagne",
+   "name_en": "Great Britain",
+   "name_fr": "Grande-Bretagne",
+   "system": "GB",
+   "cities": [
+    "london"
+   ],
+   "fr_prep": "en ",
+   "extra": [],
+   "rules": [
+    {
+     "title_en": "England, Scotland and Wales",
+     "title_fr": "Angleterre, Écosse et pays de Galles",
+     "en": "These are the rules for Great Britain. Northern Ireland follows different rules.",
+     "fr": "Ces règles concernent la Grande-Bretagne. L'Irlande du Nord suit des règles différentes.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
+     "title_en": "Microchip first",
+     "title_fr": "La puce d'abord",
+     "en": "Your dog, cat or ferret must be microchipped before its rabies vaccination.",
+     "fr": "Votre chien, chat ou furet doit être pucé avant son vaccin antirabique.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
+     "title_en": "Rabies vaccination: wait 21 days",
+     "title_fr": "Vaccin antirabique : attendre 21 jours",
+     "en": "Wait at least 21 full days after the first rabies vaccination (or the last of the first course) before travelling. A rabies blood test may also be needed depending on the country you leave from.",
+     "fr": "Attendez au moins 21 jours pleins après le premier vaccin antirabique (ou la dernière injection de la primo-vaccination) avant de voyager. Un test sanguin peut aussi être demandé selon le pays de départ.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
+     "title_en": "Documents",
+     "title_fr": "Documents",
+     "en": "Your pet needs a pet passport, an animal health certificate or a GB pet health certificate, depending on where you travel from.",
+     "fr": "Votre animal a besoin d'un passeport pour animaux, d'un certificat sanitaire (animal health certificate) ou d'un GB pet health certificate, selon le pays de départ.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
+     "title_en": "Tapeworm treatment for dogs",
+     "title_fr": "Traitement contre le ténia pour les chiens",
+     "en": "Dogs must be treated for tapeworm no less than 24 hours and no more than 5 days before arriving in Great Britain.",
+     "fr": "Les chiens doivent être traités contre le ténia entre 24 heures et 5 jours avant l'arrivée en Grande-Bretagne.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
+     "title_en": "Approved routes",
+     "title_fr": "Itinéraires agréés",
+     "en": "Check the approved travel routes before you go. Travel within the UK or from Ireland does not need one.",
+     "fr": "Vérifiez les itinéraires agréés avant de partir. Ce n'est pas nécessaire au sein du Royaume-Uni ou depuis l'Irlande.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
+     "title_en": "Banned dog types",
+     "title_fr": "Types de chiens interdits",
+     "en": "Pit Bull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro and XL Bully types are banned, judged on appearance rather than breed name. A banned dog can only come in with a valid Certificate of Exemption.",
+     "fr": "Les types Pit Bull Terrier, Tosa japonais, Dogo Argentino, Fila Brasileiro et XL Bully sont interdits, selon l'apparence et non le nom de la race. Un chien interdit ne peut entrer qu'avec un certificat d'exemption valide.",
+     "source": "https://www.gov.uk/control-dog-public/banned-dogs",
+     "source2": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
+     "title_en": "If the rules are not met",
+     "title_fr": "Si les règles ne sont pas respectées",
+     "en": "Your pet can be put into quarantine for up to 4 months, or refused entry if you arrived by sea. Bringing more than 5 pets triggers extra rules unless for a competition, show or sporting event.",
+     "fr": "Votre animal peut être placé en quarantaine jusqu'à 4 mois, ou refoulé si vous arrivez par la mer. Au-delà de 5 animaux, d'autres règles s'appliquent, sauf pour un concours, une exposition ou un événement sportif.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+    }
+   ]
+  }
+ ]
+}
