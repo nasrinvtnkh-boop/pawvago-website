@@ -11,17 +11,17 @@ const city = cities[cityId];
 if (!city) { console.error(`Unknown city "${cityId}". Add it to data/places-cities.json.`); process.exit(1); }
 
 const UA = 'PawVago/1.0 (+https://www.pawvago.com; contact@pawvago.com)';
-const MIRRORS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const MIRRORS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
 async function overpass(query) {
-  for (const url of MIRRORS) {
+  for (const url of [...MIRRORS, ...MIRRORS]) { // two rounds: public servers are often busy for a moment
     try {
       const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA },
         body: 'data=' + encodeURIComponent(query), signal: AbortSignal.timeout(200000) });
       if (r.ok) return (await r.json()).elements || [];
       console.warn(url, r.status);
     } catch (e) { console.warn(url, e.message); }
-    await new Promise(res => setTimeout(res, 10000)); // be polite before the next mirror
+    await new Promise(res => setTimeout(res, 20000)); // be polite before the next mirror
   }
   throw new Error('All Overpass mirrors failed');
 }
@@ -35,7 +35,8 @@ async function rest(path, { method = 'GET', body, prefer } = {}) {
   return text ? JSON.parse(text) : null;
 }
 
-const elements = await overpass(overpassQuery(city.overpass_area));
+const elements = await overpass(overpassQuery(city.overpass_area, city.overpass_bbox));
+console.log(`Overpass returned ${elements.length} elements for ${city.name}.`);
 const rows = normalize(elements, city);
 const count = (f) => rows.filter(f).length;
 const summary = {
