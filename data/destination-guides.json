@@ -696,6 +696,225 @@
      "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
     }
    ]
+  },
+  {
+   "code": "AE",
+   "slug": "united-arab-emirates",
+   "slug_fr": "emirats-arabes-unis",
+   "name_en": "the United Arab Emirates",
+   "name_fr": "Émirats arabes unis",
+   "fr_prep": "aux ",
+   "system": "OTHER",
+   "cities": [
+    "dubai",
+    "abu-dhabi"
+   ],
+   "answer_en": "Possible with an import permit from the Ministry of Climate Change and Environment (MOCCAE), valid 30 days. Pets travel as manifested cargo, must be microchipped and at least 15 weeks old, and some dog breeds are banned.",
+   "answer_fr": "Possible avec un permis d'importation du ministère du Changement climatique et de l'Environnement (MOCCAE), valable 30 jours. L'animal voyage en fret déclaré, doit être pucé et avoir au moins 15 semaines, et certaines races de chiens sont interdites.",
+   "rules": [
+    {
+     "title_en": "Import permit valid 30 days",
+     "title_fr": "Permis d'importation valable 30 jours",
+     "en": "Get an import permit from MOCCAE before travelling. It is valid for 30 days; a pet with an expired permit is not allowed in.",
+     "fr": "Obtenez un permis d'importation du MOCCAE avant de partir. Il est valable 30 jours ; un animal avec un permis expiré est refusé.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
+    },
+    {
+     "title_en": "Two pets per year",
+     "title_fr": "Deux animaux par an",
+     "en": "Only 2 cats, 2 dogs, or 1 cat and 1 dog are allowed per year.",
+     "fr": "Seuls 2 chats, 2 chiens, ou 1 chat et 1 chien sont autorisés par an.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
+    },
+    {
+     "title_en": "Cargo, microchip, 15 weeks",
+     "title_fr": "Fret, puce, 15 semaines",
+     "en": "Pets must travel to the UAE as manifested cargo, be identified with a microchip and be at least 15 weeks old at import.",
+     "fr": "L'animal doit voyager vers les Émirats en fret déclaré, être identifié par puce et avoir au moins 15 semaines à l'importation.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
+    },
+    {
+     "title_en": "Banned dog breeds",
+     "title_fr": "Races de chiens interdites",
+     "en": "Some dog breeds are not allowed into the UAE; check the current list on the MOCCAE permit page before booking.",
+     "fr": "Certaines races de chiens sont interdites aux Émirats ; vérifiez la liste à jour sur la page de permis du MOCCAE avant de réserver.",
+     "source": "https://www.moccae.gov.ae/en/services/export-import-services/import-permit-pets.aspx"
+    }
+   ]
+  },
+  {
+   "code": "MX",
+   "slug": "mexico",
+   "slug_fr": "mexique",
+   "name_en": "Mexico",
+   "name_fr": "Mexique",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [
+    "mexico-city",
+    "cancun"
+   ],
+   "answer_en": "Yes. On arrival, SENASICA inspects your dog or cat and issues an import certificate. From the US or Canada a physical inspection is enough; from other countries you need a health certificate issued no more than 15 days before.",
+   "answer_fr": "Oui. À l'arrivée, le SENASICA inspecte votre chien ou chat et délivre un certificat d'importation. Depuis les États-Unis ou le Canada, une inspection physique suffit ; depuis les autres pays, il faut un certificat de bonne santé de 15 jours maximum.",
+   "rules": [
+    {
+     "title_en": "Only dogs and cats count as pets",
+     "title_fr": "Seuls chiens et chats sont des animaux de compagnie",
+     "en": "In Mexico only dogs and cats are considered pets; other animals follow separate import requirements.",
+     "fr": "Au Mexique, seuls les chiens et les chats sont considérés comme animaux de compagnie ; les autres animaux suivent d'autres règles.",
+     "source": "https://embamex.sre.gob.mx/serbia/index.php/ingreso-de-mascotas"
+    },
+    {
+     "title_en": "From the US or Canada",
+     "title_fr": "Depuis les États-Unis ou le Canada",
+     "en": "Animals born in Mexico, the US or Canada and coming from the US or Canada get a physical inspection on arrival.",
+     "fr": "Les animaux nés au Mexique, aux États-Unis ou au Canada et venant des États-Unis ou du Canada passent une inspection physique à l'arrivée.",
+     "source": "https://embamex.sre.gob.mx/austria/images/Stories/CONSULAR/VISAS/2026_2_ANEXO_FAQ_mascotas_ENG.pdf"
+    },
+    {
+     "title_en": "From other countries",
+     "title_fr": "Depuis les autres pays",
+     "en": "Bring a good-health certificate issued by a veterinarian no more than 15 days before, and ask SENASICA staff at the point of entry for the import certificate (CZI).",
+     "fr": "Apportez un certificat de bonne santé délivré par un vétérinaire depuis 15 jours maximum, et demandez le certificat d'importation (CZI) au personnel du SENASICA au point d'entrée.",
+     "source": "https://embamex.sre.gob.mx/austria/images/Stories/CONSULAR/VISAS/2026_2_ANEXO_FAQ_mascotas_ENG.pdf"
+    },
+    {
+     "title_en": "Fee from the third pet",
+     "title_fr": "Frais à partir du 3e animal",
+     "en": "One or two pets need no payment; for three or more, the import certificate costs 1,620 Mexican pesos.",
+     "fr": "Un ou deux animaux : aucun frais ; à partir de trois, le certificat d'importation coûte 1 620 pesos mexicains.",
+     "source": "https://embamex.sre.gob.mx/serbia/index.php/ingreso-de-mascotas"
+    }
+   ]
+  },
+  {
+   "code": "TR",
+   "slug": "turkey",
+   "slug_fr": "turquie",
+   "name_en": "Türkiye",
+   "name_fr": "Turquie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [
+    "istanbul"
+   ],
+   "answer_en": "Yes, with a microchip, a rabies vaccination given after the microchip, and a rabies antibody test at an accredited lab at least 30 days after the vaccination. Up to 2 pets per person.",
+   "answer_fr": "Oui, avec une puce, un vaccin antirabique fait après la puce, et un titrage des anticorps antirabiques dans un laboratoire agréé au moins 30 jours après le vaccin. Deux animaux maximum par personne.",
+   "rules": [
+    {
+     "title_en": "Microchip, then rabies vaccine",
+     "title_fr": "Puce, puis vaccin antirabique",
+     "en": "The pet needs a passport or identification document, a microchip, and a rabies vaccination given after the microchip.",
+     "fr": "L'animal doit avoir un passeport ou document d'identification, une puce, et un vaccin antirabique fait après la puce.",
+     "source": "https://vskn.tarimorman.gov.tr/ataturk/Link/16/Kedi-Kopek-Seyahati"
+    },
+    {
+     "title_en": "Rabies antibody test",
+     "title_fr": "Titrage des anticorps",
+     "en": "At least 30 days after the rabies vaccination, a blood test at an accredited lab must show more than 0.5 IU.",
+     "fr": "Au moins 30 jours après le vaccin antirabique, une prise de sang dans un laboratoire agréé doit dépasser 0,5 UI.",
+     "source": "https://vskn.tarimorman.gov.tr/ataturk/Link/16/Kedi-Kopek-Seyahati"
+    },
+    {
+     "title_en": "Vaccine timing",
+     "title_fr": "Délai du vaccin",
+     "en": "Türkiye does not accept the 3-year rabies vaccination: the vaccine should be given between 30 days and 1 year before the flight.",
+     "fr": "La Turquie n'accepte pas le vaccin antirabique de 3 ans : le vaccin doit être fait entre 30 jours et 1 an avant le vol.",
+     "source": "https://inspection.canada.ca/animal-health/terrestrial-animals/exports/pets/republic-of-turkiye/eng/1468938029015/1468938141432"
+    },
+    {
+     "title_en": "Two pets per person",
+     "title_fr": "Deux animaux par personne",
+     "en": "You can bring up to 2 pets per person for a temporary stay.",
+     "fr": "Vous pouvez venir avec 2 animaux par personne au maximum pour un séjour temporaire.",
+     "source": "https://losangeles-cg.mfa.gov.tr/Mission/ShowInfoNote/410171"
+    }
+   ]
+  },
+  {
+   "code": "TH",
+   "slug": "thailand",
+   "slug_fr": "thailande",
+   "name_en": "Thailand",
+   "name_fr": "Thaïlande",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an import permit from the Department of Livestock Development, vaccinations at least 21 days before departure, and an official health certificate valid 10 days after endorsement.",
+   "answer_fr": "Oui, avec un permis d'importation du Département de l'élevage, des vaccins au moins 21 jours avant le départ, et un certificat sanitaire officiel valable 10 jours après visa.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d'importation",
+     "en": "Apply for an import permit by email to the Animal Quarantine Station (form R1/1) no later than 7 business days before departure.",
+     "fr": "Demandez un permis d'importation par e-mail à la station de quarantaine animale (formulaire R1/1) au plus tard 7 jours ouvrés avant le départ.",
+     "source": "https://cgchicago.thaiembassy.org/en/page/bringing-pets-to-thailand-2"
+    },
+    {
+     "title_en": "Vaccinations 21 days before",
+     "title_fr": "Vaccins 21 jours avant",
+     "en": "Dogs: rabies, distemper, hepatitis, parvovirus and leptospirosis. Cats: rabies and feline panleukopenia.",
+     "fr": "Chiens : rage, maladie de Carré, hépatite, parvovirose et leptospirose. Chats : rage et panleucopénie féline.",
+     "source": "https://cgchicago.thaiembassy.org/en/page/bringing-pets-to-thailand-2"
+    },
+    {
+     "title_en": "Health certificate valid 10 days",
+     "title_fr": "Certificat sanitaire valable 10 jours",
+     "en": "The official health certificate for dogs and cats is valid for 10 days after endorsement.",
+     "fr": "Le certificat sanitaire officiel des chiens et chats est valable 10 jours après visa.",
+     "source": "https://cgchicago.thaiembassy.org/en/page/bringing-pets-to-thailand-2"
+    },
+    {
+     "title_en": "Age and breeds",
+     "title_fr": "Âge et races",
+     "en": "Dogs and cats must be 4 months or older. No dog breeds are banned from import, but airlines may have their own restrictions.",
+     "fr": "Chiens et chats doivent avoir au moins 4 mois. Aucune race de chien n'est interdite à l'importation, mais les compagnies peuvent avoir leurs propres restrictions.",
+     "source": "https://www.opsmoac.go.th/dc-news-files-431091791299"
+    }
+   ]
+  },
+  {
+   "code": "MA",
+   "slug": "morocco",
+   "slug_fr": "maroc",
+   "name_en": "Morocco",
+   "name_fr": "Maroc",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with a microchip put in before the rabies vaccination, a rabies vaccination more than 30 days before travel, and the official Moroccan health certificate for importing dogs and cats. Plan the return too: coming back to the EU needs a rabies antibody test.",
+   "answer_fr": "Oui, avec une puce posée avant le vaccin antirabique, un vaccin antirabique fait plus de 30 jours avant le voyage, et le certificat sanitaire officiel marocain d'importation des chiens et chats. Prévoyez aussi le retour : rentrer dans l'UE exige un titrage des anticorps antirabiques.",
+   "rules": [
+    {
+     "title_en": "Microchip before vaccination",
+     "title_fr": "Puce avant le vaccin",
+     "en": "Animals must be identified with a permanent mark before their rabies vaccination, as stated on the Moroccan import certificate.",
+     "fr": "Les animaux doivent être identifiés par une marque permanente avant le vaccin antirabique, comme l'indique le certificat d'importation marocain.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/morocco-dog-cat_0.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination 30 days before",
+     "title_fr": "Vaccin antirabique 30 jours avant",
+     "en": "The dog must be vaccinated against rabies more than 30 days before travelling, then a vet fills in the Moroccan health certificate for importing dogs and cats.",
+     "fr": "Le chien doit être vacciné contre la rage plus de 30 jours avant le voyage, puis un vétérinaire remplit le certificat sanitaire marocain d'importation des chiens et chats.",
+     "source": "https://wipo.int/dc2013/fr/guidedogs"
+    },
+    {
+     "title_en": "Official health certificate",
+     "title_fr": "Certificat sanitaire officiel",
+     "en": "Use Morocco's veterinary health certificate model for importing dogs and cats from your departure country, completed by your vet and endorsed by the official veterinary authority.",
+     "fr": "Utilisez le modèle de certificat sanitaire vétérinaire marocain pour l'importation de chiens et chats correspondant à votre pays de départ, rempli par votre vétérinaire et visé par l'autorité vétérinaire officielle.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/morocco-dog-cat_0.pdf",
+     "source2": "https://wipo.int/dc2013/fr/guidedogs"
+    },
+    {
+     "title_en": "Coming back to the EU",
+     "title_fr": "Revenir dans l'UE",
+     "en": "Morocco is outside the EU: to come back, your pet needs a rabies antibody test and, if it is done after leaving the EU, a 3-month wait. Do the test before you leave.",
+     "fr": "Le Maroc est hors UE : pour revenir, votre animal a besoin d'un titrage des anticorps antirabiques et, s'il est fait après la sortie de l'UE, d'une attente de 3 mois. Faites le test avant de partir.",
+     "source": "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_en.htm"
+    }
+   ]
   }
  ]
 }
