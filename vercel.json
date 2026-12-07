@@ -91,6 +91,10 @@
     {
       "source": "/fr/compagnies-aeriennes",
       "destination": "/api/airline-page?lang=fr"
+    },
+    {
+      "source": "/fr",
+      "destination": "/fr/index.html"
     }
   ]
 }
