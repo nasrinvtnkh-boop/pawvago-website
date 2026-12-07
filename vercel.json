@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/api/((?!places-page|airline-page|sitemap).*)",
+      "source": "/api/((?!places-page|airline-page|guide-page|sitemap).*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -95,6 +95,22 @@
     {
       "source": "/fr",
       "destination": "/fr/index.html"
+    },
+    {
+      "source": "/guides/:slug",
+      "destination": "/api/guide-page?slug=:slug"
+    },
+    {
+      "source": "/guides",
+      "destination": "/api/guide-page"
+    },
+    {
+      "source": "/fr/guides/:slug",
+      "destination": "/api/guide-page?lang=fr&slug=:slug"
+    },
+    {
+      "source": "/fr/guides",
+      "destination": "/api/guide-page?lang=fr"
     }
   ]
 }

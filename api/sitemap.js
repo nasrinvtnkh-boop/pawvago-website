@@ -3,6 +3,7 @@
 
 import { CITIES, placeIndexable } from './places-page.js';
 import { loadSnapshot, airlineSlug, indexable, BASE } from './airline-page.js';
+import { loadGuides, GUIDE_BASE } from './guide-page.js';
 
 const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
 const ANON = 'sb_publishable_xMRGDw5Z8nLRBDLOMFTCFw_Yu3yB7BV';
@@ -23,13 +24,17 @@ async function allPlaces() {
   return out;
 }
 
-export function buildSitemap(places, snap) {
+export function buildSitemap(places, snap, guides = null) {
   const urls = [{ loc: '/', priority: '1.0', changefreq: 'weekly' }, { loc: '/fr/', priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/mentions-legales', priority: '0.2' }];
   if (snap) {
     for (const base of Object.values(BASE)) {
       urls.push({ loc: base, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
       for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, lastmod: a.reviewed_on || snap.reviewed_on, priority: '0.8' });
     }
+  }
+  if (guides) for (const lang of ['en', 'fr']) {
+    urls.push({ loc: GUIDE_BASE[lang], lastmod: guides.reviewed_on, priority: '0.9', changefreq: 'weekly' });
+    for (const c of guides.countries) urls.push({ loc: `${GUIDE_BASE[lang]}/${lang === 'fr' ? c.slug_fr : c.slug}`, lastmod: guides.reviewed_on, priority: '0.9' });
   }
   urls.push({ loc: '/places', priority: '0.8', changefreq: 'weekly' });
   const idByName = Object.fromEntries(Object.entries(CITIES).map(([id, c]) => [c.name, id]));
@@ -52,10 +57,10 @@ export default async function handler(req, res) {
   const host = req.headers?.host;
   const origin = host && /^[a-z0-9.-]+(:\d+)?$/i.test(host) ? `https://${host}` : SITE;
   try {
-    const [places, snap] = await Promise.all([allPlaces(), loadSnapshot(origin).catch(() => null)]);
+    const [places, snap, guides] = await Promise.all([allPlaces(), loadSnapshot(origin).catch(() => null), loadGuides(origin).catch(() => null)]);
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
-    return res.status(200).send(buildSitemap(places, snap));
+    return res.status(200).send(buildSitemap(places, snap, guides));
   } catch (error) {
     console.error('sitemap', error?.message);
     res.setHeader('Cache-Control', 'no-store');

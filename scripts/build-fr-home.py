@@ -89,6 +89,8 @@ for hl, href in (('en', 'https://www.pawvago.com/'), ('fr', 'https://www.pawvago
 for a in soup.find_all('a', href=True):
     if a['href'] == '/airlines':
         a['href'] = '/fr/compagnies-aeriennes'
+    elif a['href'] == '/guides':
+        a['href'] = '/fr/guides'
 for el in soup.find_all(['link', 'script', 'img', 'source', 'a']):
     for attr in ('href', 'src', 'srcset'):
         v = el.get(attr)
