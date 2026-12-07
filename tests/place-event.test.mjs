@@ -1,10 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-const src = readFileSync(new URL('../api/place-event.js', import.meta.url), 'utf8')
-  .replace("from '../lib/rate-limit.js'", `from '${new URL('../lib/rate-limit.js', import.meta.url)}'`);
-const mod = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
-const handler = mod.default;
+import { readFileSync, readdirSync } from 'node:fs';
+const mod = await import('../lib/place-event.js');
+const handler = mod.placeEvent;
 const PLACE = '0b6f1c2e-3d4a-4b5c-8d9e-0f1a2b3c4d5e';
 const UA = 'Mozilla/5.0 (iPhone) Safari/605';
 const env = { PV_AI_SUPABASE_URL: 'https://x.supabase.co', PV_AI_SUPABASE_ANON_KEY: 'anon', PV_AI_QUOTA_SECRET: 's'.repeat(72) };
@@ -38,4 +36,11 @@ test('browser code no longer calls the stats function directly', () => {
   const js = readFileSync(new URL('../places.js', import.meta.url), 'utf8');
   assert.ok(!js.includes('record_place_event'));
   assert.ok(js.includes('/api/place-event'));
+});
+
+test('endpoint is routed through an existing function (Hobby plan: max 12 functions)', () => {
+  const v = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.ok(v.rewrites.some(r => r.source === '/api/place-event' && r.destination === '/api/pet-places?action=event'));
+  
+  assert.ok(readdirSync(new URL('../api/', import.meta.url)).filter(f => /\.(m?js)$/.test(f)).length <= 12);
 });
