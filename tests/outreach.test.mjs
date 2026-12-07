@@ -56,3 +56,13 @@ test('English emails for London carry the same essentials', () => {
   }
   assert.match(buildEmail({ ...args, category: 'pet_shop', lang: 'en', city: 'London' }).subject, /map of London/);
 });
+
+test('daily email budget warms up week by week', async () => {
+  const { dailyBudget } = await import('../scripts/outreach-ramp.mjs');
+  const d = s => new Date(`${s}T10:00:00Z`);
+  assert.equal(dailyBudget('2026-12-08', 150, d('2026-12-08')), 20);
+  assert.equal(dailyBudget('2026-12-08', 150, d('2026-12-16')), 40);
+  assert.equal(dailyBudget('2026-12-08', 150, d('2026-12-23')), 80);
+  assert.equal(dailyBudget('2026-12-08', 150, d('2027-01-05')), 150);
+  assert.equal(dailyBudget('2026-12-08', 10, d('2027-01-05')), 10);
+});

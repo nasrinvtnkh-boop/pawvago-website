@@ -1,12 +1,16 @@
-/* Daily partner outreach through Brevo: new emails (max DAILY_LIMIT) + one follow-up after 7 days.
-   Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, BREVO_API_KEY, DAILY_LIMIT per city (default 20), DRY_RUN=1.
-   Which cities send is outreach_settings.cities (each needs the switch on too).
+/* Daily partner outreach through Brevo: new emails + one follow-up after 7 days.
+   Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, BREVO_API_KEY, DRY_RUN=1.
+   outreach_settings: sending_enabled, cities, daily_limit (cap for all cities together), ramp_start.
+   The daily total warms up from ramp_start (20, 40, 80, then daily_limit) so pawvago.com does not land in spam.
    Replies go to r-<token>@reply.pawvago.com and are handled by api/outreach-inbound.js. */
+import { readFileSync } from 'node:fs';
 import { buildEmail, replyAddress, SENDER } from './outreach-templates.mjs';
+import { dailyBudget } from './outreach-ramp.mjs';
 
 const { SUPABASE_URL: SB, SUPABASE_SERVICE_ROLE_KEY: KEY, BREVO_API_KEY: BREVO } = process.env;
-const LANG = { Paris: 'fr', London: 'en' };
-const LIMIT = Math.min(Number(process.env.DAILY_LIMIT || 20), 50);
+const CITY_DATA = JSON.parse(readFileSync(new URL('../data/places-cities.json', import.meta.url), 'utf8'));
+const CITY_ID = Object.fromEntries(Object.entries(CITY_DATA).map(([id, c]) => [c.name.toLowerCase(), id]));
+const LANG_OK = new Set(['fr', 'en']); // languages with email templates
 const DRY = process.env.DRY_RUN === '1';
 if (!SB || !KEY) { console.error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required'); process.exit(1); }
 if (!BREVO && !DRY) { console.log('BREVO_API_KEY is not set yet: nothing sent.'); process.exit(0); }
@@ -19,12 +23,21 @@ async function rest(path, { method = 'GET', body, prefer } = {}) {
   return text ? JSON.parse(text) : null;
 }
 
-const [settings] = await rest('outreach_settings?select=sending_enabled,note,cities&id=eq.1');
+const [settings] = await rest('outreach_settings?select=sending_enabled,note,cities,daily_limit,ramp_start&id=eq.1');
 if (!settings?.sending_enabled && !DRY) { console.log(`Sending is switched off in outreach_settings: ${settings?.note || ''}`); process.exit(0); }
 
+const CITIES = settings?.cities || ['Paris'];
+let budget = dailyBudget(settings?.ramp_start, settings?.daily_limit ?? 150);
+console.log(`Daily budget today: ${budget} emails for ${CITIES.length} cities.`);
 const totals = [];
-for (const CITY of settings?.cities || ['Paris']) {
-  const lang = LANG[CITY] || 'en';
+for (const [i, CITY] of CITIES.entries()) {
+  if (budget <= 0) break;
+  const cityId = CITY_ID[CITY.toLowerCase()];
+  if (!cityId) { console.warn(`${CITY}: not in data/places-cities.json, skipped`); continue; }
+  const cityLang = CITY_DATA[cityId].language;
+  const lang = LANG_OK.has(cityLang) ? cityLang : 'en';
+  // Share what is left fairly between the remaining cities; unused room rolls over to the next ones.
+  const LIMIT = Math.max(1, Math.ceil(budget / (CITIES.length - i)));
   const queued = await rest('rpc/queue_outreach', { method: 'POST', body: { p_city: CITY, p_language: lang } });
   console.log(`${CITY}: newly queued ${queued}`);
 
@@ -36,7 +49,6 @@ for (const CITY of settings?.cities || ['Paris']) {
   const fresh = room ? await rest(`outreach?select=${sel}&status=eq.queued${cityF}&order=created_at.asc&limit=${room}`) : [];
   const suppressed = new Set((await rest('outreach_suppressions?select=email')).map(s => s.email));
 
-  const cityId = CITY.toLowerCase();
   let sent = 0, failed = 0;
   for (const [kind, rows] of [['followup', followups], ['first', fresh]]) {
     for (const o of rows) {
@@ -69,6 +81,7 @@ for (const CITY of settings?.cities || ['Paris']) {
       await new Promise(res => setTimeout(res, 3000)); // spread sends
     }
   }
+  budget -= followups.length + fresh.length;
   totals.push({ city: CITY, followups: followups.length, new: fresh.length, sent, failed, dryRun: DRY });
 
 }
