@@ -42,3 +42,17 @@ test('inbound webhook rejects a wrong key and finds the token in recipients', as
   assert.equal(res.code, 200);
   if (old === undefined) delete process.env.OUTREACH_INBOUND_SECRET; else process.env.OUTREACH_INBOUND_SECRET = old;
 });
+
+test('English emails for London carry the same essentials', () => {
+  for (const category of ['vet', 'pet_shop', 'grooming', 'hotel', 'boarding']) for (const kind of ['first', 'followup']) {
+    const m = buildEmail({ ...args, category, kind, lang: 'en', city: 'London' });
+    const body = m.text.split('\n—\n')[0];
+    assert.ok(body.split(/\s+/).length <= 150, `${category}/${kind} too long`);
+    assert.match(body, /^Hello,/);
+    assert.match(m.text, /reply to this email/);
+    assert.match(m.text, /Unsubscribe: https/);
+    assert.ok(m.text.includes('SIREN 133 507 962') && m.text.includes(args.pageUrl));
+    if (kind === 'first') assert.match(m.text, /free and will stay free/);
+  }
+  assert.match(buildEmail({ ...args, category: 'pet_shop', lang: 'en', city: 'London' }).subject, /map of London/);
+});
