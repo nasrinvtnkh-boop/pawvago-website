@@ -54,7 +54,6 @@ for (const p of todo) {
   const now = new Date().toISOString();
   if (email) found.push({ name: p.name, email, source }); else none.push({ name: p.name, website: p.website_url, contact_page: contactPage, reachable: !!home });
   if (!dryRun) {
-    // Same keys in both rows so PostgREST accepts the upsert.
     const row = email ? { place_id: p.id, outreach_email: email, email_kind: 'generic', email_source: source, contact_page: contactPage, email_checked_at: now }
       : { place_id: p.id, contact_page: contactPage, email_checked_at: now };
     await rest('place_private?on_conflict=place_id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: [row] });
