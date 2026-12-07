@@ -12,7 +12,7 @@
   const num = (n, digits = 0) => new Intl.NumberFormat(fa() ? "fa-IR" : "en-GB", {maximumFractionDigits: digits}).format(n);
 
   let railData = null;
-  const railReady = fetch("data/rail-pet-policies.json", {cache: "no-store"})
+  const railReady = fetch("/data/rail-pet-policies.json", {cache: "no-store"})
     .then(r => r.ok ? r.json() : null).then(d => { railData = Array.isArray(d?.operators) ? d : null; return railData; })
     .catch(() => null);
 

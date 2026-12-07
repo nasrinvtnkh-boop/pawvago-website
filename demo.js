@@ -54,7 +54,7 @@
   overlay.hidden = true;
   overlay.innerHTML = [
     '<div class="pvd-dialog" role="dialog" aria-modal="true" aria-labelledby="pvdTitle" aria-describedby="pvdDescription">',
-    '<header class="pvd-topbar"><div class="pvd-brand"><img src="assets/logo.svg" alt="" width="38" height="38"><strong>PawVago</strong><span>PRODUCT TOUR</span></div>',
+    '<header class="pvd-topbar"><div class="pvd-brand"><img src="/assets/logo.svg" alt="" width="38" height="38"><strong>PawVago</strong><span>PRODUCT TOUR</span></div>',
     '<div class="pvd-top-actions"><span id="pvdStatus">INTERACTIVE PRODUCT TOUR</span><button id="pvdClose" type="button" aria-label="Close demo">×</button></div></header>',
     '<div class="pvd-content"><aside class="pvd-sidebar"><div class="pvd-sidebar-title">THE PAWVAGO EXPERIENCE</div><div class="pvd-chapters" id="pvdChapters" aria-label="Demo chapters"></div>',
     '<div class="pvd-sidebar-note">ⓘ Interactive walkthrough with sample data. No live booking or travel approval.</div></aside>',

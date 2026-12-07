@@ -70,3 +70,15 @@ test('French airline pages with hreflang', async () => {
   assert.match(airlinePage(af, snap, 'en'), /hreflang="fr" href="https:\/\/www\.pawvago\.com\/fr\/compagnies-aeriennes\//);
   assert.match(indexPage(snap, 'fr'), /Compagnies aériennes/);
 });
+
+test('French homepage is built with French text and hreflang', async () => {
+  const fr = await readFile(new URL('../fr/index.html', import.meta.url), 'utf8');
+  const en = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(fr, /<html[^>]*lang="fr"/);
+  assert.match(fr, /data-page-lang="fr"/);
+  assert.match(fr.match(/<link[^>]*canonical[^>]*>/)[0], /https:\/\/www\.pawvago\.com\/fr\/"/);
+  assert.match(fr, /hreflang="en"/);
+  assert.match(en, /hreflang="fr" href="https:\/\/www\.pawvago\.com\/fr\/"/);
+  assert.match(fr, /Lieux pour animaux/);
+  assert.doesNotMatch(fr, /(src|href)="(?!https?:|\/|#|mailto:|data:)[a-z]/i, 'asset paths are absolute');
+});

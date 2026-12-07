@@ -4,7 +4,7 @@
   dict.fa=["بررسی سفر", "روش کار", "پیش‌نمایش اپلیکیشن", "تماس", "ورود", "ساخت حساب", "دستیار شخصی هوشمند شما برای سفر با حیوان خانگی", "دنیا را بگردید،", "همراه بهترین دوستتان.", "به پاواگو بگو حیوان خانگی‌ات کیست، مقصدت کجاست و چه زمانی سفر می‌کنی. پاواگو الزامات همان سفر را یک‌جا مرتب می‌کند.", "امتحان کنید", "قوانین ایرلاین‌ها برای حیوانات خانگی", "جست‌وجوی ایرلاین‌ها", "پنهان‌کردن ایرلاین‌ها"];
   dict.zh=["行程检查", "使用方法", "移动版预览", "联系我们", "登录", "创建账户", "您的 AI 宠物出行私人助理", "与最好的朋友", "一起环游世界。", "告诉 PawVago 您的宠物信息、目的地和出发时间，平台会为这趟行程整理所需手续。", "试用产品", "航空公司宠物规定", "搜索航空公司", "隐藏航空公司"];
   dict.hi=["यात्रा जाँच", "यह कैसे काम करता है", "मोबाइल प्रीव्यू", "संपर्क करें", "लॉग इन", "खाता बनाएँ", "पालतू यात्रा के लिए आपका AI निजी सहायक", "अपने सबसे अच्छे दोस्त के साथ", "दुनिया घूमें।", "PawVago को बताएँ कि आपका पालतू कौन है, आप कहाँ और कब जा रहे हैं। प्लेटफ़ॉर्म उसी यात्रा के लिए ज़रूरी नियम व्यवस्थित करता है।", "उत्पाद आज़माएँ", "एयरलाइन पालतू नियम", "एयरलाइन खोजें", "एयरलाइन छिपाएँ"];
-  const selectors=[".desktop-nav a:nth-child(1)",".desktop-nav a:nth-child(2)",".desktop-nav a:nth-child(3)",".desktop-nav a:nth-child(4)","#loginBtn","#signupBtn",".hero .eyebrow",".hero h1",".hero h1 span",".pv-how-summary p","#ctaSignup",".pvj-airline-summary-copy strong",".pvj-airline-open-text"];
+  const selectors=[".desktop-nav a[href=\"#journey-lab\"]",".desktop-nav a[href=\"#how\"]",".desktop-nav a[href=\"#mobile-app\"]",".desktop-nav a[href=\"#contact\"]","#loginBtn","#signupBtn",".hero .eyebrow",".hero h1",".hero h1 span",".pv-how-summary p","#ctaSignup",".pvj-airline-summary-copy strong",".pvj-airline-open-text"];
   const picker=document.getElementById('pvLanguage');
   const originals=selectors.map(q=>document.querySelector(q)?.innerHTML||'');
   const safeLang=lang=>Object.prototype.hasOwnProperty.call(dict,lang)?lang:'en';
@@ -712,7 +712,7 @@
   const loadPack=lang=>new Promise(resolve=>{
     if(packs[lang])return resolve(packs[lang]);
     const script=document.createElement('script');
-    script.src='i18n/'+lang+'.js?v=1';
+    script.src='/i18n/'+lang+'.js?v=2';
     script.onload=()=>resolve(packs[lang]||null);
     script.onerror=()=>resolve(null);
     document.head.append(script);
@@ -838,9 +838,19 @@
     });
     try{localStorage.setItem('pawvago-language',lang)}catch(_){}
   };
-  picker?.addEventListener('change',()=>apply(picker.value));
-  let initial='en';try{initial=safeLang(localStorage.getItem('pawvago-language')||'en')}catch(_){}
-  apply(initial);
+  // English and French homepages are separate URLs (/ and /fr/) so search engines index both.
+  const pageLang=document.documentElement.dataset.pageLang||'en';
+  const goTo=lang=>{
+    if(lang==='fr'&&pageLang!=='fr'){location.href='/fr/'+location.hash;return true;}
+    if(lang!=='fr'&&pageLang==='fr'){location.href='/'+location.hash;return true;}
+    return false;
+  };
+  picker?.addEventListener('change',()=>{try{localStorage.setItem('pawvago-language',safeLang(picker.value))}catch(_){} if(!goTo(picker.value))apply(picker.value);});
+  let saved=null;try{saved=localStorage.getItem('pawvago-language')}catch(_){}
+  // On /fr/ the page is French. On / a visitor who chose French before is sent to /fr/.
+  const initial=pageLang==='fr'?'fr':safeLang(saved||'en');
+  if(initial==='fr'&&pageLang!=='fr')goTo('fr');
+  apply(initial==='fr'&&pageLang!=='fr'?'en':initial);
   if(picker){
   // Native options cannot render a custom flag. Keep the select as a no-JS
   // fallback and use a native disclosure with real buttons for consistent icons.
@@ -859,7 +869,7 @@
     icon.className='pv-language-flag';
     icon.setAttribute('aria-hidden','true');
     if(option.value==='fa'){
-      icon.src='assets/persian-lion-sun.svg';icon.alt='';icon.width=22;icon.height=15;
+      icon.src='/assets/persian-lion-sun.svg';icon.alt='';icon.width=22;icon.height=15;
     }else{icon.textContent=option.textContent.split(' ')[0];}
     const label=document.createElement('span');
     label.lang=option.value;label.dir='auto';

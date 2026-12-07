@@ -24,7 +24,7 @@ async function allPlaces() {
 }
 
 export function buildSitemap(places, snap) {
-  const urls = [{ loc: '/', priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/mentions-legales', priority: '0.2' }];
+  const urls = [{ loc: '/', priority: '1.0', changefreq: 'weekly' }, { loc: '/fr/', priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/mentions-legales', priority: '0.2' }];
   if (snap) {
     for (const base of Object.values(BASE)) {
       urls.push({ loc: base, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
