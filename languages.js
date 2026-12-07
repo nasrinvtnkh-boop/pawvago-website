@@ -848,7 +848,9 @@
   picker?.addEventListener('change',()=>{try{localStorage.setItem('pawvago-language',safeLang(picker.value))}catch(_){} if(!goTo(picker.value))apply(picker.value);});
   let saved=null;try{saved=localStorage.getItem('pawvago-language')}catch(_){}
   // On /fr/ the page is French. On / a visitor who chose French before is sent to /fr/.
-  const initial=pageLang==='fr'?'fr':safeLang(saved||'en');
+  // No choice saved yet: a browser set to French opens the French homepage.
+  const browserFr=/^fr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');
+  const initial=pageLang==='fr'?'fr':safeLang(saved||(browserFr?'fr':'en'));
   if(initial==='fr'&&pageLang!=='fr')goTo('fr');
   apply(initial==='fr'&&pageLang!=='fr'?'en':initial);
   if(picker){
