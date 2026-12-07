@@ -91,6 +91,9 @@ for a in soup.find_all('a', href=True):
         a['href'] = '/fr/compagnies-aeriennes'
     elif a['href'] == '/guides':
         a['href'] = '/fr/guides'
+    elif a['href'] == '/privacy':
+        a['href'] = '/confidentialite'
+        a.string = 'Confidentialité'
 for el in soup.find_all(['link', 'script', 'img', 'source', 'a']):
     for attr in ('href', 'src', 'srcset'):
         v = el.get(attr)
