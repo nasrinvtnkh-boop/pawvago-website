@@ -63,3 +63,11 @@ test('fonts are self-hosted: no Google Fonts requests from pages or CSP', async 
     if (/fonts\.(googleapis|gstatic)\.com/.test(s)) throw new Error(f + ' still references Google Fonts');
   }
 });
+
+test('supabase-js is self-hosted, not loaded from a CDN', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const f of ['index.html', 'fr/index.html', 'reset-password.html', 'api/places-page.js', 'vercel.json']) {
+    const s = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+    if (/cdn\.jsdelivr\.net\/npm\/@supabase/.test(s)) throw new Error(f + ' still loads supabase-js from a CDN');
+  }
+});
