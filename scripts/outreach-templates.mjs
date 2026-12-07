@@ -40,25 +40,53 @@ const BODY = {
 };
 BODY.grooming = BODY.pet_shop;
 
+
+// ---- English (UK cities) ----
+const EN_INTRO = city => `My name is Nasrin and I’m launching PawVago in ${city}: a platform that helps people with dogs, cats, birds and exotic pets travel with less stress (airline rules, entry requirements, documents) and find the right places when they arrive, in several languages.`;
+const EN_PRICE = 'Your listing is free and will stay free, with no commitment.';
+const EN_PERKS = 'It includes a direct link to your website and phone number, seen by travellers from around the world.';
+const EN_REPLY = 'To complete or correct your listing, simply reply to this email';
+const BODY_EN = {
+  vet: (n, c) => ({ subject: `${n} is on PawVago — your listing is ready`, lines: [EN_INTRO(c),
+    'Travellers often need a vet before they leave, for a health certificate or travel paperwork. Your practice is already on our map:',
+    '{{page}}', EN_PRICE, EN_PERKS, `${EN_REPLY}: opening hours, the animals you treat (exotics, birds…), travel paperwork.`] }),
+  pet_shop: (n, c) => ({ subject: `${n} is on the PawVago map of ${c}`, lines: [EN_INTRO(c),
+    'Travellers and newcomers look for pet shops they can trust near them. Your shop is already on our map:',
+    '{{page}}', EN_PRICE, EN_PERKS, `${EN_REPLY}: opening hours, the animals you cater for, photos.`] }),
+  hotel: (n, c) => ({ subject: `${n} listed as a pet-friendly hotel in ${c}`, lines: [EN_INTRO(c),
+    'People travelling with a pet look for hotels that state their pet policy clearly. According to OpenStreetMap you welcome pets, so you’re on our map:',
+    '{{page}}', EN_PRICE, EN_PERKS, `${EN_REPLY}: your pet conditions (size, fee, number of pets), services, photos.`] }),
+  boarding: (n, c) => ({ subject: 'Your boarding on PawVago', lines: [EN_INTRO(c),
+    `People who travel without their pet look for boarding they can trust. ${n} is already on our map:`,
+    '{{page}}', EN_PRICE, EN_PERKS, `${EN_REPLY}: the animals you take, availability, prices.`] })
+};
+BODY_EN.grooming = BODY_EN.pet_shop;
+const WORDS = {
+  fr: { greeting: 'Bonjour,', bye: 'Bonne journée,', sign: 'Nasrin\nFondatrice de PawVago', re: 'Re : ',
+    follow: ['Je me permets de vous relancer : votre fiche gratuite sur PawVago est ici', '{{page}}', 'Il suffit de répondre à cet e-mail pour la compléter. Si cela ne vous intéresse pas, aucun souci : je ne vous écrirai plus.'],
+    why: 'Vous recevez ce message car l’adresse professionnelle de votre établissement est publique.', stop: 'Ne plus recevoir nos e-mails' },
+  en: { greeting: 'Hello,', bye: 'Have a nice day,', sign: 'Nasrin\nFounder, PawVago', re: 'Re: ',
+    follow: ['Just a quick reminder: your free listing on PawVago is here', '{{page}}', 'Simply reply to this email to complete it. If you’re not interested, no problem: I won’t write again.'],
+    why: 'You’re receiving this because your business’s email address is public.', stop: 'Unsubscribe' }
+};
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-/** Build one email. kind: 'first' | 'followup'. */
-export function buildEmail({ category, name, pageUrl, unsubscribeUrl, kind = 'first' }) {
-  const t = (BODY[category] || BODY.pet_shop)(name);
-  const lines = kind === 'followup'
-    ? ['Je me permets de vous relancer : votre fiche gratuite sur PawVago est ici', '{{page}}', 'Il suffit de répondre à cet e-mail pour la compléter. Si cela ne vous intéresse pas, aucun souci : je ne vous écrirai plus.']
-    : t.lines;
-  const subject = kind === 'followup' ? `Re : ${t.subject}` : t.subject;
-  const greeting = 'Bonjour,', sign = 'Nasrin\nFondatrice de PawVago';
-  const foot = `Vous recevez ce message car l’adresse professionnelle de votre établissement est publique. Ne plus recevoir nos e-mails : ${unsubscribeUrl}\n${LEGAL}`;
-  const text = [greeting, '', ...lines.map(l => l === '{{page}}' ? pageUrl : l), '', 'Bonne journée,', sign, '', '—', foot].join('\n');
+/** Build one email. kind: 'first' | 'followup'. lang: 'fr' (default) | 'en'. city: shown in English copy. */
+export function buildEmail({ category, name, pageUrl, unsubscribeUrl, kind = 'first', lang = 'fr', city = 'London' }) {
+  const W = WORDS[lang] || WORDS.fr;
+  const t = lang === 'en' ? (BODY_EN[category] || BODY_EN.pet_shop)(name, city) : (BODY[category] || BODY.pet_shop)(name);
+  const lines = kind === 'followup' ? W.follow : t.lines;
+  const subject = kind === 'followup' ? `${W.re}${t.subject}` : t.subject;
+  const foot = `${W.why} ${W.stop}: ${unsubscribeUrl}\n${LEGAL}`;
+  const text = [W.greeting, '', ...lines.map(l => l === '{{page}}' ? pageUrl : l), '', W.bye, W.sign, '', '—', foot].join('\n');
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#152B47;max-width:560px">
-<p>${greeting}</p>${lines.map(l => l === '{{page}}'
+<p>${W.greeting}</p>${lines.map(l => l === '{{page}}'
     ? `<p><a href="${esc(pageUrl)}" style="color:#1E3A5F;font-weight:bold">${esc(pageUrl.replace(/^https:\/\/www\./, ''))}</a></p>`
     : `<p>${esc(l)}</p>`).join('')}
-<p>Bonne journée,<br>${sign.replace('\n', '<br>')}</p>
-<hr style="border:0;border-top:1px solid #E8E2D8"><p style="font-size:12px;color:#4A5E73">Vous recevez ce message car l’adresse professionnelle de votre établissement est publique.
-<a href="${esc(unsubscribeUrl)}" style="color:#4A5E73">Ne plus recevoir nos e-mails</a>.<br>${esc(LEGAL)}</p></div>`;
+<p>${W.bye}<br>${W.sign.replace('\n', '<br>')}</p>
+<hr style="border:0;border-top:1px solid #E8E2D8"><p style="font-size:12px;color:#4A5E73">${esc(W.why)}
+<a href="${esc(unsubscribeUrl)}" style="color:#4A5E73">${esc(W.stop)}</a>.<br>${esc(LEGAL)}</p></div>`;
   return { subject, text, html };
 }
 
