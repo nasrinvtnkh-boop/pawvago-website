@@ -10,7 +10,9 @@ test('every template is short and carries the page, unsubscribe link and legal f
   for (const category of ['vet', 'pet_shop', 'grooming', 'hotel', 'boarding']) for (const kind of ['first', 'followup']) {
     const m = buildEmail({ ...args, category, kind });
     const body = m.text.split('\n—\n')[0];
-    assert.ok(body.split(/\s+/).length <= 120, `${category}/${kind} too long`);
+    assert.ok(body.split(/\s+/).length <= 150, `${category}/${kind} too long`);
+    assert.match(m.text, /répond(ez|re) (simplement )?à cet e-mail/, `${category}/${kind} must invite a reply`);
+    assert.match(m.text, /Nasrin/);
     for (const part of [args.pageUrl, args.unsubscribeUrl, 'SIREN 133 507 962', '44240 La Chapelle-sur-Erdre']) {
       assert.ok(m.text.includes(part) && m.html.includes(part.replace(/'/g, "'")), `${category}/${kind} misses ${part}`);
     }
