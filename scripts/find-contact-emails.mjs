@@ -37,11 +37,13 @@ console.log(`${todo.length} of ${places.length} places with a website need a bus
 const found = [], none = [];
 for (const p of todo) {
   const home = await page(p.website_url);
-  let email = null, source = null;
+  let email = null, source = null, contactPage = null;
   if (home) {
     const host = new URL(home.url).hostname;
     email = pickEmail(extractEmails(home.html), host); source = email && home.url;
-    for (const link of email ? [] : contactLinks(home.html, home.url)) {
+    const links = contactLinks(home.html, home.url);
+    contactPage = links.find(l => /contact|joindre|coordonn|rendez-vous|rdv/i.test(l)) || null;
+    for (const link of email ? [] : links) {
       await sleep(800);
       const c = await page(link);
       if (!c) continue;
@@ -50,10 +52,10 @@ for (const p of todo) {
     }
   }
   const now = new Date().toISOString();
-  if (email) found.push({ name: p.name, email, source }); else none.push({ name: p.name, website: p.website_url, reachable: !!home });
+  if (email) found.push({ name: p.name, email, source }); else none.push({ name: p.name, website: p.website_url, contact_page: contactPage, reachable: !!home });
   if (!dryRun) {
-    const row = email ? { place_id: p.id, outreach_email: email, email_kind: 'generic', email_source: source, email_checked_at: now }
-      : { place_id: p.id, email_checked_at: now };
+    const row = email ? { place_id: p.id, outreach_email: email, email_kind: 'generic', email_source: source, contact_page: contactPage, email_checked_at: now }
+      : { place_id: p.id, contact_page: contactPage, email_checked_at: now };
     await rest('place_private?on_conflict=place_id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: [row] });
   }
   await sleep(1200); // polite: one site at a time
