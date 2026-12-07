@@ -2993,7 +2993,7 @@
       },
       "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision.",
       "verification_note": "Iraqi Airways does not publish a pet policy on its official website. Confirm directly with the airline.",
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-07"
     },
     {
       "id": "AZ",
@@ -3527,8 +3527,8 @@
         "source": null
       },
       "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision.",
-      "verification_note": "Lion Air's pet page is on a support portal that requires sign-in. Batik Air's help centre says only Lion Air domestic flights accept pets, but weight and carrier limits could not be read. Confirm with Lion Air.",
-      "reviewed_on": "2026-12-06"
+      "verification_note": "Lion Air Group's support portal (https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468359-ketentuan-membawa-hewan-peliharaan) states pets are accepted only on Lion Air domestic flights, not in the cabin, as checked excess baggage in a locked leak-proof cage with a quarantine letter (minimum 5 kg charge). Not yet marked reviewed because the live page text could not be read directly. Confirm with Lion Air.",
+      "reviewed_on": "2026-12-07"
     },
     {
       "id": "LO",
@@ -4279,8 +4279,8 @@
         "source": null
       },
       "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision.",
-      "verification_note": "S7 Airlines' pet page is no longer reachable on s7.ru (the old link returns 404), and its baggage section no longer lists pets. Confirm with the airline.",
-      "reviewed_on": "2026-12-06"
+      "verification_note": "S7 Airlines' old pet page link returns 404. Pet rules are now under s7.ru Help Center → Baggage and hand luggage → Carriage of animals (https://www.s7.ru/ru/help-center/category/bagazh-i-ruchnaya-klad/perevozka-zhivotnyh/), which could not be read automatically. S7 Cargo accepts live animals including dogs in IATA LAR containers (https://cargo.s7.ru/information/zhivye-zhivotnye). Confirm cabin and baggage rules with the airline.",
+      "reviewed_on": "2026-12-07"
     },
     {
       "id": "SK",
@@ -6710,12 +6710,15 @@
       "name": "South Korea",
       "region": "Asia",
       "pet_entry": {
-        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-korea",
+        "source": "https://www.law.go.kr/LSW/flDownload.do?flSeq=164591511",
         "checklist": [
           "Dogs and cats need an ISO-compliant microchip and, from 90 days of age, a rabies antibody test of 0.5 IU/ml or higher (not required from countries Korea treats as rabies-free).",
           "A missing microchip or antibody test leads to quarantine in Korea at the owner's expense."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-07",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-korea"
+        ]
       }
     },
     {
@@ -6856,11 +6859,14 @@
       "name": "Morocco",
       "region": "Africa",
       "pet_entry": {
-        "source": "https://assets.publishing.service.gov.uk/media/689da555e95097004f723f64/3916EHC_V4.pdf",
+        "source": "https://www.onssa.gov.ma/controle-a-limportation-et-a-lexportation/controle-a-limportation/importation-des-animaux-vivants/chiens-et-chats/?lang=en",
         "checklist": [
           "Carry an official health certificate on Morocco's model showing the pet was microchipped before its rabies vaccination and vaccinated with an inactivated rabies vaccine."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-07",
+        "extra_sources": [
+          "https://assets.publishing.service.gov.uk/media/689da555e95097004f723f64/3916EHC_V4.pdf"
+        ]
       }
     },
     {
@@ -6980,15 +6986,16 @@
       "name": "Vietnam",
       "region": "Asia",
       "pet_entry": {
-        "source": "https://www.mpi.govt.nz/dmsdocument/59488/direct",
+        "source": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/01-bnnmt.pdf",
         "extra_sources": [
+          "https://www.mpi.govt.nz/dmsdocument/59488/direct",
           "https://micor.agriculture.gov.au/live-animals/vietnam/dogs"
         ],
         "checklist": [
-          "Carry an official zoosanitary (health) certificate from the departure country's veterinary authority.",
-          "New Zealand's government guidance states that no import permit is needed for fewer than 2 animals; confirm with Vietnam's Department of Animal Health for larger groups."
+          "Carry the official zoosanitary (quarantine) certificate issued by the exporting country's veterinary authority and declare the pet directly to the animal quarantine office at the border (Circular 01/2026/TT-BNNMT).",
+          "Travellers may bring no more than 2 pet animals under this procedure; more than 2 need prior registration with and written approval from Vietnam's Department of Livestock Production and Animal Health."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-07"
       }
     },
     {
@@ -7025,12 +7032,15 @@
       "name": "Georgia",
       "region": "Asia",
       "pet_entry": {
-        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-georgia",
+        "source": "https://newyork.mfa.gov.ge/en/veterinary-control",
         "checklist": [
-          "No import permit is needed for personal dogs, cats or ferrets travelling from the U.S.; at most 5 pets per traveller.",
-          "Dogs must be treated for internal parasites before travel; follow the model health certificate (rabies titre test or Annex 3 as stated there)."
+          "At most 5 pets may accompany the owner in one non-commercial movement (exceptions for shows and competitions). USDA states no import permit is needed from the U.S.; Georgia's guidance requires a written declaration signed by the owner (Annex N5).",
+          "Pets need an ISO 11784/11785 microchip, a rabies antibody titration test meeting the validity requirements, and treatment with a broad-spectrum anthelmintic against internal and external parasites before travel."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-07",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-georgia"
+        ]
       }
     },
     {
@@ -7050,15 +7060,16 @@
       "name": "Ukraine",
       "region": "Europe (non-EU)",
       "pet_entry": {
-        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ukraine",
+        "source": "https://dpss.gov.ua/mizhnarodne-spivrobitnictv/veterinariya-ta-bezpechnist/vimogi-do-nekomercijnogo-peremishchennya-tvarin/v-ukrainu",
         "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ukraine",
           "https://dpss.gov.ua/mizhnarodne-spivrobitnictv/veterinariya-ta-bezpechnist/sertifikati-na-import-v-ukrayin"
         ],
         "checklist": [
           "Carry an official health certificate on Ukraine's model; pets must have an ISO-compliant microchip.",
           "Rabies vaccination at 12 weeks of age or older and at least 21 days before travel; the model certificate also requires a rabies antibody titre test or one of its listed exemptions."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-07"
       }
     },
     {
@@ -7080,7 +7091,19 @@
     {
       "code": "TN",
       "name": "Tunisia",
-      "region": "Africa"
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://www.douane.gov.tn/animaux-de-compagnie/",
+        "extra_sources": [
+          "https://www.douane.gov.tn/animaux-de-compagnie-2/"
+        ],
+        "checklist": [
+          "Carry the original veterinary health certificate issued by the official veterinary services of the country of origin, plus the pet's health booklet (Tunisian Customs).",
+          "The pet must be vaccinated against rabies; for animals under 3 months old, the mother must have been vaccinated against rabies.",
+          "Import of dangerous dog breeds is prohibited: Pit-bull, Rottweiler, Tosa, Mastiff and Boerboel."
+        ],
+        "reviewed_on": "2026-12-07"
+      }
     }
   ],
   "official_sources": {
