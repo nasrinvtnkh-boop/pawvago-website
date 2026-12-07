@@ -32,23 +32,30 @@ export function classify(email, siteHost) {
   return kind;
 }
 
-/** Pick the best address: generic on own domain > generic elsewhere. Returns null if only personal/unknown. */
+/** Pick the best business address found on the business's own website:
+    generic on own domain > generic elsewhere > other non-personal address (e.g. cliniqueveto75@gmail.com).
+    Never returns an address that looks like a person's name (prenom.nom@). */
 export function pickEmail(emails, siteHost) {
-  const scored = emails.map(e => ({ e, k: classify(e, siteHost), own: siteHost && base(e.split('@')[1]) === base(siteHost) }))
-    .filter(x => x.k === 'generic')
-    .sort((a, b) => Number(b.own) - Number(a.own));
-  return scored[0]?.e || null;
+  const rank = e => {
+    const k = classify(e, siteHost);
+    if (k === 'personal' || !k) return -1;
+    const own = siteHost && base(e.split('@')[1]) === base(siteHost);
+    return (k === 'generic' ? 2 : 0) + (own ? 1 : 0);
+  };
+  const best = emails.map(e => ({ e, r: rank(e) })).filter(x => x.r >= 0).sort((a, b) => b.r - a.r)[0];
+  return best?.e || null;
 }
 
 export function contactLinks(html, pageUrl) {
   const links = new Set();
   for (const m of String(html).matchAll(/<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]{0,120}?)<\/a>/gi)) {
     const [, href, text] = m;
-    if (!/contact|nous-joindre|coordonn|rendez-vous|rdv|infos-pratiques/i.test(href + ' ' + text)) continue;
+    if (!/contact|nous-joindre|coordonn|rendez-vous|rdv|infos-pratiques|mentions|legal|l[ée]gales|a-propos|about|qui-sommes|equipe|clinique/i.test(href + ' ' + text)) continue;
     try {
       const u = new URL(href, pageUrl);
       if (u.protocol.startsWith('http') && base(u.hostname) === base(new URL(pageUrl).hostname)) links.add(u.href);
     } catch { /* ignore bad links */ }
   }
-  return [...links].slice(0, 3);
+  // Contact pages first, then legal notices / about pages.
+  return [...links].sort((a, b) => Number(!/contact|joindre|coordonn/i.test(a)) - Number(!/contact|joindre|coordonn/i.test(b))).slice(0, 5);
 }
