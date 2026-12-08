@@ -58,6 +58,10 @@
       "destination": "/api/pet-places?action=event"
     },
     {
+      "source": "/api/flight-routes",
+      "destination": "/api/route?action=flights"
+    },
+    {
       "source": "/places/:city/:category/:slug",
       "destination": "/api/places-page?city=:city&category=:category&slug=:slug"
     },
@@ -133,5 +137,10 @@
       "source": "/fr/guides",
       "destination": "/api/guide-page?lang=fr"
     }
-  ]
+  ],
+  "functions": {
+    "api/route.js": {
+      "maxDuration": 30
+    }
+  }
 }

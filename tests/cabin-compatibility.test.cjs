@@ -3,19 +3,23 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const policy = JSON.parse(fs.readFileSync(__dirname+'/../data/pet-policy-snapshot.json','utf8'));
 const client = {from(){return {select(){return this},eq(){return this},limit(){return this},then(resolve){return Promise.resolve({data:[]}).then(resolve)}};}};
-const context = vm.createContext({console, Date, URL, setTimeout, localStorage:{getItem(){return null;}},
+const context = vm.createContext({console, Date, URL, URLSearchParams, Intl, setTimeout, localStorage:{getItem(){return null;}},
  window:{PAWVAGO_CONFIG:{SUPABASE_URL:'test',SUPABASE_ANON_KEY:'test'},supabase:{createClient:()=>client}},
  document:{documentElement:{lang:'en'},getElementById(){return null;}},
- fetch:async()=>({ok:true,json:async()=>policy})});
+ fetch:async url=>({ok:true,json:async()=>String(url).includes('/api/flight-routes')
+   // Synthetic route answer for this cabin-rule test: every reviewed airline counts as flying the route.
+   ? {status:'verified',checked_at:'2026-12-09T00:00:00Z',airlines:policy.airlines.map(a=>({iata:a.id,name:a.name,direct:true,connecting:false,itineraries:[]}))}
+   : policy})});
 // The page loads breed-profile.js before app.js; the test does the same.
 context.window.PawVagoBreeds=require('../breed-profile.js');
 context.window.fetch=context.fetch;
+vm.runInContext(fs.readFileSync(__dirname+'/../route-scope.js','utf8'),context);
 vm.runInContext(fs.readFileSync(__dirname+'/../travel-engine.js','utf8'),context);
 const source=fs.readFileSync(__dirname+'/../app.js','utf8');
 vm.runInContext(source.slice(0,source.lastIndexOf('\nensureStyles();')),context);
 const run=code=>vm.runInContext(code,context);
 async function main(){
- run("user={id:'u'};pet={id:'p',name:'Titi',species:'Dog',breed:'Shih Tzu',weight_kg:8};trip={from:'France',to:'Canada',destination_country:'Canada'}");
+ run("user={id:'u'};pet={id:'p',name:'Titi',species:'Dog',breed:'Shih Tzu',weight_kg:8};trip={from:'Paris',to:'Toronto',origin_country:'France',destination_country:'Canada',date:'2027-03-10',transport_mode:'air'}");
  await context.loadTravelData();
  const airline=id=>run(`airlineData.find(a=>a.id==='${id}')`);
  for (const entry of policy.airlines.filter(a=>a.policy_status!=='reviewed')) {

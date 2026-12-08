@@ -23,6 +23,10 @@ test('rate limiter: never sends the raw IP and fails open if the store is down',
   assert.equal(await allow(req, res(), 'route', { perIp: 5 }, env, async () => { throw new Error('down'); }), true);
 });
 
+test('the flight route check is rate limited', async () => {
+  assert.match(await readFile(new URL('../lib/flight-routes.mjs', import.meta.url), 'utf8'), /await allow\(req, res, 'flight-routes'/);
+});
+
 test('paid proxy endpoints are rate limited', async () => {
   for (const f of ['geocode.js', 'route.js', 'pet-places.js']) {
     assert.match(await readFile(new URL(`../api/${f}`, import.meta.url), 'utf8'), /await allow\(req, res,/, f);

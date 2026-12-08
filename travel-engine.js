@@ -80,17 +80,41 @@
       .sort((a, b) => (a.countries.includes(from) ? 0 : 1) - (b.countries.includes(from) ? 0 : 1));
   }
 
-  /* operators(mode, ctx, {policy, rail}) -> {mode, kind, supported, items}
+  /* ---------- Air stage 1: which airlines really fly this route on this date ----------
+     Live airline offers via /api/flight-routes (Duffel). Nothing else (home region, a generic
+     airline list, old route tables) counts as proof that an airline serves a route. */
+  const NO_ROUTE_MESSAGE = 'No verified airline connection found for this route and travel date.';
+  const routeCache = new Map();
+  function flightRoutes(q = {}) {
+    const params = new URLSearchParams({fromCity: q.fromCity || '', fromCountry: q.fromCountry || '',
+      toCity: q.toCity || '', toCountry: q.toCountry || '', date: q.date || ''});
+    const key = params.toString();
+    if (!routeCache.has(key)) routeCache.set(key, root.fetch('/api/flight-routes?' + key, {headers: {Accept: 'application/json'}})
+      .then(r => r.json().catch(() => ({})))
+      .then(body => (body && Array.isArray(body.airlines) ? body : {status: 'unavailable', airlines: [], message: NO_ROUTE_MESSAGE}))
+      .catch(() => ({status: 'unavailable', airlines: [], message: NO_ROUTE_MESSAGE}))
+      .then(body => { if (body.status === 'unavailable') routeCache.delete(key); return body; }));
+    return routeCache.get(key);
+  }
+
+  /* operators(mode, ctx, {policy, rail, route}) -> {mode, kind, supported, items}
      Items carry their own verification status and official source. */
   function operators(mode, ctx = {}, data = {}) {
     const m = MODES[modeOf(mode)];
     if (!m) return {mode: '', kind: null, supported: false, items: []};
     const result = {mode: m.id, kind: m.operatorKind, supported: m.supported, items: []};
     if (m.id === 'air') {
-      const list = airlines(data.policy, {includeCeased: Boolean(ctx.includeCeased)});
-      const scope = root.PawVagoRouteScope?.scope(list, ctx.from, ctx.to);
-      result.items = (scope?.filtered ? scope.airlines : list).map(a => ({...a,
-        verification: verification({status: a.policy_status, reviewedOn: a.reviewed_on, source: a.source, today: ctx.today})}));
+      // Stage 1 decides WHICH airlines appear: only operating airlines with a verified flight.
+      // Stage 2 attaches each one's reviewed pet policy, or marks it "not verified".
+      const route = data.route;
+      const reviewed = new Map(airlines(data.policy, {includeCeased: Boolean(ctx.includeCeased)}).map(a => [a.id, a]));
+      result.route = route ? {status: route.status, checked_at: route.checked_at, source: route.source, message: route.message || ''} : null;
+      result.items = route?.status === 'verified' ? route.airlines.map(r => {
+        const policy = reviewed.get(r.iata) || null;
+        return {id: r.iata, name: policy?.name || r.name, route: r, policy,
+          routeVerification: 'verified',
+          verification: policy ? verification({status: policy.policy_status, reviewedOn: policy.reviewed_on, source: policy.source, today: ctx.today}) : 'unavailable'};
+      }) : [];
     } else if (m.id === 'rail') {
       result.items = railOperators(data.rail, ctx.from, ctx.to).map(op => ({...op,
         verification: verification({reviewedOn: op.reviewed_on || data.rail?.reviewed_on, source: op.source, note: op.verification_note, today: ctx.today})}));
@@ -127,8 +151,8 @@
     });
   }
 
-  const api = Object.freeze({MODES, modeOf, policy, rail, context, operators, airlines, railOperators,
-    verification, VERIFICATION, MAX_POLICY_AGE_DAYS, _reset: () => { delete cache.policy; delete cache.rail; }});
+  const api = Object.freeze({MODES, modeOf, policy, rail, context, operators, airlines, railOperators, flightRoutes, NO_ROUTE_MESSAGE,
+    verification, VERIFICATION, MAX_POLICY_AGE_DAYS, _reset: () => { delete cache.policy; delete cache.rail; routeCache.clear(); }});
   root.PawVagoEngine = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

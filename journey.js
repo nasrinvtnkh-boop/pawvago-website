@@ -308,7 +308,8 @@
 
   const renderLibrary = () => {
     if (!policy) return;
-    const current = window.PawVagoRouteScope?.scope(policy.airlines,ui.from.value,ui.to.value).airlines || policy.airlines;
+    // The directory lists every reviewed guide. It is not a route search: route results come only from verified flights.
+    const current = policy.airlines;
     ui.audit.innerHTML = '<strong>' + current.length + ' source-reviewed airline policies</strong>' +
       '<span>Airline review dates are shown individually</span>';
     const term = normalizeSearch(ui.directorySearch.value);
@@ -404,9 +405,99 @@
     ui.placementHint.textContent = modeLabels[placement] || modeLabels.cabin;
   };
 
-  let lastRoadKey = "", roadCache = null, roadTimer = 0;
+  let lastRoadKey = "", roadCache = null, roadTimer = 0, airToken = 0;
+  /* Air results: stage 1 = verified route (live airline offers), stage 2 = pet policy. */
+  const ROUTE_TEXT = {
+    not_configured: ["Live flight checking is not connected yet, so PawVago cannot confirm any airline for this route.", "بررسی زندهٔ پروازها هنوز وصل نشده است، پس پاواگو نمی‌تواند هیچ ایرلاینی را برای این مسیر تأیید کند."],
+    no_connection: ["The airlines' own offers show no direct or one-stop flight on this date.", "پیشنهادهای خود ایرلاین‌ها هیچ پرواز مستقیم یا با یک توقف در این تاریخ نشان نمی‌دهد."],
+    no_airport: ["No airport was found for one of these cities. Choose the nearest city with an airport.", "برای یکی از این شهرها فرودگاهی پیدا نشد. نزدیک‌ترین شهر دارای فرودگاه را انتخاب کنید."],
+    invalid: ["Check the cities and the travel date (today or later, within about 11 months).", "شهرها و تاریخ سفر را بررسی کنید (از امروز تا حدود ۱۱ ماه بعد)."],
+    unavailable: ["The flight data service did not answer. Try again in a moment.", "سرویس دادهٔ پرواز پاسخ نداد. کمی بعد دوباره امتحان کنید."]
+  };
+  const tFa = (en, fa) => document.documentElement.lang === "fa" ? fa : en;
+  // Airline offers give local airport time without a zone: show it exactly as given.
+  const fmtTime = iso => /T(\d{2}:\d{2})/.exec(String(iso || ""))?.[1] || "";
+  const routeBlock = r => {
+    const kind = r.direct && r.connecting ? tFa("Direct and connecting flights", "پرواز مستقیم و با توقف") : r.direct ? tFa("Direct flight", "پرواز مستقیم") : tFa("Connecting flight", "پرواز با توقف");
+    const its = (r.itineraries || []).slice(0, 2).map(it => '<li>' + it.segments.map(sg =>
+      '<span class="pvj-route-seg"><strong>' + safe(sg.operating.iata + " " + sg.operating_flight) + '</strong> ' + safe(sg.from + " → " + sg.to) + ' · ' + safe(fmtTime(sg.departing_at)) +
+      (sg.codeshare ? ' · <em>' + safe(tFa("sold as ", "فروش با کد ") + sg.marketing.iata + " " + sg.marketing_flight + tFa(" (codeshare), operated by ", " (کدشر)، مجری: ") + sg.operating.name) + '</em>' : '') + '</span>').join(" ") +
+      (it.connections.length ? ' <small>' + safe(tFa("via ", "از طریق ") + it.connections.join(", ")) + '</small>' : '') +
+      (it.other_operators?.length ? '<br><small class="pvj-match-warning">' + safe(tFa("Another airline (" + it.other_operators.join(", ") + ") operates part of this trip; its pet rules must also accept your pet.", "بخشی از این سفر را ایرلاین دیگری (" + it.other_operators.join("، ") + ") انجام می‌دهد؛ قوانین حیوان آن هم باید حیوان شما را بپذیرد.")) + '</small>' : '') + '</li>').join("");
+    return '<div class="pvj-route-info"><span class="pvj-route-badge">' + safe(tFa("Route verified · ", "مسیر تأییدشده · ") + kind) + '</span>' + (its ? '<ul>' + its + '</ul>' : '') + '</div>';
+  };
+  async function renderAirRoutes(p) {
+    const box = $("pvj-air-box");
+    if (!box || !window.PawVagoEngine) return;
+    const token = ++airToken;
+    const route = await window.PawVagoEngine.flightRoutes({fromCity: cityOnly(ui.originCity.value), fromCountry: p.from.code,
+      toCity: cityOnly(ui.destCity.value), toCountry: p.to.code, date: ui.date.value});
+    if (token !== airToken || !box.isConnected) return;
+    const preferred = normalizeSearch(ui.airlineName?.value.trim() || "");
+    const all = window.PawVagoEngine.operators("air", {from: p.from.code, to: p.to.code, includeCeased: true}, {policy, route}).items;
+    const items = preferred ? all.filter(i => normalizeSearch([i.id, i.name, ...(i.policy?.search_aliases || [])].join(" ")).includes(preferred)) : all;
+    const checked = route.checked_at ? new Date(route.checked_at).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "";
+    const sourceNote = '<p class="pvj-docs-footnote">' + safe(tFa("Route source: ", "منبع مسیر: ") + (route.source || "Duffel") + (checked ? tFa(" · checked ", " · بررسی‌شده در ") + checked : "") +
+      tFa(". Flights sold for " + ui.date.value + "; pet space is not reserved.", ". پروازهای قابل فروش برای " + ui.date.value + "؛ جای حیوان رزرو نمی‌شود.")) + '</p>';
+    if (route.status !== "verified" || !items.length) {
+      const why = route.status === "verified" ? [tFa("None of the airlines on this route matches \"" + ui.airlineName.value.trim() + "\".", "هیچ‌کدام از ایرلاین‌های این مسیر با «" + ui.airlineName.value.trim() + "» جور نیست.")]
+        : (ROUTE_TEXT[route.status] || ROUTE_TEXT.unavailable).map(String);
+      const lookup = preferred && route.status !== "verified" ? policy.airlines.filter(a => normalizeSearch([a.id, a.name, ...(a.search_aliases || [])].join(" ")).includes(preferred)).slice(0, 1) : [];
+      box.innerHTML = '<div class="pvj-diagnostic pvj-caution pvj-no-route"><strong>' + safe(window.PawVagoEngine.NO_ROUTE_MESSAGE) + '</strong><p>' + safe(tFa(why[0], why[1] || why[0])) + '</p></div>' +
+        (route.status === "verified" || route.status === "no_connection" ? sourceNote : "") +
+        lookup.map(a => '<div class="pvj-diagnostic"><strong>' + safe(a.name + tFa(" — pet policy lookup only", " — فقط مشاهدهٔ قوانین حیوان")) + '</strong><p>' +
+          safe(tFa("You asked for this airline by name. Its route is not verified for this date.", "این ایرلاین را با نام جست‌وجو کردید. مسیر آن برای این تاریخ تأیید نشده است.")) + '</p>' +
+          sourceLink(a.source, tFa("Official " + a.name + " animal transport rules ↗", "قوانین رسمی " + a.name + " ↗")) + '</div>').join("");
+      return;
+    }
+    const withPolicy = items.filter(i => i.policy), noPolicy = items.filter(i => !i.policy);
+    const routeOf = new Map(items.map(i => [i.id, i.route]));
+    const adjusted = withPolicy.map(i => {
+      const a = i.policy;
+      if (a.id === "DL" && p.toHawaii) return {...a, cabin_allowed: false};
+      if (a.id === "WN" && p.mainlandHawaiiRoute) return {...a, cabin_allowed: false, hold: {...a.hold, allowed: false}};
+      return a;
+    });
+    const analysis = window.PawVagoAirMatcher.evaluate(adjusted, {petKg: p.petKg, cabinKg: p.carrierKg, crateKg: p.crateKg, species: p.species,
+      cabinDims: p.dims, crateDims: p.crateDims, cabinDimensionsPartial: p.dimensionsPartial, crateDimensionsPartial: p.crateDimsPartial,
+      breed: ui.breed.value, snub: p.snub, from: p.from.code, to: p.to.code, placement: p.placement});
+    const showStatus = r => r.kind === "potential" ? "Passes initial policy screen" : r.kind === "review" ? "Check further" : "Not suitable under listed policy";
+    const card = entry => {
+      const {airline, best, cabin, hold} = entry;
+      const detail = p.placement === "auto" ? '<div class="pvj-match-card-mode"><span class="pvj-match-mode-pill"><strong>Cabin:</strong> ' + safe(showStatus(cabin)) +
+        '</span><span class="pvj-match-mode-pill"><strong>Hold:</strong> ' + safe(showStatus(hold)) + '</span>' +
+        '<span class="pvj-match-mode-pill"><strong>Cargo:</strong> ' + safe(airline.cargo?.source ? "Separate freight booking; see airline cargo rules" : "Not assessed") + '</span></div>' : "";
+      const refUrl = best.method === "hold" ? (airline.hold?.source || airline.source) : airline.source;
+      const explanation = '<p>' + safe(best.reasons[0] || "Contact the operating airline for confirmation.") + '</p>' +
+        (best.reasons.slice(1, 3).length ? '<p>' + best.reasons.slice(1, 3).map(safe).join(" · ") + '</p>' : '') + detail +
+        (airline.notes ? '<p class="pvj-match-warning">' + safe(airline.notes) + '</p>' : '');
+      return '<article class="pvj-match-card pvj-match-' + safe(best.kind) + '" data-airline="' + safe(airline.id) + '">' +
+        '<div class="pvj-match-card-head"><h4>' + safe(airline.name) + '</h4>' +
+        (p.snub ? "" : '<span class="pvj-match-card-tag">' + safe((best.method === "hold" ? "Checked hold" : "Cabin") + " · " + showStatus(best)) + '</span>') + '</div>' +
+        routeBlock(routeOf.get(airline.id)) +
+        (p.snub ? shortNosedRows(airline, p.species, ui.breed.value, {cabin, hold}) + '<details class="pvj-short-nosed-details"><summary>' +
+          safe(tFa("Weight, carrier and flight details", "جزئیات وزن، باکس و پرواز")) + '</summary>' + explanation + '</details>' : explanation) +
+        (airline.reviewed_on ? '<small class="pvj-policy-chip">Reviewed ' + safe(airline.reviewed_on) + '</small>' : '') +
+        (refUrl ? sourceLink(refUrl, "Official " + airline.name + " animal transport rules ↗") : '') + '</article>';
+    };
+    const unknownCard = i => '<article class="pvj-match-card pvj-match-review" data-airline="' + safe(i.id) + '"><div class="pvj-match-card-head"><h4>' + safe(i.name) +
+      '</h4><span class="pvj-match-card-tag">' + safe(tFa("Pet policy not verified", "قوانین حیوان تأیید نشده")) + '</span></div>' + routeBlock(i.route) +
+      '<p>' + safe(tFa("Not verified - contact the operator. PawVago has not reviewed this airline's pet rules.", "تأیید نشده - با شرکت هواپیمایی تماس بگیرید. پاواگو قوانین حیوان این ایرلاین را بررسی نکرده است.")) + '</p></article>';
+    const {potential, review, blocked} = analysis.groups;
+    const group = (title, list, html) => list.length ? '<div class="pvj-match-group-heading"><span>' + safe(title) + '</span><small>' + list.length + '</small></div><div class="pvj-match-list">' + html + '</div>' : '';
+    box.innerHTML = '<div class="pvj-match-overview"><div><strong>' + items.length + '</strong><small>' + safe(tFa("Airlines flying this route", "ایرلاین‌های این مسیر")) + '</small></div>' +
+      '<div><strong>' + potential.length + '</strong><small>' + safe(tFa("Pet accepted (initial screen)", "پذیرش حیوان (بررسی اولیه)")) + '</small></div>' +
+      '<div><strong>' + blocked.length + '</strong><small>' + safe(tFa("Pet not accepted", "عدم پذیرش حیوان")) + '</small></div></div>' + sourceNote +
+      '<p class="pvj-match-warning">' + safe(analysis.warning) + '</p>' +
+      group(tFa("Route available, pet accepted (initial screen)", "مسیر موجود، پذیرش حیوان (بررسی اولیه)"), potential, potential.map(card).join("")) +
+      group(tFa("Route available, pet acceptance to confirm", "مسیر موجود، پذیرش حیوان نیازمند تأیید"), review, review.map(card).join("")) +
+      group(tFa("Route available, pet policy not verified", "مسیر موجود، قوانین حیوان تأیید نشده"), noPolicy, noPolicy.map(unknownCard).join("")) +
+      (blocked.length ? '<details class="pvj-match-blocked-list"><summary>' + safe(tFa("Route available, pet not accepted", "مسیر موجود، عدم پذیرش حیوان")) + ' (' + blocked.length + ')</summary><div class="pvj-match-list" style="margin-top:12px">' + blocked.map(card).join("") + '</div></details>' : '');
+  }
+
   const render = () => {
     if (!policy) return;
+    let airJob = null;
 
     const from = policy.countries.find(c => c.code === ui.from.value);
     const to = policy.countries.find(c => c.code === ui.to.value);
@@ -617,74 +708,13 @@
         status("Airline comparison unavailable",
           "The airline matching module could not be loaded. Do not make decisions using incomplete results.","pvj-danger");
       } else {
-        const preferredName = ui.airlineName?.value.trim() || "";
-        const normalizedAirlineName = normalizeSearch(preferredName);
-        const exactCode = normalizedAirlineName
-          ? policy.airlines.filter(a => a.id.toLocaleLowerCase() === normalizedAirlineName)
-          : [];
-        const namedAirlines = !normalizedAirlineName ? policy.airlines
-          : exactCode.length ? exactCode
-          : policy.airlines.filter(a => normalizeSearch([a.name,...(a.search_aliases||[])].join(' ')).includes(normalizedAirlineName));
-        const routeScope = window.PawVagoRouteScope?.scope(namedAirlines,from.code,to.code);
-        const routeAirlines = (routeScope?.airlines || namedAirlines).map(airline => {
-          if (airline.id === "DL" && toHawaii) return {...airline, cabin_allowed: false};
-          if (airline.id === "WN" && mainlandHawaiiRoute)
-            return {...airline, cabin_allowed: false, hold: {...airline.hold, allowed: false}};
-          return airline;
-        });
-        const analysis = window.PawVagoAirMatcher.evaluate(routeAirlines,{
-          petKg, cabinKg:carrierKg, crateKg, species,
-          cabinDims:dims, crateDims,
-          cabinDimensionsPartial:dimensionsPartial,crateDimensionsPartial:crateDimsPartial,
-          breed:ui.breed.value,snub,from:from.code,to:to.code,placement
-        });
-        const showStatus = result => result.kind === "potential" ? "Passes initial policy screen" :
-                                     result.kind === "review" ? "Check further" : "Not suitable under listed policy";
-        const modeName = mode => mode==="hold" ? "Checked hold" : "Cabin";
-        const airlineCard = entry => {
-          const {airline,best,cabin,hold} = entry;
-          const candidateSummary = best.reasons[0] || "Contact the operating airline for confirmation.";
-          const detail = placement==="auto" ? '<div class="pvj-match-card-mode">' +
-            '<span class="pvj-match-mode-pill"><strong>Cabin:</strong> ' + safe(showStatus(cabin)) + '</span>' +
-            '<span class="pvj-match-mode-pill"><strong>Hold:</strong> ' + safe(showStatus(hold)) + '</span></div>' : "";
-          const refUrl = best.method==="hold" ? (airline.hold?.source || airline.source) : airline.source;
-          const otherNotes = best.reasons.slice(1,3).map(safe).join(" · ");
-          const explanation = '<p>' + safe(candidateSummary) + '</p>' +
-            (otherNotes ? '<p>' + otherNotes + '</p>' : '') + detail +
-            (airline.notes ? '<p class="pvj-match-warning">' + safe(airline.notes) + '</p>' : '');
-          return '<article class="pvj-match-card pvj-match-' + safe(best.kind) + '">' +
-            '<div class="pvj-match-card-head"><h4>' + safe(airline.name) + '</h4>' +
-            (snub ? "" : '<span class="pvj-match-card-tag">' + safe(modeName(best.method)) + ' · ' +
-              safe(showStatus(best)) + '</span>') + '</div>' +
-            (snub ? shortNosedRows(airline,species,ui.breed.value,{cabin,hold}) +
-              '<details class="pvj-short-nosed-details"><summary>' +
-              (document.documentElement.lang === "fa" ? "جزئیات وزن، باکس و پرواز" : "Weight, carrier and flight details") +
-              '</summary>' + explanation + '</details>' : explanation) +
-            (airline.reviewed_on ? '<small class="pvj-policy-chip">Reviewed ' + safe(airline.reviewed_on) + '</small>' : '') +
-            (refUrl ? sourceLink(refUrl,"Official " + airline.name + " animal transport rules ↗") : '') +
-            '</article>';
-        };
-        const potential=analysis.groups.potential,review=analysis.groups.review,blocked=analysis.groups.blocked;
-        if (!analysis.total) {
-          status("No published airline guide matches this search",
-            "Try a different carrier or clear the airline field to see the guides available for this trip.", "pvj-caution");
-        } else {
-          pieces.push('<div class="pvj-match-overview">' +
-            '<div><strong>' + potential.length + '</strong><small>Initial policy matches</small></div>' +
-            '<div><strong>' + review.length + '</strong><small>Need additional checks</small></div>' +
-            '<div><strong>' + blocked.length + '</strong><small>Policy mismatches</small></div></div>');
-          if (routeScope?.filtered) pieces.push('<p class="pvj-match-warning">' + (document.documentElement.lang==='fa' ? 'ایرلاین‌ها بر اساس قاره‌های مبدأ و مقصد فیلتر شده‌اند؛ این فهرست جست‌وجوی پرواز نیست.' : 'Airlines are filtered by departure and destination continents. This is not a flight search.') + '</p>');
-          pieces.push('<p class="pvj-match-warning">' + safe(analysis.warning) + '</p>');
-          if (placement==="auto") pieces.push('<p class="pvj-match-warning">Automatic mode compares cabin using your cabin bag weight, and checked hold using a separate rigid crate weight. It does not assume the same carrier can be used in both places.</p>');
-          if (potential.length) pieces.push('<div class="pvj-match-group-heading"><span>Preliminary policy matches</span><small>Confirm your flight and pet space</small></div><div class="pvj-match-list">' +
-            potential.map(airlineCard).join("") + '</div>');
-          else pieces.push('<div class="pvj-match-empty">No airline has passed all available first-stage weight and container checks yet. Complete the carrier dimensions and breed, or review the airlines that need more information below.</div>');
-          if (review.length) pieces.push('<div class="pvj-match-group-heading"><span>Potential options requiring verification</span><small>' +
-            review.length + ' airlines</small></div><div class="pvj-match-list">' + review.map(airlineCard).join("") + '</div>');
-          if (blocked.length) pieces.push('<details class="pvj-match-blocked-list"><summary>Not suitable under listed conditions (' +
-            blocked.length + ' carriers)</summary><div class="pvj-match-list" style="margin-top:12px">' +
-            blocked.map(airlineCard).join("") + '</div></details>');
-        }
+        // Two separate stages: (1) only airlines with a verified flight on this route and date,
+        // (2) each one's reviewed pet policy. An airline never appears just because PawVago has a
+        // guide for it. The route check runs after the page renders (see airJob below).
+        pieces.push('<div id="pvj-air-box" class="pvj-air-routes" aria-live="polite"><p class="pvj-ground-loading">' +
+          safe(document.documentElement.lang === "fa" ? "در حال بررسی پروازهای واقعی این مسیر در این تاریخ…" : "Checking which airlines fly this route on this date…") + '</p></div>');
+        airJob = () => renderAirRoutes({from, to, species, petKg, carrierKg, crateKg, dims, crateDims, dimensionsPartial,
+          crateDimsPartial, snub, placement, toHawaii, mainlandHawaiiRoute});
       }
     } else if (mode === "rail") {
       pieces.push('<div id="pvj-rail-box" class="pvj-ground" aria-live="polite"><p class="pvj-ground-loading">Loading train operator rules…</p></div>');
@@ -723,6 +753,7 @@
     if (to.region === "GB") pieces.push(sourceLink(policy.official_sources.gb_routes, "Approved routes into Great Britain ↗"));
     pieces.push('<p class="pvj-docs-footnote">Reference data last manually reviewed ' + safe(policy.reviewed_on) + '. Official sources may change without notice. No live inventory, veterinarian assessment, border clearance or booking is provided.</p>');
     ui.results.innerHTML = pieces.join("");
+    if (airJob) airJob();
     const ground = window.PawVagoGround;
     // Same shared trip context as the dashboard (travel-engine.js).
     const groundTrip = window.PawVagoEngine.context({mode,from:from.code,to:to.code,fromName:from.name,toName:to.name,species,
@@ -800,17 +831,8 @@
     event.preventDefault();
     if (form.reportValidity()) render();
   });
-  const syncRouteRegions = () => {
-    if (!policy || !window.PawVagoRouteScope) return;
-    const scoped = window.PawVagoRouteScope.scope(policy.airlines,ui.from.value,ui.to.value);
-    const selected = ui.directoryRegion.value;
-    const regions = [...new Set(scoped.airlines.map(a=>a.region || 'Other'))].sort();
-    ui.directoryRegion.innerHTML = '<option value="all">' + (document.documentElement.lang==='fa' ? 'همهٔ مناطق مرتبط' : 'All relevant regions') + '</option>' + regions.map(region=>'<option value="'+safe(region)+'">'+safe(region)+'</option>').join('');
-    ui.directoryRegion.value = regions.includes(selected) ? selected : 'all';
-    if (ui.airlineNames) ui.airlineNames.innerHTML = scoped.airlines.slice().sort((a,b)=>a.name.localeCompare(b.name,'en')).map(a=>'<option value="'+safe(a.name)+'"></option>').join('');
-    catalogLimit=Number.POSITIVE_INFINITY;
-    renderLibrary();
-  };
+  // The directory no longer narrows itself to the route's continents (that looked like a route search).
+  const syncRouteRegions = () => { if (policy) renderLibrary(); };
 
   const rerender = () => {syncRouteRegions();updatePreview();if(policy && form.checkValidity())render();else if(policy) ui.results.textContent = document.documentElement.lang==='fa' ? 'مشخصات سفر را کامل کنید تا نتیجهٔ متناسب با مبدأ و مقصد جدید نمایش داده شود.' : 'Complete the journey details to see results for the selected departure and destination.';};
   [ui.from,ui.to,ui.fromState,ui.toState,ui.originCity,ui.destCity,ui.date,ui.species,ui.weight,

@@ -1,5 +1,8 @@
 import { allow } from '../lib/rate-limit.js';
+import { flightRoutesHandler } from '../lib/flight-routes.mjs';
 export default async function handler(req, res) {
+  // /api/flight-routes is rewritten here (Hobby plan: max 12 functions). Air route verification.
+  if (req.query?.action === 'flights') return flightRoutesHandler(req, res);
   // GET ?start=lon,lat&end=lon,lat is accepted for simple checks; the site uses POST.
   if (req.method === 'GET' && req.query?.start && req.query?.end) {
     req.body = { start: String(req.query.start).split(',').map(Number), end: String(req.query.end).split(',').map(Number) };
