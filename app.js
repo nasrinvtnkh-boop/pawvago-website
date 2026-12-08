@@ -195,6 +195,8 @@ function ensureStyles() {
 
   style.textContent = `
 
+    /* Airline-only cards stay hidden until the saved trip is an air trip (no flash before ui-fixes.js). */
+    .pv-engine:not(.pv-mode-air) [data-pv-transport="air"] { display:none !important; }
     .pv-engine {
       display:grid;
       gap:18px;
@@ -1265,6 +1267,11 @@ function tripPolicyCountries() {
   };
 }
 
+/* Breed classification comes from breed-profile.js (shared by every planner). */
+function petIsShortNosed() {
+  return Boolean(window.PawVagoBreeds?.isBrachycephalic(pet?.species, pet?.breed));
+}
+
 function airlineResult(airline, rule) {
   const result = (status, cls, reason) => ({ status, cls, reason });
   const fail = (en, fa) => result('Not compatible', 'pv-bad', cabinText(en, fa));
@@ -1286,7 +1293,7 @@ function airlineResult(airline, rule) {
   const weight = petWeight();
   if (!(weight > 0)) return wait('Pet weight is missing.', 'وزن حیوان وارد نشده است.');
   const breed = String(pet?.breed || '').toLowerCase().replace(/[-_]/g, ' ');
-  const snub = (airline.restricted_breeds?.[String(pet?.species || '').toLowerCase()] || []).some(b => breed.includes(String(b).toLowerCase().replace(/-/g, ' ')));
+  const snub = petIsShortNosed();
   if (breedIsRestricted(breed, rule.breed_restrictions) || (snub && rule.cabin_snub_nosed_allowed === false)) return fail('This breed is excluded from the published cabin policy.', 'این نژاد طبق قوانین منتشرشده در کابین پذیرفته نمی‌شود.');
   const max = snub && Number(rule.cabin_snub_max_kg) > 0 ? Number(rule.cabin_snub_max_kg) : Number(rule.max_combined_weight_kg);
   const petMax = Number(rule.max_pet_weight_kg);
@@ -1693,6 +1700,17 @@ function renderServices() {
    TRIP ENGINE RENDER
 ========================================================= */
 
+/* One transport mode per saved trip (trips.transport_mode). Airline-only cards are
+   marked in the markup, so hiding them never depends on translated heading text. */
+const TRIP_MODES = ['air', 'rail', 'road', 'bus', 'ferry'];
+function tripMode() {
+  return TRIP_MODES.includes(trip?.transport_mode) ? trip.transport_mode : '';
+}
+function tripModeClass() {
+  const m = tripMode();
+  return m ? ' pv-mode-' + m : '';
+}
+
 function renderEngine() {
   readCabinCarrier();
 
@@ -1745,9 +1763,7 @@ function renderEngine() {
   const {from: holdFrom, to: holdTo} = tripPolicyCountries();
   const holdCards = airlineData.filter(a => a.policy_status === "reviewed").map(a => {
     const h = a.hold_policy;
-    const br = String(pet?.breed || '').toLowerCase().replace(/[-_]/g, ' ');
-    const breedList = (a.restricted_breeds?.[String(pet?.species || 'dog').toLowerCase()] || []);
-    const snub = br && breedList.some(x => br.includes(String(x).toLowerCase().replace(/-/g, ' ')));
+    const snub = petIsShortNosed();
     const gbArrival = ['great britain','united kingdom','uk','england','scotland','wales','london']
       .includes(String(destination || '').trim().toLowerCase());
     const blockedCountries = h?.blocked_countries || [];
@@ -1818,7 +1834,7 @@ function renderEngine() {
 
   return `
 
-    <div class="pv-engine">
+    <div class="pv-engine${tripModeClass()}">
 
 
       <div class="pv-card">
@@ -1868,7 +1884,7 @@ function renderEngine() {
       </div>
 
 
-      <div class="pv-card">
+      <div class="pv-card pv-air-only" data-pv-transport="air">
 
         <h3>
           Airlines matching your pet
@@ -1906,14 +1922,14 @@ function renderEngine() {
       </div>
 
 
-      <div class="pv-card">
+      <div class="pv-card pv-air-only" data-pv-transport="air">
         <h3>Travel in the aircraft hold (checked pet baggage)</h3>
         <p class="pv-muted">Hold (AVIH) is separate from air cargo/freight. The options below are policy references only, not confirmed travel bookings. Short-nosed breeds and connections can be restricted.</p>
         <div class="pv-grid">${holdCards}</div>
         <p class="pv-muted">Only reviewed carriers have checked-hold policy details. Other airlines are also listed above with an explicit unknown-policy warning. Cabin/hold acceptance must be confirmed by the operating airline.</p><p><a href="/#policy-library" target="_self">Browse the full airline directory →</a></p>
       </div>
 
-      <div class="pv-card">
+      <div class="pv-card" id="pvDocsCard">
 
         <h3>
           Documents PawVago expects

@@ -2,7 +2,6 @@
 (() => {
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'}[c]));
   const $ = id => document.getElementById(id);
-  const SNUB = /shih ?tzu|pug|bull ?dog|boxer|boston terrier|pekingese|lhasa|japanese chin|cavalier|griffon|shar ?pei|mastiff|dogue|affenpinscher|persian|himalayan|exotic|scottish fold/i;
   const STORE = 'pawvago-dashboard-mode';
 
   const MODES = {
@@ -59,20 +58,36 @@
     const kg = Number(p?.weight_kg ?? p?.weight ?? 0) || null;
     const breed = p?.breed || '';
     const species = String(p?.species || 'dog').toLowerCase().startsWith('cat') ? 'cat' : 'dog';
-    return {engine, t, p, name, kg, breed, species, snub: SNUB.test(breed)};
+    return {engine, t, p, name, kg, breed, species, snub: Boolean(window.PawVagoBreeds?.isBrachycephalic(species, breed))};
   }
 
+  // The transport mode belongs to the saved trip (trips.transport_mode), not to the browser.
+  // A per-trip local copy is kept only as an offline fallback.
   let mode = '';
-  try { mode = localStorage.getItem(STORE) || ''; } catch (_) {}
-  if (!MODES[mode]) mode = '';
+  const localKey = t => STORE + ':' + (t?.id || 'draft');
+  function modeFor(t) {
+    if (MODES[t?.transport_mode]) return t.transport_mode;
+    try { const m = localStorage.getItem(localKey(t)); if (MODES[m]) return m; } catch (_) {}
+    return '';
+  }
+  async function saveMode(t, m) {
+    t.transport_mode = m;
+    try { localStorage.setItem(localKey(t), m); } catch (_) {}
+    try {
+      if (typeof sb === 'undefined' || !sb || !t.id) return;
+      const {error} = await sb.from('trips').update({transport_mode: m}).eq('id', t.id);
+      if (error) console.warn('PawVago: transport mode not saved', error.message);
+    } catch (_) {}
+  }
 
   function tagAirCards(engine) {
+    // Airline cards are marked in app.js markup (data-pv-transport="air"); headings are
+    // translated into 8 languages, so text matching must never decide visibility.
     engine.querySelectorAll(':scope > .pv-card').forEach(card => {
       const h = card.querySelector('h3')?.textContent || '';
-      if (/Airlines matching your pet|aircraft hold|ایرلاین‌های متناسب|قسمت بار هواپیما/i.test(h)) card.classList.add('pv-air-only');
-      if (/Documents PawVago expects|مدارک مورد انتظار/i.test(h)) card.id = card.id || 'pvDocsCard';
+      if (/Documents PawVago expects|مدارک مورد انتظار/i.test(h) || card.querySelector('[aria-labelledby="dashboardDocumentsHeading"]')) card.id = card.id || 'pvDocsCard';
     });
-    engine.classList.toggle('pv-mode-air', mode === 'air');
+    Object.keys(MODES).forEach(k => engine.classList.toggle('pv-mode-' + k, mode === k));
   }
 
   const groundCache = new Map();
@@ -132,6 +147,7 @@
   function render() {
     const d = state();
     if (!d.engine) return;
+    mode = modeFor(d.t);
     tagAirCards(d.engine);
     $('pvRoadPremium')?.remove();
     let x = $('pvTripPremium');
@@ -150,7 +166,8 @@
       d.engine.prepend(x);
       x.querySelectorAll('[data-pv-mode]').forEach(b => b.addEventListener('click', () => {
         mode = b.dataset.pvMode;
-        try { localStorage.setItem(STORE, mode); } catch (_) {}
+        const current = state().t;
+        if (current) saveMode(current, mode);
         render();
       }));
     }
@@ -186,7 +203,7 @@
   .pv-mode-docs p,.pv-mode-live>p{margin:0 0 10px;font-size:13px;color:#36405a;line-height:1.5}
   .pv-mode-link{border:0;background:#D9AE5F;color:#14263D;font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
   .pv-note2{font-size:11px;color:#aeb8ca;margin:12px 0 0}
-  .pv-engine:not(.pv-mode-air)>.pv-air-only{display:none!important}
+  .pv-engine:not(.pv-mode-air) .pv-air-only,.pv-engine:not(.pv-mode-air) [data-pv-transport="air"]{display:none!important}
   #pvTripPremium .pv-mode2{background:#fff!important;color:#172033!important;border:2px solid transparent!important;border-radius:16px!important;box-shadow:none!important;padding:16px!important;text-align:start!important;justify-items:start;height:auto!important;width:auto!important}
   #pvTripPremium .pv-mode2:hover{border-color:#D9AE5F!important}
   #pvTripPremium .pv-mode2.best{border-color:#D9AE5F!important;box-shadow:0 0 0 3px rgba(217,174,95,.35)!important;background:#FFF8EA!important}
