@@ -113,7 +113,6 @@
   let policy = null;
 
   let catalogLimit = Number.POSITIVE_INFINITY;
-  const policyReviewed = a => ["reviewed","ceased_operations"].includes(a.policy_status) && Boolean(a.reviewed_on) && safeUrl(a.source) !== "#";
   const normalizeSearch = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().trim();
   const countryAliases = {
     AE: ["UAE", "امارات"], GB: ["UK", "Great Britain", "انگلیس", "بریتانیا"],
@@ -725,8 +724,10 @@
     pieces.push('<p class="pvj-docs-footnote">Reference data last manually reviewed ' + safe(policy.reviewed_on) + '. Official sources may change without notice. No live inventory, veterinarian assessment, border clearance or booking is provided.</p>');
     ui.results.innerHTML = pieces.join("");
     const ground = window.PawVagoGround;
-    const groundTrip = {from:from.code,to:to.code,fromName:from.name,toName:to.name,species,petKg,carrierKg,dims,snub,
-      originCity:cityOnly(ui.originCity.value),destCity:cityOnly(ui.destCity.value)};
+    // Same shared trip context as the dashboard (travel-engine.js).
+    const groundTrip = window.PawVagoEngine.context({mode,from:from.code,to:to.code,fromName:from.name,toName:to.name,species,
+      breed:ui.breed.value,snub,petKg,carrierKg,dims,date:ui.date.value,
+      originCity:cityOnly(ui.originCity.value),destCity:cityOnly(ui.destCity.value)});
     if (mode === "rail") {
       const box = $("pvj-rail-box");
       if (ground) ground.railHtml(groundTrip).then(html => { if (box.isConnected) box.innerHTML = html; });
@@ -759,25 +760,12 @@
     try {
       // Relative URL works both at a domain root and under a Vercel preview path.
       // If an edge rewrite returns HTML instead of JSON, try the bundled snapshot.
-      const urls = ["/data/pet-policy-snapshot.json", "https://raw.githubusercontent.com/nasrinvtnkh-boop/pawvago-website/main/data/pet-policy-snapshot.json"];
-      let data = null, lastError = null;
-      for (const url of urls) {
-        try {
-          const response = await fetch(url, { cache: "no-store" });
-          if (!response.ok) throw new Error("Policy snapshot HTTP " + response.status);
-          const candidate = await response.json();
-          if (!Array.isArray(candidate?.airlines) || !Array.isArray(candidate?.countries) ||
-              !candidate.airlines.length || !candidate.countries.length ||
-              !candidate.reviewed_on || !candidate.official_sources?.eu)
-            throw new Error("Policy snapshot invalid");
-          data = candidate;
-          break;
-        } catch (error) { lastError = error; }
-      }
-      if (!data) throw lastError || new Error("Policy data unavailable");
+      // Shared travel engine: one validated load (with the bundled fallback) for every planner.
+      if (!window.PawVagoEngine) throw new Error("Travel engine not loaded");
+      const data = await window.PawVagoEngine.policy();
       if (!data?.countries?.length || !data?.airlines?.length || !data.reviewed_on || !data.official_sources?.eu)
         throw new Error("Policy data invalid");
-      policy = {...data, airlines:data.airlines.filter(policyReviewed)};
+      policy = {...data, airlines:window.PawVagoEngine.airlines(data, {includeCeased: true})};
       const countryOptions = [...data.countries].sort((a,b) => a.name.localeCompare(b.name, "en")).map(c =>
         '<option value="' + safe(c.code) + '">' + safe(c.name) + '</option>').join("");
       const chooseCountry = '<option value="" selected disabled>Select country</option>';

@@ -9,6 +9,8 @@ const context = vm.createContext({console, Date, URL, setTimeout, localStorage:{
  fetch:async()=>({ok:true,json:async()=>policy})});
 // The page loads breed-profile.js before app.js; the test does the same.
 context.window.PawVagoBreeds=require('../breed-profile.js');
+context.window.fetch=context.fetch;
+vm.runInContext(fs.readFileSync(__dirname+'/../travel-engine.js','utf8'),context);
 const source=fs.readFileSync(__dirname+'/../app.js','utf8');
 vm.runInContext(source.slice(0,source.lastIndexOf('\nensureStyles();')),context);
 const run=code=>vm.runInContext(code,context);

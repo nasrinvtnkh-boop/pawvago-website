@@ -12,9 +12,9 @@
   const num = (n, digits = 0) => new Intl.NumberFormat(fa() ? "fa-IR" : "en-GB", {maximumFractionDigits: digits}).format(n);
 
   let railData = null;
-  const railReady = fetch("/data/rail-pet-policies.json", {cache: "no-store"})
-    .then(r => r.ok ? r.json() : null).then(d => { railData = Array.isArray(d?.operators) ? d : null; return railData; })
-    .catch(() => null);
+  // Loaded once through the shared travel engine.
+  const railReady = (root.PawVagoEngine ? root.PawVagoEngine.rail() : Promise.reject(new Error("engine")))
+    .then(d => { railData = d; return railData; }).catch(() => null);
 
   // Compare carrier dimensions regardless of orientation.
   const fits = (dims, max) => {
@@ -67,8 +67,8 @@
       out.push('<div class="pvj-diagnostic pvj-danger"><strong>' + t("No pet rail route to or from Great Britain", "مسیر ریلی برای حیوان به/از بریتانیا وجود ندارد") + '</strong><p>' +
         safe(fa() ? es?.notes_fa : es?.notes) + '</p>' + (es ? link(es.source, t("Eurostar pet rules ↗", "قوانین یوروستار ↗")) : "") + '</div>');
     }
-    const ops = railData.operators.filter(op => op.countries.includes(p.from) || op.countries.includes(p.to))
-      .sort((a, b) => (a.countries.includes(p.from) ? 0 : 1) - (b.countries.includes(p.from) ? 0 : 1));
+    // Rail operators only: the engine never returns another mode's operators here.
+    const ops = root.PawVagoEngine.operators("rail", p, {rail: railData}).items;
     const status = railData.country_status || {};
     const missing = [...new Set([p.from, p.to])].filter(code => !railData.operators.some(op => op.countries.includes(code)));
     missing.forEach(code => {
