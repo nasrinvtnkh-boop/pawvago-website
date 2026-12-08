@@ -1026,20 +1026,10 @@ async function loadTravelData() {
 
   /* Use the reviewed airline snapshot and the supported EU/GB document rules. */
   try {
-    const response = await fetch('/data/pet-policy-snapshot.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Official policy reference not available');
-    const policy = await response.json();
-    if (!Array.isArray(policy.airlines) || !Array.isArray(policy.countries)) {
-      throw new Error('Invalid official policy reference');
-    }
-    airlineData = policy.airlines.filter(a => {
-      if (a.policy_status !== 'reviewed' || !a.reviewed_on) return false;
-      try {
-        return new URL(a.source).protocol === 'https:';
-      } catch {
-        return false;
-      }
-    }).map(a => ({
+    // Shared travel engine: one validated policy load and one review filter for every planner.
+    if (!window.PawVagoEngine) throw new Error('Travel engine not loaded');
+    const policy = await window.PawVagoEngine.policy();
+    airlineData = window.PawVagoEngine.airlines(policy).map(a => ({
       id: a.id,
       region: a.region,
       name: a.name,

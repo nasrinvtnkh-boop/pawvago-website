@@ -36,7 +36,7 @@
   };
 
   let policyPromise = null;
-  const policy = () => policyPromise || (policyPromise = fetch('/data/pet-policy-snapshot.json').then(r => r.ok ? r.json() : null).catch(() => null));
+  const policy = () => policyPromise || (policyPromise = (window.PawVagoEngine ? window.PawVagoEngine.policy() : Promise.reject()).catch(() => { policyPromise = null; return null; }));
   const codeOf = (value, countries) => {
     const s = String(value || '').trim();
     if (!s) return null;
@@ -123,12 +123,13 @@
 
     const ground = window.PawVagoGround;
     const box = $('pvModeGround');
-    if (!ground) { box.textContent = 'Train and road information could not be loaded.'; return; }
+    if (!ground || !window.PawVagoEngine) { box.textContent = 'Train and road information could not be loaded.'; return; }
     const pol = await policy();
     const from = codeOf(d.t.origin_country || d.t.from, pol?.countries), to = codeOf(d.t.destination_country || d.t.to, pol?.countries);
     const nameOf = c => pol?.countries?.find(x => x.code === c)?.name || c;
-    const trip = {from, to, fromName: nameOf(from), toName: nameOf(to), species: d.species, petKg: d.kg || 0,
-      carrierKg: 0, dims: null, snub: d.snub, originCity: d.t.origin_city || '', destCity: d.t.destination_city || ''};
+    // One shared trip context: the pet and route entered once, reused by every transport mode.
+    const trip = window.PawVagoEngine.context({mode, from, to, fromName: nameOf(from), toName: nameOf(to),
+      species: d.species, breed: d.breed, petKg: d.kg, originCity: d.t.origin_city, destCity: d.t.destination_city, date: d.t.travel_date});
     if (!from || !to) { box.innerHTML = '<p>PawVago could not recognise the countries of this trip. Edit the trip and choose the countries from the list.</p>'; return; }
     const ck = key + '|' + from + to;
     if (groundCache.has(ck)) { box.innerHTML = groundCache.get(ck); return; }

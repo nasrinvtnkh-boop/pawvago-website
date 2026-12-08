@@ -8,7 +8,11 @@ for(const op of rail.operators){
 }
 const c={window:{},document:{documentElement:{lang:'en'}},Intl,URL,URLSearchParams,
   fetch:async()=>({ok:true,json:async()=>rail})};
-vm.runInNewContext(fs.readFileSync(path.join(root,'journey-ground.js'),'utf8'),c);
+c.window.fetch=c.fetch;
+vm.createContext(c);
+// The page loads the shared travel engine before journey-ground.js.
+vm.runInContext(fs.readFileSync(path.join(root,'travel-engine.js'),'utf8'),c);
+vm.runInContext(fs.readFileSync(path.join(root,'journey-ground.js'),'utf8'),c);
 const G=c.window.PawVagoGround, op=id=>rail.operators.find(o=>o.id===id);
 const pet=x=>({species:'dog',petKg:4,carrierKg:1,dims:[40,28,24],from:'FR',to:'FR',...x});
 assert.equal(G.screenOperator(op('sncf'),pet()).kind,'potential');
