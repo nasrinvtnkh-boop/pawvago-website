@@ -21,6 +21,7 @@ let pendingTrip = false;
 
 let airlineData = [];
 let countryRuleData = [];
+let policySnapshot = null;
 let serviceData = [];
 
 const COUNTRY_ALIASES = {
@@ -195,6 +196,25 @@ function ensureStyles() {
 
   style.textContent = `
 
+    /* Shared trip checklist (trip-checklist.js). */
+    .pv-check-head h3 { margin:0 0 10px; }
+    .pv-check-progress { height:10px; background:#eef1f6; border-radius:999px; overflow:hidden; }
+    .pv-check-progress span { display:block; height:100%; background:#D9AE5F; transition:width .25s ease; }
+    .pv-check-summary { margin:8px 0 4px; font-size:13px; color:#36405a; }
+    .pv-check-section { margin-top:16px; }
+    .pv-check-section h4 { margin:0 0 4px; font-size:15px; }
+    .pv-check-section ul { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px; }
+    .pv-check-item { display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px solid #e4e7ee; border-radius:12px; padding:8px 12px; min-height:44px; }
+    .pv-check-item label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; flex:1; }
+    .pv-check-item input { width:20px; height:20px; margin-top:2px; accent-color:#14263D; flex:none; }
+    .pv-check-item.is-done span { color:#6b7487; text-decoration:line-through; }
+    .pv-check-tag { background:#fbe9e7; color:#8a2a1c; border-radius:999px; padding:1px 8px; font-weight:700; }
+    .pv-check-due { color:#14263D; font-weight:700; }
+    .pv-check-remove { border:0; background:none; font-size:20px; cursor:pointer; min-width:44px; min-height:44px; color:#5a6477; }
+    .pv-check-add { display:flex; gap:8px; margin-top:10px; }
+    .pv-check-add input { flex:1; min-height:44px; border:1px solid #cfd5e1; border-radius:10px; padding:0 12px; font:inherit; }
+    .pv-check-error { color:#8a2a1c; font-weight:700; }
+    .pv-checklist-card .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     /* Airline-only cards stay hidden until the saved trip is an air trip (no flash before ui-fixes.js). */
     .pv-engine:not(.pv-mode-air) [data-pv-transport="air"] { display:none !important; }
     .pv-engine {
@@ -978,36 +998,8 @@ async function loadTravelData() {
   const destinationCode =
     countryCode(destinationCountry);
 
-  /* COUNTRY RULES
-     First try the country code, then fall back to country name.
-     This keeps the engine resilient if a deployment/database row
-     uses one identifier but not the other. */
-  let rulesResult = null;
-
-  if (destinationCode) {
-    rulesResult = await sb
-      .from('country_rules')
-      .select('*')
-      .eq('country_code', destinationCode)
-      .eq('is_active', true);
-  }
-
-  if (
-    rulesResult?.error ||
-    !rulesResult?.data?.length
-  ) {
-    rulesResult = await sb
-      .from('country_rules')
-      .select('*')
-      .eq('country_name', destinationCountry)
-      .eq('is_active', true);
-  }
-
-  if (rulesResult.error) {
-    console.error('Country rules error:', rulesResult.error);
-  } else {
-    countryRuleData = rulesResult.data || [];
-  }
+  /* Destination document rules come from the compliance engine (compliance-engine.js),
+     not from the legacy country_rules table. */
 
   /* DESTINATION SERVICES */
   const servicesResult =
@@ -1029,6 +1021,7 @@ async function loadTravelData() {
     // Shared travel engine: one validated policy load and one review filter for every planner.
     if (!window.PawVagoEngine) throw new Error('Travel engine not loaded');
     const policy = await window.PawVagoEngine.policy();
+    policySnapshot = policy;
     airlineData = window.PawVagoEngine.airlines(policy).map(a => ({
       id: a.id,
       region: a.region,
@@ -1072,38 +1065,7 @@ async function loadTravelData() {
       trip.origin_country || trip.from, trip.destination_country || trip.to);
     if (routeScope?.filtered) airlineData = routeScope.airlines;
 
-    const originCountry = countryFromDestination(trip.from) ||
-      trip.origin_country || null;
-    const originCode = countryCode(originCountry);
-    const origin = policy.countries.find(c => c.code === originCode);
-    const destination = policy.countries.find(c => c.code === destinationCode);
-    const euArea = c => c.region === 'EU' || c.region === 'EU-associated' || Boolean(c.eu_territory);
-    const validIntraEurope = !!origin && !!destination && euArea(origin) && euArea(destination);
-    const validGbArrival = !!origin && !!destination && euArea(origin) &&
-      destination.region === 'GB';
-
-    if (validIntraEurope || validGbArrival) {
-      const dog = String(pet?.species || 'Dog').toLowerCase() === 'dog';
-      countryRuleData = [{
-        is_active: true,
-        country_code: destinationCode,
-        country_name: destination.name,
-        requires_microchip: true,
-        requires_rabies: true,
-        rabies_waiting_days: 21,
-        requires_eu_pet_passport: true,
-        requires_health_certificate: false,
-        requires_rabies_titre: false,
-        requires_deworming: dog && !!destination.dog_tapeworm_hours,
-        deworming_min_hours: destination.dog_tapeworm_hours?.[0] ?? null,
-        deworming_max_hours: destination.dog_tapeworm_hours?.[1] ?? null,
-        source_url: validGbArrival ? policy.official_sources.gb : policy.official_sources.eu,
-        notes: 'Reviewed ' + policy.reviewed_on + '; confirm exceptions and applicable transit/route restrictions.'
-      }];
-    } else {
-      // Unknown/non-EU corridor: no generalised compliance determination.
-      countryRuleData = [];
-    }
+    // Entry documents and deadlines: compliance-engine.js (see tripCompliance()).
   } catch (error) {
     console.error('Source-reviewed pet rules unavailable:', error);
     airlineData = [];
@@ -1370,192 +1332,58 @@ function cleanRuleDescription(value) {
     .replace(/\bnull\b/gi, 'not specified');
 }
 
-function buildDocuments() {
-  const euChecklist = euTripDocuments();
-  if (euChecklist) return euChecklist.rows;
-  if (!countryRuleData.length) {
-    return [{
-      title: 'Destination rules not loaded',
-      detail: 'PawVago does not yet have a current database rule for this destination.'
-    }];
-  }
-
-  const docs = [];
-  const rule = countryRuleData[0];
-
-  if (rule.requires_microchip) {
-    docs.push({
-      title: 'Microchip',
-      detail: 'Required according to the stored destination rule.'
-    });
-  }
-
-  if (rule.requires_rabies) {
-    docs.push({
-      title: 'Valid rabies vaccination',
-      detail: rule.rabies_waiting_days
-        ? `Primary vaccination must be valid for at least ${rule.rabies_waiting_days} days before travel.`
-        : 'Required according to the stored destination rule.'
-    });
-  }
-
-  if (rule.requires_eu_pet_passport) {
-    docs.push({
-      title: 'EU pet passport',
-      detail: 'Required according to the stored destination rule.'
-    });
-  }
-
-  if (rule.requires_health_certificate) {
-    docs.push({
-      title: 'Health certificate',
-      detail: 'Required according to the stored destination rule.'
-    });
-  }
-
-  if (rule.requires_rabies_titre) {
-    docs.push({
-      title: 'Rabies antibody titre',
-      detail: rule.titre_waiting_days
-        ? `Waiting period: ${rule.titre_waiting_days} days.`
-        : 'Required according to the stored destination rule.'
-    });
-  }
-
-  if (rule.requires_deworming) {
-    docs.push({
-      title: 'Echinococcus treatment',
-      detail: `Treatment window: ${rule.deworming_min_hours || '?'}–${rule.deworming_max_hours || '?'} hours before entry.`
-    });
-  }
-
-
-
-  if (!docs.length) {
-    docs.push({
-      title: 'Destination rule found',
-      detail: 'The destination has a current database rule. No additional document requirements are stored.'
-    });
-  }
-
-  return docs;
+/* Documents and deadlines come from ONE compliance engine for every transport mode. */
+function tripCompliance() {
+  if (!trip || !window.PawVagoCompliance || !window.PawVagoEngine) return null;
+  const ctx = window.PawVagoEngine.context({
+    mode: tripMode(), species: pet?.species, breed: pet?.breed, date: trip.date,
+    from: tripCountryForDocuments(trip.from, trip.origin_country),
+    to: tripCountryForDocuments(trip.to, trip.destination_country)
+  });
+  return window.PawVagoCompliance.requirements(ctx, policySnapshot || {});
 }
 
+const complianceText = value => value ? cabinText(value.en, value.fa) : '';
+
+function buildDocuments() {
+  const result = tripCompliance();
+  if (!result) return [{title: cabinText('Destination rules not loaded', 'قوانین مقصد بارگیری نشد'), detail: '', verification: 'unavailable'}];
+  const rows = result.items.map(item => ({
+    title: complianceText(item.title), detail: complianceText(item.detail), due: item.due,
+    mandatory: item.mandatory, source: item.source, verification: item.verification
+  }));
+  result.notes.forEach(note => rows.push({title: cabinText('Note', 'نکته'), detail: complianceText(note), note: true}));
+  return rows;
+}
 
 /* =========================================================
    TIMELINE
 ========================================================= */
 
 function buildTimeline() {
-
-  if (!trip?.date) {
-    return [];
-  }
-
-  const result = [];
-
-  const travel =
-    trip.date;
-
-  result.push({
-
-    date:
-      travel,
-
-    title:
-      'Travel day',
-
-    detail:
-      'Your planned travel date.'
-
-  });
-
-
-  const rule =
-    countryRuleData[0];
-
-  if (
-    rule?.requires_rabies &&
-    rule?.rabies_waiting_days
-  ) {
-
+  if (!trip?.date) return [];
+  const result = [{date: trip.date, title: cabinText('Travel day', 'روز سفر'), detail: cabinText('Your planned travel date.', 'تاریخ سفر شما.')}];
+  const compliance = tripCompliance();
+  (window.PawVagoCompliance?.timeline(compliance) || []).forEach(item => {
+    const range = item.due.earliest && item.due.latest && item.due.earliest !== item.due.latest;
     result.push({
-
-      date:
-        addDays(
-          travel,
-          -Number(
-            rule.rabies_waiting_days
-          )
-        ),
-
-      title:
-        'Rabies timing checkpoint',
-
-      detail:
-        `The stored destination rule specifies a ${rule.rabies_waiting_days}-day waiting period.`
-
+      date: item.due.earliest && range ? item.due.earliest : item.due.latest,
+      title: complianceText(item.title),
+      detail: range
+        ? cabinText('Between ' + fmtDate(item.due.earliest) + ' and ' + fmtDate(item.due.latest) + '.', 'بین ' + fmtDate(item.due.earliest) + ' و ' + fmtDate(item.due.latest) + '.')
+        : cabinText('Latest date: ' + fmtDate(item.due.latest) + '.', 'آخرین مهلت: ' + fmtDate(item.due.latest) + '.')
     });
-
-  }
-
-
-  if (
-    rule?.requires_deworming &&
-    rule?.deworming_max_hours
-  ) {
-
-    const days =
-      Math.ceil(
-        Number(
-          rule.deworming_max_hours
-        ) / 24
-      );
-
-    result.push({
-
-      date:
-        addDays(
-          travel,
-          -days
-        ),
-
-      title:
-        'Deworming treatment window',
-
-      detail:
-        `Treatment must fall within the stored ${rule.deworming_min_hours || '?'}–${rule.deworming_max_hours} hour window before entry.`
-
-    });
-
-  }
-
-
-  result.push({
-
-    date:
-      addDays(
-        travel,
-        -7
-      ),
-
-    title:
-      'Airline booking check',
-
-    detail:
-      'Confirm pet space, operating carrier and route acceptance before travel.'
-
   });
-
-
-  return result
-    .sort(
-      (a, b) =>
-        a.date.localeCompare(
-          b.date
-        )
-    );
-
+  // Operator step for the trip's own transport mode only.
+  const step = {
+    air: ['Airline booking check', 'بررسی رزرو ایرلاین', 'Confirm pet space, operating carrier and route acceptance before travel.', 'جای حیوان، شرکت مجری پرواز و پذیرش مسیر را پیش از سفر تأیید کنید.'],
+    rail: ['Train operator check', 'بررسی شرکت قطار', 'Book your pet’s ticket where the operator requires one and check its carrier rules.', 'در صورت لزوم بلیت حیوان را بخرید و قوانین کیف حمل شرکت قطار را بررسی کنید.'],
+    road: ['Road trip check', 'بررسی سفر جاده‌ای', 'Check ferry or tunnel pet rules on your route and plan breaks.', 'قوانین حیوان در کشتی یا تونل مسیر را بررسی و توقف‌ها را برنامه‌ریزی کنید.'],
+    bus: ['Bus operator check', 'بررسی شرکت اتوبوس', 'Confirm the bus operator accepts your pet before booking.', 'پیش از رزرو، پذیرش حیوان را از شرکت اتوبوس تأیید کنید.'],
+    ferry: ['Ferry operator check', 'بررسی شرکت کشتی', 'Book the pet place (kennel, cabin or car) with the ferry operator.', 'جای حیوان (قفس، کابین یا خودرو) را نزد شرکت کشتی رزرو کنید.']
+  }[tripMode()];
+  if (step) result.push({date: addDays(trip.date, -7), title: cabinText(step[0], step[1]), detail: cabinText(step[2], step[3])});
+  return result.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 
@@ -1935,6 +1763,7 @@ function renderEngine() {
         ${renderDocumentRows()}
 
       </div>
+      <div class="pv-card pv-checklist-card"><div id="pvChecklist" aria-live="polite"></div></div>
 
 
       <div class="pv-card">
@@ -2008,15 +1837,6 @@ function renderEngine() {
    DASHBOARD
 ========================================================= */
 
-const euDocumentCountries = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '));
-const euPetPassportPartners = new Set('AD CH FO GI GL IS LI MC NO SM VA'.split(' '));
-// Regulation (EU) 2026/636, Annex II including the June 2026 amendments.
-const euTitreExemptOrigins = new Set('AC AE AG AR AS AU AW BA BB BH BM BQ CA CL CW FJ FK GB GG GU HK IM JM JP JE KN KY LC ME MP MS MK MU MX MY NC NZ PF PM PR RS SG SH SX TT TW US VC VG VI VU WF'.split(' '));
-const euPetEntryRules = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en';
-const euPetTravelRules = 'https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/';
-const euPetEntryPoints = 'https://food.ec.europa.eu/animals/movement-pets/travellers-points-entry_en';
-const francePetEntryRules = 'https://www.douane.gouv.fr/demarche/vous-voyagez-avec-un-chien-chat-ou-furet';
-
 function tripCountryForDocuments(city, country) {
   const geography = window.PawVagoRouteScope;
   if (!geography) return countryCode(country) || '';
@@ -2027,100 +1847,49 @@ function tripCountryForDocuments(city, country) {
     .find(code => code?.length === 2 && geography.continents(code).length) || '';
 }
 
-function euTripDocuments() {
-  if (!trip || !['dog', 'cat'].includes(String(pet?.species || '').toLowerCase())) return null;
-  // The current rules apply from 22 April 2026.
-  if (!trip.date || trip.date < '2026-04-22') return null;
-  const from = tripCountryForDocuments(trip.from, trip.origin_country);
-  const to = tripCountryForDocuments(trip.to, trip.destination_country);
-  if (!from || from === to || !euDocumentCountries.has(to)) return null;
-
-  const doc = (en, fa, detailEn, detailFa) => ({
-    title: cabinText(en, fa), detail: cabinText(detailEn, detailFa)
-  });
-  const rows = [
-    doc('Microchip', 'میکروچیپ', 'Have the chip number recorded in the travel document. The rabies vaccination must be on or after identification.', 'شمارهٔ میکروچیپ باید در مدرک سفر درج شده باشد. واکسن هاری باید در روز شناسایی یا بعد از آن تزریق شده باشد.'),
-    doc('Valid rabies vaccination', 'واکسن معتبر هاری', 'Bring proof of vaccination. Allow at least 21 days after completion of the primary course. Keep boosters within the previous vaccine’s validity.', 'مدرک واکسن را همراه داشته باشید. پس از تکمیل واکسیناسیون اولیه دست‌کم ۲۱ روز صبر کنید و یادآوری‌ها را پیش از انقضا انجام دهید.')
-  ];
-  const passportRoute = euDocumentCountries.has(from) || euPetPassportPartners.has(from) || from === 'GB-NIR';
-  const links = [passportRoute ? euPetTravelRules : euPetEntryRules];
-  if (passportRoute) {
-    rows.push(doc('Valid pet passport', 'پاسپورت معتبر حیوان', 'Bring a valid pet passport accepted for this route, with identification and current vaccination entries.', 'پاسپورت معتبر حیوان که برای این مسیر پذیرفته می‌شود و مشخصات شناسایی و واکسن در آن ثبت شده را همراه داشته باشید.'));
-  } else {
-    const titreRequired = !euTitreExemptOrigins.has(from);
-    if (titreRequired) {
-      rows.push(doc('Rabies antibody titre report', 'گزارش آزمایش تیتر آنتی‌بادی هاری', 'Use an EU-designated laboratory. Sample at least 30 days after primary vaccination or during a valid vaccination series, and at least 90 days before certificate issue. The result must be at least 0.5 IU/mL. A satisfactory titre remains valid with timely boosters.', 'آزمایش را در آزمایشگاه مورد تأیید اتحادیه انجام دهید. نمونه‌گیری دست‌کم ۳۰ روز پس از واکسن اولیه یا در دورهٔ واکسیناسیون معتبر، و دست‌کم ۹۰ روز پیش از صدور گواهی انجام می‌شود. نتیجه باید حداقل ۰٫۵ واحد بین‌المللی در میلی‌لیتر باشد. با تزریق به‌موقع یادآورها، نتیجهٔ قابل‌قبول معتبر می‌ماند.'));
-    }
-    rows.push(
-      doc('EU animal health certificate', 'گواهی رسمی سلامت حیوان برای اتحادیه اروپا', 'Use the EU model. Have it issued or endorsed by the competent authority in the departure country. Present it at the first EU entry check within 10 days of official issue for air travel, with vaccination proof and any required titre report.', 'از فرم اتحادیه اروپا استفاده کنید و آن را از مرجع صلاحیت‌دار کشور مبدأ بگیرید یا تأیید کنید. در سفر هوایی، گواهی را ظرف ۱۰ روز از صدور رسمی در اولین نقطهٔ ورود به اتحادیه، همراه مدرک واکسن و در صورت الزام گزارش تیتر ارائه کنید.'),
-      doc('Non-commercial declaration and entry check', 'اظهارنامهٔ سفر غیرتجاری و کنترل ورود', 'Bring the signed declaration and present the pet and its documents at a designated point of entry. For an authorised companion, check the written authorisation and five-day rule.', 'اظهارنامهٔ امضاشده را همراه داشته باشید و حیوان و مدارک را در نقطهٔ مجاز ورود ارائه کنید. اگر فرد دیگری حیوان را همراهی می‌کند، مجوز کتبی و شرط پنج‌روزه را بررسی کنید.'),
-      doc('Return with an EU pet passport', 'بازگشت با پاسپورت اروپایی حیوان', titreRequired
-        ? 'A valid EU passport may replace the certificate and the 90-day wait may be waived when the required vaccination and successful titre were documented before departure from the EU. For France, a booster or titre performed abroad during the stay requires an official health certificate.'
-        : 'A valid EU passport may replace the certificate when it shows the required rabies vaccination was recorded before leaving the EU. Check the applicable conditions if the pet was revaccinated abroad.',
-      titreRequired
-        ? 'اگر واکسن لازم و نتیجهٔ قابل‌قبول تیتر پیش از خروج از اتحادیه در پاسپورت اروپایی ثبت شده باشد، ممکن است پاسپورت جایگزین گواهی شود و انتظار ۹۰روزه اعمال نشود. فرانسه در صورت تزریق یادآور یا انجام تیتر در کشور ثالث طی اقامت، گواهی رسمی سلامت می‌خواهد.'
-        : 'اگر واکسن لازم پیش از خروج از اتحادیه در پاسپورت معتبر اروپایی ثبت شده باشد، ممکن است پاسپورت جایگزین گواهی شود. اگر واکسن در کشور ثالث تکرار شده، شرایط مربوط را بررسی کنید.')
-    );
-    if (to !== 'FR' && titreRequired) {
-      const row = rows.at(-1);
-      row.detail = cabinText('For a pet normally resident in the EU, the passport may replace the certificate and the 90-day wait may be waived if compliance, including the successful titre, was documented before leaving the EU.', 'برای حیوانی که معمولاً در اتحادیه اروپا زندگی می‌کند، اگر شرایط از جمله نتیجهٔ قابل‌قبول تیتر پیش از خروج ثبت شده باشد، ممکن است پاسپورت جایگزین گواهی شود و انتظار ۹۰روزه اعمال نشود.');
-    }
-    links.push(euPetEntryPoints);
-    if (to === 'FR') links.unshift(francePetEntryRules);
-  }
-  if (String(pet.species).toLowerCase() === 'dog' && ['FI','IE','MT'].includes(to)) {
-    rows.push(doc('Tapeworm treatment', 'درمان انگل اکینوکوک', 'Have a vet administer and record the treatment 24 to 120 hours before entry. Special exemptions may apply on some routes.', 'دامپزشک باید درمان را ۲۴ تا ۱۲۰ ساعت پیش از ورود انجام دهد و ثبت کند. برخی مسیرها معافیت دارند.'));
-  }
-  return {rows, links};
-}
-
-function generalTripDocuments() {
-  return [
-    {title:cabinText('Identification and vaccination records', 'مدارک شناسایی و واکسیناسیون'), detail:cabinText('Check the accepted microchip standard, rabies vaccination and whether a blood test is needed.', 'استاندارد میکروچیپ، شرایط واکسن هاری و نیاز به آزمایش خون را بررسی کنید.')},
-    {title:cabinText('Entry forms and veterinary documents', 'فرم‌های ورود و مدارک دامپزشکی'), detail:cabinText('Check whether your destination requires a health certificate, pet passport, import permit, treatment or quarantine, and note the deadlines.', 'نیاز به گواهی سلامت، پاسپورت حیوان، مجوز ورود، درمان یا قرنطینه و مهلت‌های آن‌ها را بررسی کنید.')},
-    {title:cabinText('Transit and arrival', 'ترانزیت و ورود'), detail:cabinText('Check each transit country, the arrival point, and any documents requested by your operating carrier.', 'شرایط هر کشور ترانزیت، نقطهٔ ورود و مدارک موردنیاز شرکت حمل‌کننده را بررسی کنید.')}
-  ];
-}
-
+const VERIFICATION_LABELS = {
+  verified: ['Verified source', 'منبع تأییدشده'], needs_confirmation: ['Needs confirmation', 'نیازمند تأیید'],
+  unavailable: ['Not verified - contact the authority', 'تأیید نشده - با مرجع تماس بگیرید'], outdated: ['Outdated - check the source', 'قدیمی - منبع را بررسی کنید']
+};
 function renderDocumentRows(rows = buildDocuments()) {
-  return rows.map(({title, detail}) => `
-    <div class="pv-row">
-      <span class="pv-icon pv-warn" aria-hidden="true">○</span>
-      <div><strong>${escapeHtml(title)}</strong><div class="pv-muted">${escapeHtml(detail)}</div></div>
-    </div>
-  `).join('');
+  return rows.map(({title, detail, due, mandatory, source, verification, note}) => {
+    const dueText = due?.earliest && due?.latest && due.earliest !== due.latest
+      ? cabinText('Between ' + fmtDate(due.earliest) + ' and ' + fmtDate(due.latest), 'بین ' + fmtDate(due.earliest) + ' و ' + fmtDate(due.latest))
+      : due?.latest ? cabinText('By ' + fmtDate(due.latest), 'تا ' + fmtDate(due.latest)) : '';
+    const label = VERIFICATION_LABELS[verification];
+    return `
+    <div class="pv-row${note ? ' pv-row-note' : ''}">
+      <span class="pv-icon pv-warn" aria-hidden="true">${note ? 'i' : '○'}</span>
+      <div><strong>${escapeHtml(title)}</strong>${mandatory ? ` <small class="pv-pill">${cabinText('Mandatory', 'اجباری')}</small>` : ''}
+        ${detail ? `<div class="pv-muted">${escapeHtml(detail)}</div>` : ''}
+        ${dueText ? `<div><strong>${escapeHtml(dueText)}</strong></div>` : ''}
+        ${label ? `<small class="pv-muted" data-verification="${escapeHtml(verification)}">${cabinText(...label)}</small>` : ''}
+        ${/^https:\/\//.test(source || '') ? ` · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${cabinText('Official source', 'منبع رسمی')} ↗</a>` : ''}
+      </div>
+    </div>`;
+  }).join('');
 }
 
 function renderDocumentsView(content) {
   const heading = cabinText('Travel documents', 'مدارک سفر');
   const route = trip ? [trip.from, trip.to].filter(Boolean).map(place =>
     '<bdi>' + escapeHtml(place) + '</bdi>').join(' → ') : '';
-  const euChecklist = euTripDocuments();
-  const verified = Boolean(euChecklist || countryRuleData.length);
-  const rows = euChecklist?.rows || (verified ? buildDocuments() : generalTripDocuments());
-  const sources = euChecklist?.links || (verified
-    ? [countryRuleData[0]?.source_url]
-    : ['https://www.iata.org/en/youandiata/travelers/traveling-with-pets/']);
-  const sourceNames = {
-    [euPetEntryRules]: ['European Commission · Entry rules', 'کمیسیون اروپا · مقررات ورود'],
-    [euPetEntryPoints]: ['European Commission · Entry points', 'کمیسیون اروپا · نقاط مجاز ورود'],
-    [euPetTravelRules]: ['European Union · Pet travel rules', 'اتحادیه اروپا · مقررات سفر حیوانات'],
-    [francePetEntryRules]: ['French Customs · Pet entry rules', 'گمرک فرانسه · مقررات ورود حیوانات']
-  };
-  const sourceLinks = sources.filter(source => typeof source === 'string' && /^https:\/\//i.test(source)).map(source => {
-    const label = sourceNames[source] || (verified
-      ? ['Official travel rules', 'منبع رسمی قوانین سفر'] : ['IATA · Pet travel guidance', 'یاتا · راهنمای سفر حیوانات']);
-    return `<p><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${cabinText(...label)} ↗</a></p>`;
-  }).join('');
-  const status = euChecklist
-    ? cabinText('Checklist for non-commercial travel with a dog or cat. Check transit and carrier requirements for your itinerary.', 'چک‌لیست سفر غیرتجاری با سگ یا گربه. شرایط ترانزیت و شرکت حمل‌کننده را برای برنامهٔ سفر خود بررسی کنید.')
-    : verified ? '' : cabinText('Preparation checklist. Destination-specific requirements still need confirmation from its veterinary authority.', 'چک‌لیست آماده‌سازی. الزامات ویژهٔ مقصد را از مرجع دامپزشکی کشور مقصد تأیید کنید.');
+  const compliance = trip ? tripCompliance() : null;
+  // Deadlines are only claimed where the engine computed them from a structured rule.
+  const structured = ['eu-passport', 'eu-third-country', 'gb'].includes(compliance?.regime);
+  const status = structured
+    ? cabinText('Checklist for non-commercial travel with a dog or cat, with deadlines worked back from your travel date. Check transit and carrier requirements for your itinerary.', 'چک‌لیست سفر غیرتجاری با سگ یا گربه، با مهلت‌هایی که از تاریخ سفر شما حساب شده‌اند. شرایط ترانزیت و شرکت حمل‌کننده را برای برنامهٔ سفر خود بررسی کنید.')
+    : compliance?.regime === 'official-checklist'
+      ? cabinText('Preparation checklist from the destination’s official source. Deadlines are in that source; confirm them with its veterinary authority.', 'چک‌لیست آماده‌سازی از منبع رسمی کشور مقصد. مهلت‌ها در همان منبع آمده است؛ آن‌ها را با مرجع دامپزشکی مقصد تأیید کنید.')
+      : cabinText('Preparation checklist. Destination-specific requirements still need confirmation from its veterinary authority.', 'چک‌لیست آماده‌سازی. الزامات ویژهٔ مقصد را از مرجع دامپزشکی کشور مقصد تأیید کنید.');
+  const sourceLinks = [...new Set(compliance?.sources || [])].filter(source => /^https:\/\//i.test(source)).map(source =>
+    `<p><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${cabinText('Official source', 'منبع رسمی')}: ${escapeHtml(new URL(source).hostname)} ↗</a></p>`).join('');
   content.innerHTML = `
     <section class="pv-card" aria-labelledby="dashboardDocumentsHeading">
       <h2 id="dashboardDocumentsHeading" tabindex="-1">${heading}</h2>
       ${trip
         ? `<p>${route} · ${escapeHtml(fmtDate(trip.date))}</p>
-           ${status ? `<p>${status}</p>` : ''}${renderDocumentRows(rows)}${sourceLinks}`
+           <p>${status}</p>${renderDocumentRows(buildDocuments())}${sourceLinks}`
         : `<p>${cabinText('Plan a trip to see the required documents for your route.', 'سفرت را ثبت کن تا مدارک لازم برای مسیرت نمایش داده شود.')}</p>
            <button type="button" class="btn dark" id="documentsPlanTrip">${cabinText('Plan a trip', 'برنامه‌ریزی سفر')}</button>`}
     </section>`;
@@ -2310,9 +2079,21 @@ function render() {
 
 
   bindTripCard();
+  mountChecklist();
   $('add')?.addEventListener('click', openPet);
   $('edit')?.addEventListener('click', openPet);
 }
+
+/* One checklist for every transport mode, saved per trip in trip_tasks (trip-checklist.js). */
+function mountChecklist() {
+  const old = $('pvChecklist');
+  if (typeof old?.cloneNode !== 'function' || !trip || !window.PawVagoChecklist) return;
+  const box = old.cloneNode(false); // fresh element: no listeners from an earlier mount
+  old.replaceWith(box);
+  window.PawVagoChecklist.mount(box, {client: sb, userId: user?.id, trip, mode: tripMode(), compliance: tripCompliance()});
+}
+// A mode change redraws the dashboard: timeline steps and checklist transport items follow the mode.
+document.addEventListener?.('pawvago:trip-mode', () => render());
 
 
 /* =========================================================

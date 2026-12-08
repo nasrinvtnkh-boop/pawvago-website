@@ -25,38 +25,44 @@ const client = {
   };}
 };
 const context = vm.createContext({
-  console, setTimeout, Date, fetch: async()=>({ok:false}),
+  console, setTimeout, Date, URL, Intl, fetch: async()=>({ok:false}),
   window:{PAWVAGO_CONFIG:{SUPABASE_URL:'test',SUPABASE_ANON_KEY:'test'},supabase:{createClient:()=>client},scrollTo(){}},
   location:{hash:''}, document:{documentElement:{lang:'en'},getElementById:node,
     querySelectorAll(selector){return selector==='.side-nav button'?buttons:[];},
     createElement:()=>node('created'),head:{appendChild(){}},body:{appendChild(){}}
   }
 });
-vm.runInContext(fs.readFileSync(__dirname+'/../route-scope.js','utf8'),context);
+context.window.fetch=context.fetch;
+// The page loads the shared engines before app.js; the test does the same.
+for (const file of ['route-scope.js','breed-profile.js','travel-engine.js','compliance-engine.js','trip-checklist.js'])
+  vm.runInContext(fs.readFileSync(__dirname+'/../'+file,'utf8'),context);
 vm.runInContext(fs.readFileSync(__dirname+'/../app.js','utf8'),context);
+context.__snapshot=JSON.parse(fs.readFileSync(__dirname+'/../data/pet-policy-snapshot.json','utf8'));
+vm.runInContext('policySnapshot=__snapshot',context);
 async function run(){
   await new Promise(resolve=>setTimeout(resolve,0));
   vm.runInContext("user={id:'test-user'}; pet={id:'pet-1',species:'Dog'}; trip={id:'old-trip',from:'Paris',to:'Madrid',date:'2027-01-01'};",context);
   const content = node('dashboardContent');
   for (const lang of ['en', 'fa']) {
     context.document.documentElement.lang = lang;
-    vm.runInContext('countryRuleData=[{requires_microchip:true,source_url:"https://example.test/rules"}]',context);
     buttons[3].listeners.click();
     assert.match(content.innerHTML, /dashboardDocumentsHeading/);
     assert.match(content.innerHTML, lang === 'fa' ? /مدارک سفر/ : /Travel documents/);
     assert.match(content.innerHTML, lang === 'fa' ? /میکروچیپ/ : /Microchip/);
     assert.match(content.innerHTML, /youreurope/);
-    vm.runInContext('countryRuleData=[]; render()',context);
     assert.match(content.innerHTML, lang === 'fa' ? /چک‌لیست سفر غیرتجاری/ : /Checklist for non-commercial travel/);
+    // Deadline worked back from 1 Jan 2027: primary vaccination at least 21 days before entry.
+    assert.match(content.innerHTML, lang === 'fa' ? /تا / : /By Dec 11, 2026/);
   }
   context.document.documentElement.lang = 'en';
   vm.runInContext("const savedRoute=trip; pet.species='Dog'; trip={from:'Istanbul, Türkiye',to:'Paris, France',date:'2026-11-21'}; render()",context);
-  assert.match(content.innerHTML,/Rabies antibody titre report/);
-  assert.match(content.innerHTML,/90 days before certificate issue/);
+  assert.match(content.innerHTML,/Rabies antibody titre test/);
+  assert.match(content.innerHTML,/3 months after the sample/);
   assert.match(content.innerHTML,/within 10 days/);
   assert.match(content.innerHTML,/douane\.gouv\.fr/);
+  assert.match(content.innerHTML,/By Aug 21, 2026/, 'titre blood sample 3 months before entry');
   vm.runInContext("trip.from='Toronto, Canada'; render()",context);
-  assert.doesNotMatch(content.innerHTML,/Rabies antibody titre report/);
+  assert.doesNotMatch(content.innerHTML,/Rabies antibody titre test/);
   assert.match(content.innerHTML,/EU animal health certificate/);
   vm.runInContext("trip.to='Sydney, Australia'; render()",context);
   assert.match(content.innerHTML,/Preparation checklist/);
