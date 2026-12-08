@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const cities = {
-    FR:'Paris|پاریس;Nantes|نانت;Lyon|لیون;Marseille|مارسی;Bordeaux|بوردو;Nice|نیس;Toulouse|تولوز;Lille;Strasbourg;Rennes;Montpellier;La Chapelle-sur-Erdre;Saint-Herblain',
+    FR:'Paris|پاریس;Nantes|نانت;Lyon|لیون;Marseille|مارسی;Bordeaux|بوردو;Nice|نیس;Toulouse|تولوز;Lille|لیل;Strasbourg|استراسبورگ;Rennes|رن;Montpellier|مونپلیه;Reims|رنس;Le Havre|لوهاور;Saint-Étienne|سنت اتین;Toulon|تولون;Grenoble|گرنوبل;Dijon|دیژون;Angers|آنژه;Nîmes|نیم;Villeurbanne;Clermont-Ferrand|کلرمون فران;Le Mans|لومان;Aix-en-Provence|اکس آن پرووانس;Brest|برست;Tours|تور;Amiens|آمیان;Limoges|لیموژ;Annecy|آنسی;Perpignan|پرپینیان;Metz|متز;Besançon|بزانسون;Orléans|اورلئان;Rouen|روئن;Mulhouse|مولوز;Caen|کان;Nancy|نانسی;Avignon|آوینیون;Poitiers|پواتیه;La Rochelle|لاروشل;Pau|پو;Bayonne|بایون;Biarritz|بیاریتز;Cannes|کن;Antibes|آنتیب;Ajaccio|آژاکسیو;Bastia;Calais|کاله;Dunkerque|Dunkirk;Boulogne-sur-Mer;Cherbourg-en-Cotentin|Cherbourg;Saint-Malo|سن مالو;Lorient;Vannes;Quimper;Saint-Nazaire|سن نازر;La Roche-sur-Yon;Chambéry;Valence;Montélimar;Béziers;Narbonne;Carcassonne|کارکاسون;Lourdes|لورد;Colmar|کلمار;Troyes;Chartres;Versailles|ورسای;Saint-Denis;Boulogne-Billancourt;Nanterre;Créteil;Argenteuil;Marne-la-Vallée;Roissy-en-France;Beauvais;Saint-Herblain;Rezé;La Chapelle-sur-Erdre',
     GB:'London|لندن|Londres;Manchester|منچستر;Edinburgh|ادینبرو;Birmingham;Bristol;Glasgow;Liverpool;Cardiff;Leeds',
     TR:'Istanbul|استانبول|İstanbul;Ankara|آنکارا;Antalya|آنتالیا;Izmir|ازمیر|İzmir;Van|وان;Bodrum|بدروم;Dalaman|دالامان;Bursa;Adana;Kayseri',
     CA:'Toronto|تورنتو;Montréal|مونترال;Vancouver|ونکوور;Ottawa|اتاوا;Calgary;Québec;Edmonton',

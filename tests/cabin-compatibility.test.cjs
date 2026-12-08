@@ -7,6 +7,8 @@ const context = vm.createContext({console, Date, URL, setTimeout, localStorage:{
  window:{PAWVAGO_CONFIG:{SUPABASE_URL:'test',SUPABASE_ANON_KEY:'test'},supabase:{createClient:()=>client}},
  document:{documentElement:{lang:'en'},getElementById(){return null;}},
  fetch:async()=>({ok:true,json:async()=>policy})});
+// The page loads breed-profile.js before app.js; the test does the same.
+context.window.PawVagoBreeds=require('../breed-profile.js');
 const source=fs.readFileSync(__dirname+'/../app.js','utf8');
 vm.runInContext(source.slice(0,source.lastIndexOf('\nensureStyles();')),context);
 const run=code=>vm.runInContext(code,context);

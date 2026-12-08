@@ -101,10 +101,8 @@
   const getPlacement = () => form.querySelector('input[name="pvj-placement"]:checked')?.value || "cabin";
   const flatNosed = species => {
     if (ui.snub.checked) return true;
-    const normalized = ui.breed.value.toLowerCase().replace(/[-_]/g, ' ').trim();
-    if (!normalized) return false;
-    return (policy?.brachycephalic_breeds?.[species] || [])
-      .some(b => normalized.includes(String(b).replace(/-/g," ")));
+    // One shared breed classifier for every planner (breed-profile.js).
+    return Boolean(window.PawVagoBreeds?.isBrachycephalic(species, ui.breed.value));
   };
   const modeLabels = {
     auto:"PawVago compares cabin and checked-hold airline policies automatically. Rigid crate details are separate from cabin bag details.",
