@@ -140,7 +140,8 @@
   ],
   "functions": {
     "api/route.js": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "includeFiles": "{data/airports.json,data/pet-policy-snapshot.json,travel-engine.js}"
     }
   }
 }

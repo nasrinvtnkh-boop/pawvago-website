@@ -168,7 +168,7 @@
     if (d.status !== "ok") return '<div class="pvj-distance" data-kind="flight">' + head + '<p class="pvj-distance-missing">' + safe(t("Flight distance not available — no airport with scheduled flights was found for one of these cities.", "مسافت پرواز در دسترس نیست — برای یکی از این شهرها فرودگاه با پرواز منظم پیدا نشد.")) + '</p></div>';
     const codes = list => list.map(a => a.iata).join(", ");
     const direct = d.direct.min_km === d.direct.max_km ? kmText(d.direct.min_km) : kmText(d.direct.min_km).replace(/\s.*$/, "") + "–" + kmText(d.direct.max_km);
-    const flown = d.itineraries.filter(it => it.total_km != null).slice(0, 4).map(it => '<li>' + safe(it.segments.map(sg => sg.airline + " " + sg.from + "→" + sg.to + " " + kmText(sg.km)).join(" + ")) +
+    const flown = d.itineraries.filter(it => it.total_km != null).slice(0, 4).map(it => '<li>' + safe(it.segments.map(sg => (/^[A-Z0-9]{2}$/.test(sg.airline) ? sg.airline + " " : "") + sg.from + "→" + sg.to + " " + kmText(sg.km)).join(" + ")) +
       (it.segments.length > 1 ? ' = <strong>' + safe(kmText(it.total_km)) + '</strong>' : '') + (it.duration_min ? ' · ' + safe(t("flight time ", "زمان پرواز ") + durText(it.duration_min)) : '') + '</li>').join("");
     return '<div class="pvj-distance" data-kind="flight">' + head + '<div class="pvj-ground-stats"><div><span>' + safe(t("Direct distance (great circle)", "مسافت مستقیم (کمان بزرگ)")) + '</span><strong>' + safe(direct) + '</strong></div>' +
       '<div><span>' + safe(t("Airports", "فرودگاه‌ها")) + '</span><strong>' + safe(codes(d.from) + " → " + codes(d.to)) + '</strong></div>' +
