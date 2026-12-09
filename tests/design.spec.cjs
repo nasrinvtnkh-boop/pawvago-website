@@ -148,18 +148,17 @@ test('airline rules are for members: visitors are sent to the invitation', async
   await expect(page.locator('#airline-directory')).toBeHidden();
 });
 
-test('trip planning: the builder opens under the trip card; one city field per end of the route', async ({ page }) => {
+test('Plan a trip shows the full builder (no trip card); one city field per end of the route', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('pawvago-language', 'fa'));
   await page.route('**/api/geocode?*', route => route.fulfill({ json: { results: [] } }));
   await page.goto('/');
-  await signInForTest(page);
-  await page.evaluate(() => { pet = { name: 'Titi', species: 'dog', weight_kg: 6 }; trip = null; render(); });
+  await page.waitForFunction(() => window.PawVagoMembers && document.querySelector('#pvj-origin-city'));
+  await page.evaluate(() => { user = { id: 'test-member' }; pet = { name: 'Titi', species: 'dog', weight_kg: 6 }; trip = null; dashboardAction('trip'); });
 
-  await expect(page.locator('#journey-lab')).toBeHidden();
-  await page.locator('#newTrip').click();
   await expect(page.locator('#journey-lab')).toBeVisible();
   await expect(page.locator('#tripModal')).toHaveCount(0);
-  expect(await page.evaluate(() => document.querySelector('.pv-trip-overview').nextElementSibling.contains(document.getElementById('journey-lab')))).toBe(true);
+  await expect(page.locator('#newTrip, #editTrip, .pv-trip-overview')).toHaveCount(0);
+  expect(await page.evaluate(() => document.getElementById('pvTripBuilderSlot').contains(document.getElementById('journey-lab')))).toBe(true);
   await expect(page.locator('#pvj-weight')).toHaveValue('6');
   const city = page.locator('#pvj-origin-city');
   const destination = page.locator('#pvj-dest-city');
@@ -177,56 +176,47 @@ test('trip planning: the builder opens under the trip card; one city field per e
   expect(await city.evaluate(input => input.checkValidity())).toBe(false);
 });
 
-test('dashboard trip card: saved trip, empty state, Change trip loads the trip into the builder', async ({ page }) => {
+test('Plan a trip: the builder is filled with the saved trip, in French', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('pawvago-language', 'fr'));
   await page.goto('/');
-  await signInForTest(page);
-  await page.evaluate(() => { pet = { name: 'Titi', species: 'dog', weight_kg: 6 }; trip = { id: 't1', from: 'Nantes, France', to: 'Lyon, France', origin_country: 'France', destination_country: 'France', date: '2027-03-10', transport_mode: 'rail' }; render(); });
-  const card = page.locator('.pv-trip-overview');
-  await expect(card).toContainText('Analyse du voyage');
-  await expect(card).toContainText('Nantes, France');
-  await expect(card).toContainText('Lyon, France');
-  await expect(page.locator('#newTrip')).toHaveText('Planifier un nouveau voyage');
-  await expect(page.locator('#editTrip')).toHaveText('Modifier le voyage');
-  await expect(page.locator('#journey-lab')).toBeHidden();
+  await page.waitForFunction(() => window.PawVagoMembers && document.querySelector('#pvj-origin-city'));
+  await page.evaluate(() => { user = { id: 'test-member' }; pet = { name: 'Titi', species: 'dog', weight_kg: 6 };
+    trip = { id: 't1', from: 'Nantes, France', to: 'Lyon, France', origin_country: 'France', destination_country: 'France', date: '2027-03-10', transport_mode: 'rail' };
+    dashboardAction('trip'); });
   await expect(page.locator('.dash-top')).toContainText('Tableau de bord');
-
-  await page.locator('#editTrip').click();
   await expect(page.locator('#journey-lab')).toBeVisible();
+  await expect(page.locator('#pvj-heading')).toContainText('Rendez chaque voyage');
+  await expect(page.locator('.pv-trip-overview, #newTrip, #editTrip')).toHaveCount(0);
   await expect(page.locator('#pvj-origin-city')).toHaveValue('Nantes, France');
   await expect(page.locator('#pvj-dest-city')).toHaveValue('Lyon, France');
   await expect(page.locator('#pvj-from')).toHaveValue('FR');
   await expect(page.locator('#pvj-date')).toHaveValue('2027-03-10');
   await expect(page.locator('input[name="pvj-mode"][value="rail"]')).toBeChecked();
   expect(await page.evaluate(() => tripEditingId)).toBe('t1');
-
-  await page.locator('#newTrip').click();
-  await expect(page.locator('#pvj-origin-city')).toHaveValue('');
-  await expect(page.locator('#pvj-date')).toHaveValue('');
-  expect(await page.evaluate(() => tripEditingId)).toBe(null);
-
-  await page.evaluate(() => { trip = null; render(); });
-  await expect(card).toContainText('Vous n’avez pas encore de voyage enregistré');
-  await expect(page.locator('#editTrip')).toHaveCount(0);
-  await expect(page.locator('#newTrip')).toBeVisible();
+  // Results panel styles (white text on the dark panel, dark text on light cards) also apply in the dashboard.
+  await page.locator('input[name="pvj-mode"][value="rail"]').check();
+  const colours = await page.evaluate(() => {
+    const card = document.createElement('article'); card.className = 'pvj-ground-card';
+    card.innerHTML = '<div class="pvj-ground-card-head"><h5>SNCF</h5></div><p>Note</p>';
+    document.getElementById('pvj-results').append(card);
+    const c = getComputedStyle(card.querySelector('h5')).color, bg = getComputedStyle(card).backgroundColor;
+    card.remove(); return {c, bg};
+  });
+  expect(colours.c).not.toBe(colours.bg);
+  await page.evaluate(() => dashboardAction('documents'));
+  await expect(page.locator('#journey-lab')).toBeHidden();
 });
 
-test('dashboard trip card screenshots (fr desktop, fa mobile, en empty)', async ({ browser }) => {
-  const shots = [['fr', 1280, 900, true, 'qa-dash-fr-desktop.png'], ['fa', 390, 844, true, 'qa-dash-fa-mobile.png'], ['en', 820, 1000, false, 'qa-dash-en-empty.png']];
-  for (const [lang, width, height, withTrip, file] of shots) {
+test('dashboard Plan a trip screenshots (fr desktop, fa mobile)', async ({ browser }) => {
+  for (const [lang, width, height, file] of [['fr', 1280, 900, 'qa-dash-fr-desktop.png'], ['fa', 390, 844, 'qa-dash-fa-mobile.png']]) {
     const page = await browser.newPage({ viewport: { width, height } });
     await page.addInitScript(l => localStorage.setItem('pawvago-language', l), lang);
     await page.goto('/');
-    await signInForTest(page);
-    await page.evaluate(withTrip => { pet = { name: 'Titi', species: 'dog', weight_kg: 6 };
-      trip = withTrip ? { id: 't1', from: 'Nantes, France', to: 'Lyon, France', date: '2027-03-10' } : null; render(); window.scrollTo(0, 0); }, withTrip);
-    await page.waitForTimeout(600);
+    await page.waitForFunction(() => window.PawVagoMembers && document.querySelector('#pvj-origin-city'));
+    await page.evaluate(() => { user = { id: 'test-member' }; pet = { name: 'Titi', species: 'dog', weight_kg: 6 };
+      trip = { id: 't1', from: 'Nantes, France', to: 'Lyon, France', origin_country: 'France', destination_country: 'France', date: '2027-03-10' }; dashboardAction('trip'); });
+    await page.waitForTimeout(800);
     await page.screenshot({ path: file, animations: 'disabled' });
-    if (withTrip && lang === 'fr') {
-      await page.locator('#editTrip').click();
-      await page.waitForTimeout(800);
-      await page.screenshot({ path: 'qa-dash-fr-builder.png', animations: 'disabled' });
-    }
     await page.close();
   }
 });

@@ -19,21 +19,21 @@
   .primary-btn:hover,.nav-cta:hover{transform:translateY(-3px);box-shadow:0 17px 35px rgba(20,38,61,.22)}
   .secondary-btn:hover,.nav-link-btn:hover{transform:translateY(-2px)}
   .contact-email:hover{color:var(--accent)}
-  :is(#homeView,#pvMemberJourney) .flow-grid article.pv-visible:hover,
-  :is(#homeView,#pvMemberJourney) .proof-strip>div.pv-visible:hover{transform:translate3d(0,-5px,0)}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-grid article.pv-visible:hover,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip>div.pv-visible:hover{transform:translate3d(0,-5px,0)}
   .insight-card:hover,.mp-small-card:hover,.mp-trip-card:hover{transform:translateY(-3px);box-shadow:0 13px 32px rgba(20,38,61,.11)}
   .vision-pills span:hover{transform:translateY(-3px);border-color:rgba(51,106,150,.36)}
 }
 @media (prefers-reduced-motion:no-preference){
   /* JS adds pv-reveal only when the observer is available. */
-  :is(#homeView,#pvMemberJourney) .pv-reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity .73s cubic-bezier(.22,1,.36,1),transform .73s cubic-bezier(.22,1,.36,1);transition-delay:var(--pv-delay,0ms);will-change:opacity,transform}
-  :is(#homeView,#pvMemberJourney) .pv-reveal.pv-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
-  :is(#homeView,#pvMemberJourney) .hero-copy>.eyebrow{animation:pv-rise .65s .08s both}
-  :is(#homeView,#pvMemberJourney) .hero-copy>h1{animation:pv-rise .75s .17s both}
-  :is(#homeView,#pvMemberJourney) .hero-copy>.hero-lead{animation:pv-rise .75s .29s both}
-  :is(#homeView,#pvMemberJourney) .hero-copy>.hero-actions{animation:pv-rise .7s .41s both}
-  :is(#homeView,#pvMemberJourney) .hero-copy>.hero-trust{animation:pv-rise .65s .53s both}
-  :is(#homeView,#pvMemberJourney) .hero-stage{animation:pv-stage-in .9s .22s both}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity .73s cubic-bezier(.22,1,.36,1),transform .73s cubic-bezier(.22,1,.36,1);transition-delay:var(--pv-delay,0ms);will-change:opacity,transform}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal.pv-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy>.eyebrow{animation:pv-rise .65s .08s both}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy>h1{animation:pv-rise .75s .17s both}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy>.hero-lead{animation:pv-rise .75s .29s both}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy>.hero-actions{animation:pv-rise .7s .41s both}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy>.hero-trust{animation:pv-rise .65s .53s both}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage{animation:pv-stage-in .9s .22s both}
   .orb-one{animation:pv-orb-one 12s ease-in-out infinite alternate}
   .orb-two,.mp-ambient-two{animation:pv-orb-two 11s ease-in-out infinite alternate}
   .hero-live i{animation:pv-pulse 2.6s ease-in-out infinite}
@@ -76,36 +76,36 @@
 /* Premium scroll storytelling: restrained depth, layered entrances, no layout shift. */
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior: smooth; }
-  :is(#homeView,#pvMemberJourney) .pv-reveal {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal {
     transform: translate3d(var(--pv-enter-x, 0px), 32px, 0) scale(var(--pv-enter-scale, 1));
     transition-duration: .88s;
     transition-timing-function: cubic-bezier(.16,1,.3,1);
   }
-  :is(#homeView,#pvMemberJourney) .pv-reveal.pv-visible { transform: translate3d(0,0,0) scale(1); }
-  :is(#homeView,#pvMemberJourney) .section-intro h2,
-  :is(#homeView,#pvMemberJourney) .pvj-heading h2,
-  :is(#homeView,#pvMemberJourney) .preview-copy h2,
-  :is(#homeView,#pvMemberJourney) .mp-copy h2 {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal.pv-visible { transform: translate3d(0,0,0) scale(1); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .section-intro h2,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading h2,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .preview-copy h2,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .mp-copy h2 {
     text-wrap: balance;
   }
-  :is(#homeView,#pvMemberJourney) .hero-stage { transition: filter .45s ease; }
-  :is(#homeView,#pvMemberJourney) .hero-stage:hover { filter: saturate(1.07); }
-  :is(#homeView,#pvMemberJourney) .flow-grid article,
-  :is(#homeView,#pvMemberJourney) .proof-strip > div,
-  :is(#homeView,#pvMemberJourney) .feature-items > div {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage { transition: filter .45s ease; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage:hover { filter: saturate(1.07); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-grid article,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip > div,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-items > div {
     transition: box-shadow .35s ease, border-color .35s ease, transform .45s cubic-bezier(.18,.8,.25,1);
   }
-  :is(#homeView,#pvMemberJourney) .flow-grid article:hover { box-shadow: 0 24px 48px rgba(35,52,67,.12); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-grid article:hover { box-shadow: 0 24px 48px rgba(35,52,67,.12); }
   .pv-scroll-guide { transform-origin: left center; background: linear-gradient(90deg,#a25730,#e2aa7b,#172d3b); }
   .pv-back-to-top:not([hidden]) { animation: pv-top-appear .38s cubic-bezier(.16,1,.3,1) both; }
 }
 @keyframes pv-top-appear { from { opacity:0; transform:translateY(12px) scale(.92); } to { opacity:1; transform:translateY(0) scale(1); } }
 @media (max-width: 700px) and (prefers-reduced-motion:no-preference) {
-  :is(#homeView,#pvMemberJourney) .pv-reveal { --pv-enter-x: 0px; transform:translate3d(0,18px,0) !important; transition-duration:.57s; }
-  :is(#homeView,#pvMemberJourney) .pv-reveal.pv-visible { transform:translate3d(0,0,0) !important; }
-  :is(#homeView,#pvMemberJourney) .hero-stage:hover { filter:none; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal { --pv-enter-x: 0px; transform:translate3d(0,18px,0) !important; transition-duration:.57s; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal.pv-visible { transform:translate3d(0,0,0) !important; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage:hover { filter:none; }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto !important; }
-  :is(#homeView,#pvMemberJourney) .pv-reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal { opacity:1 !important; transform:none !important; transition:none !important; }
 }

@@ -57,7 +57,7 @@ input, select, textarea { max-width: 100%; }
 .site-nav .brand-mark { width: 51px; height: 43px; }
 .desktop-nav { gap: clamp(12px, 1.7vw, 28px); color: #415360; font-size: 13px; font-weight: 700; }
 .desktop-nav a:hover { color: #A25730; }
-.nav-cta, :is(#homeView,#pvMemberJourney) .primary-btn, .auth-actions .btn.dark {
+.nav-cta, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .primary-btn, .auth-actions .btn.dark {
   background: #172D3B;
   color: #fff;
   border: 1px solid #172D3B;
@@ -65,14 +65,14 @@ input, select, textarea { max-width: 100%; }
   font-weight: 800;
   box-shadow: 0 12px 25px rgba(23, 45, 59, .13);
 }
-:is(#homeView,#pvMemberJourney) .primary-btn:hover, .nav-cta:hover, .auth-actions .btn.dark:hover {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .primary-btn:hover, .nav-cta:hover, .auth-actions .btn.dark:hover {
   background: #263F4E;
 }
 .nav-link-btn { font-weight: 700; color: #223847; }
 .secondary-btn { border: 1px solid #d8d1c9; background: #fff; color: #243A49; }
 .secondary-btn:hover { border-color: #B8784D; }
 
-:is(#homeView,#pvMemberJourney) .hero {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero {
   max-width: 1600px;
   margin: 0 auto;
   min-height: 650px;
@@ -81,8 +81,8 @@ input, select, textarea { max-width: 100%; }
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: radial-gradient(circle at 12% 25%, rgba(243, 223, 205, .53), transparent 35%);
 }
-:is(#homeView,#pvMemberJourney) .hero-copy { max-width: 660px; }
-:is(#homeView,#pvMemberJourney) .hero .eyebrow {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy { max-width: 660px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -93,33 +93,33 @@ input, select, textarea { max-width: 100%; }
   margin-bottom: 27px;
 }
 .eyebrow-dot { background: #B8784D; margin-right: 3px; }
-:is(#homeView,#pvMemberJourney) .hero h1 {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 {
   font-size: clamp(42px, 5.5vw, 77px);
   line-height: 1.06;
   letter-spacing: -.058em;
   max-width: 760px;
   color: #172D3B;
 }
-:is(#homeView,#pvMemberJourney) .hero h1 span,
-:is(#homeView,#pvMemberJourney) .section h2 span,
-:is(#homeView,#pvMemberJourney) .preview-section h2 span,
-:is(#homeView,#pvMemberJourney) .final-cta h2 span { color: #A25730; }
-:is(#homeView,#pvMemberJourney) .hero-lead {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 span,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .section h2 span,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .preview-section h2 span,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .final-cta h2 span { color: #A25730; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-lead {
   max-width: 550px;
   color: #526371;
   font-size: clamp(16px, 1.35vw, 19px);
   line-height: 1.78;
   margin: 26px 0 28px;
 }
-:is(#homeView,#pvMemberJourney) .hero-actions { gap: 12px; align-items: center; }
-:is(#homeView,#pvMemberJourney) .hero-actions .primary-btn, :is(#homeView,#pvMemberJourney) .hero-actions .secondary-btn {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions { gap: 12px; align-items: center; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions .primary-btn, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions .secondary-btn {
   min-height: 51px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
-:is(#homeView,#pvMemberJourney) .hero-actions .primary-btn { padding: 13px 22px; }
-:is(#homeView,#pvMemberJourney) .hero-actions .secondary-btn { color: #213F4F; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions .primary-btn { padding: 13px 22px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions .secondary-btn { color: #213F4F; }
 .hero-inline-link {
   display: inline-flex;
   margin-top: 19px;
@@ -132,7 +132,7 @@ input, select, textarea { max-width: 100%; }
   text-underline-offset: 4px;
 }
 .hero-inline-link:hover { color: #713515; }
-:is(#homeView,#pvMemberJourney) .hero-trust {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-trust {
   margin-top: 27px;
   padding-top: 18px;
   border-top: 1px solid #e7ded4;
@@ -142,8 +142,8 @@ input, select, textarea { max-width: 100%; }
   line-height: 1.5;
   color: #5B666E;
 }
-:is(#homeView,#pvMemberJourney) .hero-trust span { color: #A25730; }
-:is(#homeView,#pvMemberJourney) .hero-stage {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-trust span { color: #A25730; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage {
   min-height: 515px;
   border-radius: 32px;
   background: radial-gradient(circle at 86% 8%, rgba(200,149,110,.2), transparent 33%),
@@ -151,11 +151,11 @@ input, select, textarea { max-width: 100%; }
   border: 1px solid #e7d8c9;
   box-shadow: 0 24px 75px rgba(36,49,55,.11);
 }
-:is(#homeView,#pvMemberJourney) .orb-one { background: #E5C6AB; opacity: .42; }
-:is(#homeView,#pvMemberJourney) .orb-two { background: #EED7C3; opacity: .48; }
-:is(#homeView,#pvMemberJourney) .hero-panel { border-radius: 23px; box-shadow: 0 18px 43px rgba(33,46,56,.08); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .orb-one { background: #E5C6AB; opacity: .42; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .orb-two { background: #EED7C3; opacity: .48; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-panel { border-radius: 23px; box-shadow: 0 18px 43px rgba(33,46,56,.08); }
 
-:is(#homeView,#pvMemberJourney) .proof-strip {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip {
   max-width: 1430px;
   margin: 0 auto;
   width: calc(100% - 2 * clamp(20px, 6vw, 96px));
@@ -165,57 +165,57 @@ input, select, textarea { max-width: 100%; }
   padding: 22px 30px;
   background: #fff;
 }
-:is(#homeView,#pvMemberJourney) .proof-strip span { color: #A25730; }
-:is(#homeView,#pvMemberJourney) .proof-strip strong { color: #243B4B; font-size: 14px; }
-:is(#homeView,#pvMemberJourney) .proof-strip small { color: #67717A; font-size: 11px; line-height: 1.55; margin-top: 6px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip span { color: #A25730; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip strong { color: #243B4B; font-size: 14px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip small { color: #67717A; font-size: 11px; line-height: 1.55; margin-top: 6px; }
 
-:is(#homeView,#pvMemberJourney) .pvj-section {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-section {
   background: linear-gradient(180deg,#FAF7F2 0%,#F3EDE6 100%);
   padding-top: 105px;
   padding-bottom: 100px;
 }
-:is(#homeView,#pvMemberJourney) .pvj-section::before {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-section::before {
   background: radial-gradient(circle,rgba(202,153,116,.13) 0%, transparent 70%);
 }
-:is(#homeView,#pvMemberJourney) .pvj-heading h2, :is(#homeView,#pvMemberJourney) .pvj-library h2, :is(#homeView,#pvMemberJourney) .pvj-faq h2 {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading h2, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-library h2, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-faq h2 {
   color: #172D3B;
   letter-spacing: -.047em;
 }
-:is(#homeView,#pvMemberJourney) .pvj-heading h2 span, :is(#homeView,#pvMemberJourney) .pvj-library h2 span,
-:is(#homeView,#pvMemberJourney) .pvj-faq h2 span { color: #A25730; }
-:is(#homeView,#pvMemberJourney) .pvj-heading p { color: #536471; }
-:is(#homeView,#pvMemberJourney) .pvj-shell { box-shadow: 0 24px 65px rgba(37,47,48,.085); }
-:is(#homeView,#pvMemberJourney) .pvj-heading-aside { border-color: #E5D9CB; background: #FFFEFD; }
-:is(#homeView,#pvMemberJourney) .pvj-heading-aside strong { color: #273D4D; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading h2 span, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-library h2 span,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-faq h2 span { color: #A25730; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading p { color: #536471; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-shell { box-shadow: 0 24px 65px rgba(37,47,48,.085); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading-aside { border-color: #E5D9CB; background: #FFFEFD; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading-aside strong { color: #273D4D; }
 
-:is(#homeView,#pvMemberJourney) .section { padding-top: clamp(75px, 8vw, 115px); padding-bottom: clamp(75px, 8vw, 115px); }
-:is(#homeView,#pvMemberJourney) .section-intro > p { color: #536471; }
-:is(#homeView,#pvMemberJourney) .flow-grid article {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .section { padding-top: clamp(75px, 8vw, 115px); padding-bottom: clamp(75px, 8vw, 115px); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .section-intro > p { color: #536471; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-grid article {
   border: 1px solid #E9E0D6;
   border-radius: 22px;
   box-shadow: 0 14px 43px rgba(37, 49, 57, .045);
   background: #fff;
 }
-:is(#homeView,#pvMemberJourney) .flow-icon { background: #F5E9DE; color: #8A4A2B; }
-:is(#homeView,#pvMemberJourney) .flow-grid h3 { color: #253A49; }
-:is(#homeView,#pvMemberJourney) .feature-band { background: #172D3B; gap: clamp(34px, 6vw, 90px); }
-:is(#homeView,#pvMemberJourney) .feature-copy h2 { color: #fff; }
-:is(#homeView,#pvMemberJourney) .feature-copy h2 span { color: #F4BE9A; }
-:is(#homeView,#pvMemberJourney) .feature-copy > p { color: #d0d7d9; }
-:is(#homeView,#pvMemberJourney) .feature-items b { background: #304654; color: #F4BE9A; }
-:is(#homeView,#pvMemberJourney) .preview-section { padding-top: 105px; padding-bottom: 105px; }
-:is(#homeView,#pvMemberJourney) .preview-image-wrap img { border-radius: 22px; border-color: #e8ded4; }
-:is(#homeView,#pvMemberJourney) .vision-section { background: #EEE7DF; }
-:is(#homeView,#pvMemberJourney) .vision-inner h2 span { color: #A25730; }
-:is(#homeView,#pvMemberJourney) .vision-inner p { color: #576672; }
-:is(#homeView,#pvMemberJourney) .vision-pills span { border: 1px solid #E3D4C5; color: #304453; }
-:is(#homeView,#pvMemberJourney) .final-cta { background: #fff; gap: 28px; }
-:is(#homeView,#pvMemberJourney) .final-cta h2 { max-width: 760px; }
-:is(#homeView,#pvMemberJourney) .contact-section { background: #F7F3ED; }
-:is(#homeView,#pvMemberJourney) .contact-card { border-color: #E9DED3; border-radius: 24px; box-shadow: 0 20px 54px rgba(38,47,52,.055); }
-:is(#homeView,#pvMemberJourney) .contact-section h2 span { color: #A25730; }
-:is(#homeView,#pvMemberJourney) .contact-email { color: #934B24; overflow-wrap: anywhere; }
-:is(#homeView,#pvMemberJourney) .contact-email:hover { color: #703715; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-icon { background: #F5E9DE; color: #8A4A2B; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-grid h3 { color: #253A49; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-band { background: #172D3B; gap: clamp(34px, 6vw, 90px); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-copy h2 { color: #fff; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-copy h2 span { color: #F4BE9A; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-copy > p { color: #d0d7d9; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-items b { background: #304654; color: #F4BE9A; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .preview-section { padding-top: 105px; padding-bottom: 105px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .preview-image-wrap img { border-radius: 22px; border-color: #e8ded4; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .vision-section { background: #EEE7DF; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .vision-inner h2 span { color: #A25730; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .vision-inner p { color: #576672; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .vision-pills span { border: 1px solid #E3D4C5; color: #304453; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .final-cta { background: #fff; gap: 28px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .final-cta h2 { max-width: 760px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section { background: #F7F3ED; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-card { border-color: #E9DED3; border-radius: 24px; box-shadow: 0 20px 54px rgba(38,47,52,.055); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section h2 span { color: #A25730; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-email { color: #934B24; overflow-wrap: anywhere; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-email:hover { color: #703715; }
 
 .modal-box {
   border: 1px solid #E7DDD2;
@@ -228,18 +228,18 @@ input, select, textarea { max-width: 100%; }
 .auth-form-help { margin: -9px 0 0; color: #667581; font-size: 12px; line-height: 1.45; }
 
 @media (max-width: 1120px) {
-  :is(#homeView,#pvMemberJourney) .hero { gap: 27px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero { gap: 27px; }
   .site-nav { padding-inline: 26px; }
-  :is(#homeView,#pvMemberJourney) .hero-stage { min-height: 480px; }
-  :is(#homeView,#pvMemberJourney) .proof-strip { width: calc(100% - 52px); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage { min-height: 480px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip { width: calc(100% - 52px); }
 }
 @media (max-width: 900px) {
-  :is(#homeView,#pvMemberJourney) .hero { grid-template-columns: 1fr; max-width: 790px; padding: 55px 26px; }
-  :is(#homeView,#pvMemberJourney) .hero-copy { max-width: 720px; }
-  :is(#homeView,#pvMemberJourney) .hero-stage { min-height: 485px; }
-  :is(#homeView,#pvMemberJourney) .proof-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 19px; width: calc(100% - 52px); }
-  :is(#homeView,#pvMemberJourney) .proof-strip div:nth-child(2) { border-right: 0; }
-  :is(#homeView,#pvMemberJourney) .feature-band { padding-inline: 6vw; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero { grid-template-columns: 1fr; max-width: 790px; padding: 55px 26px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy { max-width: 720px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage { min-height: 485px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 19px; width: calc(100% - 52px); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip div:nth-child(2) { border-right: 0; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-band { padding-inline: 6vw; }
 }
 @media (max-width: 600px) {
   .site-nav { min-height: 70px; height: 70px; padding-inline: 15px; }
@@ -250,25 +250,25 @@ input, select, textarea { max-width: 100%; }
     background: #fffdfa; border-color: #e8dcd0; box-shadow: 0 20px 48px rgba(32,42,48,.16);
   }
   .site-nav .desktop-nav.pv-mobile-open a:hover { background: #F5EBE1; }
-  :is(#homeView,#pvMemberJourney) .hero { padding: 45px 20px 32px; }
-  :is(#homeView,#pvMemberJourney) .hero h1 { font-size: clamp(39px, 10vw, 58px); line-height: 1.07; }
-  :is(#homeView,#pvMemberJourney) .hero-lead { margin: 21px 0 24px; }
-  :is(#homeView,#pvMemberJourney) .hero-actions { flex-wrap: wrap; }
-  :is(#homeView,#pvMemberJourney) .hero-actions .primary-btn { flex: 1; min-width: 190px; }
-  :is(#homeView,#pvMemberJourney) .hero-stage { min-height: 440px; padding: 13px; border-radius: 24px; }
-  :is(#homeView,#pvMemberJourney) .hero-panel { min-height: 417px; }
-  :is(#homeView,#pvMemberJourney) .hero-trust { gap: 7px 10px; }
-  :is(#homeView,#pvMemberJourney) .proof-strip { width: calc(100% - 40px); grid-template-columns: 1fr; padding: 24px; gap: 14px; }
-  :is(#homeView,#pvMemberJourney) .proof-strip div, :is(#homeView,#pvMemberJourney) .proof-strip div:nth-child(2) { border-right: 0; border-bottom: 1px solid #ebe2d9; padding-bottom: 12px; }
-  :is(#homeView,#pvMemberJourney) .proof-strip div:last-child { border: 0; padding-bottom: 0; }
-  :is(#homeView,#pvMemberJourney) .proof-strip small { margin-left: 28px; }
-  :is(#homeView,#pvMemberJourney) .pvj-section { padding-top: 68px; padding-bottom: 68px; }
-  :is(#homeView,#pvMemberJourney) .section { padding: 70px 20px; }
-  :is(#homeView,#pvMemberJourney) .preview-section { padding: 70px 20px; }
-  :is(#homeView,#pvMemberJourney) .vision-section { padding: 80px 20px; }
-  :is(#homeView,#pvMemberJourney) .final-cta { padding: 72px 20px; }
-  :is(#homeView,#pvMemberJourney) .contact-section { padding: 65px 20px; }
-  :is(#homeView,#pvMemberJourney) .contact-card { padding: 27px 22px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero { padding: 45px 20px 32px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 { font-size: clamp(39px, 10vw, 58px); line-height: 1.07; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-lead { margin: 21px 0 24px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions { flex-wrap: wrap; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions .primary-btn { flex: 1; min-width: 190px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage { min-height: 440px; padding: 13px; border-radius: 24px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-panel { min-height: 417px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-trust { gap: 7px 10px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip { width: calc(100% - 40px); grid-template-columns: 1fr; padding: 24px; gap: 14px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip div, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip div:nth-child(2) { border-right: 0; border-bottom: 1px solid #ebe2d9; padding-bottom: 12px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip div:last-child { border: 0; padding-bottom: 0; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .proof-strip small { margin-left: 28px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-section { padding-top: 68px; padding-bottom: 68px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .section { padding: 70px 20px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .preview-section { padding: 70px 20px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .vision-section { padding: 80px 20px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .final-cta { padding: 72px 20px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section { padding: 65px 20px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-card { padding: 27px 22px; }
   .modal-box { padding: 25px; max-width: calc(100vw - 24px); }
 }
 @media(max-width: 410px) {
@@ -276,11 +276,11 @@ input, select, textarea { max-width: 100%; }
   .site-nav .brand-wordmark { font-size: 20px; }
   .site-nav .auth-actions #loginBtn { font-size: 11px; padding: 8px 7px; }
   .site-nav .auth-actions #signupBtn { font-size: 11px; padding: 9px; }
-  :is(#homeView,#pvMemberJourney) .hero-actions .secondary-btn { width: 100%; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions .secondary-btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  :is(#homeView,#pvMemberJourney) .hero-stage, :is(#homeView,#pvMemberJourney) .flow-grid article { animation: none; transition: none; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-grid article { animation: none; transition: none; }
 }
 
 /* Scroll choreography: gently staggered reveals, warmer micro-interactions
@@ -323,7 +323,7 @@ input, select, textarea { max-width: 100%; }
 .pv-back-to-top:active { transform: translateY(-1px); }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(#homeView,#pvMemberJourney) .pv-reveal {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal {
     opacity: 0;
     transform: translate3d(var(--pv-enter-x,0px),30px,0) scale(var(--pv-enter-scale,.989));
     transition: opacity .76s cubic-bezier(.22,1,.36,1),
@@ -331,17 +331,17 @@ input, select, textarea { max-width: 100%; }
     transition-delay: var(--pv-delay,0ms);
     will-change: opacity,transform;
   }
-  :is(#homeView,#pvMemberJourney) .pv-reveal.pv-enter-left { --pv-enter-x: -28px; }
-  :is(#homeView,#pvMemberJourney) .pv-reveal.pv-enter-right { --pv-enter-x: 28px; }
-  :is(#homeView,#pvMemberJourney) .pv-reveal.pv-enter-zoom { --pv-enter-scale: .965; }
-  :is(#homeView,#pvMemberJourney) .pv-reveal.pv-visible {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal.pv-enter-left { --pv-enter-x: -28px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal.pv-enter-right { --pv-enter-x: 28px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal.pv-enter-zoom { --pv-enter-scale: .965; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal.pv-visible {
     opacity: 1;
     transform: translate3d(0,0,0) scale(1);
     will-change: auto;
   }
-  :is(#homeView,#pvMemberJourney) .hero-inline-link span { display: inline-block; transition: transform .24s ease; }
-  :is(#homeView,#pvMemberJourney) .hero-inline-link:hover span { transform: translate(3px,-3px); }
-  :is(#homeView,#pvMemberJourney) .hero-stage::after {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-inline-link span { display: inline-block; transition: transform .24s ease; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-inline-link:hover span { transform: translate(3px,-3px); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage::after {
     content: "";
     position: absolute;
     inset: -24%;
@@ -357,7 +357,7 @@ input, select, textarea { max-width: 100%; }
   to { transform: translate3d(9%,-3%,0); }
 }
 @media (hover:hover) and (pointer:fine) {
-  :is(#homeView,#pvMemberJourney) .flow-grid article.pv-visible:hover {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-grid article.pv-visible:hover {
     transform: translate3d(0,-8px,0) rotate(-.5deg);
     box-shadow: 0 24px 52px rgba(37,49,57,.11);
     border-color: #D5B49B;
@@ -370,13 +370,13 @@ input, select, textarea { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pv-scroll-guide { display: none !important; }
-  .pv-back-to-top, :is(#homeView,#pvMemberJourney) .hero-inline-link span { transition: none !important; animation: none !important; }
-  :is(#homeView,#pvMemberJourney) .pv-reveal { opacity: 1 !important; transform: none !important; }
+  .pv-back-to-top, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-inline-link span { transition: none !important; animation: none !important; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-reveal { opacity: 1 !important; transform: none !important; }
 }
 
 /* Progressive disclosure for the long journey checker, airline directory and FAQ.
    Closed by default so the landing page remains a fast, easily scanned story. */
-:is(#homeView,#pvMemberJourney) .pvj-explorer {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer {
   display:block;
   max-width: 1430px;
   width: calc(100% - 2 * clamp(20px, 6vw, 96px));
@@ -388,7 +388,7 @@ input, select, textarea { max-width: 100%; }
   overflow: clip;
   scroll-margin-top: 95px;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-trigger {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-trigger {
   display:flex;
   align-items:center;
   gap: 20px;
@@ -398,141 +398,141 @@ input, select, textarea { max-width: 100%; }
   list-style:none;
   color:#172d3b;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-trigger::-webkit-details-marker {display:none;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-trigger::marker {content:"";}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-trigger:focus-visible {outline:3px solid #a25730;outline-offset:-5px;border-radius:20px;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-icon {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-trigger::-webkit-details-marker {display:none;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-trigger::marker {content:"";}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-trigger:focus-visible {outline:3px solid #a25730;outline-offset:-5px;border-radius:20px;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-icon {
   width:54px;height:54px;flex:0 0 54px;
   border-radius:17px;display:grid;place-items:center;
   color:#a25730;background:#f4e7da;
   border:1px solid #e6d5c1;font-size:28px;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-label {display:grid;gap:4px;flex:1;min-width:0;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-kicker {font-size:10px;font-weight:850;letter-spacing:.14em;color:#a25730;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-label strong {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-label {display:grid;gap:4px;flex:1;min-width:0;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-kicker {font-size:10px;font-weight:850;letter-spacing:.14em;color:#a25730;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-label strong {
   font-family:"Manrope","DM Sans",sans-serif;
   font-size:clamp(18px,2vw,25px);line-height:1.3;letter-spacing:-.035em;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-label small {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-label small {
   color:#586876;font-size:13px;line-height:1.65;max-width:690px;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-action {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-action {
   white-space:nowrap;display:inline-flex;align-items:center;gap:13px;
   padding:11px 14px;border-radius:13px;color:#fff;background:#172d3b;
   font-size:12px;font-weight:800;
   transition:background-color .25s ease,transform .25s ease;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-chevron {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-chevron {
   display:inline-grid;place-items:center;font-size:19px;line-height:1;
   transition:transform .25s ease;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer[open] .pvj-explorer-chevron {transform:rotate(180deg);}
-:is(#homeView,#pvMemberJourney) .pvj-explorer[open] .pvj-explorer-action-label {font-size:0;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer[open] .pvj-explorer-action-label::after {content:"Hide travel tools";font-size:12px;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer[open] .pvj-explorer-trigger {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer[open] .pvj-explorer-chevron {transform:rotate(180deg);}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer[open] .pvj-explorer-action-label {font-size:0;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer[open] .pvj-explorer-action-label::after {content:"Hide travel tools";font-size:12px;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer[open] .pvj-explorer-trigger {
   border-bottom:1px solid #e8dbce;background:#fffaf5;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-trigger:hover .pvj-explorer-action {background:#914d2c;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-content {background:#fff;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-jumps {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-trigger:hover .pvj-explorer-action {background:#914d2c;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-content {background:#fff;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-jumps {
   display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:10px;
   padding:18px 18px 0;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-jumps a {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-jumps a {
   padding:11px 17px;border-radius:999px;
   border:1px solid #e5d4c3;background:#fffaf6;
   color:#6b3d27;font-size:12px;font-weight:800;
   transition:background-color .2s ease,transform .2s ease;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-jumps a:hover {background:#f5e7d9;transform:translateY(-2px);}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-content .pvj-section {padding-top:55px;padding-bottom:70px;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-content .pvj-library {padding-top:65px;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-content .pvj-faq {padding-bottom:75px;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-content #journey-lab,
-:is(#homeView,#pvMemberJourney) .pvj-explorer-content #policy-library,
-:is(#homeView,#pvMemberJourney) .pvj-explorer-content #travel-faq {scroll-margin-top:100px;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-jumps a:hover {background:#f5e7d9;transform:translateY(-2px);}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-content .pvj-section {padding-top:55px;padding-bottom:70px;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-content .pvj-library {padding-top:65px;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-content .pvj-faq {padding-bottom:75px;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-content #journey-lab,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-content #policy-library,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-content #travel-faq {scroll-margin-top:100px;}
 @media (prefers-reduced-motion:no-preference) {
-  :is(#homeView,#pvMemberJourney) .pvj-explorer[open] .pvj-explorer-content {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer[open] .pvj-explorer-content {
     animation:pvj-disclose .35s cubic-bezier(.22,1,.36,1) both;
   }
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-trigger:hover .pvj-explorer-action {transform:translateY(-2px);}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-trigger:hover .pvj-explorer-action {transform:translateY(-2px);}
 }
 @keyframes pvj-disclose {from{opacity:.75;transform:translateY(-9px);}to{opacity:1;transform:none;}}
 @media (max-width:760px) {
-  :is(#homeView,#pvMemberJourney) .pvj-explorer {width:calc(100% - 40px);margin:24px auto 28px;border-radius:19px;}
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-trigger {gap:12px;flex-wrap:wrap;padding:20px;min-height:0;}
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-icon {width:44px;height:44px;flex-basis:44px;font-size:24px;border-radius:13px;}
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-label {flex-basis:calc(100% - 60px);}
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-label strong {font-size:18px;}
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-label small {font-size:12px;}
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-action {width:100%;justify-content:space-between;margin-top:3px;}
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-jumps {justify-content:flex-start;gap:8px;}
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-jumps a {font-size:11px;padding:9px 12px;}
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-content .pvj-section {padding-top:45px;}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer {width:calc(100% - 40px);margin:24px auto 28px;border-radius:19px;}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-trigger {gap:12px;flex-wrap:wrap;padding:20px;min-height:0;}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-icon {width:44px;height:44px;flex-basis:44px;font-size:24px;border-radius:13px;}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-label {flex-basis:calc(100% - 60px);}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-label strong {font-size:18px;}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-label small {font-size:12px;}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-action {width:100%;justify-content:space-between;margin-top:3px;}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-jumps {justify-content:flex-start;gap:8px;}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-jumps a {font-size:11px;padding:9px 12px;}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-content .pvj-section {padding-top:45px;}
 }
 @media (prefers-reduced-motion:reduce) {
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-content, :is(#homeView,#pvMemberJourney) .pvj-explorer-action,
-  :is(#homeView,#pvMemberJourney) .pvj-explorer-chevron, :is(#homeView,#pvMemberJourney) .pvj-explorer-jumps a {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-content, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-action,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-chevron, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-jumps a {
     transition:none!important;animation:none!important;
   }
 }
 
-:is(#homeView,#pvMemberJourney) .pvj-explorer-footer {display:flex;justify-content:center;padding:8px 20px 32px;background:#fff;}
-:is(#homeView,#pvMemberJourney) .pvj-explorer-close {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-footer {display:flex;justify-content:center;padding:8px 20px 32px;background:#fff;}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-close {
   border:1px solid #dfc9b4;border-radius:99px;padding:12px 20px;
   color:#77452e;background:#fffaf6;font-size:13px;font-weight:800;
   cursor:pointer;transition:background-color .2s ease,border-color .2s ease;
 }
-:is(#homeView,#pvMemberJourney) .pvj-explorer-close:hover {background:#f3e5d6;border-color:#c09f80;}
-@media(prefers-reduced-motion:reduce){:is(#homeView,#pvMemberJourney) .pvj-explorer-close{transition:none!important}}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-close:hover {background:#f3e5d6;border-color:#c09f80;}
+@media(prefers-reduced-motion:reduce){:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-close{transition:none!important}}
 
 /* Nested airline directory: optional search, not a wall of cards. */
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer { margin:22px auto 38px; max-width:1160px; border:1px solid #e3d7ca; border-radius:18px; background:#fff; overflow:clip; }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary { display:flex;align-items:center;gap:17px;min-height:105px;padding:20px 24px;cursor:pointer;list-style:none;background:linear-gradient(105deg,#fff,#fbf6ef); }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary::-webkit-details-marker{display:none}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary::marker{content:""}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary:focus-visible{outline:3px solid #a25730;outline-offset:-4px}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#f5e8dd;color:#a25730;font-size:24px}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy{flex:1;display:grid;gap:4px;min-width:0}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy strong{font-size:clamp(16px,1.7vw,21px);line-height:1.35;color:#172d3b}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy small{font-size:12px;color:#586876;line-height:1.6}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle{display:flex;gap:12px;align-items:center;border-radius:12px;padding:10px 15px;background:#172d3b;color:#fff;font-weight:800;font-size:12px;white-space:nowrap}
-:is(#homeView,#pvMemberJourney) .pvj-airline-chevron{font-size:21px;line-height:1;transition:transform .25s ease}
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer[open] .pvj-airline-chevron{transform:rotate(180deg)}
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer[open] .pvj-airline-open-text{font-size:0}
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer[open] .pvj-airline-open-text::after{content:"Hide airlines";font-size:12px}
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer[open] .pvj-airline-summary{border-bottom:1px solid #e7ddd3}
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer .pvj-library{padding:42px 26px 50px;margin:0;max-width:none}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer { margin:22px auto 38px; max-width:1160px; border:1px solid #e3d7ca; border-radius:18px; background:#fff; overflow:clip; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary { display:flex;align-items:center;gap:17px;min-height:105px;padding:20px 24px;cursor:pointer;list-style:none;background:linear-gradient(105deg,#fff,#fbf6ef); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary::-webkit-details-marker{display:none}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary::marker{content:""}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary:focus-visible{outline:3px solid #a25730;outline-offset:-4px}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#f5e8dd;color:#a25730;font-size:24px}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy{flex:1;display:grid;gap:4px;min-width:0}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy strong{font-size:clamp(16px,1.7vw,21px);line-height:1.35;color:#172d3b}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy small{font-size:12px;color:#586876;line-height:1.6}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle{display:flex;gap:12px;align-items:center;border-radius:12px;padding:10px 15px;background:#172d3b;color:#fff;font-weight:800;font-size:12px;white-space:nowrap}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-chevron{font-size:21px;line-height:1;transition:transform .25s ease}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer[open] .pvj-airline-chevron{transform:rotate(180deg)}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer[open] .pvj-airline-open-text{font-size:0}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer[open] .pvj-airline-open-text::after{content:"Hide airlines";font-size:12px}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer[open] .pvj-airline-summary{border-bottom:1px solid #e7ddd3}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer .pvj-library{padding:42px 26px 50px;margin:0;max-width:none}
 @media(max-width:650px){
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary{flex-wrap:wrap;padding:18px;gap:12px}
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary-icon{flex-basis:40px;width:40px;height:40px}
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy{flex-basis:calc(100% - 55px)}
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle{width:100%;justify-content:space-between}
- :is(#homeView,#pvMemberJourney) .pvj-airline-drawer .pvj-library{padding:26px 14px 34px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary{flex-wrap:wrap;padding:18px;gap:12px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-icon{flex-basis:40px;width:40px;height:40px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy{flex-basis:calc(100% - 55px)}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle{width:100%;justify-content:space-between}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer .pvj-library{padding:26px 14px 34px}
 }
-@media(prefers-reduced-motion:reduce){:is(#homeView,#pvMemberJourney) .pvj-airline-chevron{transition:none}}
+@media(prefers-reduced-motion:reduce){:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-chevron{transition:none}}
 
 /* Prominent airline policy search entry — larger touch target and stronger hierarchy. */
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer{max-width:1220px;margin-top:30px;margin-bottom:48px;border-radius:23px;box-shadow:0 12px 34px rgba(23,45,59,.075)}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary{min-height:172px;padding:34px 38px;gap:25px}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-icon{width:66px;height:66px;flex-basis:66px;font-size:34px;border-radius:18px}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy{gap:10px}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy strong{font-size:clamp(23px,2.35vw,33px);letter-spacing:-.035em}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy small{font-size:15px;max-width:640px}
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle{padding:16px 22px;font-size:15px;border-radius:15px}
-:is(#homeView,#pvMemberJourney) .pvj-airline-chevron{font-size:25px}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer{max-width:1220px;margin-top:30px;margin-bottom:48px;border-radius:23px;box-shadow:0 12px 34px rgba(23,45,59,.075)}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary{min-height:172px;padding:34px 38px;gap:25px}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-icon{width:66px;height:66px;flex-basis:66px;font-size:34px;border-radius:18px}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy{gap:10px}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy strong{font-size:clamp(23px,2.35vw,33px);letter-spacing:-.035em}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy small{font-size:15px;max-width:640px}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle{padding:16px 22px;font-size:15px;border-radius:15px}
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-chevron{font-size:25px}
 @media(max-width:650px){
- :is(#homeView,#pvMemberJourney) .pvj-airline-drawer{margin-top:22px;margin-bottom:34px;border-radius:19px}
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary{min-height:0;padding:24px 20px;gap:14px}
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary-icon{width:50px;height:50px;flex-basis:50px;font-size:27px;border-radius:15px}
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy{flex-basis:calc(100% - 66px);gap:6px}
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy strong{font-size:21px}
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy small{font-size:13px}
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle{padding:15px 19px;font-size:14px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer{margin-top:22px;margin-bottom:34px;border-radius:19px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary{min-height:0;padding:24px 20px;gap:14px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-icon{width:50px;height:50px;flex-basis:50px;font-size:27px;border-radius:15px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy{flex-basis:calc(100% - 66px);gap:6px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy strong{font-size:21px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy small{font-size:13px}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle{padding:15px 19px;font-size:14px}
 }
 
 /* Make the airline accordion's OPEN / HIDE control unmistakable. */
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle {
   background:#122c3c !important;
   color:#fff !important;
   border:2px solid #122c3c;
@@ -543,28 +543,28 @@ input, select, textarea { max-width: 100%; }
   min-height:58px;
   box-shadow:0 8px 20px rgba(18,44,60,.20);
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer[open] .pvj-airline-summary-toggle {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer[open] .pvj-airline-summary-toggle {
   background:#9c4f2d !important;
   border-color:#9c4f2d;
   box-shadow:0 9px 24px rgba(156,79,45,.24);
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer[open] .pvj-airline-open-text::after {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer[open] .pvj-airline-open-text::after {
   content:"HIDE AIRLINES" !important;
   font-size:17px !important;
   font-weight:950 !important;
   letter-spacing:.045em;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle .pvj-airline-chevron {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle .pvj-airline-chevron {
   font-size:28px !important;
   font-weight:900;
 }
 @media(max-width:650px) {
- :is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle {font-size:16px !important;padding:16px 20px !important;}
- :is(#homeView,#pvMemberJourney) .pvj-airline-drawer[open] .pvj-airline-open-text::after {font-size:16px !important;}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle {font-size:16px !important;padding:16px 20px !important;}
+ :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer[open] .pvj-airline-open-text::after {font-size:16px !important;}
 }
 
 /* Airline accordion: make the ENTIRE expandable header prominent, including when open. */
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer {
   max-width: none;
   width: calc(100% - 32px);
   margin: 36px auto 54px;
@@ -572,41 +572,41 @@ input, select, textarea { max-width: 100%; }
   border-radius: 26px;
   box-shadow: 0 18px 48px rgba(23,45,59,.11);
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary {
   min-height: 210px;
   padding: 42px clamp(26px,4.5vw,68px);
   gap: 30px;
   background: linear-gradient(110deg,#fffaf4 0%,#fff 62%,#f7ecdf 100%);
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-icon {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-icon {
   width: 82px;
   height: 82px;
   flex-basis: 82px;
   font-size: 42px;
   border-radius: 22px;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy strong {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy strong {
   font-size: clamp(28px,2.7vw,40px);
   font-weight: 900;
   line-height: 1.18;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy small {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy small {
   font-size: clamp(15px,1.15vw,18px);
   line-height: 1.6;
   max-width: 760px;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle { flex-shrink: 0; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle { flex-shrink: 0; }
 @media(max-width:650px) {
-  :is(#homeView,#pvMemberJourney) .pvj-airline-drawer { width:calc(100% - 16px);margin:22px auto 34px;border-radius:20px; }
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary { min-height:0;padding:27px 21px;gap:15px; }
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary-icon { width:56px;height:56px;flex-basis:56px;font-size:30px;border-radius:17px; }
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy { flex-basis:calc(100% - 72px); }
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy strong { font-size:clamp(23px,5.6vw,29px); }
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy small { font-size:14px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer { width:calc(100% - 16px);margin:22px auto 34px;border-radius:20px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary { min-height:0;padding:27px 21px;gap:15px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-icon { width:56px;height:56px;flex-basis:56px;font-size:30px;border-radius:17px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy { flex-basis:calc(100% - 72px); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy strong { font-size:clamp(23px,5.6vw,29px); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy small { font-size:14px; }
 }
 
 /* High-impact airline search accordion: deliberately bold, full-width CTA. */
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer {
   width:calc(100% - 20px) !important;
   max-width:none !important;
   margin:38px auto 54px !important;
@@ -614,43 +614,43 @@ input, select, textarea { max-width: 100%; }
   border-radius:26px !important;
   box-shadow:0 18px 46px rgba(23,45,59,.15) !important;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary {
   min-height:240px !important;
   padding:48px clamp(28px,5vw,76px) !important;
   gap:30px !important;
   background:linear-gradient(115deg,#fff4e9,#fff 62%,#f5e7d8) !important;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-icon {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-icon {
   width:88px !important;height:88px !important;flex-basis:88px !important;
   font-size:44px !important;border-radius:24px !important;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy strong {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy strong {
   font-size:clamp(32px,3vw,46px) !important;
   font-weight:950 !important;
   line-height:1.16 !important;
   letter-spacing:-.045em !important;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy small {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy small {
   font-size:clamp(16px,1.25vw,20px) !important;
   font-weight:600 !important;
   line-height:1.55 !important;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle {
   font-size:18px !important;font-weight:950 !important;
   padding:20px 28px !important;min-height:68px !important;
   border-radius:17px !important;
 }
-:is(#homeView,#pvMemberJourney) .pvj-airline-drawer[open] .pvj-airline-open-text::after {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer[open] .pvj-airline-open-text::after {
   font-size:18px !important;font-weight:950 !important;
 }
 @media(max-width:700px){
-  :is(#homeView,#pvMemberJourney) .pvj-airline-drawer {width:calc(100% - 12px) !important;margin:24px auto 38px !important;border-radius:20px !important}
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary {min-height:0 !important;padding:28px 20px !important;gap:15px !important}
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary-icon {width:56px !important;height:56px !important;flex-basis:56px !important;font-size:30px !important}
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy {flex-basis:calc(100% - 72px) !important}
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy strong {font-size:clamp(24px,6vw,32px) !important}
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary-copy small {font-size:14px !important}
-  :is(#homeView,#pvMemberJourney) .pvj-airline-summary-toggle {width:100% !important;justify-content:space-between !important;font-size:17px !important;padding:17px 22px !important}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-drawer {width:calc(100% - 12px) !important;margin:24px auto 38px !important;border-radius:20px !important}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary {min-height:0 !important;padding:28px 20px !important;gap:15px !important}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-icon {width:56px !important;height:56px !important;flex-basis:56px !important;font-size:30px !important}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy {flex-basis:calc(100% - 72px) !important}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy strong {font-size:clamp(24px,6vw,32px) !important}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-copy small {font-size:14px !important}
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-airline-summary-toggle {width:100% !important;justify-content:space-between !important;font-size:17px !important;padding:17px 22px !important}
 }
 
 /* Language selector: six options, keyboard-accessible and responsive. */
@@ -709,38 +709,38 @@ html[dir="rtl"] .site-nav,html[dir="rtl"] .desktop-nav{direction:ltr}
 
 
 /* PawVago typographic refinement — balanced scale across devices. */
-:is(#homeView,#pvMemberJourney) .hero h1 { font-size: clamp(38px, 4.35vw, 60px); line-height:1.12; letter-spacing:-.047em; }
-:is(#homeView,#pvMemberJourney) .hero-lead { font-size:clamp(15px, 1.15vw, 17px); line-height:1.72; }
-:is(#homeView,#pvMemberJourney) .section h2,
-:is(#homeView,#pvMemberJourney) .preview-section h2,
-:is(#homeView,#pvMemberJourney) .pvj-heading h2,
-:is(#homeView,#pvMemberJourney) .pvj-library h2,
-:is(#homeView,#pvMemberJourney) .pvj-faq h2,
-:is(#homeView,#pvMemberJourney) .vision-inner h2,
-:is(#homeView,#pvMemberJourney) .final-cta h2,
-:is(#homeView,#pvMemberJourney) .contact-section h2,
-:is(#homeView,#pvMemberJourney) .mp-copy h2 { font-size:clamp(29px, 3vw, 38px); line-height:1.2; letter-spacing:-.035em; }
-:is(#homeView,#pvMemberJourney) .flow-grid h3,
-:is(#homeView,#pvMemberJourney) .feature-items h3,
-:is(#homeView,#pvMemberJourney) .contact-card h3 { font-size:clamp(18px, 1.5vw, 21px); line-height:1.35; }
-:is(#homeView,#pvMemberJourney) .section-intro p,
-:is(#homeView,#pvMemberJourney) .feature-copy > p,
-:is(#homeView,#pvMemberJourney) .preview-copy > p,
-:is(#homeView,#pvMemberJourney) .vision-inner > p,
-:is(#homeView,#pvMemberJourney) .contact-copy > p { font-size:clamp(15px, 1.18vw, 17px); line-height:1.7; }
-:is(#homeView,#pvMemberJourney) button, :is(#homeView,#pvMemberJourney) .primary-btn, :is(#homeView,#pvMemberJourney) .secondary-btn { font-size:clamp(13px, 1vw, 15px); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 { font-size: clamp(38px, 4.35vw, 60px); line-height:1.12; letter-spacing:-.047em; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-lead { font-size:clamp(15px, 1.15vw, 17px); line-height:1.72; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .section h2,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .preview-section h2,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading h2,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-library h2,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-faq h2,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .vision-inner h2,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .final-cta h2,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section h2,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .mp-copy h2 { font-size:clamp(29px, 3vw, 38px); line-height:1.2; letter-spacing:-.035em; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-grid h3,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-items h3,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-card h3 { font-size:clamp(18px, 1.5vw, 21px); line-height:1.35; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .section-intro p,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-copy > p,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .preview-copy > p,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .vision-inner > p,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-copy > p { font-size:clamp(15px, 1.18vw, 17px); line-height:1.7; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) button, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .primary-btn, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .secondary-btn { font-size:clamp(13px, 1vw, 15px); }
 .site-nav .desktop-nav { font-size:13px; }
 .site-nav .auth-actions button { font-size:13px; }
 @media (max-width:600px) {
-  :is(#homeView,#pvMemberJourney) .hero h1 { font-size:clamp(34px, 9vw, 46px); line-height:1.12; }
-  :is(#homeView,#pvMemberJourney) .hero-lead { font-size:15px; }
-  :is(#homeView,#pvMemberJourney) .section h2, :is(#homeView,#pvMemberJourney) .preview-section h2,
-  :is(#homeView,#pvMemberJourney) .pvj-heading h2, :is(#homeView,#pvMemberJourney) .pvj-library h2,
-  :is(#homeView,#pvMemberJourney) .pvj-faq h2, :is(#homeView,#pvMemberJourney) .vision-inner h2,
-  :is(#homeView,#pvMemberJourney) .final-cta h2, :is(#homeView,#pvMemberJourney) .contact-section h2,
-  :is(#homeView,#pvMemberJourney) .mp-copy h2 { font-size:clamp(27px, 7.1vw, 34px); }
-  :is(#homeView,#pvMemberJourney) .section-intro p, :is(#homeView,#pvMemberJourney) .feature-copy > p,
-  :is(#homeView,#pvMemberJourney) .preview-copy > p, :is(#homeView,#pvMemberJourney) .vision-inner > p,
-  :is(#homeView,#pvMemberJourney) .contact-copy > p { font-size:15px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 { font-size:clamp(34px, 9vw, 46px); line-height:1.12; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-lead { font-size:15px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .section h2, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .preview-section h2,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading h2, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-library h2,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-faq h2, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .vision-inner h2,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .final-cta h2, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section h2,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .mp-copy h2 { font-size:clamp(27px, 7.1vw, 34px); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .section-intro p, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-copy > p,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .preview-copy > p, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .vision-inner > p,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-copy > p { font-size:15px; }
   .site-nav .auth-actions button { font-size:12px; }
 }

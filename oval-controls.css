@@ -22,42 +22,42 @@ body button:focus-visible,
   outline: 3px solid #b8784d;
   outline-offset: 4px;
 }
-:is(#homeView,#pvMemberJourney) .flow-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-:is(#homeView,#pvMemberJourney) .feature-items { display: grid; gap: 12px; }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .flow-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .feature-items { display: grid; gap: 12px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel {
   width: 100%; min-width: 0; overflow: hidden;
   background: var(--pv-control); color: #fff;
   border: 1px solid #405867; border-radius: 32px;
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel > summary {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel > summary {
   display: flex; align-items: center; gap: 14px;
   min-height: 64px; padding: 16px 24px;
   list-style: none; cursor: pointer; border-radius: 999px;
   background: var(--pv-control); color: #fff;
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel > summary::-webkit-details-marker { display: none; }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel > summary::marker { content: ''; }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel > summary:hover { background: var(--pv-control-hover); }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel strong { color: #fff; font-size: 16px; line-height: 1.5; }
-:is(#homeView,#pvMemberJourney) .pv-panel-icon { flex: 0 0 24px; text-align: center; }
-:is(#homeView,#pvMemberJourney) .pv-panel-toggle {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel > summary::-webkit-details-marker { display: none; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel > summary::marker { content: ''; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel > summary:hover { background: var(--pv-control-hover); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel strong { color: #fff; font-size: 16px; line-height: 1.5; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-panel-icon { flex: 0 0 24px; text-align: center; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-panel-toggle {
   margin-left: auto; flex: 0 0 24px; font-size: 24px;
   line-height: 1; text-align: center; transition: transform .2s ease;
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel[open] .pv-panel-toggle { transform: rotate(45deg); }
-:is(#homeView,#pvMemberJourney) .pv-panel-content {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel[open] .pv-panel-toggle { transform: rotate(45deg); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-panel-content {
   padding: 0 24px 20px 62px; border-top: 1px solid #405867;
 }
-:is(#homeView,#pvMemberJourney) .pv-panel-content p {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-panel-content p {
   margin: 16px 0 0; color: #e4ebef; font-size: 15px; line-height: 1.75;
 }
 @media (max-width: 600px) {
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel > summary { padding: 14px 18px; gap: 10px; }
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel strong { font-size: 14px; }
-  :is(#homeView,#pvMemberJourney) .pv-panel-content { padding: 0 18px 18px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel > summary { padding: 14px 18px; gap: 10px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel strong { font-size: 14px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-panel-content { padding: 0 18px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(#homeView,#pvMemberJourney) .pv-panel-toggle { transition: none; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-panel-toggle { transition: none; }
 }
 
 /* Matched header pills: language, login and account creation. */
@@ -248,7 +248,7 @@ body button:focus-visible,
 
 /* Accordion rows are elegant capsules, and expanded content opens beneath
    the same curved shell without changing the link destinations or copy. */
-:is(#homeView,#pvMemberJourney) .pv-inline-panel {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel {
   position: relative;
   background: linear-gradient(145deg, #142c3a 0%, #244656 100%);
   border: 1px solid rgba(215, 180, 138, .42);
@@ -256,13 +256,13 @@ body button:focus-visible,
   box-shadow: 0 13px 32px rgba(17, 39, 53, .12), inset 0 1px rgba(255,255,255,.08);
   transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel:hover,
-:is(#homeView,#pvMemberJourney) .pv-inline-panel:focus-within {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel:hover,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel:focus-within {
   transform: translateY(-2px);
   border-color: rgba(239,217,183,.8);
   box-shadow: 0 17px 38px rgba(17, 39, 53, .17), inset 0 1px rgba(255,255,255,.09);
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel > summary {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel > summary {
   min-height: 74px;
   gap: 16px;
   padding: 15px 20px;
@@ -270,14 +270,14 @@ body button:focus-visible,
   background: transparent !important;
   color: #fff !important;
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel > summary:hover { background: rgba(255,255,255,.055) !important; }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel[open] > summary { border-radius: 26px 26px 0 0; }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel strong {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel > summary:hover { background: rgba(255,255,255,.055) !important; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel[open] > summary { border-radius: 26px 26px 0 0; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel strong {
   font: 750 clamp(14px, 1.12vw, 16px)/1.45 "Manrope", "DM Sans", sans-serif;
   letter-spacing: -.02em;
   color: #fff;
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-icon {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel .pv-panel-icon {
   display: grid;
   place-items: center;
   flex: 0 0 40px;
@@ -287,7 +287,7 @@ body button:focus-visible,
   background: rgba(239,217,183,.12);
   font-size: 19px;
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-toggle {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel .pv-panel-toggle {
   display: grid;
   place-items: center;
   flex: 0 0 32px;
@@ -301,20 +301,20 @@ body button:focus-visible,
   font-weight: 400;
   transition: transform .24s ease, background .24s ease;
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel[open] .pv-panel-toggle {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel[open] .pv-panel-toggle {
   transform: rotate(45deg);
   background: rgba(239,217,183,.23);
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-content {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel .pv-panel-content {
   padding: 0 26px 23px 76px;
   border-top: 1px solid rgba(239,217,183,.22);
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-content p {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel .pv-panel-content p {
   color: #e9f0f2;
   font-size: 14px;
   line-height: 1.8;
 }
-:is(#homeView,#pvMemberJourney) .pv-inline-panel[open] .pv-panel-content {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel[open] .pv-panel-content {
   animation: pv-atelier-expand .23s ease-out both;
 }
 @keyframes pv-atelier-expand {
@@ -323,20 +323,20 @@ body button:focus-visible,
 }
 
 /* Showcase CTAs match the header, while other functional buttons remain legible. */
-:is(#homeView,#pvMemberJourney) .hero-actions .primary-btn,
-:is(#homeView,#pvMemberJourney) .final-cta .primary-btn,
-:is(#homeView,#pvMemberJourney) .contact-button {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions .primary-btn,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .final-cta .primary-btn,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-button {
   border: 1px solid #284c5b !important;
   background: linear-gradient(120deg, #172d3b, #315667) !important;
   color: white !important;
   box-shadow: 0 12px 28px rgba(23, 45, 59, .2);
 }
-:is(#homeView,#pvMemberJourney) .hero-actions .primary-btn:hover,
-:is(#homeView,#pvMemberJourney) .final-cta .primary-btn:hover,
-:is(#homeView,#pvMemberJourney) .contact-button:hover {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions .primary-btn:hover,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .final-cta .primary-btn:hover,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-button:hover {
   background: linear-gradient(120deg, #244455, #3d6879) !important;
 }
-:is(#homeView,#pvMemberJourney) .hero-actions .secondary-btn {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions .secondary-btn {
   color: var(--pv-ink) !important;
   background: linear-gradient(130deg, #fffefa, #f6ede2) !important;
   border: 1px solid #dbc4ac !important;
@@ -358,11 +358,11 @@ body button:focus-visible,
   .site-nav .pv-language-picker { height: 41px; min-height: 41px; }
   .site-nav .pv-language-picker select { width: 119px; font-size: 12px; padding-left: 13px; padding-right: 25px; }
   .site-nav .pv-language-picker::after { top: 15px; right: 12px; }
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel { border-radius: 23px; }
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel > summary { min-height: 65px; padding: 12px 14px; gap: 11px; }
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-icon { flex-basis: 34px; width: 34px; height: 34px; font-size: 17px; border-radius: 11px; }
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-toggle { flex-basis: 30px; width: 30px; height: 30px; }
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-content { padding: 0 18px 18px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel { border-radius: 23px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel > summary { min-height: 65px; padding: 12px 14px; gap: 11px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel .pv-panel-icon { flex-basis: 34px; width: 34px; height: 34px; font-size: 17px; border-radius: 11px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel .pv-panel-toggle { flex-basis: 30px; width: 30px; height: 30px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel .pv-panel-content { padding: 0 18px 18px; }
 }
 @media (max-width: 380px) {
   .site-nav { padding-inline: 11px; column-gap: 6px; }
@@ -375,9 +375,9 @@ body button:focus-visible,
   .site-nav .auth-actions #loginBtn,
   .site-nav .auth-actions #signupBtn,
   .site-nav .pv-language-picker,
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel,
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel .pv-panel-toggle { transition: none !important; transform: none !important; }
-  :is(#homeView,#pvMemberJourney) .pv-inline-panel[open] .pv-panel-content { animation: none !important; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel .pv-panel-toggle { transition: none !important; transform: none !important; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-inline-panel[open] .pv-panel-content { animation: none !important; }
 }
 
 
@@ -616,10 +616,10 @@ body button:focus-visible,
 
 
 /* Official PawVago social links — matching oval identity. */
-:is(#homeView,#pvMemberJourney) .pv-social-block { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; width: 100%; margin-top: 5px; }
-:is(#homeView,#pvMemberJourney) .pv-social-caption { font: 800 10px "DM Sans", sans-serif; letter-spacing: .14em; color: #8f6e50; }
-:is(#homeView,#pvMemberJourney) .pv-social-links { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
-:is(#homeView,#pvMemberJourney) .pv-social-link {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-block { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; width: 100%; margin-top: 5px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-caption { font: 800 10px "DM Sans", sans-serif; letter-spacing: .14em; color: #8f6e50; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-links { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-link {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
@@ -635,14 +635,14 @@ body button:focus-visible,
   text-decoration: none;
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
-:is(#homeView,#pvMemberJourney) .pv-social-link:hover {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-link:hover {
   transform: translateY(-2px);
   border-color: #c69b6a;
   background: linear-gradient(135deg, #fffefa, #efddc7);
   box-shadow: 0 10px 25px rgba(23,45,59,.12);
 }
-:is(#homeView,#pvMemberJourney) .pv-social-link:focus-visible { outline: 3px solid #b8784d; outline-offset: 3px; }
-:is(#homeView,#pvMemberJourney) .pv-social-icon {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-link:focus-visible { outline: 3px solid #b8784d; outline-offset: 3px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-icon {
   display: inline-grid;
   place-items: center;
   width: 33px;
@@ -652,24 +652,24 @@ body button:focus-visible,
   background: linear-gradient(140deg, #172d3b, #33586a);
   color: #fff;
 }
-:is(#homeView,#pvMemberJourney) .pv-social-icon svg { display: block; width: 17px; height: 17px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-icon svg { display: block; width: 17px; height: 17px; }
 @media (max-width: 600px) {
-  :is(#homeView,#pvMemberJourney) .pv-social-links { gap: 8px; }
-  :is(#homeView,#pvMemberJourney) .pv-social-link { min-height: 46px; padding-right: 14px; font-size: 12px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-links { gap: 8px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-link { min-height: 46px; padding-right: 14px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(#homeView,#pvMemberJourney) .pv-social-link { transition: none; transform: none !important; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-link { transition: none; transform: none !important; }
 }
 
 
 /* CTA relocated below the three How it works steps. */
-:is(#homeView,#pvMemberJourney) .pv-how-cta {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-how-cta {
   display: flex;
   justify-content: center;
   align-items: center;
   margin-top: clamp(26px, 3vw, 42px);
 }
-:is(#homeView,#pvMemberJourney) .pv-how-cta .primary-btn {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-how-cta .primary-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -683,34 +683,34 @@ body button:focus-visible,
   box-shadow: 0 11px 24px rgba(23,45,59,.19);
   transition: background .22s ease, box-shadow .22s ease, transform .22s ease;
 }
-:is(#homeView,#pvMemberJourney) .pv-how-cta .primary-btn:hover {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-how-cta .primary-btn:hover {
   transform: translateY(-2px);
   background: linear-gradient(120deg, #254657, #3c687b) !important;
   box-shadow: 0 15px 29px rgba(23,45,59,.22);
 }
-:is(#homeView,#pvMemberJourney) .pv-how-cta .primary-btn b { margin-left: 9px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-how-cta .primary-btn b { margin-left: 9px; }
 @media (max-width: 600px) {
-  :is(#homeView,#pvMemberJourney) .pv-how-cta .primary-btn { width: 100%; justify-content: center; max-width: 340px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-how-cta .primary-btn { width: 100%; justify-content: center; max-width: 340px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(#homeView,#pvMemberJourney) .pv-how-cta .primary-btn { transition: none !important; transform: none !important; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-how-cta .primary-btn { transition: none !important; transform: none !important; }
 }
 
 
 /* Contact section: unified typography and matching email/social buttons. */
-:is(#homeView,#pvMemberJourney) .contact-section .contact-copy h2,
-:is(#homeView,#pvMemberJourney) .contact-section .contact-copy h2 span,
-:is(#homeView,#pvMemberJourney) .contact-section .contact-copy > p,
-:is(#homeView,#pvMemberJourney) .contact-section .contact-copy .eyebrow,
-:is(#homeView,#pvMemberJourney) .contact-section .pv-social-caption {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .contact-copy h2,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .contact-copy h2 span,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .contact-copy > p,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .contact-copy .eyebrow,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-caption {
   color: #172d3b !important;
 }
-:is(#homeView,#pvMemberJourney) .contact-section .contact-copy h2 span { color: #172d3b !important; }
-:is(#homeView,#pvMemberJourney) .contact-section .contact-copy > p { opacity: .83; }
-:is(#homeView,#pvMemberJourney) .contact-section .contact-actions { gap: 22px; }
-:is(#homeView,#pvMemberJourney) .contact-section .pv-social-block { margin: 0; gap: 12px; }
-:is(#homeView,#pvMemberJourney) .contact-section .pv-social-links { gap: 12px; }
-:is(#homeView,#pvMemberJourney) .contact-section .pv-social-link {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .contact-copy h2 span { color: #172d3b !important; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .contact-copy > p { opacity: .83; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .contact-actions { gap: 22px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-block { margin: 0; gap: 12px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-links { gap: 12px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-link {
   min-height: 52px;
   padding: 7px 20px 7px 8px;
   gap: 11px;
@@ -724,13 +724,13 @@ body button:focus-visible,
   white-space: nowrap;
   transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
 }
-:is(#homeView,#pvMemberJourney) .contact-section .pv-social-link:hover {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-link:hover {
   background: linear-gradient(120deg, #254657, #3c687b) !important;
   color: #fff !important;
   transform: translateY(-2px);
   box-shadow: 0 12px 26px rgba(23,45,59,.22);
 }
-:is(#homeView,#pvMemberJourney) .contact-section .pv-social-icon {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-icon {
   flex: 0 0 35px;
   width: 35px;
   height: 35px;
@@ -739,35 +739,35 @@ body button:focus-visible,
   background: rgba(255,255,255,.14);
   color: #fff;
 }
-:is(#homeView,#pvMemberJourney) .contact-section .pv-social-icon svg { width: 18px; height: 18px; }
-:is(#homeView,#pvMemberJourney) .contact-section .pv-email-link { align-self: flex-start; }
-:is(#homeView,#pvMemberJourney) .contact-section .pv-email-link span:last-child { overflow-wrap: anywhere; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-icon svg { width: 18px; height: 18px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-email-link { align-self: flex-start; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-email-link span:last-child { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
-  :is(#homeView,#pvMemberJourney) .contact-section .pv-social-link {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-link {
     min-height: 49px;
     padding-right: 15px;
     font-size: 12px;
   }
-  :is(#homeView,#pvMemberJourney) .contact-section .pv-social-icon {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-icon {
     width: 33px; height: 33px; flex-basis: 33px;
   }
-  :is(#homeView,#pvMemberJourney) .contact-section .pv-email-link { max-width: 100%; white-space: normal; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-email-link { max-width: 100%; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(#homeView,#pvMemberJourney) .contact-section .pv-social-link { transition: none !important; transform: none !important; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .contact-section .pv-social-link { transition: none !important; transform: none !important; }
 }
 
 
 /* Hero refinement: concise typography, generous space, cinematic but restrained motion. */
-:is(#homeView,#pvMemberJourney) .hero {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero {
   min-height: 585px;
   gap: clamp(32px, 4.7vw, 72px);
   padding-top: clamp(50px, 6vw, 82px);
   padding-bottom: clamp(56px, 5.8vw, 80px);
   background: radial-gradient(circle at 9% 28%, rgba(242,226,210,.32), transparent 38%);
 }
-:is(#homeView,#pvMemberJourney) .hero-copy { max-width: 570px; }
-:is(#homeView,#pvMemberJourney) .hero .eyebrow {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy { max-width: 570px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero .eyebrow {
   margin-bottom: 23px;
   font-size: 10px;
   font-weight: 800;
@@ -775,7 +775,7 @@ body button:focus-visible,
   letter-spacing: .15em;
   color: #8e6246;
 }
-:is(#homeView,#pvMemberJourney) .hero h1 {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 {
   max-width: 590px;
   font-size: clamp(41px, 4.5vw, 65px);
   line-height: 1.12;
@@ -783,8 +783,8 @@ body button:focus-visible,
   color: #172d3b;
   text-wrap: balance;
 }
-:is(#homeView,#pvMemberJourney) .hero h1 span { color: #a25730; }
-:is(#homeView,#pvMemberJourney) .hero-lead {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 span { color: #a25730; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-lead {
   max-width: 465px;
   margin: 22px 0 30px;
   color: #52636d;
@@ -792,14 +792,14 @@ body button:focus-visible,
   line-height: 1.78;
   letter-spacing: -.007em;
 }
-:is(#homeView,#pvMemberJourney) .hero-actions {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   margin: 0;
   gap: 0;
 }
-:is(#homeView,#pvMemberJourney) .hero-actions #heroSignup {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions #heroSignup {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -815,15 +815,15 @@ body button:focus-visible,
   box-shadow: 0 12px 29px rgba(23,45,59,.15);
   transition: transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s ease, background .28s ease;
 }
-:is(#homeView,#pvMemberJourney) .hero-actions #heroSignup:hover {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions #heroSignup:hover {
   background: linear-gradient(115deg, #203d4d, #406d7e) !important;
   box-shadow: 0 16px 33px rgba(23,45,59,.2);
   transform: translateY(-2px);
 }
-:is(#homeView,#pvMemberJourney) .hero-actions #heroSignup b { margin-left: 14px; font-size: 18px; font-weight: 500; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions #heroSignup b { margin-left: 14px; font-size: 18px; font-weight: 500; }
 
 /* The route mockup becomes a quietly elevated product visual rather than a busy animation. */
-:is(#homeView,#pvMemberJourney) .hero-stage {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage {
   min-height: 482px;
   border-radius: 33px;
   padding: clamp(15px,1.7vw,23px);
@@ -833,9 +833,9 @@ body button:focus-visible,
   border: 1px solid rgba(180,151,121,.25);
   box-shadow: 0 25px 64px rgba(36,49,55,.10);
 }
-:is(#homeView,#pvMemberJourney) .orb-one { width: 220px; height: 220px; opacity: .19; filter: blur(18px); }
-:is(#homeView,#pvMemberJourney) .orb-two { width: 190px; height: 190px; opacity: .21; filter: blur(19px); }
-:is(#homeView,#pvMemberJourney) .hero-panel {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .orb-one { width: 220px; height: 220px; opacity: .19; filter: blur(18px); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .orb-two { width: 190px; height: 190px; opacity: .21; filter: blur(19px); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-panel {
   min-height: 432px;
   border-radius: 25px;
   background: rgba(255,255,255,.84);
@@ -844,60 +844,60 @@ body button:focus-visible,
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
-:is(#homeView,#pvMemberJourney) .hero-panel-top { color: #687984; letter-spacing: .13em; }
-:is(#homeView,#pvMemberJourney) .hero-live { color: #647c76; }
-:is(#homeView,#pvMemberJourney) .hero-live i {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-panel-top { color: #687984; letter-spacing: .13em; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-live { color: #647c76; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-live i {
   width: 5px;
   height: 5px;
   background: #91a89e;
   box-shadow: none;
 }
-:is(#homeView,#pvMemberJourney) .journey-path b {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .journey-path b {
   color: #315c6f;
   background: linear-gradient(145deg, #f0f5f6, #e6eef1);
   box-shadow: 0 7px 16px rgba(23,45,59,.09);
   border: 1px solid rgba(55,101,120,.08);
 }
-:is(#homeView,#pvMemberJourney) .route-dot { background: #ac7954; }
-:is(#homeView,#pvMemberJourney) .route-dash { border-top: 1px dashed rgba(165,118,84,.46); }
-:is(#homeView,#pvMemberJourney) .journey-date {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .route-dot { background: #ac7954; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .route-dash { border-top: 1px dashed rgba(165,118,84,.46); }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .journey-date {
   background: rgba(243,239,234,.7);
   color: #66747c;
 }
-:is(#homeView,#pvMemberJourney) .insight-card {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .insight-card {
   border-color: rgba(223,228,229,.72);
   background: rgba(255,255,255,.89);
   box-shadow: 0 3px 10px rgba(23,45,59,.025);
 }
-:is(#homeView,#pvMemberJourney) .hero-panel-footer { color: #7a858c; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-panel-footer { color: #7a858c; }
 
 /* Intro plays once; only ambient glow and airplane keep a subtle loop. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(#homeView,#pvMemberJourney) .hero-copy > .eyebrow {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy > .eyebrow {
     animation: pv-hero-ease-in .65s .04s both;
   }
-  :is(#homeView,#pvMemberJourney) .hero-copy > h1 {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy > h1 {
     animation: pv-hero-ease-in .8s .14s both;
   }
-  :is(#homeView,#pvMemberJourney) .hero-copy > .hero-lead {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy > .hero-lead {
     animation: pv-hero-ease-in .8s .27s both;
   }
-  :is(#homeView,#pvMemberJourney) .hero-copy > .hero-actions {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy > .hero-actions {
     animation: pv-hero-ease-in .8s .39s both;
   }
-  :is(#homeView,#pvMemberJourney) .hero-stage {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage {
     animation: pv-hero-stage-in 1.05s .18s both;
   }
-  :is(#homeView,#pvMemberJourney) .hero-stage::after {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage::after {
     animation: pv-hero-light 22s ease-in-out infinite alternate;
     opacity: .48;
   }
-  :is(#homeView,#pvMemberJourney) .orb-one { animation: pv-hero-orbit-one 25s ease-in-out infinite alternate; }
-  :is(#homeView,#pvMemberJourney) .orb-two { animation: pv-hero-orbit-two 28s ease-in-out infinite alternate; }
-  :is(#homeView,#pvMemberJourney) .hero-live i { animation: none; }
-  :is(#homeView,#pvMemberJourney) .journey-path b { animation: pv-hero-plane 7s ease-in-out infinite; }
-  :is(#homeView,#pvMemberJourney) .insight-card { transition: transform .35s ease, box-shadow .35s ease; }
-  :is(#homeView,#pvMemberJourney) .insight-card:hover { transform: translateY(-2px); box-shadow: 0 9px 18px rgba(23,45,59,.06); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .orb-one { animation: pv-hero-orbit-one 25s ease-in-out infinite alternate; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .orb-two { animation: pv-hero-orbit-two 28s ease-in-out infinite alternate; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-live i { animation: none; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .journey-path b { animation: pv-hero-plane 7s ease-in-out infinite; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .insight-card { transition: transform .35s ease, box-shadow .35s ease; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .insight-card:hover { transform: translateY(-2px); box-shadow: 0 9px 18px rgba(23,45,59,.06); }
 }
 @keyframes pv-hero-ease-in {
   from { opacity: 0; transform: translate3d(0,13px,0); }
@@ -924,25 +924,25 @@ body button:focus-visible,
   to { transform: translate3d(3%,-2%,0); }
 }
 @media (max-width: 900px) {
-  :is(#homeView,#pvMemberJourney) .hero { min-height: 0; gap: 35px; padding: 53px 26px 65px; }
-  :is(#homeView,#pvMemberJourney) .hero-copy { max-width: 640px; }
-  :is(#homeView,#pvMemberJourney) .hero h1 { font-size: clamp(39px, 6.9vw, 57px); }
-  :is(#homeView,#pvMemberJourney) .hero-stage { min-height: 475px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero { min-height: 0; gap: 35px; padding: 53px 26px 65px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy { max-width: 640px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 { font-size: clamp(39px, 6.9vw, 57px); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage { min-height: 475px; }
 }
 @media (max-width: 600px) {
-  :is(#homeView,#pvMemberJourney) .hero { gap: 28px; padding: 43px 20px 50px; }
-  :is(#homeView,#pvMemberJourney) .hero .eyebrow { margin-bottom: 16px; font-size: 9px; }
-  :is(#homeView,#pvMemberJourney) .hero h1 { font-size: clamp(34px, 8.4vw, 46px); line-height: 1.15; }
-  :is(#homeView,#pvMemberJourney) .hero-lead { margin: 19px 0 25px; font-size: 15px; line-height: 1.7; }
-  :is(#homeView,#pvMemberJourney) .hero-actions #heroSignup { min-height: 50px; padding: 12px 23px !important; min-width: 0; }
-  :is(#homeView,#pvMemberJourney) .hero-stage { min-height: 442px; padding: 13px; }
-  :is(#homeView,#pvMemberJourney) .hero-panel { min-height: 416px; padding: 17px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero { gap: 28px; padding: 43px 20px 50px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero .eyebrow { margin-bottom: 16px; font-size: 9px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 { font-size: clamp(34px, 8.4vw, 46px); line-height: 1.15; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-lead { margin: 19px 0 25px; font-size: 15px; line-height: 1.7; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-actions #heroSignup { min-height: 50px; padding: 12px 23px !important; min-width: 0; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage { min-height: 442px; padding: 13px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-panel { min-height: 416px; padding: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(#homeView,#pvMemberJourney) .hero-copy > *,
-  :is(#homeView,#pvMemberJourney) .hero-stage, :is(#homeView,#pvMemberJourney) .hero-stage::after,
-  :is(#homeView,#pvMemberJourney) .orb-one, :is(#homeView,#pvMemberJourney) .orb-two,
-  :is(#homeView,#pvMemberJourney) .journey-path b, :is(#homeView,#pvMemberJourney) .insight-card {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy > *,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-stage::after,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .orb-one, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .orb-two,
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .journey-path b, :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .insight-card {
     animation: none !important;
     transition: none !important;
     transform: none !important;
@@ -951,7 +951,7 @@ body button:focus-visible,
 
 
 /* Merged hero and travel tools: static first fold. */
-:is(#homeView,#pvMemberJourney) .hero {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero {
   display: grid;
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   align-items: center;
@@ -962,11 +962,11 @@ body button:focus-visible,
   padding-bottom: clamp(48px, 6vw, 78px);
   background: radial-gradient(circle at 15% 20%, rgba(242,226,210,.2), transparent 46%);
 }
-:is(#homeView,#pvMemberJourney) .hero-copy {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy {
   min-width: 0;
   max-width: 545px;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer {
   display: block;
   min-width: 0;
   width: 100% !important;
@@ -978,7 +978,7 @@ body button:focus-visible,
   background: linear-gradient(145deg, #fffdf9, #f5ede3);
   overflow: hidden;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer > .pvj-explorer-trigger {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer > .pvj-explorer-trigger {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -988,7 +988,7 @@ body button:focus-visible,
   min-height: 265px;
   border-radius: 27px;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-icon {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-icon {
   width: 43px;
   height: 43px;
   flex: 0 0 43px;
@@ -997,25 +997,25 @@ body button:focus-visible,
   background: #f2e6d8;
   color: #956741;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-label {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-label {
   flex: 1 1 calc(100% - 65px);
   gap: 10px;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-kicker {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-kicker {
   color: #966a49;
   letter-spacing: .14em;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-label strong {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-label strong {
   font: 800 clamp(21px, 2.15vw, 30px)/1.3 "Manrope", "DM Sans", sans-serif;
   color: #172d3b;
   letter-spacing: -.038em;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-label small {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-label small {
   color: #61717c;
   font-size: 13px;
   line-height: 1.6;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-action {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-action {
   width: fit-content;
   min-height: 45px;
   padding: 10px 17px;
@@ -1027,128 +1027,128 @@ body button:focus-visible,
   color: white;
   box-shadow: 0 6px 17px rgba(23,45,59,.11);
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-trigger:hover .pvj-explorer-action { background: #244656 !important; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-trigger:hover .pvj-explorer-action { background: #244656 !important; }
 /* Expanded mode: tools and their form occupy full width below the headline. */
-:is(#homeView,#pvMemberJourney) .hero:has(> .pvj-explorer[open]) {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero:has(> .pvj-explorer[open]) {
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer[open] {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer[open] {
   grid-column: 1 / -1;
   overflow: visible;
   border-radius: 25px;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer[open] .pvj-explorer-trigger {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer[open] .pvj-explorer-trigger {
   min-height: 0;
   padding: 25px 30px !important;
   border-radius: 25px 25px 0 0;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer[open] .pvj-explorer-action { margin-top: 4px; }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-content { min-width: 0; border-radius: 0 0 25px 25px; }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-content .pvj-section,
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-content .pvj-library,
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-content .pvj-faq { max-width: 100%; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer[open] .pvj-explorer-action { margin-top: 4px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-content { min-width: 0; border-radius: 0 0 25px 25px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-content .pvj-section,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-content .pvj-library,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-content .pvj-faq { max-width: 100%; }
 /* No moving mockup, entrance choreography, or animated disclosure in this section. */
-:is(#homeView,#pvMemberJourney) .hero-copy > .eyebrow,
-:is(#homeView,#pvMemberJourney) .hero-copy > h1,
-:is(#homeView,#pvMemberJourney) .hero-copy > .hero-lead,
-:is(#homeView,#pvMemberJourney) .hero-copy > .hero-actions,
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer,
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-content,
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-trigger,
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-action,
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-chevron {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy > .eyebrow,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy > h1,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy > .hero-lead,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy > .hero-actions,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-content,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-trigger,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-action,
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-chevron {
   animation: none !important;
   transition: none !important;
   transform: none !important;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-chevron {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-chevron {
   transform: none !important;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-explorer[open] .pvj-explorer-chevron {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer[open] .pvj-explorer-chevron {
   transform: rotate(180deg) !important;
 }
 @media (max-width: 900px) {
-  :is(#homeView,#pvMemberJourney) .hero {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     max-width: 790px;
     padding: 48px 25px 57px;
   }
-  :is(#homeView,#pvMemberJourney) .hero-copy { max-width: 100%; }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer > .pvj-explorer-trigger {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy { max-width: 100%; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer > .pvj-explorer-trigger {
     min-height: 0;
     padding: 25px !important;
   }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-action { margin-left: 58px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-action { margin-left: 58px; }
 }
 @media (max-width: 600px) {
-  :is(#homeView,#pvMemberJourney) .hero { padding: 35px 20px 48px; gap: 25px; }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer { border-radius: 22px; }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer > .pvj-explorer-trigger {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero { padding: 35px 20px 48px; gap: 25px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer { border-radius: 22px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer > .pvj-explorer-trigger {
     gap: 12px;
     padding: 20px !important;
     border-radius: 22px;
   }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-icon {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-icon {
     width: 39px; height: 39px; flex-basis: 39px;
   }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-label {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-label {
     flex-basis: calc(100% - 53px);
     gap: 7px;
   }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-label strong {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-label strong {
     font-size: clamp(19px, 5vw, 24px);
   }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer .pvj-explorer-action {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer .pvj-explorer-action {
     width: 100%;
     margin: 10px 0 0 !important;
   }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-explorer[open] .pvj-explorer-trigger { padding: 20px !important; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-explorer[open] .pvj-explorer-trigger { padding: 20px !important; }
 }
 
 
 /* How it works hero: moved heading, no duplicate title in the steps. */
-:is(#homeView,#pvMemberJourney) .hero-copy { max-width: 575px; }
-:is(#homeView,#pvMemberJourney) .hero .eyebrow { margin-bottom: 23px; }
-:is(#homeView,#pvMemberJourney) .hero h1 {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero-copy { max-width: 575px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero .eyebrow { margin-bottom: 23px; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 {
   max-width: 580px;
   font-size: clamp(37px, 3.6vw, 56px);
   line-height: 1.16;
   letter-spacing: -.048em;
   margin: 0;
 }
-:is(#homeView,#pvMemberJourney) .hero h1 span { display: inline; }
-:is(#homeView,#pvMemberJourney) #how-steps {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 span { display: inline; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #how-steps {
   padding-top: clamp(55px, 6vw, 82px);
 }
-:is(#homeView,#pvMemberJourney) #how-steps .pv-how-summary {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #how-steps .pv-how-summary {
   width: min(680px, 100%);
   margin: 0 auto 30px;
   text-align: center;
 }
-:is(#homeView,#pvMemberJourney) #how-steps .pv-how-summary p {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #how-steps .pv-how-summary p {
   margin: 0;
   color: #526371;
   font: 500 clamp(15px, 1.3vw, 17px)/1.8 "DM Sans", sans-serif;
 }
 @media (max-width: 900px) {
-  :is(#homeView,#pvMemberJourney) .hero h1 { font-size: clamp(38px, 6.8vw, 55px); }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 { font-size: clamp(38px, 6.8vw, 55px); }
 }
 @media (max-width: 600px) {
-  :is(#homeView,#pvMemberJourney) .hero h1 { font-size: clamp(34px, 8vw, 43px); line-height: 1.15; }
-  :is(#homeView,#pvMemberJourney) #how-steps { padding-top: 56px; }
-  :is(#homeView,#pvMemberJourney) #how-steps .pv-how-summary { margin-bottom: 24px; text-align: left; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 { font-size: clamp(34px, 8vw, 43px); line-height: 1.15; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #how-steps { padding-top: 56px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #how-steps .pv-how-summary { margin-bottom: 24px; text-align: left; }
 }
 
 
 /* Always-visible pet travel rules: no accordion or Hide control. */
-:is(#homeView,#pvMemberJourney) .hero:has(> .pvj-always-visible) {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero:has(> .pvj-always-visible) {
   grid-template-columns: minmax(0,1fr);
   align-items: start;
   gap: clamp(20px,2.5vw,32px);
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-always-visible {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-always-visible {
   grid-column: 1 / -1;
   width: 100% !important;
   max-width: none !important;
@@ -1158,7 +1158,7 @@ body button:focus-visible,
   background: #fffdfa;
   overflow: visible;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-always-visible > .pvj-explorer-trigger {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-always-visible > .pvj-explorer-trigger {
   min-height: 0;
   padding: 26px 32px !important;
   cursor: default;
@@ -1166,11 +1166,11 @@ body button:focus-visible,
   border-bottom: 1px solid #eadfd5;
   border-radius: 25px 25px 0 0;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-always-visible .pvj-explorer-label { flex: 1; }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-always-visible .pvj-explorer-label strong {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-always-visible .pvj-explorer-label { flex: 1; }
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-always-visible .pvj-explorer-label strong {
   font-size: clamp(22px,2.1vw,28px);
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-always-visible > .pvj-explorer-content {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-always-visible > .pvj-explorer-content {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -1181,16 +1181,16 @@ body button:focus-visible,
   animation: none !important;
   transform: none !important;
 }
-:is(#homeView,#pvMemberJourney) .hero > .pvj-always-visible .pvj-explorer-jumps {
+:is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-always-visible .pvj-explorer-jumps {
   padding: 20px 24px 0;
 }
 @media (max-width: 600px) {
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-always-visible > .pvj-explorer-trigger {
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-always-visible > .pvj-explorer-trigger {
     padding: 19px !important;
     gap: 12px;
   }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-always-visible .pvj-explorer-label strong { font-size: 20px; }
-  :is(#homeView,#pvMemberJourney) .hero > .pvj-always-visible .pvj-explorer-jumps { padding: 14px 14px 0; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-always-visible .pvj-explorer-label strong { font-size: 20px; }
+  :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero > .pvj-always-visible .pvj-explorer-jumps { padding: 14px 14px 0; }
 }
 
 
@@ -1239,7 +1239,7 @@ body button:focus-visible,
 .site-nav .pv-language-picker::after { border-color: #fff; }
 html[lang="fa"] body { font-family: Tahoma, Arial, sans-serif; }
 html[lang="fa"] .hero-copy,
-html[lang="fa"] :is(#homeView,#pvMemberJourney) #how-steps .pv-how-summary { text-align: right; }
+html[lang="fa"] :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #how-steps .pv-how-summary { text-align: right; }
 html[lang="fa"] .pv-panel-toggle { margin-left: 0; margin-right: auto; }
 html[lang="fa"] input[type="email"],
 html[lang="fa"] input[type="number"],
