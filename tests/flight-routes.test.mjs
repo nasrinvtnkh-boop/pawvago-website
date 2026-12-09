@@ -157,3 +157,25 @@ test('durations come from the offer, not from local clock times in different zon
   const [it] = summarizeOffers([{slices: [{duration: 'PT8H25M', segments: OFFERS['PAR-NYC'][0].slices[0].segments}]}])[0].itineraries;
   assert.equal(it.duration_min, 505);
 });
+
+test('Duffel test mode is never shown as a verified route', async () => {
+  const q = {fromCity: 'Paris', fromCountry: 'FR', toCity: 'Yerevan', toCountry: 'AM', date: '2027-03-10'};
+  const calls = [];
+  const byToken = await verifyRoute(q, {token: 'duffel_test_abc', fetcher: duffelFetcher(calls), now});
+  assert.equal(byToken.status, 'not_configured');
+  assert.equal(byToken.code, 'test_token');
+  assert.equal(byToken.airlines.length, 0);
+  assert.equal(calls.length, 0, 'a test token is not even used');
+
+  // Real sandbox shape seen on 2026-12-09: Duffel Airways (ZZ) next to real-looking airlines.
+  const sandbox = async (url, init) => new URL(url).pathname === '/air/offer_requests'
+    ? {ok: true, json: async () => ({data: {offers: [
+        {live_mode: false, slices: [{segments: [{origin: {iata_code: 'BVA'}, destination: {iata_code: 'EVN'}, departing_at: '2027-03-10T06:58:00', arriving_at: '2027-03-10T15:08:00',
+          operating_carrier: {iata_code: 'ZZ', name: 'Duffel Airways'}, marketing_carrier: {iata_code: 'ZZ', name: 'Duffel Airways'}, operating_carrier_flight_number: '5179'}]}]},
+        ...OFFERS['PAR-EVN']]}})}
+    : duffelFetcher()(url, init);
+  const byData = await verifyRoute(q, {token: 'duffel_live_x', fetcher: sandbox, now});
+  assert.equal(byData.status, 'not_configured');
+  assert.equal(byData.code, 'test_data');
+  assert.equal(byData.airlines.length, 0);
+});
