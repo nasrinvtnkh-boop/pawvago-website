@@ -379,3 +379,8 @@
 .pvj-distance h5{margin:0 0 6px}
 .pvj-distance-legs{margin:6px 0;padding-inline-start:18px;font-size:13px}
 .pvj-distance-missing{color:#7a4b12;font-weight:600}
+/* Ground (rail/road) cards are light boxes: dark text, also inside the dark results panel. */
+.pvj-ground-section,.pvj-ground-card{color:#14263d}
+.pvj-ground-section h4,.pvj-ground-card h5{color:#10172a}
+.pvj-ground-card p,.pvj-ground-section p,.pvj-ground-section li{color:#3d4b5f}
+.pvj-ground-card .pvj-match-warning{color:#8a5a10}
