@@ -120,3 +120,8 @@ test('airport change (CDG → ORY) is flagged, operator names replace pseudo cod
   assert.deepEqual(xk.airport_changes, [{arrive: 'CDG', depart: 'ORY'}]);
   assert.deepEqual(xk.other_operator_names, ['HOP!']);
 });
+
+test('short operator name MEA maps to Middle East Airlines', () => {
+  const code = airlineNameIndex(data.policy);
+  assert.equal(code('MEA', 'ME'), 'ME');
+});

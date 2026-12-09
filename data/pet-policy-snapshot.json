@@ -3778,7 +3778,10 @@
         "https://www.mea.com.lb/english/traveler-info/passenger-services/travelling-with-pets/pet-in-cabin",
         "https://www.mea.com.lb/english/traveler-info/passenger-services/travelling-with-pets/transportation-of-live-animals"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-06",
+      "search_aliases": [
+        "MEA"
+      ]
     },
     {
       "id": "DY",
