@@ -148,7 +148,7 @@ test('airline rules are for members: visitors are sent to the invitation', async
   await expect(page.locator('#airline-directory')).toBeHidden();
 });
 
-test('trip planning: city search in the trip window (one field per end of the route)', async ({ page }) => {
+test('trip planning: the builder opens under the trip card; one city field per end of the route', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('pawvago-language', 'fa'));
   await page.route('**/api/geocode?*', route => route.fulfill({ json: { results: [] } }));
   await page.goto('/');
@@ -157,22 +157,31 @@ test('trip planning: city search in the trip window (one field per end of the ro
 
   await expect(page.locator('#journey-lab')).toBeHidden();
   await page.locator('#newTrip').click();
-  const city = page.locator('#tripFrom');
-  const destination = page.locator('#tripTo');
+  await expect(page.locator('#journey-lab')).toBeVisible();
+  await expect(page.locator('#tripModal')).toHaveCount(0);
+  expect(await page.evaluate(() => document.querySelector('.pv-trip-overview').nextElementSibling.contains(document.getElementById('journey-lab')))).toBe(true);
+  await expect(page.locator('#pvj-weight')).toHaveValue('6');
+  const city = page.locator('#pvj-origin-city');
+  const destination = page.locator('#pvj-dest-city');
   await city.fill('Na');
   await page.getByRole('option', { name: /نانت/ }).click();
   await expect(city).toHaveValue('Nantes, France');
+  await expect(page.locator('#pvj-from')).toHaveValue('FR');
   await destination.fill('Toro');
   await destination.press('ArrowDown');
   await destination.press('Enter');
   await expect(destination).toHaveValue('Toronto, Canada');
+  await expect(page.locator('#pvj-to')).toHaveValue('CA');
+  await city.fill('nowhere');
+  await expect(page.locator('#pvj-from')).toHaveValue('');
+  expect(await city.evaluate(input => input.checkValidity())).toBe(false);
 });
 
-test('dashboard trip card: saved trip, empty state and the two actions', async ({ page }) => {
+test('dashboard trip card: saved trip, empty state, Change trip loads the trip into the builder', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('pawvago-language', 'fr'));
   await page.goto('/');
   await signInForTest(page);
-  await page.evaluate(() => { pet = { name: 'Titi', species: 'dog', weight_kg: 6 }; trip = { id: 't1', from: 'Nantes, France', to: 'Lyon, France', date: '2027-03-10' }; render(); });
+  await page.evaluate(() => { pet = { name: 'Titi', species: 'dog', weight_kg: 6 }; trip = { id: 't1', from: 'Nantes, France', to: 'Lyon, France', origin_country: 'France', destination_country: 'France', date: '2027-03-10', transport_mode: 'rail' }; render(); });
   const card = page.locator('.pv-trip-overview');
   await expect(card).toContainText('Analyse du voyage');
   await expect(card).toContainText('Nantes, France');
@@ -183,15 +192,18 @@ test('dashboard trip card: saved trip, empty state and the two actions', async (
   await expect(page.locator('.dash-top')).toContainText('Tableau de bord');
 
   await page.locator('#editTrip').click();
-  await expect(page.locator('#tripFrom')).toHaveValue('Nantes, France');
-  await expect(page.locator('#tripTo')).toHaveValue('Lyon, France');
+  await expect(page.locator('#journey-lab')).toBeVisible();
+  await expect(page.locator('#pvj-origin-city')).toHaveValue('Nantes, France');
+  await expect(page.locator('#pvj-dest-city')).toHaveValue('Lyon, France');
+  await expect(page.locator('#pvj-from')).toHaveValue('FR');
+  await expect(page.locator('#pvj-date')).toHaveValue('2027-03-10');
+  await expect(page.locator('input[name="pvj-mode"][value="rail"]')).toBeChecked();
   expect(await page.evaluate(() => tripEditingId)).toBe('t1');
-  await page.locator('#closeTrip').click();
 
   await page.locator('#newTrip').click();
-  await expect(page.locator('#tripFrom')).toHaveValue('');
+  await expect(page.locator('#pvj-origin-city')).toHaveValue('');
+  await expect(page.locator('#pvj-date')).toHaveValue('');
   expect(await page.evaluate(() => tripEditingId)).toBe(null);
-  await page.locator('#closeTrip').click();
 
   await page.evaluate(() => { trip = null; render(); });
   await expect(card).toContainText('Vous n’avez pas encore de voyage enregistré');
@@ -210,6 +222,11 @@ test('dashboard trip card screenshots (fr desktop, fa mobile, en empty)', async 
       trip = withTrip ? { id: 't1', from: 'Nantes, France', to: 'Lyon, France', date: '2027-03-10' } : null; render(); window.scrollTo(0, 0); }, withTrip);
     await page.waitForTimeout(600);
     await page.screenshot({ path: file, animations: 'disabled' });
+    if (withTrip && lang === 'fr') {
+      await page.locator('#editTrip').click();
+      await page.waitForTimeout(800);
+      await page.screenshot({ path: 'qa-dash-fr-builder.png', animations: 'disabled' });
+    }
     await page.close();
   }
 });

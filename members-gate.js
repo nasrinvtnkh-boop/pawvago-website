@@ -24,18 +24,98 @@
   invite.addEventListener('click', event => {
     const authBtn = event.target.closest('[data-pv-auth]');
     if (authBtn && typeof auth === 'function') auth(authBtn.dataset.pvAuth);
-    if (event.target.closest('[data-pv-open]')) openBuilder();
+    if (event.target.closest('[data-pv-open]')) goToTrips();
   });
 
   const home = document.createElement('div');
   home.hidden = true;
   lab.before(home);
 
-  // Members plan and edit trips from the dashboard trip card (saved trip + analysis); the old builder is not shown there.
-  function openBuilder() {
+  // Members: the full journey builder opens under the dashboard trip card ("Plan a new trip" / "Change trip").
+  let open = false, editing = null, saving = false;
+  const field = id => $(id);
+  const note = document.createElement('p');
+  note.className = 'pv-builder-save-note';
+  note.setAttribute('role', 'status');
+  note.hidden = true;
+  lab.querySelector('.pvj-submit')?.after(note);
+
+  function setPlace(cityId, selectId, city, code) {
+    const select = field(selectId), input = field(cityId);
+    if (!select || !input) return;
+    if (code && Array.from(select.options).some(o => o.value === code)) {
+      select.value = code;
+      select.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+    input.value = city || '';
+    input.dispatchEvent(new Event('change', {bubbles: true}));
+  }
+  const codeOf = (city, country) => {
+    try { return typeof tripCountryForDocuments === 'function' ? (tripCountryForDocuments(city, country) || '').slice(0, 2) : ''; } catch (_) { return ''; }
+  };
+  function fill(savedTrip) {
+    const form = $('pvj-form');
+    if (!savedTrip) form?.reset();
+    let p = null; try { p = typeof pet !== 'undefined' ? pet : null; } catch (_) {}
+    if (p) {
+      const species = String(p.species || '').toLowerCase();
+      if (field('pvj-species') && ['dog', 'cat'].includes(species)) field('pvj-species').value = species;
+      const kg = p.weight_kg ?? p.weight;
+      if (field('pvj-weight') && kg != null && !field('pvj-weight').value) field('pvj-weight').value = kg;
+      if (field('pvj-breed') && p.breed && !field('pvj-breed').value) field('pvj-breed').value = p.breed;
+    }
+    if (savedTrip) {
+      setPlace('pvj-origin-city', 'pvj-from', savedTrip.from, codeOf(savedTrip.from, savedTrip.origin_country));
+      setPlace('pvj-dest-city', 'pvj-to', savedTrip.to, codeOf(savedTrip.to, savedTrip.destination_country));
+      if (field('pvj-date')) field('pvj-date').value = savedTrip.date || savedTrip.travel_date || '';
+      const mode = form?.querySelector('input[name="pvj-mode"][value="' + (savedTrip.transport_mode || '') + '"]');
+      if (mode) mode.checked = true;
+    } else {
+      setPlace('pvj-origin-city', 'pvj-from', '', '');
+      setPlace('pvj-dest-city', 'pvj-to', '', '');
+    }
+    form?.querySelectorAll('input,select').forEach(el => el.dispatchEvent(new Event('change', {bubbles: true})));
+    note.hidden = true;
+  }
+
+  function openBuilder(savedTrip = null) {
+    open = true;
+    editing = savedTrip;
+    sync();
+    fill(savedTrip);
+    setTimeout(() => lab.scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
+  }
+  function closeBuilder() { open = false; editing = null; sync(); }
+  // Invitation / menu links: go to the dashboard trip card (it opens the builder when no trip is saved yet).
+  function goToTrips() {
     if (typeof dashboardAction === 'function') dashboardAction('trip');
     sync();
-    setTimeout(() => document.querySelector('#dashboardView .dash-top')?.scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
+  }
+
+  // The builder's own submit shows its results; for members it also saves the route as their trip.
+  $('pvj-form')?.addEventListener('submit', async () => {
+    if (!signedIn() || !open || saving || typeof window.saveTripFromBuilder !== 'function') return;
+    const form = $('pvj-form');
+    if (!form.checkValidity()) return;
+    const mode = form.querySelector('input[name="pvj-mode"]:checked')?.value;
+    saving = true;
+    const error = await window.saveTripFromBuilder({
+      from: field('pvj-origin-city').value, to: field('pvj-dest-city').value, date: field('pvj-date').value,
+      fromCode: field('pvj-from').value, toCode: field('pvj-to').value, mode
+    });
+    saving = false;
+    note.hidden = false;
+    note.className = 'pv-builder-save-note' + (error ? ' error' : '');
+    note.textContent = error || (fa() ? 'سفر در حساب شما ذخیره شد.' : 'Trip saved to your account.');
+  });
+
+  function slot() {
+    let el = $('pvTripBuilderSlot');
+    const card = document.querySelector('#dashboardContent .pv-trip-overview');
+    if (!card) return null;
+    if (!el) { el = document.createElement('div'); el.id = 'pvTripBuilderSlot'; }
+    if (card.nextElementSibling !== el) card.after(el);
+    return el;
   }
 
   function sync() {
@@ -46,8 +126,14 @@
       directory.hidden = !member;
       directory.style.display = member ? '' : 'none';
     }
-    if (lab.parentElement !== home.parentElement) home.after(lab);
-    lab.hidden = true;
+    const place = member && open ? slot() : null;
+    if (place) {
+      if (lab.parentElement !== place) place.append(lab);
+      lab.hidden = false;
+    } else {
+      if (lab.parentElement !== home.parentElement) home.after(lab);
+      lab.hidden = true;
+    }
   }
 
   // Links to the journey builder: visitors go to the invitation, members to the dashboard.
@@ -61,7 +147,7 @@
     const link = event.target.closest('a[href="#journey-lab"]');
     if (!link) return;
     event.preventDefault();
-    if (signedIn()) openBuilder();
+    if (signedIn()) goToTrips();
     else invite.scrollIntoView({behavior: 'smooth', block: 'start'});
   }, true);
 
@@ -71,12 +157,12 @@
     if (muts.every(m => lab.contains(m.target))) return;
     schedule();
   }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
-  window.PawVagoMembers = {sync, openBuilder};
+  window.PawVagoMembers = {sync, openBuilder, closeBuilder};
   sync();
   window.addEventListener('load', () => {
     sync();
     if (!signedIn() && /^#(policy-library|airline-directory)$/.test(location.hash)) invite.scrollIntoView({block: 'start'});
-    if (location.hash === '#journey-lab') (signedIn() ? openBuilder() : invite.scrollIntoView({block: 'start'}));
+    if (location.hash === '#journey-lab') (signedIn() ? goToTrips() : invite.scrollIntoView({block: 'start'}));
   });
   // Persian labels for the invitation.
   const T = {
