@@ -1,6 +1,6 @@
 import { allow } from '../lib/rate-limit.js';
 import { flightRoutesHandler } from '../lib/flight-routes.js';
-import { summarizeTransit } from '../lib/rail-route.js';
+import { summarizeTransit, rankStations } from '../lib/rail-route.js';
 export default async function handler(req, res) {
   // /api/flight-routes is rewritten here (Hobby plan: max 12 functions). Air route verification.
   if (req.query?.action === 'flights') return flightRoutesHandler(req, res);
@@ -40,10 +40,9 @@ export default async function handler(req, res) {
     };
     const stations = async ([lon, lat]) => {
       try {
-        const { ok, data } = await geo('/v2/places', { categories: 'public_transport.train', filter: `circle:${lon},${lat},6000`,
-          bias: `proximity:${lon},${lat}`, limit: '3' }, 5000);
-        return ok ? (data?.features || []).map(f => f.properties).filter(p => Number.isFinite(p?.lon) && Number.isFinite(p?.lat) && p.name)
-          .map(p => ({ name: p.name, coordinates: [p.lon, p.lat] })) : [];
+        const { ok, data } = await geo('/v2/places', { categories: 'public_transport.train', filter: `circle:${lon},${lat},8000`,
+          bias: `proximity:${lon},${lat}`, limit: '20' }, 5000);
+        return ok ? rankStations((data?.features || []).map(f => f.properties)) : [];
       } catch { return []; }
     };
     try {

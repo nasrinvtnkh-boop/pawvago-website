@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {summarizeTransit} from '../lib/rail-route.js';
+import {summarizeTransit, rankStations} from '../lib/rail-route.js';
 import {OFFERS} from './fixtures/duffel-shaped.mjs';
 import {summarizeOffers} from '../lib/flight-routes.js';
 
@@ -85,7 +85,7 @@ test('rail: only train legs count, measured along the line', () => {
     {distance: 9e4, time: 9e3, instruction: {text: 'Take the Bus 22 toward Aix. (12 stops)'}}]}]});
   assert.equal(mixed.kind, 'mixed');
   assert.equal(mixed.rail_distance_m, 4e5, 'the bus leg is not counted as rail');
-  assert.equal(mixed.transfers, 1);
+  assert.equal(mixed.transfers, 0, 'a bus after the train is not a train change');
   assert.equal(summarizeTransit({distance: 1e4, time: 900, legs: [{steps: [{distance: 1e4, time: 900, instruction: {text: 'Take the Line 4 toward Center.'}}]}]}).kind, 'other');
   assert.equal(summarizeTransit({distance: 10, time: 5, legs: [{steps: [{distance: 10, time: 5, instruction: {text: 'Walk north.'}}]}]}).kind, 'none');
 });
@@ -134,4 +134,15 @@ test('each mode shows its own distance type', () => {
   assert.match(ground, /Direct distance \(great circle\)/);
   assert.doesNotMatch(read('journey.js'), /function flightDistanceHtml/, 'one flight renderer, shared');
   assert.match(read('app.js'), /PawVagoGround\?\.flightDistanceHtml\(flightDistanceResult\)/);
+});
+
+test('station choice: main railway stations, never metro or funicular', () => {
+  const raw = (name, tags, lon = 1, lat = 1) => ({name, lon, lat, datasource: {raw: tags}});
+  const ranked = rankStations([
+    raw('Minimes - Théâtres romains', {railway: 'station', station: 'funicular'}),
+    raw('Colbert', {railway: 'station', station: 'subway'}),
+    raw('Jean Macé', {railway: 'halt', train: 'yes'}),
+    raw('Lyon Part-Dieu', {railway: 'station', train: 'yes', uic_ref: '8772319'})
+  ]).map(s => s.name);
+  assert.deepEqual(ranked, ['Lyon Part-Dieu', 'Jean Macé']);
 });
