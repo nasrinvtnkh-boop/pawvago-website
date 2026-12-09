@@ -66,3 +66,14 @@ test('daily email budget warms up week by week', async () => {
   assert.equal(dailyBudget('2026-12-08', 150, d('2027-01-05')), 150);
   assert.equal(dailyBudget('2026-12-08', 10, d('2027-01-05')), 10);
 });
+
+test('one quota per Paris day: a second run the same day sends only what is left', async () => {
+  const { parisDayStart, remainingToday } = await import('../scripts/outreach-ramp.mjs');
+  assert.equal(parisDayStart(new Date('2026-12-09T14:00:00Z')).toISOString(), '2026-12-08T23:00:00.000Z'); // winter, UTC+1
+  assert.equal(parisDayStart(new Date('2027-07-01T10:00:00Z')).toISOString(), '2027-06-30T22:00:00.000Z'); // summer, UTC+2
+  assert.equal(parisDayStart(new Date('2026-12-08T23:30:00Z')).toISOString(), '2026-12-08T23:00:00.000Z'); // just after midnight Paris
+  assert.equal(remainingToday(20, 0), 20);
+  assert.equal(remainingToday(20, 20), 0);
+  assert.equal(remainingToday(40, 25), 15);
+  assert.equal(remainingToday(20, 30), 0);
+});
