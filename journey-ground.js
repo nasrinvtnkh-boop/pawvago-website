@@ -155,6 +155,7 @@
         (r.stops ? ' · ' + num(r.stops) + t(" stops", " توقف") : '') + '</li>').join("") + '</ul>' +
       (rail.kind === "mixed" ? '<p class="pvj-match-warning">' + t("Part of this journey is not by train (for example a bus); only the train legs are counted above.",
         "بخشی از این مسیر با قطار نیست (مثلاً اتوبوس)؛ فقط بخش‌های قطار در بالا حساب شده است.") + '</p>' : '') +
+      (rail.from_station && rail.to_station ? '<p>' + t("From ", "از ") + safe(rail.from_station) + t(" to ", " تا ") + safe(rail.to_station) + '</p>' : '') +
       '<p class="pvj-docs-footnote">' + t("Distance type: rail, measured along the railway lines in OpenStreetMap (via Geoapify). The time is an estimate, not a timetable; check the operator for exact times.",
         "نوع مسافت: ریلی، روی خطوط راه‌آهن در OpenStreetMap (از طریق Geoapify). زمان تقریبی است، نه جدول زمانی؛ ساعت دقیق را از شرکت قطار بپرسید.") + '</p>';
   }

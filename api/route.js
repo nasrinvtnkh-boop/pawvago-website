@@ -28,23 +28,47 @@ export default async function handler(req, res) {
 
   const geoKey = process.env.GEOAPIFY_API_KEY;
   if (profile === 'transit') {
-    // Rail: route along OpenStreetMap public-transport lines (Geoapify approximated_transit). Distance follows
-    // the real tracks; time is an estimate (not a timetable). Only legs recognisably run by trains count as rail.
+    // Rail: from the railway stations nearest each city centre, along OpenStreetMap public-transport
+    // lines (Geoapify approximated_transit). Distance follows the tracks; time is an estimate, not a
+    // timetable. Only legs recognisably run by trains count as rail (lib/rail-route.js).
     if (!geoKey) return res.status(503).json({ error: 'Rail routing is not available right now' });
+    const geo = async (path, params, ms) => {
+      const url = new URL('https://api.geoapify.com' + path);
+      for (const [k, v] of Object.entries({ ...params, apiKey: geoKey })) url.searchParams.set(k, v);
+      const r = await fetch(url, { signal: AbortSignal.timeout(ms) });
+      return { ok: r.ok, data: await r.json().catch(() => null) };
+    };
+    const stations = async ([lon, lat]) => {
+      try {
+        const { ok, data } = await geo('/v2/places', { categories: 'public_transport.train', filter: `circle:${lon},${lat},6000`,
+          bias: `proximity:${lon},${lat}`, limit: '3' }, 5000);
+        return ok ? (data?.features || []).map(f => f.properties).filter(p => Number.isFinite(p?.lon) && Number.isFinite(p?.lat) && p.name)
+          .map(p => ({ name: p.name, coordinates: [p.lon, p.lat] })) : [];
+      } catch { return []; }
+    };
     try {
-      const url = new URL('https://api.geoapify.com/v1/routing');
-      url.searchParams.set('waypoints', `${start[1]},${start[0]}|${end[1]},${end[0]}`);
-      url.searchParams.set('mode', 'approximated_transit');
-      url.searchParams.set('apiKey', geoKey);
-      const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
-      const data = await response.json().catch(() => null);
-      const p = data?.features?.[0]?.properties;
-      if (!response.ok || !p || !Number.isFinite(p.distance)) {
-        res.setHeader('Cache-Control', 'public, s-maxage=3600');
-        return res.status(200).json({ rail: null, reason: 'no_route' });
+      const [fromStations, toStations] = await Promise.all([stations(start), stations(end)]);
+      if (!fromStations.length || !toStations.length) {
+        res.setHeader('Cache-Control', 'public, s-maxage=86400');
+        return res.status(200).json({ rail: null, reason: 'no_station' });
       }
-      res.setHeader('Cache-Control', 'public, s-maxage=86400');
-      return res.status(200).json({ rail: summarizeTransit(p), source: 'Geoapify approximated public transport (OpenStreetMap routes)' });
+      const pairs = [[0, 0], [1, 1], [0, 1], [1, 0]].filter(([i, j]) => fromStations[i] && toStations[j]).slice(0, 2);
+      for (const [i, j] of pairs) {
+        const a = fromStations[i], b = toStations[j];
+        let answer;
+        try {
+          answer = await geo('/v1/routing', { waypoints: `${a.coordinates[1]},${a.coordinates[0]}|${b.coordinates[1]},${b.coordinates[0]}`, mode: 'approximated_transit' }, 11000);
+        } catch { continue; }
+        const p = answer.data?.features?.[0]?.properties;
+        if (!answer.ok || !p || !Number.isFinite(p.distance)) continue;
+        const rail = summarizeTransit(p);
+        if (rail.kind === 'none' || rail.kind === 'other') continue;
+        res.setHeader('Cache-Control', 'public, s-maxage=86400');
+        return res.status(200).json({ rail: { ...rail, from_station: a.name, to_station: b.name },
+          source: 'Geoapify approximated public transport (OpenStreetMap routes)' });
+      }
+      res.setHeader('Cache-Control', 'public, s-maxage=3600');
+      return res.status(200).json({ rail: null, reason: 'no_route' });
     } catch (error) {
       return res.status(504).json({ error: 'Route request failed', reason: error?.name === 'TimeoutError' ? 'timeout' : 'network' });
     }

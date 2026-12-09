@@ -96,15 +96,23 @@ test('API: profile "transit" asks Geoapify for public transport and never return
   const saved = {key: process.env.GEOAPIFY_API_KEY, fetch: globalThis.fetch};
   const asked = [];
   process.env.GEOAPIFY_API_KEY = 'test';
-  globalThis.fetch = async url => { asked.push(String(url)); return {ok: true, status: 200, json: async () => ({features: [{properties: NANTES_PARIS}]})}; };
+  const station = (name, lon, lat) => ({properties: {name, lon, lat}});
+  globalThis.fetch = async url => { asked.push(String(url));
+    if (String(url).includes('/v2/places')) return {ok: true, status: 200, json: async () => ({features: String(url).includes('-1.54')
+      ? [station('Nantes', -1.542, 47.2176)] : [station('Gare Montparnasse', 2.3203, 48.8412)]})};
+    return {ok: true, status: 200, json: async () => ({features: [{properties: NANTES_PARIS}]})}; };
   try {
     const r = res();
     await route({method: 'GET', headers: {}, query: {start: '-1.542,47.2176', end: '2.3203,48.8412', profile: 'transit'}}, r);
     assert.equal(r.code, 200);
     assert.equal(r.body.rail.rail_distance_m, 350732);
     assert.equal(r.body.summary, undefined, 'no driving summary in a rail answer');
-    assert.match(asked[0], /mode=approximated_transit/);
-    globalThis.fetch = async () => ({ok: false, status: 400, json: async () => ({message: 'No path could be found for input'})});
+    assert.ok(asked.filter(u => u.includes('/v2/places')).every(u => /categories=public_transport\.train/.test(u)), 'stations are railway stations');
+    assert.match(asked.find(u => u.includes('/v1/routing')), /mode=approximated_transit/);
+    assert.deepEqual([r.body.rail.from_station, r.body.rail.to_station], ['Nantes', 'Gare Montparnasse']);
+    globalThis.fetch = async url => String(url).includes('/v2/places')
+      ? {ok: true, status: 200, json: async () => ({features: [station('X', 1, 1)]})}
+      : {ok: false, status: 400, json: async () => ({message: 'No path could be found for input'})};
     const none = res();
     await route({method: 'GET', headers: {}, query: {start: '-1.542,47.2176', end: '2.3203,48.8412', profile: 'transit'}}, none);
     assert.equal(none.body.rail, null);
