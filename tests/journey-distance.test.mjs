@@ -87,6 +87,8 @@ test('rail: only train legs count, measured along the line', () => {
   assert.equal(mixed.rail_distance_m, 4e5, 'the bus leg is not counted as rail');
   assert.equal(mixed.transfers, 0, 'a bus after the train is not a train change');
   assert.equal(summarizeTransit({distance: 1e4, time: 900, legs: [{steps: [{distance: 1e4, time: 900, instruction: {text: 'Take the Line 4 toward Center.'}}]}]}).kind, 'other');
+  // Real Lyon answer: city bus C3 heading for a railway station is still a bus.
+  assert.equal(summarizeTransit({distance: 2200, time: 634, legs: [{steps: [{distance: 2200, time: 634, instruction: {text: 'Take the C3 toward Gare Part-Dieu Villette SNCF train station. (5 stops)'}}]}]}).kind, 'other');
   assert.equal(summarizeTransit({distance: 10, time: 5, legs: [{steps: [{distance: 10, time: 5, instruction: {text: 'Walk north.'}}]}]}).kind, 'none');
 });
 

@@ -1593,7 +1593,8 @@ function renderEngine() {
     invalid: ['Check the cities and the travel date (today or later, within about 11 months).', 'شهرها و تاریخ سفر را بررسی کنید (از امروز تا حدود ۱۱ ماه بعد).'],
     unavailable: ['The flight data service did not answer. Try again in a moment.', 'سرویس دادهٔ پرواز پاسخ نداد. کمی بعد دوباره امتحان کنید.']
   };
-  const flightDistanceBlock = window.PawVagoGround?.flightDistanceHtml(flightDistanceResult) || '';
+  // Only after the air check ran (air trips); otherwise nothing, rather than a misleading "not available".
+  const flightDistanceBlock = flightDistanceResult ? (window.PawVagoGround?.flightDistanceHtml(flightDistanceResult) || '') : '';
   const unverifiedPolicyCards = routeOnlyAirlines.map(i => `<article class="pv-airline" data-airline="${escapeHtml(i.id)}">
     <strong>${escapeHtml(i.name)}</strong><div><span class="pv-pill">${cabinText('Pet policy not verified', 'قوانین حیوان تأیید نشده')}</span></div>
     ${renderRouteLine(i.route)}<p>${cabinText('Not verified - contact the operator.', 'تأیید نشده - با شرکت هواپیمایی تماس بگیرید.')}</p></article>`).join('');

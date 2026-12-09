@@ -153,8 +153,8 @@
       num(rail.transfers) + '</strong></div></div>' +
       '<ul class="pvj-distance-legs">' + rides.map(r => '<li>' + safe(r.line) + ' · ' + num(r.distance_m / 1000) + t(" km", " کیلومتر") +
         (r.stops ? ' · ' + num(r.stops) + t(" stops", " توقف") : '') + '</li>').join("") + '</ul>' +
-      (rail.kind === "mixed" ? '<p class="pvj-match-warning">' + t("Part of this journey is not by train (for example a bus); only the train legs are counted above.",
-        "بخشی از این مسیر با قطار نیست (مثلاً اتوبوس)؛ فقط بخش‌های قطار در بالا حساب شده است.") + '</p>' : '') +
+      (rail.kind === "mixed" ? '<p class="pvj-match-warning">' + t("Local connections such as a bus or metro to or from the station are not counted as rail distance; the journey time includes them.",
+        "اتصال‌های محلی مثل اتوبوس یا مترو تا ایستگاه جزو مسافت ریلی حساب نشده‌اند؛ زمان سفر آن‌ها را هم شامل می‌شود.") + '</p>' : '') +
       (rail.from_station && rail.to_station ? '<p>' + t("From ", "از ") + safe(rail.from_station) + t(" to ", " تا ") + safe(rail.to_station) + '</p>' : '') +
       '<p class="pvj-docs-footnote">' + t("Distance type: rail, measured along the railway lines in OpenStreetMap (via Geoapify). The time is an estimate, not a timetable; check the operator for exact times.",
         "نوع مسافت: ریلی، روی خطوط راه‌آهن در OpenStreetMap (از طریق Geoapify). زمان تقریبی است، نه جدول زمانی؛ ساعت دقیق را از شرکت قطار بپرسید.") + '</p>';
