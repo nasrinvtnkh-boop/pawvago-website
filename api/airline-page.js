@@ -105,6 +105,7 @@ function layout({ lang, title, desc, path, body, jsonld, robots = 'index,follow'
 .pva-box{border:1px solid #d9e2ec;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0;background:#fff}.pva-list{columns:2 16rem;padding-left:1.1rem}.pva-list li{margin:.25rem 0}
 .pva-cta{display:inline-block;background:#1E3A5F;color:#fff;padding:.7rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700}.pva-note{color:#52606d;font-size:.92rem}</style>
 ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
+<script defer src="/_vercel/insights/script.js"></script>
 </head><body class="pvp">
 <header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher || `<a href="${BASE[lang]}">${esc(L.airlines)}</a><a href="/places">${esc(L.places)}</a>`}</nav></header>
 <main class="pvp-main">${body}</main>

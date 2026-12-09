@@ -228,6 +228,7 @@ function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robot
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="/places.css?v=3">
 ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
+<script defer src="/_vercel/insights/script.js"></script>
 </head><body class="pvp">
 <header class="pvp-top"><a class="pvp-brand" href="/"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher}</nav></header>
 <main class="pvp-main">${body}</main>

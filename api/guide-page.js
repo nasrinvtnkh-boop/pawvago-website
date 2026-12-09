@@ -130,6 +130,7 @@ function layout({ lang, title, desc, path, body, jsonld }) {
 .pva-answer{background:#eef4fa;border-color:#c9dbeb;font-size:1.05rem}.pva-note{color:#52606d;font-size:.9rem}.pva-list{columns:2 16rem;padding-left:1.1rem}
 .pva-cta{display:inline-block;background:#1E3A5F;color:#fff;padding:.7rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700}</style>
 <script type="application/ld+json">${json(jsonld)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head><body class="pvp">
 <header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/fr/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${sw}</nav></header>
 <main class="pvp-main">${body}</main>
