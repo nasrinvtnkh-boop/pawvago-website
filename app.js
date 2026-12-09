@@ -1107,7 +1107,8 @@ function renderRouteLine(route) {
   const it = route.itineraries?.[0];
   const legs = it ? it.segments.map(sg => (/^[A-Z0-9]{2}$/.test(sg.operating.iata) && sg.operating_flight ? sg.operating.iata + ' ' + sg.operating_flight : sg.operating.name) + ' ' + sg.from + '→' + sg.to +
     (sg.codeshare ? ' (' + cabinText('codeshare, sold as ', 'کدشر، فروش با ') + sg.marketing.iata + ' ' + sg.marketing_flight + ')' : '')).join(' · ') : '';
-  return `<p class="pv-muted" data-route-verified="1"><strong>${cabinText('Route verified', 'مسیر تأییدشده')}:</strong> ${escapeHtml(kind)}${legs ? ' · ' + escapeHtml(legs) : ''}</p>`;
+  const change = (it?.airport_changes || []).map(c => cabinText('Airport change: ' + c.arrive + ' → ' + c.depart, 'تغییر فرودگاه: ' + c.arrive + ' ← ' + c.depart)).join(' · ');
+  return `<p class="pv-muted" data-route-verified="1"><strong>${cabinText('Route verified', 'مسیر تأییدشده')}:</strong> ${escapeHtml(kind)}${legs ? ' · ' + escapeHtml(legs) : ''}${change ? ' · <span class="pvj-match-warning">' + escapeHtml(change) + '</span>' : ''}</p>`;
 }
 
 /* =========================================================

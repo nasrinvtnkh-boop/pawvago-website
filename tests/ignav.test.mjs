@@ -109,3 +109,14 @@ test('seller shown by airline name, not bare code', () => {
     {marketing_carrier_code: 'Q9', flight_number: '1', departure_airport: 'AAA', arrival_airport: 'BBB'}]}}]}, code);
   assert.equal(unknown[0].slices[0].segments[0].marketing_carrier.name, 'Some Air');
 });
+
+test('airport change (CDG → ORY) is flagged, operator names replace pseudo codes', async () => {
+  const {summarizeOffers} = await import('../lib/flight-routes.js');
+  const seg = (o, d, mk, op, n) => ({origin: {iata_code: o}, destination: {iata_code: d}, departing_at: '2027-01-15T06:00:00', arriving_at: '2027-01-15T07:00:00',
+    marketing_carrier: {iata_code: mk, name: mk}, marketing_carrier_flight_number: n, operating_carrier: op, operating_carrier_flight_number: '', stops: []});
+  const out = summarizeOffers([{slices: [{duration: 'PT9H', segments: [
+    seg('BES', 'CDG', 'AF', {iata_code: 'OP:hop', name: 'HOP!'}, '7523'), seg('ORY', 'BIA', 'AF', {iata_code: 'XK', name: 'Air Corsica'}, '4466')]}]}]);
+  const xk = out.find(a => a.iata === 'XK').itineraries[0];
+  assert.deepEqual(xk.airport_changes, [{arrive: 'CDG', depart: 'ORY'}]);
+  assert.deepEqual(xk.other_operator_names, ['HOP!']);
+});
