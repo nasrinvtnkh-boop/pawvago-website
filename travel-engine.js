@@ -80,6 +80,65 @@
       .sort((a, b) => (a.countries.includes(from) ? 0 : 1) - (b.countries.includes(from) ? 0 : 1));
   }
 
+  /* ---------- Distances ----------
+     Flight: great-circle (haversine, mean Earth radius 6371.0088 km) between airport coordinates
+     from OurAirports (data/airports.json). Never a road or rail distance, never invented. */
+  const validAirports = d => Array.isArray(d?.airports) && d.airports.length > 1000 && Array.isArray(d.fields);
+  const airportData = () => once('airports', ['/data/airports.json'], validAirports, 'Airports');
+  const EARTH_KM = 6371.0088;
+  function greatCircleKm(a, b) {
+    const rad = x => x * Math.PI / 180;
+    const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+    return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  const LETTERS = {'ø': 'o', 'æ': 'ae', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd', 'ı': 'i', 'å': 'a'};
+  const words = v => ' ' + String(v || '').toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+    .replace(/[øæœßłđıå]/g, c => LETTERS[c]).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  const airportIndexes = new WeakMap();
+  function airportIndex(data) {
+    if (!airportIndexes.has(data)) airportIndexes.set(data, new Map(data.airports.map(r =>
+      [r[0], {iata: r[0], name: r[1], city: r[2], country: r[3], lat: r[4], lon: r[5], size: r[6]}])));
+    return airportIndexes.get(data);
+  }
+  // Airports serving a city: same country, city name in the airport's town or name; large airports first.
+  function airportsForCity(data, city, country) {
+    const want = words(String(city || '').split(',')[0]);
+    if (want.trim().length < 2 || !/^[A-Z]{2}$/.test(String(country || ''))) return [];
+    const hits = [...airportIndex(data).values()].filter(a => a.country === country &&
+      (words(a.city).includes(want) || words(a.name).includes(want)));
+    const large = hits.filter(a => a.size === 'L');
+    return large.length ? large : hits;
+  }
+  /* flightDistance(airports, {fromCity, from, toCity, to}, route) ->
+       {status, from:[airports], to:[airports], direct:{min_km, max_km}|null,
+        itineraries:[{airline, type, segments:[{from, to, km|null}], total_km|null, duration_min}]} */
+  function flightDistance(data, q = {}, route = null) {
+    const from = airportsForCity(data, q.fromCity, q.from), to = airportsForCity(data, q.toCity, q.to);
+    const out = {status: from.length && to.length ? 'ok' : 'no_airport', from, to, direct: null, itineraries: [],
+      source: data.source, source_url: data.source_url};
+    if (out.status === 'ok') {
+      const all = from.flatMap(a => to.map(b => greatCircleKm(a, b)));
+      out.direct = {min_km: Math.round(Math.min(...all)), max_km: Math.round(Math.max(...all))};
+    }
+    if (route?.status === 'verified') {
+      const index = airportIndex(data), seen = new Set();
+      for (const airline of route.airlines || []) for (const it of airline.itineraries || []) {
+        const key = it.segments.map(sg => sg.operating.iata + sg.operating_flight + sg.departing_at).join('|');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const segments = it.segments.map(sg => {
+          const a = index.get(sg.from), b = index.get(sg.to);
+          return {from: sg.from, to: sg.to, airline: sg.operating.iata, km: a && b ? Math.round(greatCircleKm(a, b)) : null};
+        });
+        out.itineraries.push({airline: airline.iata, type: it.type, segments, duration_min: it.duration_min ?? null,
+          // A total is only given when every segment's airports are known.
+          total_km: segments.every(sg => sg.km != null) ? segments.reduce((t, sg) => t + sg.km, 0) : null});
+      }
+    }
+    return out;
+  }
+
   /* ---------- Air stage 1: which airlines really fly this route on this date ----------
      Live airline offers via /api/flight-routes (Duffel). Nothing else (home region, a generic
      airline list, old route tables) counts as proof that an airline serves a route. */
@@ -151,8 +210,8 @@
     });
   }
 
-  const api = Object.freeze({MODES, modeOf, policy, rail, context, operators, airlines, railOperators, flightRoutes, NO_ROUTE_MESSAGE,
-    verification, VERIFICATION, MAX_POLICY_AGE_DAYS, _reset: () => { delete cache.policy; delete cache.rail; routeCache.clear(); }});
+  const api = Object.freeze({MODES, modeOf, policy, rail, context, operators, airlines, railOperators, flightRoutes, NO_ROUTE_MESSAGE, airportData, greatCircleKm, airportsForCity, flightDistance,
+    verification, VERIFICATION, MAX_POLICY_AGE_DAYS, _reset: () => { delete cache.policy; delete cache.rail; delete cache.airports; routeCache.clear(); }});
   root.PawVagoEngine = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -62,6 +62,7 @@
     const out = [];
     const cross = p.from !== p.to;
     const gbCross = cross && (p.from === "GB" || p.to === "GB");
+    out.push(railDistanceSlot(p));
     if (gbCross) {
       const es = railData.cross_border?.find(o => o.id === "eurostar");
       out.push('<div class="pvj-diagnostic pvj-danger"><strong>' + t("No pet rail route to or from Great Britain", "مسیر ریلی برای حیوان به/از بریتانیا وجود ندارد") + '</strong><p>' +
@@ -105,6 +106,76 @@
     return hit;
   }
 
+  /* Rail distance: measured along the railway lines between the two cities (/api/route, profile
+     "transit"). Only legs run by trains count; the time is an estimate, not a timetable. A road
+     distance is never shown here. */
+  let railSlotId = 0;
+  function railDistanceSlot(p) {
+    if (!p.originCity || !p.destCity) return '<div class="pvj-distance" data-kind="rail"><p>' +
+      t("Enter the departure and arrival cities to calculate the rail distance.", "شهر مبدأ و مقصد را وارد کنید تا مسافت ریلی محاسبه شود.") + '</p></div>';
+    const id = "pvj-rail-distance-" + (++railSlotId);
+    railDistanceHtml(p).then(html => fill(id, html));
+    return '<div class="pvj-distance" data-kind="rail" id="' + id + '" aria-live="polite"><p class="pvj-ground-loading">' +
+      t("Calculating the rail distance…", "در حال محاسبهٔ مسافت ریلی…") + '</p></div>';
+  }
+  // The slot is inserted by the caller after railHtml() resolves; wait briefly for it to exist.
+  function fill(id, html, tries = 0) {
+    const el = root.document?.getElementById(id);
+    if (el) { el.innerHTML = html; return; }
+    if (tries < 40) setTimeout(() => fill(id, html, tries + 1), 100);
+  }
+  const railCache = new Map();
+  async function railDistanceHtml(p) {
+    const head = '<h5>' + t("Rail distance", "مسافت ریلی") + '</h5>';
+    const unavailable = why => head + '<p class="pvj-distance-missing">' + t("Rail distance not available", "مسافت ریلی در دسترس نیست") + ' — ' + why + '</p>';
+    let rail;
+    try {
+      const key = [p.originCity, p.fromName, p.destCity, p.toName].join("|");
+      if (!railCache.has(key)) railCache.set(key, (async () => {
+        const [a, b] = await Promise.all([geocode(p.originCity + ", " + p.fromName), geocode(p.destCity + ", " + p.toName)]);
+        const r = await fetch("/api/route", {method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({start: a.coordinates, end: b.coordinates, profile: "transit"})});
+        const body = await r.json().catch(() => ({}));
+        if (!r.ok) throw Object.assign(new Error("route"), {status: r.status});
+        return body.rail || null;
+      })().catch(e => { railCache.delete(key); throw e; }));
+      rail = await railCache.get(key);
+    } catch (e) {
+      return unavailable(e.message === "notfound" ? t("one of the cities could not be found.", "یکی از شهرها پیدا نشد.")
+        : t("the routing service is not responding. Try again later.", "سرویس مسیریابی پاسخ نمی‌دهد. بعداً دوباره امتحان کنید."));
+    }
+    if (!rail || rail.kind === "none" || rail.kind === "other" || !rail.rail_distance_m)
+      return unavailable(t("no railway connection was found in the open rail data for these cities.", "در دادهٔ باز راه‌آهن اتصال ریلی برای این شهرها پیدا نشد."));
+    const rides = rail.rides.filter(r => r.rail);
+    return head + '<div class="pvj-ground-stats"><div><span>' + t("Distance along the railway", "مسافت روی خط آهن") + '</span><strong>' +
+      num(rail.rail_distance_m / 1000) + t(" km", " کیلومتر") + '</strong></div><div><span>' + t("Estimated journey time", "زمان تقریبی سفر") +
+      '</span><strong>' + duration(rail.total_time_s) + '</strong></div><div><span>' + t("Changes", "تعویض قطار") + '</span><strong>' +
+      num(rail.transfers) + '</strong></div></div>' +
+      '<ul class="pvj-distance-legs">' + rides.map(r => '<li>' + safe(r.line) + ' · ' + num(r.distance_m / 1000) + t(" km", " کیلومتر") +
+        (r.stops ? ' · ' + num(r.stops) + t(" stops", " توقف") : '') + '</li>').join("") + '</ul>' +
+      (rail.kind === "mixed" ? '<p class="pvj-match-warning">' + t("Part of this journey is not by train (for example a bus); only the train legs are counted above.",
+        "بخشی از این مسیر با قطار نیست (مثلاً اتوبوس)؛ فقط بخش‌های قطار در بالا حساب شده است.") + '</p>' : '') +
+      '<p class="pvj-docs-footnote">' + t("Distance type: rail, measured along the railway lines in OpenStreetMap (via Geoapify). The time is an estimate, not a timetable; check the operator for exact times.",
+        "نوع مسافت: ریلی، روی خطوط راه‌آهن در OpenStreetMap (از طریق Geoapify). زمان تقریبی است، نه جدول زمانی؛ ساعت دقیق را از شرکت قطار بپرسید.") + '</p>';
+  }
+
+  const kmText = n => num(n) + t(" km", " کیلومتر");
+  const durText = min => { const h = Math.floor(min / 60), m = min % 60; return t((h ? h + " h " : "") + m + " min", (h ? h + " ساعت " : "") + m + " دقیقه"); };
+  function flightDistanceHtml(d) {
+    const head = '<h5>' + safe(t("Flight distance", "مسافت پرواز")) + '</h5>';
+    if (!d) return '<div class="pvj-distance" data-kind="flight">' + head + '<p class="pvj-distance-missing">' + safe(t("Flight distance not available — airport data could not be loaded.", "مسافت پرواز در دسترس نیست — دادهٔ فرودگاه‌ها بارگیری نشد.")) + '</p></div>';
+    if (d.status !== "ok") return '<div class="pvj-distance" data-kind="flight">' + head + '<p class="pvj-distance-missing">' + safe(t("Flight distance not available — no airport with scheduled flights was found for one of these cities.", "مسافت پرواز در دسترس نیست — برای یکی از این شهرها فرودگاه با پرواز منظم پیدا نشد.")) + '</p></div>';
+    const codes = list => list.map(a => a.iata).join(", ");
+    const direct = d.direct.min_km === d.direct.max_km ? kmText(d.direct.min_km) : kmText(d.direct.min_km).replace(/\s.*$/, "") + "–" + kmText(d.direct.max_km);
+    const flown = d.itineraries.filter(it => it.total_km != null).slice(0, 4).map(it => '<li>' + safe(it.segments.map(sg => sg.airline + " " + sg.from + "→" + sg.to + " " + kmText(sg.km)).join(" + ")) +
+      (it.segments.length > 1 ? ' = <strong>' + safe(kmText(it.total_km)) + '</strong>' : '') + (it.duration_min ? ' · ' + safe(t("flight time ", "زمان پرواز ") + durText(it.duration_min)) : '') + '</li>').join("");
+    return '<div class="pvj-distance" data-kind="flight">' + head + '<div class="pvj-ground-stats"><div><span>' + safe(t("Direct distance (great circle)", "مسافت مستقیم (کمان بزرگ)")) + '</span><strong>' + safe(direct) + '</strong></div>' +
+      '<div><span>' + safe(t("Airports", "فرودگاه‌ها")) + '</span><strong>' + safe(codes(d.from) + " → " + codes(d.to)) + '</strong></div>' +
+      '<div><span>' + safe(t("Flight duration", "مدت پرواز")) + '</span><strong>' + safe(flown ? t("See flights below", "پروازهای زیر را ببینید") : t("Based on available flight information", "بر اساس اطلاعات پروازهای موجود")) + '</strong></div></div>' +
+      (flown ? '<p><strong>' + safe(t("Distance actually flown, per verified itinerary:", "مسافت واقعی پرواز در هر برنامهٔ پرواز تأییدشده:")) + '</strong></p><ul class="pvj-distance-legs">' + flown + '</ul>' : '') +
+      '<p class="pvj-docs-footnote">' + safe(t("Distance type: flight. The direct distance is the shortest path over the Earth between the airports" + (d.direct.min_km !== d.direct.max_km ? " (range depends on the airport used)" : "") + "; flights with a connection fly further. Airport coordinates: OurAirports.",
+        "نوع مسافت: پرواز. مسافت مستقیم کوتاه‌ترین مسیر روی کرهٔ زمین بین فرودگاه‌هاست" + (d.direct.min_km !== d.direct.max_km ? " (بازه به فرودگاه انتخابی بستگی دارد)" : "") + "؛ پرواز با توقف مسافت بیشتری می‌پیماید. مختصات فرودگاه‌ها: OurAirports.")) + '</p></div>';
+  }
   const duration = sec => {
     const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
     return fa() ? (h ? num(h) + " ساعت " : "") + num(m) + " دقیقه" : (h ? h + " h " : "") + m + " min";
@@ -150,7 +221,7 @@
     if (s && s.distance > 0) {
       const hours = s.duration / 3600;
       const stops = Math.max(0, Math.ceil(hours / 2) - 1);
-      parts.push('<div class="pvj-ground-stats"><div><span>' + t("Driving distance", "مسافت رانندگی") + '</span><strong>' + num(s.distance / 1000) + t(" km", " کیلومتر") +
+      parts.push('<h5>' + t("Road distance", "مسافت جاده‌ای") + '</h5><div class="pvj-ground-stats"><div><span>' + t("Driving distance", "مسافت رانندگی") + '</span><strong>' + num(s.distance / 1000) + t(" km", " کیلومتر") +
         '</strong></div><div><span>' + t("Driving time (no stops)", "زمان رانندگی (بدون توقف)") + '</span><strong>' + safe(duration(s.duration)) +
         '</strong></div><div><span>' + t("Pet breaks", "توقف برای حیوان") + '</span><strong>' + (stops ? t("about " + stops, "حدود " + num(stops)) : t("none needed", "لازم نیست")) + '</strong></div></div>' +
         '<p class="pvj-docs-footnote">' + t("Route from ", "مسیر از ") + safe(a.label) + t(" to ", " تا ") + safe(b.label) +
@@ -206,5 +277,5 @@
     return '<div class="pvj-ground-section"><h4>' + t("Driving with your pet", "رانندگی با حیوان") + '</h4><ul>' + tips.map(x => '<li>' + safe(x) + '</li>').join("") + '</ul></div>';
   }
 
-  root.PawVagoGround = Object.freeze({railHtml, loadRoad, roadTips, screenOperator, ready: railReady});
+  root.PawVagoGround = Object.freeze({railHtml, loadRoad, roadTips, screenOperator, flightDistanceHtml, ready: railReady});
 })(window);

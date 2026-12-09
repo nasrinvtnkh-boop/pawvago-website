@@ -1,5 +1,6 @@
 import { allow } from '../lib/rate-limit.js';
 import { flightRoutesHandler } from '../lib/flight-routes.js';
+import { summarizeTransit } from '../lib/rail-route.js';
 export default async function handler(req, res) {
   // /api/flight-routes is rewritten here (Hobby plan: max 12 functions). Air route verification.
   if (req.query?.action === 'flights') return flightRoutesHandler(req, res);
@@ -27,21 +28,25 @@ export default async function handler(req, res) {
 
   const geoKey = process.env.GEOAPIFY_API_KEY;
   if (profile === 'transit') {
-    if (!geoKey) return res.status(503).json({ error: 'Public transport routing is not available right now' });
+    // Rail: route along OpenStreetMap public-transport lines (Geoapify approximated_transit). Distance follows
+    // the real tracks; time is an estimate (not a timetable). Only legs recognisably run by trains count as rail.
+    if (!geoKey) return res.status(503).json({ error: 'Rail routing is not available right now' });
     try {
       const url = new URL('https://api.geoapify.com/v1/routing');
       url.searchParams.set('waypoints', `${start[1]},${start[0]}|${end[1]},${end[0]}`);
-      url.searchParams.set('mode', req.query?.tmode === 'approximated_transit' ? 'approximated_transit' : 'transit');
+      url.searchParams.set('mode', 'approximated_transit');
       url.searchParams.set('apiKey', geoKey);
       const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
       const data = await response.json().catch(() => null);
-      // PROBE (preview only, removed before merge): show the raw shape of a transit answer.
       const p = data?.features?.[0]?.properties;
-      return res.status(200).json({ probe: true, status: response.status, keys: p ? Object.keys(p) : null,
-        distance: p?.distance, time: p?.time, legs: (p?.legs || []).map(l => ({ keys: Object.keys(l), distance: l.distance, time: l.time,
-          steps: (l.steps || []).slice(0, 40).map(s => ({ ...s, instruction: s.instruction })) })), error: data?.message || data?.error || null });
+      if (!response.ok || !p || !Number.isFinite(p.distance)) {
+        res.setHeader('Cache-Control', 'public, s-maxage=3600');
+        return res.status(200).json({ rail: null, reason: 'no_route' });
+      }
+      res.setHeader('Cache-Control', 'public, s-maxage=86400');
+      return res.status(200).json({ rail: summarizeTransit(p), source: 'Geoapify approximated public transport (OpenStreetMap routes)' });
     } catch (error) {
-      return res.status(504).json({ error: 'Route request failed', reason: error?.name });
+      return res.status(504).json({ error: 'Route request failed', reason: error?.name === 'TimeoutError' ? 'timeout' : 'network' });
     }
   }
   if (geoKey && profile === 'driving-car') {

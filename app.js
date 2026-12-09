@@ -23,6 +23,7 @@ let airlineData = [];
 let reviewedAirlines = [];
 let routeResult = null;
 let routeOnlyAirlines = [];
+let flightDistanceResult = null;
 let countryRuleData = [];
 let policySnapshot = null;
 let serviceData = [];
@@ -1080,14 +1081,19 @@ async function loadTravelData() {
 /* Air stage 1: which airlines really fly this trip's route on its date (live airline offers via
    /api/flight-routes). Stage 2 (pet policy) uses only the airlines that pass. */
 async function loadAirRoute() {
-  routeResult = null; routeOnlyAirlines = []; airlineData = [];
+  routeResult = null; routeOnlyAirlines = []; airlineData = []; flightDistanceResult = null;
   if (!trip || !window.PawVagoEngine) return;
   const city = value => String(value || '').split(',')[0].trim();
-  routeResult = await window.PawVagoEngine.flightRoutes({
+  const q = {
     fromCity: city(trip.origin_city || trip.from), fromCountry: tripCountryForDocuments(trip.from, trip.origin_country),
     toCity: city(trip.destination_city || trip.to), toCountry: tripCountryForDocuments(trip.to, trip.destination_country),
     date: trip.date
-  });
+  };
+  const [routeAnswer, airportsList] = await Promise.all([window.PawVagoEngine.flightRoutes(q), window.PawVagoEngine.airportData().catch(() => null)]);
+  routeResult = routeAnswer;
+  // Flight distance between the trip's airports (great circle), plus flown distance of verified itineraries.
+  flightDistanceResult = airportsList ? window.PawVagoEngine.flightDistance(airportsList,
+    {fromCity: q.fromCity, from: q.fromCountry, toCity: q.toCity, to: q.toCountry}, routeResult) : null;
   const items = window.PawVagoEngine.operators('air', {}, {policy: policySnapshot, route: routeResult}).items;
   const route = new Map(items.map(i => [i.id, i.route]));
   airlineData = reviewedAirlines.filter(a => route.has(a.id)).map(a => ({...a, route: route.get(a.id)}));
@@ -1587,6 +1593,7 @@ function renderEngine() {
     invalid: ['Check the cities and the travel date (today or later, within about 11 months).', 'شهرها و تاریخ سفر را بررسی کنید (از امروز تا حدود ۱۱ ماه بعد).'],
     unavailable: ['The flight data service did not answer. Try again in a moment.', 'سرویس دادهٔ پرواز پاسخ نداد. کمی بعد دوباره امتحان کنید.']
   };
+  const flightDistanceBlock = window.PawVagoGround?.flightDistanceHtml(flightDistanceResult) || '';
   const unverifiedPolicyCards = routeOnlyAirlines.map(i => `<article class="pv-airline" data-airline="${escapeHtml(i.id)}">
     <strong>${escapeHtml(i.name)}</strong><div><span class="pv-pill">${cabinText('Pet policy not verified', 'قوانین حیوان تأیید نشده')}</span></div>
     ${renderRouteLine(i.route)}<p>${cabinText('Not verified - contact the operator.', 'تأیید نشده - با شرکت هواپیمایی تماس بگیرید.')}</p></article>`).join('');
@@ -1750,6 +1757,7 @@ function renderEngine() {
         <h3>
           Airlines matching your pet
         </h3>
+        ${flightDistanceBlock}
 
         <div class="pv-summary">
           <div class="pv-summary-item">
