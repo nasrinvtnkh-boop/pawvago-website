@@ -2062,6 +2062,8 @@ async function refresh() {
     () => dashboardAction('dashboard')
   );
 
+  if (user && typeof location !== 'undefined' && location.hash === '#dashboard' && !$('dashboardView')?.classList.contains('active')) show('dashboard');
+
 
   if (
     $('dashboardView')?.classList.contains(
@@ -2105,6 +2107,12 @@ function show(view) {
   }
 
 
+  // The dashboard has its own history entry (#dashboard), so the browser Back button returns to the page before it.
+  if (typeof history !== 'undefined' && typeof location !== 'undefined' && history.pushState) {
+    if (view === 'dashboard' && location.hash !== '#dashboard') history.pushState(null, '', '#dashboard');
+    if (view !== 'dashboard' && location.hash === '#dashboard') history.replaceState(null, '', '#top');
+  }
+
   if (view === 'dashboard') {
 
     render();
@@ -2116,6 +2124,28 @@ function show(view) {
     top: 0,
     behavior: 'smooth'
   });
+}
+
+/* Back/forward and in-page links (logo, menu anchors) while the dashboard is open: return to the home page
+   and go to the requested section. Opening #dashboard directly shows the dashboard once signed in. */
+function syncViewWithHash() {
+  const onDashboard = $('dashboardView')?.classList.contains('active');
+  if (location.hash === '#dashboard') {
+    if (!onDashboard && user) show('dashboard');
+    return;
+  }
+  if (!onDashboard) return;
+  show('home');
+  const id = decodeURIComponent(location.hash.slice(1));
+  requestAnimationFrame(() => {
+    const target = id && id !== 'top' ? document.getElementById(id) : null;
+    if (target) target.scrollIntoView({block: 'start'});
+    else window.scrollTo(0, 0);
+  });
+}
+if (typeof window.addEventListener === 'function') {
+  window.addEventListener('hashchange', syncViewWithHash);
+  window.addEventListener('popstate', syncViewWithHash);
 }
 
 
