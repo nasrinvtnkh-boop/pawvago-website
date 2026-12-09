@@ -88,7 +88,7 @@ const json = v => JSON.stringify(v).replace(/</g, '\\u003c').replace(/[\u2028\u2
 const dims = d => Array.isArray(d) && d.length ? `${d.join(' × ')} cm` : null;
 const fmtDate = (d, L) => d ? new Date(`${d}T00:00:00Z`).toLocaleDateString(L.date, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 
-function layout({ lang, title, desc, path, body, jsonld, robots = 'index,follow', css = '' }) {
+function layout({ lang, title, desc, path, body, jsonld, robots = 'index,follow', css = '', scripts = '' }) {
   const L = T[lang];
   const alt = path ? Object.keys(BASE).map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${esc(path(l))}">`).join('') +
     `<link rel="alternate" hreflang="x-default" href="${SITE}${esc(path('en'))}">` : '';
@@ -110,7 +110,7 @@ ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 </head><body class="pvp">
 <header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher || `<a href="${BASE[lang]}">${esc(L.airlines)}</a><a href="/places">${esc(L.places)}</a>`}</nav></header>
 <main class="pvp-main">${body}</main>
-<footer class="pvp-foot"><p>${esc(L.foot)}</p><p><a href="/about">PawVago</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité / Privacy</a> · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>
+<footer class="pvp-foot"><p>${esc(L.foot)}</p><p><a href="/about">PawVago</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité / Privacy</a> · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>${scripts}
 </body></html>`;
 }
 
@@ -122,7 +122,7 @@ export function indexPage(snap, lang = 'en') {
 <h1>${esc(L.idxH1)}</h1>
 <p class="pvp-lead">${esc(L.idxLead(list.length, fmtDate(snap.reviewed_on, L)))}</p>
 <p><a class="pva-cta" href="/#journey-lab">${esc(L.checkTrip)}</a></p>
-<p><a href="${CARRIER_BASE[lang]}">${esc(C[lang].linkFromIndex)}</a></p>
+<p><a href="${TOOL_BASE[lang]}">${esc(P[lang].toolLink)}</a> · <a href="${PET_BASE[lang]}">${esc(P[lang].h1)}</a> · <a href="${CARRIER_BASE[lang]}">${esc(C[lang].linkFromIndex)}</a></p>
 ${regions.map(r => `<section><h2>${esc(L.region(r))}</h2><ul class="pva-list">${list.filter(a => a.region === r).sort((x, y) => x.name.localeCompare(y.name))
     .map(a => `<li><a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}</a> · ${esc(a.cabin_allowed === true ? L.listCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.listNoCabin : L.listNp)}</li>`).join('')}</ul></section>`).join('')}
 ${lang === 'en' ? `<p class="pva-note">${esc(snap.quality || '')}</p>` : ''}`;
@@ -186,6 +186,7 @@ ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul cla
 // ---------- Carrier size page: /airline-pet-carrier-size and /fr/taille-sac-animal-avion ----------
 // Every number on this page is computed from the reviewed snapshot; nothing is typed by hand.
 export const CARRIER_BASE = { en: '/airline-pet-carrier-size', fr: '/fr/taille-sac-animal-avion' };
+const PVC_CSS = '.pvc-wrap{overflow-x:auto;margin:1rem 0}.pvc-table{border-collapse:collapse;width:100%;font-size:.93rem;background:#fff}.pvc-table th,.pvc-table td{border-bottom:1px solid #d9e2ec;padding:.5rem .6rem;text-align:left;vertical-align:top}.pvc-table thead th{background:#f0f4f8;position:sticky;top:0}.pvc-table tbody th{font-weight:600}';
 
 const C = {
   en: {
@@ -315,8 +316,171 @@ ${D.noCabin.length ? `<section><h2>${esc(K.noCabinH)}</h2><p>${esc(K.noCabin(D.n
       { '@type': 'ListItem', position: 2, name: L.airlines, item: SITE + BASE[lang] },
       { '@type': 'ListItem', position: 3, name: K.crumbs, item: url }] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map(([qq, aa]) => ({ '@type': 'Question', name: qq, acceptedAnswer: { '@type': 'Answer', text: aa } })) }];
-  const css = '.pvc-wrap{overflow-x:auto;margin:1rem 0}.pvc-table{border-collapse:collapse;width:100%;font-size:.93rem;background:#fff}.pvc-table th,.pvc-table td{border-bottom:1px solid #d9e2ec;padding:.5rem .6rem;text-align:left;vertical-align:top}.pvc-table thead th{background:#f0f4f8;position:sticky;top:0}.pvc-table tbody th{font-weight:600}';
-  return layout({ lang, title: K.title, desc: K.desc(D.sized.length, date), path: l => CARRIER_BASE[l], body, jsonld: ld, css });
+  return layout({ lang, title: K.title, desc: K.desc(D.sized.length, date), path: l => CARRIER_BASE[l], body, jsonld: ld, css: PVC_CSS });
+}
+
+// ---------- Pet-friendly airlines (/pet-friendly-airlines) and the checker tool (/which-airlines-take-my-pet) ----------
+// Every number is computed from the reviewed snapshot.
+export const PET_BASE = { en: '/pet-friendly-airlines', fr: '/fr/compagnies-aeriennes-animaux' };
+export const TOOL_BASE = { en: '/which-airlines-take-my-pet', fr: '/fr/quelle-compagnie-accepte-mon-animal' };
+
+const P = {
+  en: {
+    title: 'Pet-friendly airlines: cabin and hold rules for dogs and cats', h1: 'Pet-friendly airlines',
+    desc: (n, c, h) => `${c} of ${n} airlines reviewed against official sources accept dogs and cats in the cabin and ${h} in the hold. Weight limits, short-nosed breed rules and sources for each.`,
+    lead: (n, c, h, none) => `PawVago has checked the pet policies of ${n} airlines against their official pages: ${c} accept small dogs and cats in the cabin, ${h} carry pets as checked baggage in the hold, and ${none} accept neither (some of them only through their cargo service).`,
+    reviewed: d => `Last review: ${d}. Rules change; confirm with the airline before you book.`,
+    toolCta: 'Check which airlines take my pet', toolLink: 'Which airlines will take my pet? (checker)',
+    tableH: 'Pet policies by airline', colAirline: 'Airline', colCabin: 'Cabin', colHold: 'Hold (checked)', colSnub: 'Short-nosed breeds (hold)', colRev: 'Reviewed',
+    yes: 'Yes', no: 'No', np: 'Not published', upTo: k => `Yes, up to ${k} kg`, restricted: 'Restricted', accepted: 'Accepted',
+    topCabinH: 'Highest cabin weight limits', topCabin: 'These airlines publish the highest pet + carrier limits for the cabin:',
+    bigH: 'Large dogs: hold limits', big: (k, list) => `No airline in our directory accepts a pet heavier than ${k} kg (with its carrier) in the cabin. Larger dogs travel in the hold, where the highest published limits are: ${list}.`,
+    snubH: 'Short-nosed (brachycephalic) breeds', snub: (r, h) => `${r} of the ${h} airlines that carry pets in the hold restrict short-nosed breeds such as pugs, bulldogs and Persian cats there. Check the airline page for the exact breed list.`,
+    catsH: 'Cats', cats: (n, c) => `${n} of the ${c} airlines that accept cabin pets take cats as well as dogs, or do not limit the species in their published rules.`,
+    faqH: 'Frequently asked questions',
+    q1: 'Which airlines allow pets in the cabin?', a1: (c, n, med) => `${c} of the ${n} airlines PawVago has reviewed accept small dogs and cats in the cabin; the most common limit is ${med} kg including the carrier. The table above lists each one with its limit.`,
+    q2: 'Can a large dog fly in the cabin?', a2: k => `Not on the airlines in our directory: the highest published cabin limit is ${k} kg for the pet and carrier together. Larger dogs travel in the hold or as cargo.`,
+    q3: 'Which airlines do not accept pets at all?', a3: (n, list) => `${n} airlines accept pets neither in the cabin nor in the hold, for example ${list}. Some of them carry animals through a separate cargo service.`,
+    q4: 'Which airline is the most pet-friendly?', a4: k => `It depends on your pet and route. For small pets, look at the cabin weight limit (up to ${k} kg in our directory); for large dogs, the hold limit; for short-nosed breeds, the breed rules. Use the checker to filter by your pet.`,
+    crumbs: 'Pet-friendly airlines', region: r => r,
+    // tool page
+    tTitle: 'Which airlines will take my pet? Cabin and hold checker', tH1: 'Which airlines will take my pet?',
+    tDesc: n => `Enter your dog or cat's weight, breed and route to see which of ${n} reviewed airlines accept it in the cabin or hold, based on their official pet policies.`,
+    tLead: (n, c, h) => `Enter your pet's weight, breed and route. PawVago screens the published pet rules of ${n} airlines (${c} accept pets in the cabin, ${h} in the hold) and shows which could take your pet, which need checks, and why.`,
+    fSpecies: 'Pet', dog: 'Dog', cat: 'Cat', fPetKg: 'Pet weight (kg)', fCarrierKg: 'Carrier or bag weight (kg)', fCrateKg: 'Hard crate weight for the hold (kg, optional)',
+    fBreed: 'Breed (optional)', fSnub: 'Short-nosed / flat-faced breed', fFrom: 'From (country, optional)', fTo: 'To (country, optional)', any: 'Any',
+    fPlace: 'Where should your pet travel?', auto: 'Cabin or hold', cabin: 'Cabin', hold: 'Hold', submit: 'Show airlines',
+    noscript: 'This checker needs JavaScript. You can also browse every airline in the pet-friendly airlines table.',
+    howH: 'How the checker works', how: 'It compares your pet with each airline\'s published rules: species, total weight in the cabin, short-nosed breed restrictions, and country exclusions the airline publishes. It does not check whether the airline flies your route, seat or pet-space availability, or prices.',
+    tq1: 'Can my cat fly in the cabin?', ta1: (n, med) => `${n} airlines in our directory accept pets in the cabin without excluding cats in their published rules. The most common limit is ${med} kg for the cat and carrier together. Enter your cat's weight above to see which could take it.`,
+    tq2: 'What if my pet is too heavy for the cabin?', ta2: (k, med) => `Above the cabin limit (at most ${k} kg in our directory, most often ${med} kg), your pet can usually travel in the hold in a rigid crate, or as cargo. Choose "Hold" in the checker.`,
+    tq3: 'Does this guarantee my pet can fly?', ta3: 'No. It is a first screen of published rules. Pet spaces are limited per flight and some rules depend on the aircraft, so always book the pet with the airline.',
+    full: 'See the full table of pet-friendly airlines', tCrumbs: 'Which airlines take my pet'
+  },
+  fr: {
+    title: 'Compagnies aériennes qui acceptent les animaux : cabine et soute', h1: 'Compagnies aériennes qui acceptent les animaux',
+    desc: (n, c, h) => `${c} des ${n} compagnies vérifiées sur leurs pages officielles acceptent chiens et chats en cabine et ${h} en soute. Poids maximum, races à nez court et sources.`,
+    lead: (n, c, h, none) => `PawVago a vérifié les règles animaux de ${n} compagnies sur leurs pages officielles : ${c} acceptent les petits chiens et chats en cabine, ${h} les transportent en soute comme bagage enregistré, et ${none} n’acceptent ni l’un ni l’autre (certaines seulement via leur service fret).`,
+    reviewed: d => `Dernière vérification : ${d}. Les règles changent ; confirmez auprès de la compagnie avant de réserver.`,
+    toolCta: 'Vérifier quelles compagnies acceptent mon animal', toolLink: 'Quelle compagnie accepte mon animal ? (outil)',
+    tableH: 'Règles animaux par compagnie', colAirline: 'Compagnie', colCabin: 'Cabine', colHold: 'Soute', colSnub: 'Races à nez court (soute)', colRev: 'Vérifié',
+    yes: 'Oui', no: 'Non', np: 'Non publié', upTo: k => `Oui, jusqu’à ${k} kg`, restricted: 'Restreint', accepted: 'Accepté',
+    topCabinH: 'Poids maximum les plus élevés en cabine', topCabin: 'Ces compagnies publient les limites animal + sac les plus élevées en cabine :',
+    bigH: 'Grands chiens : limites en soute', big: (k, list) => `Aucune compagnie de notre annuaire n’accepte en cabine un animal de plus de ${k} kg (sac compris). Les grands chiens voyagent en soute, où les limites publiées les plus élevées sont : ${list}.`,
+    snubH: 'Races à nez court (brachycéphales)', snub: (r, h) => `${r} des ${h} compagnies qui transportent les animaux en soute y restreignent les races à nez court comme le carlin, le bouledogue ou le chat persan. Consultez la page de la compagnie pour la liste exacte.`,
+    catsH: 'Chats', cats: (n, c) => `${n} des ${c} compagnies qui acceptent les animaux en cabine prennent les chats comme les chiens, ou ne limitent pas l’espèce dans leurs règles publiées.`,
+    faqH: 'Questions fréquentes',
+    q1: 'Quelles compagnies acceptent les animaux en cabine ?', a1: (c, n, med) => `${c} des ${n} compagnies vérifiées par PawVago acceptent les petits chiens et chats en cabine ; la limite la plus courante est de ${med} kg sac compris. Le tableau ci-dessus donne la limite de chacune.`,
+    q2: 'Un grand chien peut-il voyager en cabine ?', a2: k => `Pas sur les compagnies de notre annuaire : la limite la plus élevée en cabine est de ${k} kg, animal et sac compris. Les grands chiens voyagent en soute ou en fret.`,
+    q3: 'Quelles compagnies n’acceptent aucun animal ?', a3: (n, list) => `${n} compagnies n’acceptent les animaux ni en cabine ni en soute, par exemple ${list}. Certaines les transportent via un service fret séparé.`,
+    q4: 'Quelle est la compagnie la plus accueillante pour les animaux ?', a4: k => `Cela dépend de votre animal et de votre trajet. Pour un petit animal, regardez le poids maximum en cabine (jusqu’à ${k} kg dans notre annuaire) ; pour un grand chien, la limite en soute ; pour une race à nez court, les règles de race. Utilisez l’outil pour filtrer selon votre animal.`,
+    crumbs: 'Compagnies et animaux', region: r => REGION_FR[r] || r,
+    tTitle: 'Quelle compagnie aérienne accepte mon animal ? Outil cabine et soute', tH1: 'Quelle compagnie aérienne accepte mon animal ?',
+    tDesc: n => `Indiquez le poids, la race et le trajet de votre chien ou chat pour voir lesquelles des ${n} compagnies vérifiées l’acceptent en cabine ou en soute, selon leurs règles officielles.`,
+    tLead: (n, c, h) => `Indiquez le poids, la race et le trajet de votre animal. PawVago compare les règles publiées de ${n} compagnies (${c} acceptent les animaux en cabine, ${h} en soute) et montre celles qui pourraient l’accepter, celles à vérifier, et pourquoi.`,
+    fSpecies: 'Animal', dog: 'Chien', cat: 'Chat', fPetKg: 'Poids de l’animal (kg)', fCarrierKg: 'Poids du sac (kg)', fCrateKg: 'Poids de la caisse rigide pour la soute (kg, facultatif)',
+    fBreed: 'Race (facultatif)', fSnub: 'Race à nez court', fFrom: 'Départ (pays, facultatif)', fTo: 'Arrivée (pays, facultatif)', any: 'Tous',
+    fPlace: 'Où votre animal doit-il voyager ?', auto: 'Cabine ou soute', cabin: 'Cabine', hold: 'Soute', submit: 'Voir les compagnies',
+    noscript: 'Cet outil a besoin de JavaScript. Vous pouvez aussi consulter toutes les compagnies dans le tableau des compagnies qui acceptent les animaux.',
+    howH: 'Comment fonctionne l’outil', how: 'Il compare votre animal aux règles publiées de chaque compagnie : espèce, poids total en cabine, restrictions sur les races à nez court et exclusions de pays publiées par la compagnie. Il ne vérifie pas si la compagnie dessert votre trajet, la place disponible pour les animaux ni les prix.',
+    tq1: 'Mon chat peut-il voyager en cabine ?', ta1: (n, med) => `${n} compagnies de notre annuaire acceptent les animaux en cabine sans exclure les chats dans leurs règles publiées. La limite la plus courante est de ${med} kg pour le chat et son sac. Indiquez le poids de votre chat ci-dessus pour voir lesquelles pourraient l’accepter.`,
+    tq2: 'Et si mon animal est trop lourd pour la cabine ?', ta2: (k, med) => `Au-delà de la limite cabine (au plus ${k} kg dans notre annuaire, le plus souvent ${med} kg), votre animal peut en général voyager en soute dans une caisse rigide, ou en fret. Choisissez « Soute » dans l’outil.`,
+    tq3: 'Cet outil garantit-il que mon animal pourra voyager ?', ta3: 'Non. C’est un premier tri des règles publiées. Les places pour animaux sont limitées sur chaque vol et certaines règles dépendent de l’avion : réservez toujours l’animal auprès de la compagnie.',
+    full: 'Voir le tableau complet des compagnies', tCrumbs: 'Quelle compagnie accepte mon animal'
+  }
+};
+
+export function petAirlinesData(snap) {
+  const R = snap.airlines.filter(indexable);
+  const cabin = R.filter(a => a.cabin_allowed === true), hold = R.filter(a => a.hold?.allowed === true);
+  const neither = R.filter(a => a.cabin_allowed === false && a.hold?.allowed === false);
+  const cabinKg = cabin.filter(a => a.cabin_max_kg > 0).sort((x, y) => y.cabin_max_kg - x.cabin_max_kg || x.name.localeCompare(y.name));
+  const holdKg = hold.filter(a => a.hold.max_combined_kg > 0).sort((x, y) => y.hold.max_combined_kg - x.hold.max_combined_kg || x.name.localeCompare(y.name));
+  const snubHold = hold.filter(a => a.hold.snub_nosed_restricted === true || a.hold.snub_nosed_dogs_restricted === true || ['blocked', 'restricted'].includes(a.short_nosed?.hold?.status));
+  const cats = cabin.filter(a => !Array.isArray(a.cabin_species) || a.cabin_species.includes('cat'));
+  const counts = R.reduce((m, a) => (m[a.region] = (m[a.region] || 0) + 1, m), {});
+  const regions = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+  const kgs = cabinKg.map(a => a.cabin_max_kg), mode = kgs.length ? [...new Set(kgs)].sort((a, b) => kgs.filter(k => k === b).length - kgs.filter(k => k === a).length)[0] : null;
+  return { R, cabin, hold, neither, cabinKg, holdKg, snubHold, cats, regions, maxCabin: cabinKg[0]?.cabin_max_kg ?? null, commonKg: mode };
+}
+
+export function petAirlinesPage(snap, lang = 'en') {
+  const L = T[lang], K = P[lang], D = petAirlinesData(snap);
+  const date = fmtDate(snap.reviewed_on, L);
+  const link = a => `<a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}</a>`;
+  const list = (arr, f) => fmtList(arr.map(f), lang);
+  const cell = (allowed, kg) => allowed === true ? (kg ? K.upTo(kg) : K.yes) : allowed === false ? K.no : K.np;
+  const snubCell = a => a.hold?.allowed !== true ? '–' : D.snubHold.includes(a) ? K.restricted : a.hold.snub_nosed_restricted === false ? K.accepted : K.np;
+  const table = D.regions.map(r => {
+    const rows = D.R.filter(a => a.region === r).sort((x, y) => x.name.localeCompare(y.name)).map(a => {
+      const src = a.source || (a.sources || [])[0];
+      return `<tr><th scope="row">${link(a)}</th><td>${esc(cell(a.cabin_allowed, a.cabin_max_kg))}</td><td>${esc(cell(a.hold?.allowed, a.hold?.max_combined_kg))}</td><td>${esc(snubCell(a))}</td>` +
+        `<td>${src ? `<a href="${esc(src)}" rel="noopener" target="_blank">${esc(fmtDate(a.reviewed_on, L) || date)}</a>` : esc(fmtDate(a.reviewed_on, L))}</td></tr>`;
+    }).join('');
+    return `<h3>${esc(L.region(r))}</h3><div class="pvc-wrap"><table class="pvc-table"><thead><tr><th scope="col">${esc(K.colAirline)}</th><th scope="col">${esc(K.colCabin)}</th><th scope="col">${esc(K.colHold)}</th><th scope="col">${esc(K.colSnub)}</th><th scope="col">${esc(K.colRev)}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }).join('');
+  const topCabin = D.cabinKg.slice(0, 10);
+  const bigList = list(D.holdKg.slice(0, 3), a => `${a.name} (${a.hold.max_combined_kg} kg)`);
+  const neitherEx = list(D.neither.slice().sort((x, y) => x.name.localeCompare(y.name)).slice(0, 5), a => a.name);
+  const faq = [[K.q1, K.a1(D.cabin.length, D.R.length, D.commonKg)],
+    D.maxCabin ? [K.q2, K.a2(D.maxCabin)] : null,
+    D.neither.length ? [K.q3, K.a3(D.neither.length, neitherEx)] : null,
+    D.maxCabin ? [K.q4, K.a4(D.maxCabin)] : null].filter(Boolean);
+  const body = `<nav class="pvp-crumbs"><a href="/">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(K.crumbs)}</nav>
+<h1>${esc(K.h1)}</h1>
+<p class="pvp-lead">${esc(K.lead(D.R.length, D.cabin.length, D.hold.length, D.neither.length))}</p>
+<p class="pva-note">${esc(K.reviewed(date))}</p>
+<p><a class="pva-cta" href="${TOOL_BASE[lang]}">${esc(K.toolCta)}</a></p>
+${topCabin.length ? `<section><h2>${esc(K.topCabinH)}</h2><p>${esc(K.topCabin)}</p><ul class="pva-list">${topCabin.map(a => `<li>${link(a)} · ${esc(a.cabin_max_kg)} kg</li>`).join('')}</ul></section>` : ''}
+${D.maxCabin && D.holdKg.length ? `<section><h2>${esc(K.bigH)}</h2><p>${esc(K.big(D.maxCabin, bigList))}</p></section>` : ''}
+<section><h2>${esc(K.catsH)}</h2><p>${esc(K.cats(D.cats.length, D.cabin.length))}</p></section>
+<section><h2>${esc(K.snubH)}</h2><p>${esc(K.snub(D.snubHold.length, D.hold.length))}</p></section>
+<section><h2>${esc(K.tableH)}</h2>${table}</section>
+<section><h2>${esc(K.faqH)}</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>
+<p><a class="pva-cta" href="${TOOL_BASE[lang]}">${esc(K.toolCta)}</a> <a href="${CARRIER_BASE[lang]}">${esc(C[lang].linkFromIndex)}</a></p>
+<p class="pva-note">${esc(L.foot)}</p>`;
+  const url = `${SITE}${PET_BASE[lang]}`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'PawVago', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: L.airlines, item: SITE + BASE[lang] },
+      { '@type': 'ListItem', position: 3, name: K.crumbs, item: url }] },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  return layout({ lang, title: K.title, desc: K.desc(D.R.length, D.cabin.length, D.hold.length), path: l => PET_BASE[l], body, jsonld: ld, css: PVC_CSS });
+}
+
+export function toolPage(snap, lang = 'en') {
+  const L = T[lang], K = P[lang], D = petAirlinesData(snap);
+  const opt = (v, t, sel) => `<option value="${v}"${sel ? ' selected' : ''}>${esc(t)}</option>`;
+  const faq = [[K.tq1, K.ta1(D.cats.length, D.commonKg)], D.maxCabin ? [K.tq2, K.ta2(D.maxCabin, D.commonKg)] : null, [K.tq3, K.ta3]].filter(Boolean);
+  const body = `<nav class="pvp-crumbs"><a href="/">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(K.tCrumbs)}</nav>
+<h1>${esc(K.tH1)}</h1>
+<p class="pvp-lead">${esc(K.tLead(D.R.length, D.cabin.length, D.hold.length))}</p>
+<form id="pvt-form" class="pvt-form pva-box" data-lang="${lang}" data-airline-base="${BASE[lang]}" hidden>
+<div class="pvt-grid">
+<label>${esc(K.fSpecies)}<select name="species">${opt('dog', K.dog, true)}${opt('cat', K.cat)}</select></label>
+<label>${esc(K.fPetKg)}<input name="petKg" type="number" min="0.1" max="150" step="0.1" required inputmode="decimal"></label>
+<label>${esc(K.fCarrierKg)}<input name="cabinKg" type="number" min="0" max="30" step="0.1" value="1.5" inputmode="decimal"></label>
+<label>${esc(K.fCrateKg)}<input name="crateKg" type="number" min="0" max="80" step="0.1" inputmode="decimal"></label>
+<label>${esc(K.fBreed)}<input name="breed" type="text" maxlength="60" autocomplete="off"></label>
+<label class="pvt-check"><input name="snub" type="checkbox"> ${esc(K.fSnub)}</label>
+<label>${esc(K.fFrom)}<select name="from">${opt('', K.any, true)}</select></label>
+<label>${esc(K.fTo)}<select name="to">${opt('', K.any, true)}</select></label>
+<label>${esc(K.fPlace)}<select name="placement">${opt('auto', K.auto, true)}${opt('cabin', K.cabin)}${opt('hold', K.hold)}</select></label>
+</div>
+<p><button class="pva-cta" type="submit">${esc(K.submit)}</button></p>
+</form>
+<noscript><p class="pva-box">${esc(K.noscript)} <a href="${PET_BASE[lang]}">${esc(K.full)}</a></p></noscript>
+<div id="pvt-results" aria-live="polite"></div>
+<section><h2>${esc(K.howH)}</h2><p>${esc(K.how)}</p><p><a href="${PET_BASE[lang]}">${esc(K.full)}</a> · <a href="${CARRIER_BASE[lang]}">${esc(C[lang].linkFromIndex)}</a></p></section>
+<section><h2>${esc(K.faqH)}</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>
+<p class="pva-note">${esc(L.foot)}</p>`;
+  const url = `${SITE}${TOOL_BASE[lang]}`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: K.tH1, url, applicationCategory: 'TravelApplication', operatingSystem: 'Any', inLanguage: lang,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@type': 'Organization', name: 'PawVago', url: SITE + '/' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  const css = PVC_CSS + '.pvt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem 1rem}.pvt-grid label{display:flex;flex-direction:column;gap:.3rem;font-weight:600}.pvt-grid input,.pvt-grid select{font:inherit;padding:.5rem .6rem;border:1px solid #bcccdc;border-radius:10px}.pvt-check{flex-direction:row!important;align-items:center;gap:.5rem!important;font-weight:500!important}.pvt-group h3{margin-top:1.2rem}.pvt-card{border-bottom:1px solid #d9e2ec;padding:.55rem 0}.pvt-card small{display:block;color:#52606d}';
+  return layout({ lang, title: K.tTitle, desc: K.tDesc(D.R.length), path: l => TOOL_BASE[l], body, jsonld: ld, css,
+    scripts: '<script src="/airline-matcher.js?v=airlines-verified-1" defer></script><script src="/airline-tool.js?v=1" defer></script>' });
 }
 
 export default async function handler(req, res) {
@@ -330,6 +494,8 @@ export default async function handler(req, res) {
     const slug = String(req.query?.slug || '').toLowerCase().slice(0, 100);
     let html;
     if (req.query?.view === 'carrier') html = carrierPage(snap, lang);
+    else if (req.query?.view === 'pet-airlines') html = petAirlinesPage(snap, lang);
+    else if (req.query?.view === 'tool') html = toolPage(snap, lang);
     else if (!slug) html = indexPage(snap, lang);
     else {
       const a = snap.airlines.find(x => airlineSlug(x.name) === slug);

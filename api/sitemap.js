@@ -2,7 +2,7 @@
 // Home, the airline guides (reviewed only), the places index, each city, its category pages and each public place.
 
 import { CITIES, placeIndexable } from './places-page.js';
-import { loadSnapshot, airlineSlug, indexable, BASE, CARRIER_BASE } from './airline-page.js';
+import { loadSnapshot, airlineSlug, indexable, BASE, CARRIER_BASE, PET_BASE, TOOL_BASE } from './airline-page.js';
 import { loadGuides, GUIDE_BASE } from './guide-page.js';
 
 const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
@@ -32,7 +32,7 @@ export function buildSitemap(places, snap, guides = null) {
       for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, lastmod: a.reviewed_on || snap.reviewed_on, priority: '0.8' });
     }
   }
-  if (snap) for (const loc of Object.values(CARRIER_BASE)) urls.push({ loc, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
+  if (snap) for (const loc of [...Object.values(PET_BASE), ...Object.values(TOOL_BASE), ...Object.values(CARRIER_BASE)]) urls.push({ loc, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
   if (guides) for (const lang of ['en', 'fr']) {
     urls.push({ loc: GUIDE_BASE[lang], lastmod: guides.reviewed_on, priority: '0.9', changefreq: 'weekly' });
     for (const c of guides.countries) urls.push({ loc: `${GUIDE_BASE[lang]}/${lang === 'fr' ? c.slug_fr : c.slug}`, lastmod: guides.reviewed_on, priority: '0.9' });

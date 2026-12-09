@@ -118,3 +118,20 @@ test('carrier size page: computed table, FAQ JSON-LD, hreflang and sitemap entry
   assert.match(xml, /\/airline-pet-carrier-size</);
   assert.match(xml, /\/fr\/taille-sac-animal-avion</);
 });
+
+test('pet-friendly airlines and checker pages: canonical, hreflang, FAQ JSON-LD, sitemap', async () => {
+  const { petAirlinesPage, toolPage, petAirlinesData, PET_BASE, TOOL_BASE } = await import('../api/airline-page.js');
+  const d = petAirlinesData(snap);
+  assert.ok(d.cabin.length > 0 && d.hold.length > 0 && d.commonKg > 0);
+  for (const lang of ['en', 'fr']) {
+    const pet = petAirlinesPage(snap, lang), tool = toolPage(snap, lang);
+    assert.match(pet, new RegExp(`<link rel="canonical" href="https://www\\.pawvago\\.com${PET_BASE[lang]}">`));
+    assert.match(tool, new RegExp(`<link rel="canonical" href="https://www\\.pawvago\\.com${TOOL_BASE[lang]}">`));
+    for (const h of [pet, tool]) { assert.match(h, /hreflang="fr"/); assert.match(h, /"@type":"FAQPage"/); }
+    assert.equal((pet.match(/<tr><th scope="row">/g) || []).length, d.R.length);
+    assert.match(tool, /<script src="\/airline-tool\.js\?v=1" defer><\/script>/);
+  }
+  const { buildSitemap } = await load('sitemap.js');
+  const xml = buildSitemap([], snap, null);
+  for (const p of [...Object.values(PET_BASE), ...Object.values(TOOL_BASE)]) assert.ok(xml.includes(`https://www.pawvago.com${p}<`), p);
+});
