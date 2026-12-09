@@ -34,11 +34,14 @@ test('Train never returns airline results', () => {
   assert.equal(ids[0], 'sncf', 'departure-country operator first');
 });
 
-test('Air returns only reviewed airlines for the route', () => {
-  const result = E.operators('air', E.context({mode: 'air', from: 'FR', to: 'ES'}), {policy: snapshot, rail: railData});
-  assert.equal(result.kind, 'airline');
-  assert.ok(result.items.length > 0);
-  assert.ok(result.items.every(a => airlineIds.has(a.id) && a.policy_status === 'reviewed'));
+test('Air lists only airlines with a verified flight, never the whole database', () => {
+  const none = E.operators('air', E.context({mode: 'air', from: 'FR', to: 'ES'}), {policy: snapshot, rail: railData});
+  assert.equal(none.kind, 'airline');
+  assert.equal(none.items.length, 0, 'no route data: no airlines');
+  const route = {status: 'verified', airlines: [{iata: 'VY', name: 'Vueling', direct: true, connecting: false, itineraries: []}]};
+  const result = E.operators('air', E.context({mode: 'air', from: 'FR', to: 'ES'}), {policy: snapshot, route});
+  assert.deepEqual(result.items.map(a => a.id), ['VY']);
+  assert.equal(result.items[0].policy.policy_status, 'reviewed');
 });
 
 test('Road, bus and ferry never borrow airline or rail data', () => {
