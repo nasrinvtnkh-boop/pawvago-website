@@ -229,6 +229,7 @@ function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robot
 <link rel="stylesheet" href="/places.css?v=3">
 ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="https://www.rampify.dev/tracker.js" data-site-id="14ccee4c-1dc2-4378-87b3-dcdf1cdccd94"></script>
 </head><body class="pvp">
 <header class="pvp-top"><a class="pvp-brand" href="/"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher}</nav></header>
 <main class="pvp-main">${body}</main>
