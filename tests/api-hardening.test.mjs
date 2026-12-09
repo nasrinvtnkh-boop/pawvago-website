@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-const load = async file => (await import(`data:text/javascript;base64,${Buffer.from((await readFile(new URL(file, import.meta.url), 'utf8')).replace("from '../lib/rate-limit.js'", `from '${new URL('../lib/rate-limit.js', import.meta.url)}'`).replace("from '../lib/flight-routes.mjs'", `from '${new URL('../lib/flight-routes.mjs', import.meta.url)}'`)).toString('base64')}`)).default;
+const load = async file => (await import(`data:text/javascript;base64,${Buffer.from((await readFile(new URL(file, import.meta.url), 'utf8')).replace("from '../lib/rate-limit.js'", `from '${new URL('../lib/rate-limit.js', import.meta.url)}'`).replace("from '../lib/flight-routes.js'", `from '${new URL('../lib/flight-routes.js', import.meta.url)}'`)).toString('base64')}`)).default;
 const route = await load('../api/route.js');
 const geocode = await load('../api/geocode.js');
 function response() {

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {validateQuery, pickPlace, summarizeOffers, verifyRoute, isoMinutes, NO_ROUTE_MESSAGE, MAX_DAYS_AHEAD} from '../lib/flight-routes.mjs';
+import {validateQuery, pickPlace, summarizeOffers, verifyRoute, isoMinutes, NO_ROUTE_MESSAGE, MAX_DAYS_AHEAD} from '../lib/flight-routes.js';
 import {PLACES, OFFERS, duffelFetcher} from './fixtures/duffel-shaped.mjs';
 
 const now = new Date('2026-12-09T08:00:00Z');
@@ -138,7 +138,7 @@ test('API: /api/flight-routes is served by the existing route function', async (
 });
 
 test('API handler: GET only, and no key means no airlines', async () => {
-  const {flightRoutesHandler: handler} = await import('../lib/flight-routes.mjs');
+  const {flightRoutesHandler: handler} = await import('../lib/flight-routes.js');
   const res = () => { const r = {headers: {}, code: 0, body: null};
     r.setHeader = (k, v) => { r.headers[k] = v; }; r.status = c => { r.code = c; return r; }; r.json = b => { r.body = b; return r; }; return r; };
   const post = res(); await handler({method: 'POST', query: {}, headers: {}}, post);
