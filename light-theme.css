@@ -1,0 +1,181 @@
+/* PawVago light theme: white backgrounds, dark text, warm orange buttons.
+   Loaded after every other stylesheet; remove this one <link> to go back to the navy theme. */
+:root {
+  --lt-bg: #FFFFFF;
+  --lt-soft: #FFF8F1;        /* warm off-white for alternating sections and panels */
+  --lt-soft-2: #FFF1E4;
+  --lt-line: #F0E2D3;
+  --lt-ink: #1F2A37;
+  --lt-muted: #5B6675;
+  --lt-accent: #E8702A;      /* warm orange buttons */
+  --lt-accent-hover: #D25F1C;
+  --lt-accent-soft: #FDE7D6;
+  --lt-on-accent: #FFFFFF;
+  /* Older stylesheets read these variables: dark surfaces become white, gold becomes orange. */
+  --pv-twilight: #FFFFFF;
+  --pv-deep: #1F2A37;
+  --pv-raise: #FFF1E4;
+  --pv-raise-2: #FDE7D6;
+  --pv-gold: #E8702A;
+  --pv-gold-hover: #D25F1C;
+  --pv-on-dark: #1F2A37;
+  --pv-on-dark-muted: #5B6675;
+  --pv-control: #E8702A;
+  --pv-control-hover: #D25F1C;
+}
+
+/* ---------- Page ---------- */
+html body { background: var(--lt-bg) !important; color: var(--lt-ink); }
+
+/* ---------- Header ---------- */
+html body .site-nav { background: rgba(255,255,255,.97) !important; border-bottom: 1px solid var(--lt-line) !important; box-shadow: 0 6px 24px rgba(31,42,55,.06) !important; }
+html body .site-nav .brand, html body .site-nav .brand-wordmark, html body .site-nav .brand-wordmark span, html body .site-nav .brand-wordmark b { color: var(--lt-ink) !important; }
+html body .site-nav .brand-mark { filter: brightness(0) saturate(100%) invert(14%) sepia(14%) saturate(900%) hue-rotate(176deg) brightness(95%); }
+html body .site-nav .desktop-nav a { color: var(--lt-ink) !important; }
+html body .site-nav .desktop-nav a:hover, html body .site-nav .desktop-nav a:focus-visible { color: var(--lt-accent) !important; }
+html body .site-nav .desktop-nav.pv-mobile-open { background: #fff !important; border-color: var(--lt-line) !important; }
+
+/* ---------- Buttons: warm orange with white text ---------- */
+html body .btn, html body .btn.dark, html body .btn.ghost, html body .site-nav :is(button, .btn, a.btn, .pv-language-picker),
+html body .site-nav .pv-menu-toggle, html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pv-hero-cta, .pv-hero-secondary, .pvj-submit, .pvj-directory-more, .pvj-explorer-jumps a, .pv-email-link, .pv-social-link),
+html body :is(.pv-invite-primary, #journey-invite .pv-invite-primary, .pv-ai-form button, .pv-back-to-top) {
+  background: var(--lt-accent) !important; color: var(--lt-on-accent) !important; border-color: transparent !important;
+  box-shadow: 0 8px 20px rgba(232,112,42,.22) !important;
+}
+html body .btn:hover, html body .site-nav :is(button, .btn):hover, html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pv-hero-cta, .pv-hero-secondary, .pvj-submit, .pvj-explorer-jumps a):hover,
+html body :is(.pv-invite-primary, .pv-ai-form button):hover { background: var(--lt-accent-hover) !important; }
+html body .site-nav :is(.pv-language-picker select, .pv-menu-toggle .pv-menu-label, .pv-language-picker::after) { color: var(--lt-on-accent) !important; border-color: var(--lt-on-accent) !important; }
+html body .site-nav .pv-menu-toggle span { background: var(--lt-on-accent) !important; }
+html body .site-nav .pv-language-picker select option { color: var(--lt-ink); background: #fff; }
+/* Secondary (outline) buttons stay light. */
+html body :is(.pv-invite-secondary, #journey-invite .pv-invite-secondary) { background: #fff !important; color: var(--lt-accent) !important; border: 1.5px solid var(--lt-accent) !important; box-shadow: none !important; }
+
+/* ---------- Hero ---------- */
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band { background: linear-gradient(180deg, #FFFFFF 0%, var(--lt-soft) 100%) !important; color: var(--lt-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band :is(h1, h1 span, .pv-hero-title) { color: var(--lt-ink) !important; -webkit-text-fill-color: currentColor !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band :is(p, .pv-hero-lead, .pv-hero-proof, small) { color: var(--lt-muted) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band :is(.eyebrow, .pv-hero-kicker) { color: var(--lt-accent) !important; }
+
+/* ---------- Members invitation, dark sections ---------- */
+html body :is(#journey-invite, .pv-journey-invite) { background: var(--lt-soft) !important; color: var(--lt-ink) !important; border: 1px solid var(--lt-line) !important; box-shadow: 0 14px 36px rgba(31,42,55,.06) !important; }
+html body :is(#journey-invite, .pv-journey-invite) :is(h2, h3, li, strong) { color: var(--lt-ink) !important; }
+html body :is(#journey-invite, .pv-journey-invite) p { color: var(--lt-muted) !important; }
+html body :is(#journey-invite, .pv-journey-invite) .eyebrow { color: var(--lt-accent) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .mp-section { background: var(--lt-soft) !important; color: var(--lt-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .mp-section :is(h2, h3) { color: var(--lt-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .mp-section p { color: var(--lt-muted) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.mp-ambient-one, .mp-ambient-two) { opacity: 0 !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-social-icon { background: rgba(255,255,255,.22) !important; color: #fff !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-heading h2 span, .pvj-library-top h2 span, .contact-card h2 span) { color: var(--lt-accent) !important; }
+
+/* ---------- Journey builder ---------- */
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-step, .pvj-airline-summary-toggle) { background: var(--lt-accent) !important; color: #fff !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-mode, .pvj-placement) input:checked + span { background: var(--lt-accent) !important; color: #fff !important; border-color: var(--lt-accent) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-mode, .pvj-placement) input:checked + span small { color: rgba(255,255,255,.88) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-form :is(input, select):focus { border-color: var(--lt-accent) !important; box-shadow: 0 0 0 4px var(--lt-accent-soft) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side { background: var(--lt-soft) !important; color: var(--lt-ink) !important; border-left: 1px solid var(--lt-line); }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side :is(h2, h3, h4, strong, b, span, p, small, li, label, dt, dd) { color: inherit; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side :is(p, small, .pvj-muted) { color: var(--lt-muted) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-map { background: #fff !important; border-color: var(--lt-line) !important; }
+
+/* ---------- Dashboard ---------- */
+html body .dashboard-side { background: var(--lt-soft) !important; color: var(--lt-ink) !important; border-right: 1px solid var(--lt-line); }
+html body .dashboard-side :is(a, button, span, strong, .brand-wordmark, .brand-wordmark span, .brand-wordmark b) { color: var(--lt-ink) !important; }
+html body .side-nav button { background: transparent !important; color: var(--lt-ink) !important; }
+html body .side-nav button:hover { background: var(--lt-soft-2) !important; }
+html body .side-nav .side-active { background: var(--lt-accent) !important; color: #fff !important; }
+html body .side-nav .side-active * { color: #fff !important; }
+html body .pv-trip-premium, html body .pv-road-head { background: var(--lt-soft) !important; color: var(--lt-ink) !important; border: 1px solid var(--lt-line) !important; box-shadow: 0 14px 36px rgba(31,42,55,.06) !important; }
+html body .pv-trip-premium :is(h2, h3, h4, strong) { color: var(--lt-ink) !important; }
+html body .pv-trip-premium :is(p, small) { color: var(--lt-muted) !important; }
+html body .pv-trip-premium .eyebrow, html body .pv-trip-premium .dash-eyebrow { color: var(--lt-accent) !important; }
+html body .mp-trip-card { background: var(--lt-accent) !important; }
+
+/* ---------- AI assistant ---------- */
+html body .pv-ai-toggle { background: var(--lt-accent) !important; color: #fff !important; border: 0 !important; }
+html body .pv-ai-toggle:hover { background: var(--lt-accent-hover) !important; }
+html body .pv-ai-head { background: var(--lt-accent) !important; color: #fff !important; }
+
+/* ---------- Focus and small details ---------- */
+html body :is(a, button, input, select, textarea, summary):focus-visible { outline-color: var(--lt-accent) !important; }
+html body .pv-scroll-guide { background: var(--lt-accent) !important; }
+
+/* ---------- Dashboard "Travel options" panel (styles injected by ui-fixes.js) ---------- */
+html body #pvTripPremium.pv-premium { background: var(--lt-soft) !important; color: var(--lt-ink) !important; border: 1px solid var(--lt-line) !important; box-shadow: 0 14px 36px rgba(31,42,55,.06) !important; }
+html body #pvTripPremium h2 { color: var(--lt-ink) !important; }
+html body #pvTripPremium .pv-kicker { color: var(--lt-accent) !important; }
+html body #pvTripPremium :is(.pv-sub, .pv-note2) { color: var(--lt-muted) !important; }
+html body #pvTripPremium .pv-mode2 { border: 1.5px solid var(--lt-line) !important; }
+html body #pvTripPremium .pv-mode2:hover { border-color: var(--lt-accent) !important; }
+html body #pvTripPremium .pv-mode2.best { border-color: var(--lt-accent) !important; box-shadow: 0 0 0 3px rgba(232,112,42,.22) !important; background: #FFF4EA !important; }
+html body #pvTripPremium .pv-mode-link { background: var(--lt-accent) !important; color: #fff !important; }
+
+/* Header controls and dashboard menu: rules elsewhere use ids, so these do too. */
+html body .site-nav :is(#authActions, .auth-actions) :is(#loginBtn, #signupBtn, #dashBtn, .btn),
+html body .site-nav :is(#authActions, .auth-actions) :is(#loginBtn, #signupBtn, #dashBtn, .btn) *,
+html body .site-nav .pv-language-picker, html body .site-nav .pv-language-picker :is(select, summary, span),
+html body .site-nav .pv-language-menu > summary, html body .site-nav .pv-menu-toggle, html body .site-nav .pv-menu-toggle .pv-menu-label {
+  color: #fff !important; background-color: var(--lt-accent) !important; border-color: var(--lt-accent) !important;
+}
+html body .site-nav .pv-language-picker :is(select, summary, span), html body .site-nav .pv-menu-toggle .pv-menu-label { background-color: transparent !important; }
+html body .site-nav :is(#authActions, .auth-actions) :is(#loginBtn, #signupBtn, #dashBtn):hover, html body .site-nav .pv-language-picker:hover, html body .site-nav .pv-menu-toggle:hover { background-color: var(--lt-accent-hover) !important; }
+html body .site-nav .pv-language-menu [role="listbox"], html body .site-nav .pv-language-menu ul, html body .site-nav .pv-language-options { background: #fff !important; color: var(--lt-ink) !important; }
+html body .site-nav .pv-language-menu :is(li, a, button) { color: var(--lt-ink) !important; background-color: transparent !important; }
+
+html body #dashboardView .side-nav button { border: 1px solid transparent !important; background: transparent !important; color: var(--lt-ink) !important; box-shadow: none !important; }
+html body #dashboardView .side-nav button * { color: inherit !important; }
+html body #dashboardView .side-nav button:hover { background: var(--lt-soft-2) !important; }
+html body #dashboardView .side-nav button.side-active { background: var(--lt-accent) !important; color: #fff !important; border-color: var(--lt-accent) !important; }
+html body #dashboardView .dashboard-side :is(#logoutBtn, .logout, button:last-child:not(.side-nav button)) { color: #fff !important; }
+
+/* Small labels in the route preview panel. */
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side :is(.pvj-side-kicker, .pvj-eyebrow, [class*="kicker"], [class*="label"]) { color: var(--lt-muted) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side :is(.pvj-map-head, .pvj-map-head span, .pvj-map-watermark, .pvj-map-disclaimer, .pvj-map-labels small, .pvj-map-labels span) { color: var(--lt-muted) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side :is(.pvj-map-labels strong, .pvj-map-labels b, .pvj-destination strong) { color: var(--lt-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side .pvj-results :is(h3, h4, strong) { color: var(--lt-ink) !important; }
+
+/* ---------- Second colour: sage green (kickers, links, labels, soft panels). Buttons stay orange. ---------- */
+:root {
+  --lt-sage: #5E8C6A;        /* decorative: dots, icons, borders */
+  --lt-sage-ink: #46704F;    /* text on white (readable at small sizes) */
+  --lt-sage-soft: #EEF4EF;   /* light tinted panels */
+  --lt-sage-line: #D5E4D8;
+}
+/* Small headings above titles */
+html body :is(.eyebrow, .pv-kicker, .dash-eyebrow, .pvj-kicker, .pv-hero-kicker),
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band :is(.eyebrow, .pv-hero-kicker, .pv-hero-band-kicker),
+html body :is(#journey-invite, .pv-journey-invite) .eyebrow,
+html body #pvTripPremium .pv-kicker { color: var(--lt-sage-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band > * > p:first-child,
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading :is(.pvj-eyebrow, p:first-child) { color: var(--lt-sage-ink) !important; }
+/* Accent word in section titles ("plus simple.") */
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-heading h2 span, .pvj-library-top h2 span, .contact-card h2 span) { color: var(--lt-sage) !important; }
+/* Links in text */
+html body main a:not(.btn):not([class*="pv-"]):not([class*="pvj-"]):not(.brand), html body .pvp-main a:not(.pvp-btn):not(.pvp-ghost) { color: var(--lt-sage-ink); }
+/* Soft tinted panels */
+html body :is(#journey-invite, .pv-journey-invite) { background: var(--lt-sage-soft) !important; border-color: var(--lt-sage-line) !important; }
+html body .dashboard-side { background: var(--lt-sage-soft) !important; border-right-color: var(--lt-sage-line) !important; }
+html body #dashboardView .side-nav button:hover { background: #E1ECE3 !important; }
+html body #pvTripPremium.pv-premium { background: var(--lt-sage-soft) !important; border-color: var(--lt-sage-line) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, var(--lt-sage-soft) 100%) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side { background: var(--lt-sage-soft) !important; border-left-color: var(--lt-sage-line) !important; }
+/* Labels, ticks and status dots */
+html body :is(.pv-dot-ok, .pvj-dot-ok, .pv-badge-ok, .pv-ok) { background-color: var(--lt-sage) !important; }
+html body :is(#journey-invite, .pv-journey-invite) li::marker { color: var(--lt-sage); }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-step { background: var(--lt-sage) !important; }
+html body .pv-builder-save-note:not(.error) { color: var(--lt-sage-ink) !important; }
+/* Secondary (outline) buttons in sage */
+html body :is(.pv-invite-secondary, #journey-invite .pv-invite-secondary) { color: var(--lt-sage-ink) !important; border-color: var(--lt-sage) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-explorer-kicker, .eyebrow-dot) { color: var(--lt-sage-ink) !important; }
+html body .eyebrow-dot::before, html body .eyebrow-dot i { background: var(--lt-sage) !important; }
+/* Kickers that other stylesheets colour with id-scoped rules. */
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(#journey-invite, #journey-lab, .pv-journey-invite) .eyebrow,
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #journey-lab .pvj-heading .eyebrow { color: var(--lt-sage-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(#policy-library, .pvj-library, .pvj-library-top) .eyebrow { color: var(--lt-sage-ink) !important; -webkit-text-fill-color: currentColor !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #airline-directory .pvj-airline-summary-toggle { background: var(--lt-accent) !important; color: #fff !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #airline-directory .pvj-airline-summary-icon { background: var(--lt-sage-soft) !important; color: var(--lt-sage-ink) !important; }
+/* Language menu list: dark text on its white list (the summary stays white-on-orange). */
+html body .site-nav .pv-language-menu :is(ul, ol, [role="listbox"], .pv-language-list, div:not(summary *)) :is(a, button, li, span, [role="option"]) { color: var(--lt-ink) !important; }
+html body .site-nav .pv-language-menu > summary, html body .site-nav .pv-language-menu > summary * { color: #fff !important; }
+/* Small "verified on" chips in the airline directory */
+html body .pvj-policy-chip { color: var(--lt-muted) !important; }

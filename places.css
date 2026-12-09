@@ -74,3 +74,27 @@ html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system
 .pvp-main table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.92rem;display:block;overflow-x:auto}
 .pvp-main th,.pvp-main td{border:1px solid #d9e1ea;padding:8px 10px;text-align:left;vertical-align:top}
 .pvp-main th{background:#f2f6fa}
+
+/* Light theme (matches light-theme.css on the main site): white top bar, dark text, warm orange buttons. */
+.pvp-top { background: #fff; color: #1F2A37; border-bottom: 1px solid #F0E2D3; box-shadow: 0 6px 24px rgba(31,42,55,.06); }
+.pvp-brand { color: #1F2A37 !important; }
+.pvp-brand img { filter: brightness(0) saturate(100%) invert(14%) sepia(14%) saturate(900%) hue-rotate(176deg) brightness(95%); }
+.pvp-top a:not(.pvp-brand):not(.pvp-btn) { color: #1F2A37; }
+.pvp-cats a[aria-current] { background: #E8702A; border-color: #E8702A; color: #fff; }
+.pvp-cats a[aria-current] span:last-child { color: rgba(255,255,255,.85); }
+.pvp-chip[aria-pressed="true"] { background: #E8702A; border-color: #E8702A; color: #fff; }
+.pvp-chip:focus-visible, .pvp-btn:focus-visible, .pvp a:focus-visible { outline-color: #E8702A; }
+.pvp-card a:hover { border-color: #E8702A; }
+.pvp-btn { background: #E8702A; border-color: #E8702A; color: #fff !important; }
+.pvp-btn:hover { background: #D25F1C; border-color: #D25F1C; }
+.pvp-ghost { background: #fff; color: #E8702A !important; border-color: #E8702A; }
+.pvp-cta { border-inline-start-color: #E8702A; }
+.pvp-form button[type="submit"] { background: #E8702A; color: #fff; }
+.pvp-lang a { color: #5B6675 !important; }
+.pvp-lang a[aria-current] { background: #FDE7D6; color: #C25A1B !important; }
+:root { --ivory: #FFFFFF; --navy: #1F2A37; --ink: #1F2A37; }
+/* Second colour (sage green) for kickers, links and soft panels. */
+.pvp-main a:not(.pvp-btn):not(.pvp-ghost) { color: #46704F; }
+.pvp-crumbs a { color: #46704F; }
+.pvp-cta { background: #EEF4EF; border-color: #D5E4D8; border-inline-start-color: #5E8C6A; }
+.pvp-lang a[aria-current] { background: #EEF4EF; color: #46704F !important; }

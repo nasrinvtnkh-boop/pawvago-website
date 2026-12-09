@@ -4,7 +4,7 @@ const ANON = 'sb_publishable_xMRGDw5Z8nLRBDLOMFTCFw_Yu3yB7BV';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const page = (title, body) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>${title} | PawVago</title><link rel="stylesheet" href="/places.css?v=1"></head>
+<meta name="robots" content="noindex"><title>${title} | PawVago</title><link rel="stylesheet" href="/places.css?v=3"></head>
 <body class="pvp"><main class="pvp-main"><section class="pvp-cta"><h1>${title}</h1>${body}</section></main></body></html>`;
 
 export default async function handler(req, res) {
