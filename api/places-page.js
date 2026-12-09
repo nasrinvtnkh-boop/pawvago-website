@@ -226,7 +226,7 @@ function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robot
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="/places.css?v=1">
+<link rel="stylesheet" href="/places.css?v=3">
 ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 </head><body class="pvp">
 <header class="pvp-top"><a class="pvp-brand" href="/"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher}</nav></header>
@@ -338,7 +338,7 @@ ${form('claim', L, `<label>${esc(L.yourName)}<input name="contact_name" required
 function notFound(res, hl = 'fr') {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=300');
-  return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/places.css?v=1"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
+  return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/places.css?v=3"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
 }
 
 export default async function handler(req, res) {

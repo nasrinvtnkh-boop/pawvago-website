@@ -125,7 +125,7 @@ function layout({ lang, title, desc, path, body, jsonld }) {
 <link rel="canonical" href="${SITE}${esc(self)}">${alt}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${esc(self)}"><meta property="og:image" content="${SITE}/pawvago-preview.png"><meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/places.css?v=1">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/places.css?v=3">
 <style>.pva-box{border:1px solid #d9e2ec;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0;background:#fff}.pva-box h3{margin:.1rem 0 .4rem}
 .pva-answer{background:#eef4fa;border-color:#c9dbeb;font-size:1.05rem}.pva-note{color:#52606d;font-size:.9rem}.pva-list{columns:2 16rem;padding-left:1.1rem}
 .pva-cta{display:inline-block;background:#1E3A5F;color:#fff;padding:.7rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700}</style>
