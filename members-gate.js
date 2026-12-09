@@ -31,7 +31,7 @@
   home.hidden = true;
   lab.before(home);
 
-  // Members: the full journey builder opens under the dashboard trip card ("Plan a new trip" / "Change trip").
+  // Members: the full journey builder is the dashboard "Plan a trip" section, filled with the saved trip.
   let open = false, editing = null, saving = false;
   const field = id => $(id);
   const note = document.createElement('p');
@@ -109,14 +109,8 @@
     note.textContent = error || (fa() ? 'سفر در حساب شما ذخیره شد.' : 'Trip saved to your account.');
   });
 
-  function slot() {
-    let el = $('pvTripBuilderSlot');
-    const card = document.querySelector('#dashboardContent .pv-trip-overview');
-    if (!card) return null;
-    if (!el) { el = document.createElement('div'); el.id = 'pvTripBuilderSlot'; }
-    if (card.nextElementSibling !== el) card.after(el);
-    return el;
-  }
+  // Slot rendered by app.js in the dashboard "Plan a trip" section.
+  const slot = () => $('pvTripBuilderSlot');
 
   function sync() {
     const member = signedIn();

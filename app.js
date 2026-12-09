@@ -586,15 +586,17 @@ function showPetError(message) {
    TRIP MODAL
 ========================================================= */
 
-/* Trip planning uses the full journey builder (members-gate.js) under the dashboard trip card.
-   "Plan a new trip" opens it empty; "Change trip" opens it with the saved trip loaded. */
-function openTrip(editExisting = false) {
+/* Trip planning uses the full journey builder (members-gate.js) in the dashboard "Plan a trip" section,
+   filled with the saved trip. */
+function openTrip() {
   pendingTrip = true;
   if (!user) { auth('login'); return; }
   if (!pet) { openPet(); return; }
   pendingTrip = false;
-  tripEditingId = editExisting ? trip?.id || null : null;
-  window.PawVagoMembers?.openBuilder(editExisting && trip ? trip : null);
+  // One saved trip per member here: submitting the builder updates it, or adds it when there is none.
+  tripEditingId = trip?.id || null;
+  if (dashboardSection !== 'trip') { dashboardAction('trip'); return; }
+  window.PawVagoMembers?.openBuilder(trip || null);
 }
 
 function closeTrip() {
@@ -1694,26 +1696,9 @@ function renderDocumentsView(content) {
 
 let dashboardSection = 'dashboard';
 
+// "Plan a trip": the full journey builder (members-gate.js mounts it in this slot), then the analysis of the saved trip.
 function renderTripCard() {
-  const heading = cabinText('Trip intelligence', 'برنامه‌ریزی هوشمند سفر');
-  return `
-    <section class="dash-card pv-trip-overview" aria-labelledby="dashboardTripHeading">
-      <div class="pv-trip-overview-head">
-        <div>
-          <h2 id="dashboardTripHeading" tabindex="-1">${heading}</h2>
-          ${trip ? `
-            <p class="pv-trip-route"><bdi>${escapeHtml(trip.from)}</bdi> <span class="pv-trip-arrow" aria-hidden="true">→</span> <bdi>${escapeHtml(trip.to)}</bdi> <span class="pv-trip-date">· ${escapeHtml(fmtDate(trip.date))}</span></p>
-          ` : `
-            <p class="pv-trip-empty">${cabinText('You have no saved trip yet. Add a route and travel date to see the analysis for your pet.', 'هنوز سفری ذخیره نکرده‌اید. مسیر و تاریخ سفر را وارد کنید تا بررسی سفر حیوانتان نمایش داده شود.')}</p>
-          `}
-        </div>
-        <div class="pv-trip-actions">
-          <button type="button" class="btn dark" id="newTrip">${cabinText('Plan a new trip', 'برنامه‌ریزی سفر تازه')}</button>
-          ${trip ? `<button type="button" class="btn dark" id="editTrip">${cabinText('Change trip', 'تغییر سفر')}</button>` : ''}
-        </div>
-      </div>
-    </section>
-    ${trip ? renderEngine() : ''}`;
+  return `<div id="pvTripBuilderSlot" aria-labelledby="pvj-heading"></div>${trip ? renderEngine() : ''}`;
 }
 
 function bindTripCard() {
@@ -2150,8 +2135,7 @@ function dashboardAction(action) {
   });
   if (action === 'pets') { openPet(); return; }
   if (action === 'trip') {
-    if (!trip) openTrip();
-    else $('dashboardTripHeading')?.focus({preventScroll:true});
+    openTrip();
     return;
   }
   if (action === 'documents') {
