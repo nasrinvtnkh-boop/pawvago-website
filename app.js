@@ -1952,23 +1952,25 @@ function renderDocumentsView(content) {
 let dashboardSection = 'dashboard';
 
 function renderTripCard() {
-  const heading = cabinText('Trip intelligence', 'پیشنهادهای سفر');
+  const heading = cabinText('Trip intelligence', 'برنامه‌ریزی هوشمند سفر');
   return `
-    <section class="dash-card" aria-labelledby="dashboardTripHeading">
-      <h2 id="dashboardTripHeading" tabindex="-1">${heading}</h2>
-      ${trip ? `
-        <p><strong><bdi>${escapeHtml(trip.from)}</bdi> → <bdi>${escapeHtml(trip.to)}</bdi></strong>
-          · ${escapeHtml(fmtDate(trip.date))}</p>
-        <button type="button" class="btn dark" id="newTrip">${cabinText('Plan a new trip', 'برنامه‌ریزی سفر تازه')}</button>
-        <button type="button" class="btn outline" id="editTrip">${cabinText('Change trip', 'ویرایش سفر')}</button>
-        ${renderEngine()}
-      ` : `
-        <div class="empty">
-          <p>${cabinText('Add a route and travel date to see suggestions for your trip.', 'مسیر و تاریخ سفر را وارد کن تا پیشنهادها نمایش داده شوند.')}</p>
-          <button type="button" class="btn dark" id="trip">${cabinText('Analyze my trip', 'بررسی سفر من')}</button>
+    <section class="dash-card pv-trip-overview" aria-labelledby="dashboardTripHeading">
+      <div class="pv-trip-overview-head">
+        <div>
+          <h2 id="dashboardTripHeading" tabindex="-1">${heading}</h2>
+          ${trip ? `
+            <p class="pv-trip-route"><bdi>${escapeHtml(trip.from)}</bdi> <span class="pv-trip-arrow" aria-hidden="true">→</span> <bdi>${escapeHtml(trip.to)}</bdi> <span class="pv-trip-date">· ${escapeHtml(fmtDate(trip.date))}</span></p>
+          ` : `
+            <p class="pv-trip-empty">${cabinText('You have no saved trip yet. Add a route and travel date to see the analysis for your pet.', 'هنوز سفری ذخیره نکرده‌اید. مسیر و تاریخ سفر را وارد کنید تا بررسی سفر حیوانتان نمایش داده شود.')}</p>
+          `}
         </div>
-      `}
-    </section>`;
+        <div class="pv-trip-actions">
+          <button type="button" class="btn dark" id="newTrip">${cabinText('Plan a new trip', 'برنامه‌ریزی سفر تازه')}</button>
+          ${trip ? `<button type="button" class="btn dark" id="editTrip">${cabinText('Change trip', 'تغییر سفر')}</button>` : ''}
+        </div>
+      </div>
+    </section>
+    ${trip ? renderEngine() : ''}`;
 }
 
 function bindTripCard() {

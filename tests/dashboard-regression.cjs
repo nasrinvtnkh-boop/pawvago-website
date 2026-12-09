@@ -88,7 +88,9 @@ async function run(){
   assert.doesNotMatch(content.innerHTML, /Pet profile/);
   vm.runInContext('trip=null',context);
   buttons[2].listeners.click();
-  assert.match(content.innerHTML, /Analyze my trip/);
+  assert.match(content.innerHTML, /You have no saved trip yet/);
+  assert.match(content.innerHTML, /id="newTrip"/);
+  assert.doesNotMatch(content.innerHTML, /id="editTrip"/);
   assert.equal(node('tripFrom').value,'');
   assert.equal(node('tripTo').value,'');
   vm.runInContext('trip=existingTrip',context);
