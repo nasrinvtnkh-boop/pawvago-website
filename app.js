@@ -1959,8 +1959,7 @@ function renderTripCard() {
         <div>
           <h2 id="dashboardTripHeading" tabindex="-1">${heading}</h2>
           ${trip ? `
-            <p class="pv-trip-route"><bdi>${escapeHtml(trip.from)}</bdi> <span aria-hidden="true">→</span> <bdi>${escapeHtml(trip.to)}</bdi></p>
-            <p class="pv-trip-date">${escapeHtml(fmtDate(trip.date))}</p>
+            <p class="pv-trip-route"><bdi>${escapeHtml(trip.from)}</bdi> <span class="pv-trip-arrow" aria-hidden="true">→</span> <bdi>${escapeHtml(trip.to)}</bdi> <span class="pv-trip-date">· ${escapeHtml(fmtDate(trip.date))}</span></p>
           ` : `
             <p class="pv-trip-empty">${cabinText('You have no saved trip yet. Add a route and travel date to see the analysis for your pet.', 'هنوز سفری ذخیره نکرده‌اید. مسیر و تاریخ سفر را وارد کنید تا بررسی سفر حیوانتان نمایش داده شود.')}</p>
           `}

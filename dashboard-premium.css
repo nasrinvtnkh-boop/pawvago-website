@@ -3,15 +3,16 @@
 @media(max-width:900px){.dashboard-shell{grid-template-columns:76px minmax(0,1fr)}.dashboard-side{padding:20px 10px}.side-nav button{justify-content:center}.side-nav button span{display:none}.dashboard-main{padding:24px 14px 55px}.dash-top{align-items:flex-start;gap:12px}.dash-top h2{font-size:27px}}
 @media(max-width:620px){.dashboard-shell{display:block}.dashboard-side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:30;padding:8px;background:#10182d}.side-nav{grid-template-columns:repeat(6,1fr);gap:2px}.side-nav button{padding:10px 4px;font-size:16px}.logout-btn{display:none}.dashboard-main{padding:20px 10px 82px}.dash-top .secondary-btn{display:none}.pv-card{padding:15px!important}.pv-trip-premium{padding:15px!important;border-radius:17px!important}}
 /* Dashboard trip overview ("Trip intelligence" card): saved trip + two navy actions. */
-#dashboardContent>.pv-trip-overview{padding:30px 32px;border-radius:24px}
-.pv-trip-overview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.pv-trip-overview h2{margin:0 0 14px;font-size:24px;letter-spacing:-.03em;color:#10172a}
-.pv-trip-overview .pv-trip-route{margin:0;font-size:20px;font-weight:700;color:#10172a;line-height:1.35}
-.pv-trip-overview .pv-trip-route span{color:#336A96;margin:0 6px}
-.pv-trip-overview .pv-trip-date{margin:6px 0 0;font-size:15px;color:#607184}
-.pv-trip-overview .pv-trip-empty{margin:0;max-width:520px;font-size:15px;color:#607184;line-height:1.55}
+#dashboardContent>.pv-trip-overview{padding:40px 44px;border-radius:28px}
+.pv-trip-overview-head{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+.pv-trip-overview h2{margin:0 0 22px;font-size:40px;line-height:1.1;letter-spacing:-.045em;color:#13213c}
+.pv-trip-overview .pv-trip-route{margin:0;font-size:22px;font-weight:700;color:#5d6b7e;line-height:1.4}
+.pv-trip-overview .pv-trip-arrow{margin:0 4px}
+.pv-trip-overview .pv-trip-date{font-weight:400}
+.pv-trip-overview .pv-trip-empty{margin:0;max-width:560px;font-size:17px;color:#5d6b7e;line-height:1.55}
 .pv-trip-actions{display:flex;gap:12px;flex-wrap:wrap}
-.pv-trip-actions .btn{appearance:none;border:0;border-radius:999px;background:#10182d;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:14px 26px;cursor:pointer;box-shadow:0 10px 24px rgba(16,24,45,.18)}
+.pv-trip-actions .btn{appearance:none;border:0;border-radius:999px;background:#13263a;color:#fff;font:inherit;font-weight:500;font-size:19px;padding:16px 24px;cursor:pointer;box-shadow:0 10px 24px rgba(16,24,45,.16)}
 .pv-trip-actions .btn:hover{background:#202b48}
 .pv-trip-actions .btn:focus-visible{outline:3px solid #9cc3e4;outline-offset:2px}
-@media(max-width:620px){#dashboardContent>.pv-trip-overview{padding:22px 18px}.pv-trip-overview-head{align-items:stretch}.pv-trip-overview-head>div{width:100%}.pv-trip-actions{flex-direction:column}.pv-trip-actions .btn{width:100%}.pv-trip-overview .pv-trip-route{font-size:18px}}
+@media(max-width:900px){#dashboardContent>.pv-trip-overview{padding:30px 28px}.pv-trip-overview h2{font-size:32px}.pv-trip-overview .pv-trip-route{font-size:19px}}
+@media(max-width:620px){#dashboardContent>.pv-trip-overview{padding:24px 18px;border-radius:22px}.pv-trip-overview h2{font-size:27px;margin-bottom:14px}.pv-trip-overview-head{align-items:stretch;gap:20px}.pv-trip-overview .pv-trip-route{font-size:17px}.pv-trip-actions{flex-direction:column}.pv-trip-actions .btn{width:100%;font-size:16px}}
