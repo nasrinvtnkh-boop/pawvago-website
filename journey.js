@@ -426,13 +426,20 @@
       (it.other_operators?.length ? '<br><small class="pvj-match-warning">' + safe(tFa("Another airline (" + it.other_operators.join(", ") + ") operates part of this trip; its pet rules must also accept your pet.", "بخشی از این سفر را ایرلاین دیگری (" + it.other_operators.join("، ") + ") انجام می‌دهد؛ قوانین حیوان آن هم باید حیوان شما را بپذیرد.")) + '</small>' : '') + '</li>').join("");
     return '<div class="pvj-route-info"><span class="pvj-route-badge">' + safe(tFa("Route verified · ", "مسیر تأییدشده · ") + kind) + '</span>' + (its ? '<ul>' + its + '</ul>' : '') + '</div>';
   };
+  /* Flight distance: great-circle between airport coordinates (never a road distance). The direct
+     distance is always shown when both cities have an airport; flown distances per itinerary only
+     come from verified flights. */
+  // Flight distance block: shared renderer in journey-ground.js (also used by the dashboard).
+  const flightDistanceHtml = d => window.PawVagoGround ? window.PawVagoGround.flightDistanceHtml(d) : "";
   async function renderAirRoutes(p) {
     const box = $("pvj-air-box");
     if (!box || !window.PawVagoEngine) return;
     const token = ++airToken;
-    const route = await window.PawVagoEngine.flightRoutes({fromCity: cityOnly(ui.originCity.value), fromCountry: p.from.code,
-      toCity: cityOnly(ui.destCity.value), toCountry: p.to.code, date: ui.date.value});
+    const q = {fromCity: cityOnly(ui.originCity.value), fromCountry: p.from.code, toCity: cityOnly(ui.destCity.value), toCountry: p.to.code, date: ui.date.value};
+    const [route, airportsList] = await Promise.all([window.PawVagoEngine.flightRoutes(q), window.PawVagoEngine.airportData().catch(() => null)]);
     if (token !== airToken || !box.isConnected) return;
+    const distance = airportsList ? window.PawVagoEngine.flightDistance(airportsList, {fromCity: q.fromCity, from: q.fromCountry, toCity: q.toCity, to: q.toCountry}, route) : null;
+    const distanceBlock = flightDistanceHtml(distance);
     const preferred = normalizeSearch(ui.airlineName?.value.trim() || "");
     const all = window.PawVagoEngine.operators("air", {from: p.from.code, to: p.to.code, includeCeased: true}, {policy, route}).items;
     const items = preferred ? all.filter(i => normalizeSearch([i.id, i.name, ...(i.policy?.search_aliases || [])].join(" ")).includes(preferred)) : all;
@@ -443,7 +450,7 @@
       const why = route.status === "verified" ? [tFa("None of the airlines on this route matches \"" + ui.airlineName.value.trim() + "\".", "هیچ‌کدام از ایرلاین‌های این مسیر با «" + ui.airlineName.value.trim() + "» جور نیست.")]
         : (ROUTE_TEXT[route.status] || ROUTE_TEXT.unavailable).map(String);
       const lookup = preferred && route.status !== "verified" ? policy.airlines.filter(a => normalizeSearch([a.id, a.name, ...(a.search_aliases || [])].join(" ")).includes(preferred)).slice(0, 1) : [];
-      box.innerHTML = '<div class="pvj-diagnostic pvj-caution pvj-no-route"><strong>' + safe(window.PawVagoEngine.NO_ROUTE_MESSAGE) + '</strong><p>' + safe(tFa(why[0], why[1] || why[0])) + '</p></div>' +
+      box.innerHTML = distanceBlock + '<div class="pvj-diagnostic pvj-caution pvj-no-route"><strong>' + safe(window.PawVagoEngine.NO_ROUTE_MESSAGE) + '</strong><p>' + safe(tFa(why[0], why[1] || why[0])) + '</p></div>' +
         (route.status === "verified" || route.status === "no_connection" ? sourceNote : "") +
         lookup.map(a => '<div class="pvj-diagnostic"><strong>' + safe(a.name + tFa(" — pet policy lookup only", " — فقط مشاهدهٔ قوانین حیوان")) + '</strong><p>' +
           safe(tFa("You asked for this airline by name. Its route is not verified for this date.", "این ایرلاین را با نام جست‌وجو کردید. مسیر آن برای این تاریخ تأیید نشده است.")) + '</p>' +
@@ -485,7 +492,7 @@
       '<p>' + safe(tFa("Not verified - contact the operator. PawVago has not reviewed this airline's pet rules.", "تأیید نشده - با شرکت هواپیمایی تماس بگیرید. پاواگو قوانین حیوان این ایرلاین را بررسی نکرده است.")) + '</p></article>';
     const {potential, review, blocked} = analysis.groups;
     const group = (title, list, html) => list.length ? '<div class="pvj-match-group-heading"><span>' + safe(title) + '</span><small>' + list.length + '</small></div><div class="pvj-match-list">' + html + '</div>' : '';
-    box.innerHTML = '<div class="pvj-match-overview"><div><strong>' + items.length + '</strong><small>' + safe(tFa("Airlines flying this route", "ایرلاین‌های این مسیر")) + '</small></div>' +
+    box.innerHTML = distanceBlock + '<div class="pvj-match-overview"><div><strong>' + items.length + '</strong><small>' + safe(tFa("Airlines flying this route", "ایرلاین‌های این مسیر")) + '</small></div>' +
       '<div><strong>' + potential.length + '</strong><small>' + safe(tFa("Pet accepted (initial screen)", "پذیرش حیوان (بررسی اولیه)")) + '</small></div>' +
       '<div><strong>' + blocked.length + '</strong><small>' + safe(tFa("Pet not accepted", "عدم پذیرش حیوان")) + '</small></div></div>' + sourceNote +
       '<p class="pvj-match-warning">' + safe(analysis.warning) + '</p>' +
