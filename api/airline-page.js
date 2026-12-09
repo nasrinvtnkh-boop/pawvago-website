@@ -106,6 +106,7 @@ function layout({ lang, title, desc, path, body, jsonld, robots = 'index,follow'
 .pva-cta{display:inline-block;background:#1E3A5F;color:#fff;padding:.7rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700}.pva-note{color:#52606d;font-size:.92rem}${css}</style>
 ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="https://www.rampify.dev/tracker.js" data-site-id="14ccee4c-1dc2-4378-87b3-dcdf1cdccd94"></script>
 </head><body class="pvp">
 <header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher || `<a href="${BASE[lang]}">${esc(L.airlines)}</a><a href="/places">${esc(L.places)}</a>`}</nav></header>
 <main class="pvp-main">${body}</main>
