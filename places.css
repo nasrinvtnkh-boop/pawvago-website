@@ -93,3 +93,8 @@ html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system
 .pvp-lang a { color: #5B6675 !important; }
 .pvp-lang a[aria-current] { background: #FDE7D6; color: #C25A1B !important; }
 :root { --ivory: #FFFFFF; --navy: #1F2A37; --ink: #1F2A37; }
+/* Second colour (sage green) for kickers, links and soft panels. */
+.pvp-main a:not(.pvp-btn):not(.pvp-ghost) { color: #46704F; }
+.pvp-crumbs a { color: #46704F; }
+.pvp-cta { background: #EEF4EF; border-color: #D5E4D8; border-inline-start-color: #5E8C6A; }
+.pvp-lang a[aria-current] { background: #EEF4EF; color: #46704F !important; }

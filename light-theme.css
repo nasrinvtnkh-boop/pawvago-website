@@ -133,3 +133,49 @@ html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side :
 html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side :is(.pvj-map-head, .pvj-map-head span, .pvj-map-watermark, .pvj-map-disclaimer, .pvj-map-labels small, .pvj-map-labels span) { color: var(--lt-muted) !important; }
 html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side :is(.pvj-map-labels strong, .pvj-map-labels b, .pvj-destination strong) { color: var(--lt-ink) !important; }
 html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side .pvj-results :is(h3, h4, strong) { color: var(--lt-ink) !important; }
+
+/* ---------- Second colour: sage green (kickers, links, labels, soft panels). Buttons stay orange. ---------- */
+:root {
+  --lt-sage: #5E8C6A;        /* decorative: dots, icons, borders */
+  --lt-sage-ink: #46704F;    /* text on white (readable at small sizes) */
+  --lt-sage-soft: #EEF4EF;   /* light tinted panels */
+  --lt-sage-line: #D5E4D8;
+}
+/* Small headings above titles */
+html body :is(.eyebrow, .pv-kicker, .dash-eyebrow, .pvj-kicker, .pv-hero-kicker),
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band :is(.eyebrow, .pv-hero-kicker, .pv-hero-band-kicker),
+html body :is(#journey-invite, .pv-journey-invite) .eyebrow,
+html body #pvTripPremium .pv-kicker { color: var(--lt-sage-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band > * > p:first-child,
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-heading :is(.pvj-eyebrow, p:first-child) { color: var(--lt-sage-ink) !important; }
+/* Accent word in section titles ("plus simple.") */
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-heading h2 span, .pvj-library-top h2 span, .contact-card h2 span) { color: var(--lt-sage) !important; }
+/* Links in text */
+html body main a:not(.btn):not([class*="pv-"]):not([class*="pvj-"]):not(.brand), html body .pvp-main a:not(.pvp-btn):not(.pvp-ghost) { color: var(--lt-sage-ink); }
+/* Soft tinted panels */
+html body :is(#journey-invite, .pv-journey-invite) { background: var(--lt-sage-soft) !important; border-color: var(--lt-sage-line) !important; }
+html body .dashboard-side { background: var(--lt-sage-soft) !important; border-right-color: var(--lt-sage-line) !important; }
+html body #dashboardView .side-nav button:hover { background: #E1ECE3 !important; }
+html body #pvTripPremium.pv-premium { background: var(--lt-sage-soft) !important; border-color: var(--lt-sage-line) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, var(--lt-sage-soft) 100%) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side { background: var(--lt-sage-soft) !important; border-left-color: var(--lt-sage-line) !important; }
+/* Labels, ticks and status dots */
+html body :is(.pv-dot-ok, .pvj-dot-ok, .pv-badge-ok, .pv-ok) { background-color: var(--lt-sage) !important; }
+html body :is(#journey-invite, .pv-journey-invite) li::marker { color: var(--lt-sage); }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-step { background: var(--lt-sage) !important; }
+html body .pv-builder-save-note:not(.error) { color: var(--lt-sage-ink) !important; }
+/* Secondary (outline) buttons in sage */
+html body :is(.pv-invite-secondary, #journey-invite .pv-invite-secondary) { color: var(--lt-sage-ink) !important; border-color: var(--lt-sage) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-explorer-kicker, .eyebrow-dot) { color: var(--lt-sage-ink) !important; }
+html body .eyebrow-dot::before, html body .eyebrow-dot i { background: var(--lt-sage) !important; }
+/* Kickers that other stylesheets colour with id-scoped rules. */
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(#journey-invite, #journey-lab, .pv-journey-invite) .eyebrow,
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #journey-lab .pvj-heading .eyebrow { color: var(--lt-sage-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(#policy-library, .pvj-library, .pvj-library-top) .eyebrow { color: var(--lt-sage-ink) !important; -webkit-text-fill-color: currentColor !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #airline-directory .pvj-airline-summary-toggle { background: var(--lt-accent) !important; color: #fff !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) #airline-directory .pvj-airline-summary-icon { background: var(--lt-sage-soft) !important; color: var(--lt-sage-ink) !important; }
+/* Language menu list: dark text on its white list (the summary stays white-on-orange). */
+html body .site-nav .pv-language-menu :is(ul, ol, [role="listbox"], .pv-language-list, div:not(summary *)) :is(a, button, li, span, [role="option"]) { color: var(--lt-ink) !important; }
+html body .site-nav .pv-language-menu > summary, html body .site-nav .pv-language-menu > summary * { color: #fff !important; }
+/* Small "verified on" chips in the airline directory */
+html body .pvj-policy-chip { color: var(--lt-muted) !important; }
