@@ -5,7 +5,8 @@ export default async function handler(req, res) {
   if (req.query?.action === 'flights') return flightRoutesHandler(req, res);
   // GET ?start=lon,lat&end=lon,lat is accepted for simple checks; the site uses POST.
   if (req.method === 'GET' && req.query?.start && req.query?.end) {
-    req.body = { start: String(req.query.start).split(',').map(Number), end: String(req.query.end).split(',').map(Number) };
+    req.body = { start: String(req.query.start).split(',').map(Number), end: String(req.query.end).split(',').map(Number),
+      ...(req.query.profile ? { profile: String(req.query.profile) } : {}) };
   } else if (req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ error: 'Method not allowed' });
@@ -14,7 +15,7 @@ export default async function handler(req, res) {
   const { start, end, profile = 'driving-car' } = req.body || {};
   const validPoint = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) &&
     Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
-  const allowedProfiles = new Set(['driving-car', 'driving-hgv', 'cycling-regular', 'foot-walking']);
+  const allowedProfiles = new Set(['driving-car', 'driving-hgv', 'cycling-regular', 'foot-walking', 'transit']);
 
   if (!validPoint(start) || !validPoint(end)) {
     return res.status(400).json({ error: 'start and end must be [longitude, latitude]' });
@@ -25,6 +26,24 @@ export default async function handler(req, res) {
   if (!(await allow(req, res, 'route', { perIp: 40, globalPerDay: 3000 }))) return;
 
   const geoKey = process.env.GEOAPIFY_API_KEY;
+  if (profile === 'transit') {
+    if (!geoKey) return res.status(503).json({ error: 'Public transport routing is not available right now' });
+    try {
+      const url = new URL('https://api.geoapify.com/v1/routing');
+      url.searchParams.set('waypoints', `${start[1]},${start[0]}|${end[1]},${end[0]}`);
+      url.searchParams.set('mode', 'transit');
+      url.searchParams.set('apiKey', geoKey);
+      const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+      const data = await response.json().catch(() => null);
+      // PROBE (preview only, removed before merge): show the raw shape of a transit answer.
+      const p = data?.features?.[0]?.properties;
+      return res.status(200).json({ probe: true, status: response.status, keys: p ? Object.keys(p) : null,
+        distance: p?.distance, time: p?.time, legs: (p?.legs || []).map(l => ({ keys: Object.keys(l), distance: l.distance, time: l.time,
+          steps: (l.steps || []).slice(0, 40).map(s => ({ ...s, instruction: s.instruction })) })), error: data?.message || data?.error || null });
+    } catch (error) {
+      return res.status(504).json({ error: 'Route request failed', reason: error?.name });
+    }
+  }
   if (geoKey && profile === 'driving-car') {
     try {
       // Geoapify expects lat,lon pairs.
