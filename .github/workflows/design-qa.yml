@@ -39,4 +39,5 @@ jobs:
           path: |
             qa-desktop.png
             qa-mobile.png
+            qa-dash-*.png
           if-no-files-found: ignore

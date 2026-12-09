@@ -199,6 +199,21 @@ test('dashboard trip card: saved trip, empty state and the two actions', async (
   await expect(page.locator('#newTrip')).toBeVisible();
 });
 
+test('dashboard trip card screenshots (fr desktop, fa mobile, en empty)', async ({ browser }) => {
+  const shots = [['fr', 1280, 900, true, 'qa-dash-fr-desktop.png'], ['fa', 390, 844, true, 'qa-dash-fa-mobile.png'], ['en', 820, 1000, false, 'qa-dash-en-empty.png']];
+  for (const [lang, width, height, withTrip, file] of shots) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.addInitScript(l => localStorage.setItem('pawvago-language', l), lang);
+    await page.goto('/');
+    await signInForTest(page);
+    await page.evaluate(withTrip => { pet = { name: 'Titi', species: 'dog', weight_kg: 6 };
+      trip = withTrip ? { id: 't1', from: 'Nantes, France', to: 'Lyon, France', date: '2027-03-10' } : null; render(); window.scrollTo(0, 0); }, withTrip);
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: file, animations: 'disabled' });
+    await page.close();
+  }
+});
+
 test('keyboard visitors can open and close the airline directory', async ({ page }) => {
   await page.goto('/');
   await memberAtHome(page);
