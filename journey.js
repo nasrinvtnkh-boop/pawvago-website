@@ -420,7 +420,7 @@
   const routeBlock = r => {
     const kind = r.direct && r.connecting ? tFa("Direct and connecting flights", "پرواز مستقیم و با توقف") : r.direct ? tFa("Direct flight", "پرواز مستقیم") : tFa("Connecting flight", "پرواز با توقف");
     const its = (r.itineraries || []).slice(0, 2).map(it => '<li>' + it.segments.map(sg =>
-      '<span class="pvj-route-seg"><strong>' + safe(sg.operating.iata + " " + sg.operating_flight) + '</strong> ' + safe(sg.from + " → " + sg.to) + ' · ' + safe(fmtTime(sg.departing_at)) +
+      '<span class="pvj-route-seg"><strong>' + safe(/^[A-Z0-9]{2}$/.test(sg.operating.iata) && sg.operating_flight ? sg.operating.iata + " " + sg.operating_flight : sg.operating.name) + '</strong> ' + safe(sg.from + " → " + sg.to) + ' · ' + safe(fmtTime(sg.departing_at)) +
       (sg.codeshare ? ' · <em>' + safe(tFa("sold as ", "فروش با کد ") + sg.marketing.iata + " " + sg.marketing_flight + tFa(" (codeshare), operated by ", " (کدشر)، مجری: ") + sg.operating.name) + '</em>' : '') + '</span>').join(" ") +
       (it.connections.length ? ' <small>' + safe(tFa("via ", "از طریق ") + it.connections.join(", ")) + '</small>' : '') +
       (it.other_operators?.length ? '<br><small class="pvj-match-warning">' + safe(tFa("Another airline (" + it.other_operators.join(", ") + ") operates part of this trip; its pet rules must also accept your pet.", "بخشی از این سفر را ایرلاین دیگری (" + it.other_operators.join("، ") + ") انجام می‌دهد؛ قوانین حیوان آن هم باید حیوان شما را بپذیرد.")) + '</small>' : '') + '</li>').join("");

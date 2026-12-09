@@ -1105,7 +1105,7 @@ function renderRouteLine(route) {
   const kind = route.direct && route.connecting ? cabinText('Direct and connecting flights', 'پرواز مستقیم و با توقف')
     : route.direct ? cabinText('Direct flight', 'پرواز مستقیم') : cabinText('Connecting flight', 'پرواز با توقف');
   const it = route.itineraries?.[0];
-  const legs = it ? it.segments.map(sg => sg.operating.iata + ' ' + sg.operating_flight + ' ' + sg.from + '→' + sg.to +
+  const legs = it ? it.segments.map(sg => (/^[A-Z0-9]{2}$/.test(sg.operating.iata) && sg.operating_flight ? sg.operating.iata + ' ' + sg.operating_flight : sg.operating.name) + ' ' + sg.from + '→' + sg.to +
     (sg.codeshare ? ' (' + cabinText('codeshare, sold as ', 'کدشر، فروش با ') + sg.marketing.iata + ' ' + sg.marketing_flight + ')' : '')).join(' · ') : '';
   return `<p class="pv-muted" data-route-verified="1"><strong>${cabinText('Route verified', 'مسیر تأییدشده')}:</strong> ${escapeHtml(kind)}${legs ? ' · ' + escapeHtml(legs) : ''}</p>`;
 }
