@@ -12,7 +12,7 @@
   Object.assign(persianText,{
   "Tell us your pet’s breed, weight and route. PawVago checks airline pet policies for cabin and hold, then builds your document checklist.": "نژاد، وزن و مسیر حیوان خانگی‌تان را بگویید. پاواگو قوانین ایرلاین‌ها را برای کابین و قسمت بار بررسی می‌کند و فهرست مدارک شما را آماده می‌کند.",
   "Check my trip": "بررسی سفر من",
-  "Pet policies from 164 airlines and entry rules for 65 countries.": "قوانین حمل حیوان ۱۶۴ ایرلاین و مقررات ورود ۶۵ کشور.",
+  "Pet policies from 165 airlines and entry rules for 65 countries.": "قوانین حمل حیوان ۱۶۵ ایرلاین و مقررات ورود ۶۵ کشور.",
   "Titi, Shih Tzu": "تی‌تی، شیتزو",
   "6 kg": "۶ کیلوگرم",
   "Cabin travel: checking airlines": "سفر در کابین: در حال بررسی ایرلاین‌ها",
