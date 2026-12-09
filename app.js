@@ -586,311 +586,54 @@ function showPetError(message) {
    TRIP MODAL
 ========================================================= */
 
-function ensureTripModal() {
-
-  if ($('tripModal')) return;
-
-  const modal =
-    document.createElement('div');
-
-  modal.className =
-    'modal hidden';
-
-  modal.id =
-    'tripModal';
-
-  modal.innerHTML = `
-
-    <div class="modal-box">
-
-      <button
-        class="close"
-        id="closeTrip"
-        type="button"
-      >
-        ×
-      </button>
-
-      <p class="eyebrow">
-        TRIP PLANNER
-      </p>
-
-      <h2>
-        Plan your pet journey
-      </h2>
-
-      <p>
-        PawVago will use your saved pet profile,
-        route, travel date and database rules
-        to build your travel plan.
-      </p>
-
-      <form id="tripForm">
-
-        <label>
-          From
-          <input
-            id="tripFrom"
-            required
-            placeholder="e.g. Nantes, France"
-          >
-        </label>
-
-        <label>
-          To
-          <input
-            id="tripTo"
-            required
-            placeholder="e.g. Budapest, Hungary"
-          >
-        </label>
-
-        <label>
-          Travel date
-          <input
-            id="tripDate"
-            type="date"
-            required
-            min="${todayISO()}"
-          >
-        </label>
-
-        <button
-          class="btn dark full"
-          type="submit"
-        >
-          Analyze my trip
-        </button>
-
-      </form>
-
-      <div
-        class="notice"
-        id="tripNotice"
-      ></div>
-
-    </div>
-
-  `;
-
-  document.body.appendChild(modal);
-  window.PawVagoCitySearch?.bind($('tripFrom'));
-  window.PawVagoCitySearch?.bind($('tripTo'));
-
-  $('closeTrip').onclick =
-    closeTrip;
-
-  $('tripForm').onsubmit =
-    saveTrip;
-}
-
-
+/* Trip planning uses the full journey builder (members-gate.js) under the dashboard trip card.
+   "Plan a new trip" opens it empty; "Change trip" opens it with the saved trip loaded. */
 function openTrip(editExisting = false) {
-
   pendingTrip = true;
-
-  ensureTripModal();
-
-  if (!user) {
-    auth('login');
-    return;
-  }
-
-  if (!pet) {
-    openPet();
-    return;
-  }
-
+  if (!user) { auth('login'); return; }
+  if (!pet) { openPet(); return; }
   pendingTrip = false;
   tripEditingId = editExisting ? trip?.id || null : null;
-  $('tripNotice').textContent = '';
-  $('tripNotice').className = 'notice';
-
-  window.PawVagoCitySearch?.reset($('tripFrom'));
-  window.PawVagoCitySearch?.reset($('tripTo'));
-  if (editExisting && trip) {
-
-    $('tripFrom').value =
-      trip.from || '';
-
-    $('tripTo').value =
-      trip.to || '';
-
-    $('tripDate').value =
-      trip.date || '';
-
-  } else {
-
-    $('tripFrom').value = '';
-    $('tripTo').value = '';
-    $('tripDate').value = '';
-
-  }
-
-  $('tripModal').classList.remove('hidden');
+  window.PawVagoMembers?.openBuilder(editExisting && trip ? trip : null);
 }
-
 
 function closeTrip() {
-  $('tripModal')?.classList.add('hidden');
+  window.PawVagoMembers?.closeBuilder?.();
 }
 
-
-async function saveTrip(event) {
-
-  event.preventDefault();
-
-  if (!sb || !user?.id) {
-
-    showTripError(
-      'Please log in first.'
-    );
-
-    return;
-  }
-
-  if (!pet?.id) {
-
-    showTripError(
-      'Please save your pet profile first.'
-    );
-
-    return;
-  }
-
-  const from =
-    $('tripFrom').value.trim();
-
-  const to =
-    $('tripTo').value.trim();
-
-  const date =
-    $('tripDate').value;
-
-  if (!from || !to || !date) {
-
-    showTripError(
-      'Please complete all trip fields.'
-    );
-
-    return;
-  }
-
-  const countryNames = new Intl.DisplayNames(['en'], {type:'region'});
-  const pickedCountry = id => {
-    const code = window.PawVagoCitySearch?.country($(id));
-    return code ? (code === 'GB' ? 'United Kingdom' : countryNames.of(code)) : '';
-  };
-  const originCountry =
-    pickedCountry('tripFrom') ||
-    countryFromDestination(from) ||
-    from;
-
-  const destinationCountry =
-    pickedCountry('tripTo') ||
-    countryFromDestination(to) ||
-    to;
-
+/* Save the builder's route as the member's trip: update the trip being edited, otherwise add one.
+   Returns an error message, or '' when saved. */
+async function saveTripFromBuilder({from, to, date, fromCode, toCode, mode}) {
+  if (!sb || !user?.id) return 'Please log in first.';
+  if (!pet?.id) return 'Please save your pet profile first.';
+  from = String(from || '').trim(); to = String(to || '').trim();
+  if (!from || !to || !date) return 'Please complete all trip fields.';
+  const names = new Intl.DisplayNames(['en'], {type:'region'});
+  const countryName = code => /^[A-Z]{2}$/.test(code || '') ? (code === 'GB' ? 'United Kingdom' : names.of(code)) : '';
   const data = {
-
-    user_id:
-      user.id,
-
-    pet_id:
-      pet.id,
-
-    origin_country:
-      originCountry,
-
-    origin_city:
-      from,
-
-    destination_country:
-      destinationCountry,
-
-    destination_city:
-      to,
-
-    travel_date:
-      date,
-
-    status:
-      'planned'
-
+    user_id: user.id,
+    pet_id: pet.id,
+    origin_country: countryName(fromCode) || countryFromDestination(from) || from,
+    origin_city: from,
+    destination_country: countryName(toCode) || countryFromDestination(to) || to,
+    destination_city: to,
+    travel_date: date,
+    status: 'planned',
+    ...(TRIP_MODES.includes(mode) ? {transport_mode: mode} : {})
   };
-
-  let result;
-
-  if (tripEditingId) {
-
-    result = await sb
-      .from('trips')
-      .update(data)
-      .eq('id', tripEditingId)
-      .eq('user_id', user.id)
-      .select()
-      .single();
-
-  } else {
-
-    result = await sb
-      .from('trips')
-      .insert(data)
-      .select()
-      .single();
-
-  }
-
-  if (result.error) {
-
-    console.error(
-      'Trip save error:',
-      result.error
-    );
-
-    showTripError(
-      result.error.message
-    );
-
-    return;
-  }
-
-  trip = {
-
-    ...result.data,
-
-    from:
-      from,
-
-    to:
-      to,
-
-    date:
-      date
-
-  };
-
+  const editing = tripEditingId && trip?.id === tripEditingId;
+  const result = editing
+    ? await sb.from('trips').update(data).eq('id', tripEditingId).eq('user_id', user.id).select().single()
+    : await sb.from('trips').insert(data).select().single();
+  if (result.error) { console.error('Trip save error:', result.error); return result.error.message || 'Trip could not be saved.'; }
+  trip = {...result.data, from, to, date};
+  tripEditingId = trip.id;
   await loadTravelData();
-
-  closeTrip();
-
   render();
+  return '';
 }
+window.saveTripFromBuilder = saveTripFromBuilder;
 
-
-function showTripError(message) {
-
-  const notice =
-    $('tripNotice');
-
-  if (!notice) return;
-
-  notice.textContent =
-    message;
-
-  notice.className =
-    'notice error';
-}
 
 
 /* =========================================================
@@ -2444,7 +2187,6 @@ function bindStaticEvents() {
 
   ensureStyles();
 
-  ensureTripModal();
   $('pvLanguage')?.addEventListener('change', () => setTimeout(() => { if ($('dashboardView')?.classList.contains('active')) render(); }, 0));
 
 

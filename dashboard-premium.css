@@ -16,3 +16,7 @@
 .pv-trip-actions .btn:focus-visible{outline:3px solid #9cc3e4;outline-offset:2px}
 @media(max-width:900px){#dashboardContent>.pv-trip-overview{padding:30px 28px}.pv-trip-overview h2{font-size:32px}.pv-trip-overview .pv-trip-route{font-size:19px}}
 @media(max-width:620px){#dashboardContent>.pv-trip-overview{padding:24px 18px;border-radius:22px}.pv-trip-overview h2{font-size:27px;margin-bottom:14px}.pv-trip-overview-head{align-items:stretch;gap:20px}.pv-trip-overview .pv-trip-route{font-size:17px}.pv-trip-actions{flex-direction:column}.pv-trip-actions .btn{width:100%;font-size:16px}}
+#dashboardContent>#pvTripBuilderSlot{border:0;background:transparent;box-shadow:none;border-radius:0}
+#pvTripBuilderSlot>.pvj-section{border-radius:24px;overflow:hidden}
+.pv-builder-save-note{margin:12px 0 0;font-weight:600;color:#2f6b4f}
+.pv-builder-save-note.error{color:#b42318}
