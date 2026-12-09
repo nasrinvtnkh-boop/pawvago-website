@@ -31,7 +31,7 @@ export default async function handler(req, res) {
     try {
       const url = new URL('https://api.geoapify.com/v1/routing');
       url.searchParams.set('waypoints', `${start[1]},${start[0]}|${end[1]},${end[0]}`);
-      url.searchParams.set('mode', 'transit');
+      url.searchParams.set('mode', req.query?.tmode === 'approximated_transit' ? 'approximated_transit' : 'transit');
       url.searchParams.set('apiKey', geoKey);
       const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
       const data = await response.json().catch(() => null);
