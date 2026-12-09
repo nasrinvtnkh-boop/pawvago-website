@@ -96,3 +96,16 @@ test('the route function ships the data files it reads', () => {
   assert.match(v.functions['api/route.js'].includeFiles, /data\/airports\.json/);
   assert.match(v.functions['api/route.js'].includeFiles, /pet-policy-snapshot\.json/);
 });
+
+test('seller shown by airline name, not bare code', () => {
+  const code = airlineNameIndex(data.policy);
+  const offers = toOffers({itineraries: [{outbound: {carrier: 'AF', duration_minutes: 280, segments: [
+    {marketing_carrier_code: 'AF', flight_number: '1060', departure_airport: 'CDG', arrival_airport: 'EVN',
+     departure_time_local: '2027-01-15T12:35:00', arrival_time_local: '2027-01-15T20:15:00'}]}}]}, code);
+  const seg = offers[0].slices[0].segments[0];
+  assert.equal(seg.marketing_carrier.name, data.policy.airlines.find(a => a.id === 'AF').name);
+  assert.equal(seg.operating_carrier.iata_code, 'AF');
+  const unknown = toOffers({itineraries: [{outbound: {carrier: 'Some Air', segments: [
+    {marketing_carrier_code: 'Q9', flight_number: '1', departure_airport: 'AAA', arrival_airport: 'BBB'}]}}]}, code);
+  assert.equal(unknown[0].slices[0].segments[0].marketing_carrier.name, 'Some Air');
+});
