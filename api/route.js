@@ -1,5 +1,5 @@
 import { allow } from '../lib/rate-limit.js';
-import { flightRoutesHandler } from '../lib/flight-routes.mjs';
+import { flightRoutesHandler } from '../lib/flight-routes.js';
 export default async function handler(req, res) {
   // /api/flight-routes is rewritten here (Hobby plan: max 12 functions). Air route verification.
   if (req.query?.action === 'flights') return flightRoutesHandler(req, res);

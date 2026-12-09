@@ -24,7 +24,7 @@ test('rate limiter: never sends the raw IP and fails open if the store is down',
 });
 
 test('the flight route check is rate limited', async () => {
-  assert.match(await readFile(new URL('../lib/flight-routes.mjs', import.meta.url), 'utf8'), /await allow\(req, res, 'flight-routes'/);
+  assert.match(await readFile(new URL('../lib/flight-routes.js', import.meta.url), 'utf8'), /await allow\(req, res, 'flight-routes'/);
 });
 
 test('paid proxy endpoints are rate limited', async () => {
