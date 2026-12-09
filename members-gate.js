@@ -6,7 +6,6 @@
   const directory = $('airline-directory');
   const fa = () => document.documentElement.lang === 'fa';
   const signedIn = () => { try { return typeof user !== 'undefined' && Boolean(user); } catch (_) { return false; } };
-  const section = () => { try { return typeof dashboardSection !== 'undefined' ? dashboardSection : ''; } catch (_) { return ''; } };
 
   // Invitation card that takes the journey builder's place on the home page.
   const invite = document.createElement('section');
@@ -31,12 +30,12 @@
   const home = document.createElement('div');
   home.hidden = true;
   lab.before(home);
-  let holder = null;
 
+  // Members plan and edit trips from the dashboard trip card (saved trip + analysis); the old builder is not shown there.
   function openBuilder() {
     if (typeof dashboardAction === 'function') dashboardAction('trip');
     sync();
-    setTimeout(() => lab.scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
+    setTimeout(() => document.querySelector('#dashboardView .dash-top')?.scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
   }
 
   function sync() {
@@ -47,21 +46,8 @@
       directory.hidden = !member;
       directory.style.display = member ? '' : 'none';
     }
-    if (member) {
-      const main = document.querySelector('#dashboardView .dashboard-main');
-      if (main && !holder) {
-        holder = document.createElement('div');
-        holder.id = 'pvMemberJourney';
-        main.append(holder);
-      }
-      if (holder && lab.parentElement !== holder) holder.append(lab);
-      if (holder) holder.hidden = section() !== 'trip';
-      lab.hidden = false;
-    } else {
-      if (lab.parentElement !== home.parentElement) home.after(lab);
-      lab.hidden = true;
-      if (holder) holder.hidden = true;
-    }
+    if (lab.parentElement !== home.parentElement) home.after(lab);
+    lab.hidden = true;
   }
 
   // Links to the journey builder: visitors go to the invitation, members to the dashboard.

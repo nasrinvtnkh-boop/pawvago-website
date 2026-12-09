@@ -148,35 +148,55 @@ test('airline rules are for members: visitors are sent to the invitation', async
   await expect(page.locator('#airline-directory')).toBeHidden();
 });
 
-test('one city field per end of the route also sets the country', async ({ page }) => {
+test('trip planning: city search in the trip window (one field per end of the route)', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('pawvago-language', 'fa'));
   await page.route('**/api/geocode?*', route => route.fulfill({ json: { results: [] } }));
   await page.goto('/');
   await signInForTest(page);
+  await page.evaluate(() => { pet = { name: 'Titi', species: 'dog', weight_kg: 6 }; trip = null; render(); });
 
-  await expect(page.locator('#journey-lab')).toBeVisible();
-  await expect(page.locator('#pvj-from-search')).toHaveCount(0);
-  const city = page.locator('#pvj-origin-city');
-  const destination = page.locator('#pvj-dest-city');
+  await expect(page.locator('#journey-lab')).toBeHidden();
+  await page.locator('#newTrip').click();
+  const city = page.locator('#tripFrom');
+  const destination = page.locator('#tripTo');
   await city.fill('Na');
   await page.getByRole('option', { name: /نانت/ }).click();
   await expect(city).toHaveValue('Nantes, France');
-  await expect(page.locator('#pvj-from')).toHaveValue('FR');
-
   await destination.fill('Toro');
   await destination.press('ArrowDown');
   await destination.press('Enter');
   await expect(destination).toHaveValue('Toronto, Canada');
-  await expect(page.locator('#pvj-to')).toHaveValue('CA');
+});
 
-  await city.fill('nowhere');
-  await expect(page.locator('#pvj-from')).toHaveValue('');
-  expect(await city.evaluate(input => input.checkValidity())).toBe(false);
+test('dashboard trip card: saved trip, empty state and the two actions', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('pawvago-language', 'fr'));
+  await page.goto('/');
+  await signInForTest(page);
+  await page.evaluate(() => { pet = { name: 'Titi', species: 'dog', weight_kg: 6 }; trip = { id: 't1', from: 'Nantes, France', to: 'Lyon, France', date: '2027-03-10' }; render(); });
+  const card = page.locator('.pv-trip-overview');
+  await expect(card).toContainText('Analyse du voyage');
+  await expect(card).toContainText('Nantes, France');
+  await expect(card).toContainText('Lyon, France');
+  await expect(page.locator('#newTrip')).toHaveText('Planifier un nouveau voyage');
+  await expect(page.locator('#editTrip')).toHaveText('Modifier le voyage');
+  await expect(page.locator('#journey-lab')).toBeHidden();
+  await expect(page.locator('.dash-top')).toContainText('Tableau de bord');
 
-  await city.fill('Istan');
-  await page.getByRole('option', { name: /استانبول/ }).click();
-  await expect(city).toHaveValue('Istanbul, Türkiye');
-  await expect(page.locator('#pvj-from')).toHaveValue('TR');
+  await page.locator('#editTrip').click();
+  await expect(page.locator('#tripFrom')).toHaveValue('Nantes, France');
+  await expect(page.locator('#tripTo')).toHaveValue('Lyon, France');
+  expect(await page.evaluate(() => tripEditingId)).toBe('t1');
+  await page.locator('#closeTrip').click();
+
+  await page.locator('#newTrip').click();
+  await expect(page.locator('#tripFrom')).toHaveValue('');
+  expect(await page.evaluate(() => tripEditingId)).toBe(null);
+  await page.locator('#closeTrip').click();
+
+  await page.evaluate(() => { trip = null; render(); });
+  await expect(card).toContainText('Vous n’avez pas encore de voyage enregistré');
+  await expect(page.locator('#editTrip')).toHaveCount(0);
+  await expect(page.locator('#newTrip')).toBeVisible();
 });
 
 test('keyboard visitors can open and close the airline directory', async ({ page }) => {
