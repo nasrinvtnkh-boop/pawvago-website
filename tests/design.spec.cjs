@@ -221,6 +221,30 @@ test('dashboard Plan a trip screenshots (fr desktop, fa mobile)', async ({ brows
   }
 });
 
+test('dashboard: the logo and the browser Back button return to the home page', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => typeof dashboardAction === 'function');
+  await page.evaluate(() => { user = { id: 'test-member' }; pet = { name: 'Titi', species: 'dog', weight_kg: 6 }; dashboardAction('dashboard'); });
+  await expect(page.locator('#dashboardView')).toHaveClass(/active/);
+  await expect(page).toHaveURL(/#dashboard$/);
+
+  await page.goBack();
+  await expect(page.locator('#homeView')).toHaveClass(/active/);
+  await expect(page.locator('#dashboardView')).not.toHaveClass(/active/);
+
+  await page.goForward();
+  await expect(page.locator('#dashboardView')).toHaveClass(/active/);
+
+  await page.locator('header .brand').first().click();
+  await expect(page.locator('#homeView')).toHaveClass(/active/);
+  await expect(page.locator('#dashboardView')).not.toHaveClass(/active/);
+
+  // Switching dashboard sections does not add extra Back steps.
+  await page.evaluate(() => { dashboardAction('dashboard'); dashboardAction('documents'); dashboardAction('places'); });
+  await page.goBack();
+  await expect(page.locator('#homeView')).toHaveClass(/active/);
+});
+
 test('keyboard visitors can open and close the airline directory', async ({ page }) => {
   await page.goto('/');
   await memberAtHome(page);
