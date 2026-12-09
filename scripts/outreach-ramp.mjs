@@ -6,3 +6,18 @@ export function dailyBudget(rampStart, cap = 150, today = new Date()) {
   const week = Math.max(0, Math.floor((today - start) / (7 * 864e5)));
   return Math.min(cap, week < RAMP.length ? RAMP[week] : cap);
 }
+
+/* Start of the current day in Paris, as a UTC instant (handles summer time). */
+export function parisDayStart(now = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(p => [p.type, p.value]));
+  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  const offset = asUtc - Math.floor(now.getTime() / 1000) * 1000; // Paris offset from UTC, in ms
+  return new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day) - offset);
+}
+
+/* One daily quota per Paris day, however many times the job runs: what was already sent today
+   (first emails and follow-ups) is taken off the budget. */
+export function remainingToday(budget, sentToday) {
+  return Math.max(0, budget - Math.max(0, sentToday || 0));
+}

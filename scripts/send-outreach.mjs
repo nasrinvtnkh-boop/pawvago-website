@@ -5,7 +5,7 @@
    Replies go to r-<token>@reply.pawvago.com and are handled by api/outreach-inbound.js. */
 import { readFileSync } from 'node:fs';
 import { buildEmail, replyAddress, SENDER } from './outreach-templates.mjs';
-import { dailyBudget } from './outreach-ramp.mjs';
+import { dailyBudget, parisDayStart, remainingToday } from './outreach-ramp.mjs';
 
 const { SUPABASE_URL: SB, SUPABASE_SERVICE_ROLE_KEY: KEY, BREVO_API_KEY: BREVO } = process.env;
 const CITY_DATA = JSON.parse(readFileSync(new URL('../data/places-cities.json', import.meta.url), 'utf8'));
@@ -27,8 +27,13 @@ const [settings] = await rest('outreach_settings?select=sending_enabled,note,cit
 if (!settings?.sending_enabled && !DRY) { console.log(`Sending is switched off in outreach_settings: ${settings?.note || ''}`); process.exit(0); }
 
 const CITIES = settings?.cities || ['Paris'];
-let budget = dailyBudget(settings?.ramp_start, settings?.daily_limit ?? 150);
-console.log(`Daily budget today: ${budget} emails for ${CITIES.length} cities.`);
+// A late or repeated run (GitHub schedule delays, manual runs) must not send a second quota the same day.
+const dayStart = parisDayStart().toISOString();
+const sentToday = (await rest(`outreach?select=id&or=(sent_at.gte.${dayStart},followed_up_at.gte.${dayStart})`)).length;
+const quota = dailyBudget(settings?.ramp_start, settings?.daily_limit ?? 150);
+let budget = remainingToday(quota, sentToday);
+console.log(`Daily budget today: ${quota} emails for ${CITIES.length} cities; already sent today: ${sentToday}; left: ${budget}.`);
+if (budget <= 0) { console.log("Today's emails have already been sent: nothing more to send."); process.exit(0); }
 const totals = [];
 for (const [i, CITY] of CITIES.entries()) {
   if (budget <= 0) break;
