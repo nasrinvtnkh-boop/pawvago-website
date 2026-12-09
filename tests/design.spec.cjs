@@ -193,6 +193,16 @@ test('Plan a trip: the builder is filled with the saved trip, in French', async 
   await expect(page.locator('#pvj-date')).toHaveValue('2027-03-10');
   await expect(page.locator('input[name="pvj-mode"][value="rail"]')).toBeChecked();
   expect(await page.evaluate(() => tripEditingId)).toBe('t1');
+  // Results panel styles (white text on the dark panel, dark text on light cards) also apply in the dashboard.
+  await page.locator('input[name="pvj-mode"][value="rail"]').check();
+  const colours = await page.evaluate(() => {
+    const card = document.createElement('article'); card.className = 'pvj-ground-card';
+    card.innerHTML = '<div class="pvj-ground-card-head"><h5>SNCF</h5></div><p>Note</p>';
+    document.getElementById('pvj-results').append(card);
+    const c = getComputedStyle(card.querySelector('h5')).color, bg = getComputedStyle(card).backgroundColor;
+    card.remove(); return {c, bg};
+  });
+  expect(colours.c).not.toBe(colours.bg);
   await page.evaluate(() => dashboardAction('documents'));
   await expect(page.locator('#journey-lab')).toBeHidden();
 });
