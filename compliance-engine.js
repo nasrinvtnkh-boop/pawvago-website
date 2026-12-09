@@ -1,0 +1,224 @@
+/* PawVago compliance engine: the ONE place that turns a trip into its document
+   requirements and deadlines, for every transport mode.
+
+   Rules come only from the reviewed policy snapshot (data/pet-policy-snapshot.json) and
+   its official sources:
+   - EU entry and intra-EU travel: eu_requirements (legal basis, 21-day wait, titre-exempt list).
+   - Great Britain: gb_requirements (listed origins, blood-test source).
+   - Dog tapeworm windows: countries[].dog_tapeworm_hours.
+   - Other destinations: countries[].pet_entry (official checklist text and source).
+   Where PawVago has no reviewed rule, the item says so and links nowhere it cannot back up.
+   Deadlines are only computed where the rule itself is structured; text-only rules keep
+   their official wording and point to the source for timing. */
+(function (root) {
+  'use strict';
+
+  const DAY = 86400000;
+  const iso = d => d.toISOString().slice(0, 10);
+  const parse = s => { const d = new Date(String(s || '') + 'T12:00:00Z'); return Number.isNaN(d.getTime()) ? null : d; };
+  const addDays = (d, n) => new Date(d.getTime() + n * DAY);
+  const addMonths = (d, n) => {
+    const r = new Date(d.getTime());
+    const day = r.getUTCDate();
+    r.setUTCDate(1); r.setUTCMonth(r.getUTCMonth() + n);
+    const last = new Date(Date.UTC(r.getUTCFullYear(), r.getUTCMonth() + 1, 0)).getUTCDate();
+    r.setUTCDate(Math.min(day, last));
+    return r;
+  };
+
+  // Territories that issue or accept the EU pet passport for non-commercial movements
+  // (kept from the reviewed dashboard rules; EU-associated countries come from the snapshot).
+  const PASSPORT_PARTNERS = new Set('AD CH FO GI GL IS LI MC NO SM VA'.split(' '));
+  // EU antibody-test rule: blood sample at least 30 days after vaccination, entry at least 3 months after the sample.
+  const TITRE_AFTER_VACCINE_DAYS = 30, TITRE_WAIT_MONTHS = 3;
+  // An EU animal health certificate must be presented at the first EU entry point within 10 days of issue.
+  const EU_CERT_VALID_DAYS = 10;
+
+  const EU_ENTRY_RULES = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en';
+  const EU_ENTRY_POINTS = 'https://food.ec.europa.eu/animals/movement-pets/travellers-points-entry_en';
+  const FR_ENTRY_RULES = 'https://www.douane.gouv.fr/demarche/vous-voyagez-avec-un-chien-chat-ou-furet';
+
+  const txt = (en, fa) => ({en, fa});
+
+  function verificationOf(source, reviewedOn, today) {
+    const engine = root.PawVagoEngine;
+    return engine ? engine.verification({source, reviewedOn, today}) : (source && reviewedOn ? 'verified' : 'unavailable');
+  }
+
+  /* requirements(ctx, policy, opts) ->
+     {regime, items:[{id, kind, title, detail, mandatory, country, authority, validity,
+                      due:{earliest, latest}|null, source, verification}], notes:[], sources:[]} */
+  function requirements(ctx = {}, policy = {}, opts = {}) {
+    const countries = policy.countries || [];
+    const NIR = {code: 'GB-NIR', name: 'Northern Ireland', region: 'EU-associated'};
+    const from = ctx.from === 'GB-NIR' ? NIR : countries.find(c => c.code === ctx.from);
+    const to = ctx.to === 'GB-NIR' ? null : countries.find(c => c.code === ctx.to);
+    const travel = parse(ctx.date);
+    const today = opts.today || ctx.today || '';
+    const species = String(ctx.species || '').toLowerCase();
+    const out = {regime: 'unknown', items: [], notes: [], sources: []};
+    const add = item => { out.items.push({mandatory: true, kind: 'document', due: null, authority: null, validity: null, ...item}); };
+    const span = (earliest, latest) => travel ? {earliest: earliest ? iso(earliest) : null, latest: latest ? iso(latest) : null} : null;
+
+    if (!from || !to) {
+      out.regime = 'unknown';
+      add({id: 'route-unverified', title: txt('Not verified - contact the destination authority', 'تأیید نشده - با مرجع کشور مقصد تماس بگیرید'),
+        detail: txt('PawVago has no reviewed entry rules for this route yet.', 'پاواگو هنوز قوانین ورود بررسی‌شده‌ای برای این مسیر ندارد.'),
+        verification: 'unavailable', source: null});
+      return out;
+    }
+    if (!['dog', 'cat'].includes(species)) {
+      out.regime = 'species-unverified';
+      add({id: 'species-unverified', country: to.code,
+        title: txt('Not verified - contact the destination authority', 'تأیید نشده - با مرجع کشور مقصد تماس بگیرید'),
+        detail: txt('PawVago reviews entry rules for dogs and cats only.', 'پاواگو فقط قوانین ورود سگ و گربه را بررسی می‌کند.'),
+        verification: 'unavailable', source: null});
+      return out;
+    }
+    if (from.code === to.code) {
+      out.regime = 'domestic';
+      out.notes.push(txt('Domestic journey: national rules and the operator’s own rules apply; no border documents are calculated.',
+        'سفر داخلی: قوانین ملی و قوانین شرکت حمل‌کننده اعمال می‌شود؛ مدارک مرزی محاسبه نمی‌شود.'));
+      return out;
+    }
+
+    const eu = policy.eu_requirements || {}, gb = policy.gb_requirements || {}, src = policy.official_sources || {};
+    const euZone = c => c.region === 'EU' || Boolean(c.eu_territory);
+    const euArrive = euZone(to) || to.region === 'EU-associated';
+    const passportOrigin = euZone(from) || from.region === 'EU-associated' || PASSPORT_PARTNERS.has(from.code);
+    const gbEntry = to.region === 'GB' && from.region !== 'GB';
+    const waitDays = Number(eu.primary_rabies_wait_days) || 21;
+    const rabiesLatest = travel ? addDays(travel, -waitDays) : null;
+
+    const microchip = (source, reviewed, latest = rabiesLatest) => add({id: 'microchip', country: to.code,
+      title: txt('Microchip identification', 'شناسایی با میکروچیپ'),
+      detail: txt('ISO microchip implanted before (or on the day of) the rabies vaccination; the number must match every document.',
+        'میکروچیپ استاندارد ISO باید پیش از واکسن هاری (یا همان روز) کاشته شود و شماره‌اش با همهٔ مدارک یکی باشد.'),
+      authority: txt('Veterinarian', 'دامپزشک'), due: span(null, latest),
+      source, verification: verificationOf(source, reviewed, today)});
+    const rabies = (source, reviewed, latest = rabiesLatest) => add({id: 'rabies', country: to.code,
+      title: txt('Valid rabies vaccination', 'واکسن معتبر هاری'),
+      detail: txt('After a first (primary) vaccination, wait at least ' + waitDays + ' days before entry. Boosters given before the previous one expires need no new wait.',
+        'پس از واکسن اولیه دست‌کم ' + waitDays + ' روز تا ورود صبر کنید. یادآوری که پیش از انقضای واکسن قبلی زده شود انتظار تازه ندارد.'),
+      authority: txt('Authorised veterinarian', 'دامپزشک مجاز'), validity: txt('As stated by the vaccine manufacturer', 'طبق اعلام سازندهٔ واکسن'),
+      due: span(null, latest), source, verification: verificationOf(source, reviewed, today)});
+    const tapeworm = source => {
+      const hours = to.dog_tapeworm_hours;
+      if (species !== 'dog' || !Array.isArray(hours)) return;
+      const [min, max] = hours;
+      // Safe calendar days for any arrival time on the travel day: inside [max h, min h] before arrival.
+      add({id: 'tapeworm', country: to.code,
+        title: txt('Tapeworm (Echinococcus) treatment', 'درمان انگل نواری (اکینوکوک)'),
+        detail: txt('A vet must give and record the treatment ' + min + '–' + max + ' hours before arrival. Any time on the dates shown is inside that window whatever your arrival time. Some routes are exempt; check the official source.',
+          'دامپزشک باید درمان را ' + min + ' تا ' + max + ' ساعت پیش از ورود انجام دهد و ثبت کند. هر ساعتی در تاریخ‌های نشان‌داده‌شده، صرف‌نظر از ساعت ورود، در این بازه است. برخی مسیرها معاف‌اند؛ منبع رسمی را بررسی کنید.'),
+        authority: txt('Veterinarian', 'دامپزشک'),
+        due: travel ? {earliest: iso(addDays(travel, -Math.floor(max / 24) + 1)), latest: iso(addDays(travel, -Math.ceil(min / 24) - 1))} : null,
+        source, verification: verificationOf(source, eu.reviewed_on || gb.reviewed_on, today)});
+    };
+
+    if (euArrive) {
+      const source = src.eu, reviewed = eu.reviewed_on;
+      out.sources.push(source);
+      if (passportOrigin) {
+        out.regime = 'eu-passport';
+        microchip(source, reviewed);
+        rabies(source, reviewed);
+        add({id: 'eu-passport', country: to.code, title: txt('EU pet passport', 'پاسپورت اروپایی حیوان'),
+          detail: txt('Valid passport (or the equivalent issued in ' + from.name + ') showing the microchip and rabies vaccination.',
+            'پاسپورت معتبر (یا معادل صادرشده در ' + from.name + ') که میکروچیپ و واکسن هاری در آن ثبت شده باشد.'),
+          authority: txt('Authorised veterinarian', 'دامپزشک مجاز'), source, verification: verificationOf(source, reviewed, today)});
+      } else {
+        out.regime = 'eu-third-country';
+        const exempt = (eu.titre_exempt_origins || []).includes(from.code);
+        const sampleLatest = travel ? addMonths(travel, -TITRE_WAIT_MONTHS) : null;
+        const vaccineLatest = exempt ? rabiesLatest : (sampleLatest && addDays(sampleLatest, -TITRE_AFTER_VACCINE_DAYS));
+        microchip(source, reviewed, vaccineLatest);
+        rabies(source, reviewed, vaccineLatest);
+        if (!exempt) add({id: 'rabies-titre', country: to.code,
+          title: txt('Rabies antibody titre test', 'آزمایش تیتر آنتی‌بادی هاری'),
+          detail: txt('Blood sample at least ' + TITRE_AFTER_VACCINE_DAYS + ' days after vaccination, tested in an EU-approved laboratory (at least 0.5 IU/ml); enter no sooner than ' + TITRE_WAIT_MONTHS + ' months after the sample.',
+            'نمونهٔ خون دست‌کم ' + TITRE_AFTER_VACCINE_DAYS + ' روز پس از واکسن، در آزمایشگاه مورد تأیید اتحادیه (حداقل ۰٫۵ واحد در میلی‌لیتر)؛ ورود زودتر از ' + TITRE_WAIT_MONTHS + ' ماه پس از نمونه‌گیری ممکن نیست.'),
+          authority: txt('EU-approved laboratory', 'آزمایشگاه مورد تأیید اتحادیه اروپا'),
+          validity: txt('Valid for life if boosters are kept up to date', 'با یادآورهای به‌موقع همیشه معتبر است'),
+          due: span(null, sampleLatest), source: eu.titre_exempt_source || source, verification: verificationOf(eu.titre_exempt_source || source, reviewed, today)});
+        else out.notes.push(txt(from.name + ' is on the EU list of countries exempt from the antibody test (if the pet has only been in listed countries or the EU).',
+          from.name + ' در فهرست کشورهای معاف از آزمایش تیتر اتحادیه است (اگر حیوان فقط در کشورهای فهرست‌شده یا اتحادیه بوده باشد).'));
+        add({id: 'eu-health-certificate', country: to.code, title: txt('EU animal health certificate', 'گواهی رسمی سلامت حیوان اتحادیه اروپا'),
+          detail: txt('Issued or endorsed by the official veterinary authority of ' + from.name + '; present it at the first EU entry point within ' + EU_CERT_VALID_DAYS + ' days of issue.',
+            'صادرشده یا تأییدشده توسط مرجع رسمی دامپزشکی ' + from.name + '؛ ظرف ' + EU_CERT_VALID_DAYS + ' روز از صدور در اولین نقطهٔ ورود به اتحادیه ارائه شود.'),
+          authority: txt('Official veterinary authority of ' + from.name, 'مرجع رسمی دامپزشکی ' + from.name),
+          validity: txt(EU_CERT_VALID_DAYS + ' days from issue to entry', EU_CERT_VALID_DAYS + ' روز از صدور تا ورود'),
+          due: span(travel && addDays(travel, -EU_CERT_VALID_DAYS), travel), source, verification: verificationOf(source, reviewed, today)});
+        add({id: 'eu-declaration', country: to.code, title: txt('Non-commercial movement declaration', 'اظهارنامهٔ جابه‌جایی غیرتجاری'),
+          detail: txt('Signed declaration; present the pet and documents at a designated EU entry point.', 'اظهارنامهٔ امضاشده؛ حیوان و مدارک را در نقطهٔ مجاز ورود به اتحادیه ارائه کنید.'),
+          due: span(null, travel), source, verification: verificationOf(source, reviewed, today)});
+      }
+      if (out.regime === 'eu-third-country') {
+        // Official pages for third-country entry, kept from the reviewed dashboard rules.
+        out.sources.push(EU_ENTRY_RULES, EU_ENTRY_POINTS);
+        if (to.code === 'FR') out.sources.unshift(FR_ENTRY_RULES);
+      }
+      tapeworm(source);
+      if (eu.legal_basis) out.notes.push(txt('Legal basis: ' + eu.legal_basis + '.', 'مبنای قانونی: ' + eu.legal_basis + '.'));
+      return out;
+    }
+
+    if (gbEntry) {
+      out.regime = 'gb';
+      const source = gb.source || src.gb, reviewed = gb.reviewed_on;
+      const listed = euZone(from) || (gb.listed_origins || []).includes(from.code);
+      out.sources.push(source);
+      const sampleLatest = travel ? addMonths(travel, -TITRE_WAIT_MONTHS) : null;
+      const vaccineLatest = listed ? rabiesLatest : (sampleLatest && addDays(sampleLatest, -TITRE_AFTER_VACCINE_DAYS));
+      microchip(source, reviewed, vaccineLatest);
+      rabies(source, reviewed, vaccineLatest);
+      add({id: 'gb-document', country: 'GB', title: txt('Approved pet travel document for Great Britain', 'مدرک سفر مورد تأیید بریتانیا'),
+        detail: txt('Pet passport or animal health certificate accepted by Great Britain.', 'پاسپورت حیوان یا گواهی سلامتی که بریتانیا می‌پذیرد.'),
+        source, verification: verificationOf(source, reviewed, today)});
+      if (!listed) add({id: 'rabies-titre', country: 'GB', title: txt('Rabies blood test', 'آزمایش خون هاری'),
+        detail: txt('Blood sample at least ' + TITRE_AFTER_VACCINE_DAYS + ' days after vaccination; enter no sooner than ' + TITRE_WAIT_MONTHS + ' months after the sample.',
+          'نمونهٔ خون دست‌کم ' + TITRE_AFTER_VACCINE_DAYS + ' روز پس از واکسن؛ ورود زودتر از ' + TITRE_WAIT_MONTHS + ' ماه پس از نمونه‌گیری ممکن نیست.'),
+        due: span(null, sampleLatest), source: gb.blood_test_source || source, verification: verificationOf(gb.blood_test_source || source, reviewed, today)});
+      tapeworm(source);
+      out.notes.push(txt('Pets entering Great Britain must use an approved route.', 'ورود حیوان به بریتانیا فقط از مسیرهای تأییدشده ممکن است.'));
+      if (src.gb_routes) out.sources.push(src.gb_routes);
+      return out;
+    }
+
+    const entry = to.pet_entry;
+    const list = (from.code === 'US' && entry?.us_checklist) || entry?.checklist || [];
+    const source = (from.code === 'US' && entry?.us_source) || entry?.source || null;
+    if (list.length && source) {
+      out.regime = 'official-checklist';
+      out.sources.push(source, ...(entry.extra_sources || []));
+      // Official wording kept as published; timing stays with the source.
+      list.forEach((line, i) => add({id: 'entry-' + (i + 1), country: to.code, title: txt(line, line), detail: null,
+        authority: txt('Veterinary authority of ' + to.name, 'مرجع دامپزشکی ' + to.name), source,
+        verification: verificationOf(source, entry.reviewed_on, today)}));
+      out.notes.push(txt('Deadlines for ' + to.name + ' are in the official source; PawVago does not calculate them yet.',
+        'مهلت‌های ' + to.name + ' در منبع رسمی آمده است؛ پاواگو هنوز آن‌ها را محاسبه نمی‌کند.'));
+      return out;
+    }
+
+    out.regime = 'unverified';
+    const official = src[to.code.toLowerCase()] || null;
+    add({id: 'entry-unverified', country: to.code,
+      title: txt('Not verified - contact the destination authority', 'تأیید نشده - با مرجع کشور مقصد تماس بگیرید'),
+      detail: txt('PawVago has no reviewed entry checklist for ' + to.name + ' yet.' + (official ? ' Use the official tool linked here.' : ''),
+        'پاواگو هنوز چک‌لیست بررسی‌شدهٔ ورود به ' + to.name + ' را ندارد.' + (official ? ' از ابزار رسمی پیوندشده استفاده کنید.' : '')),
+      source: official, verification: 'unavailable'});
+    if (official) out.sources.push(official);
+    return out;
+  }
+
+  // Dated items in chronological order, for timelines and reminders.
+  function timeline(result) {
+    return (result?.items || []).filter(i => i.due?.latest || i.due?.earliest)
+      .slice().sort((a, b) => String(a.due.latest || a.due.earliest).localeCompare(String(b.due.latest || b.due.earliest)));
+  }
+
+  const api = Object.freeze({requirements, timeline, addMonths, addDays,
+    TITRE_AFTER_VACCINE_DAYS, TITRE_WAIT_MONTHS, EU_CERT_VALID_DAYS});
+  root.PawVagoCompliance = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);

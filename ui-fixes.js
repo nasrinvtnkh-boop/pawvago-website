@@ -170,6 +170,8 @@
         const current = state().t;
         if (current) saveMode(current, mode);
         render();
+        // The shared checklist swaps its transport-specific items for the new mode.
+        document.dispatchEvent(new CustomEvent('pawvago:trip-mode', {detail: {mode}}));
       }));
     }
     x.querySelectorAll('[data-pv-mode]').forEach(b => {
