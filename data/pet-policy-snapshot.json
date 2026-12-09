@@ -575,14 +575,20 @@
       "notes_fa": "کابین: حیوان و کیف نرم مجموعاً تا ۸ کیلوگرم؛ ۴۶ × ۲۸ × ۲۴ سانتی‌متر. بار: حیوان و باکس سخت مجموعاً تا ۷۵ کیلوگرم. سگ و گربهٔ پوزه‌کوتاه در بار ممنوع‌اند. افزودن حیوان بار دست‌کم ۲۴ ساعت قبل از حرکت؛ رزرو ظرفیت حیوان جدا از قوانین وزن و ابعاد است.",
       "sources": [
         "https://wwws.airfrance.fr/en/information/passagers/voyager-avec-son-animal-chien-chat",
-        "https://img.static-af.com/m/7f1bd7d991219e4c/original/Travel-Pets-Checklist-FR.pdf"
+        "https://img.static-af.com/m/7f1bd7d991219e4c/original/Travel-Pets-Checklist-FR.pdf",
+        "https://corporate.airfrance.com/en/press-releases/hop-becomes-air-france-hop"
       ],
       "short_nosed": {
         "hold": {
           "status": "blocked",
           "source": "https://wwws.airfrance.fr/en/information/passagers/voyager-avec-son-animal-chien-chat"
         }
-      }
+      },
+      "search_aliases": [
+        "HOP!",
+        "Air France HOP",
+        "Air France Hop"
+      ]
     },
     {
       "id": "AI",
@@ -5722,6 +5728,52 @@
         "https://www.xiamenair.com/en-id/article-detail?articleLink=%2Fcms-i18n-ow%2Fcms-en-id%2Fchannels%2F10330.json"
       ],
       "reviewed_on": "2026-12-06"
+    },
+    {
+      "id": "4Y",
+      "name": "Discover Airlines",
+      "region": "Europe",
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        55,
+        40,
+        23
+      ],
+      "max_linear_cm": 118,
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_required": true,
+      "source": "https://www.discover-airlines.com/xx/en/book/special-requests/pets/animal-in-cabin",
+      "cabin_blocked_countries": [
+        "GB",
+        "IS",
+        "MV",
+        "SC"
+      ],
+      "cabin_blocked_destinations": [
+        "MU"
+      ],
+      "hold": {
+        "allowed": true,
+        "max_combined_kg": null,
+        "dimensions_cm": null,
+        "requires_hard_crate": true,
+        "source": "https://www.discover-airlines.com/xx/en/book/special-requests/pets/animal-cargo-hold",
+        "weight_policy": "not_published",
+        "notes": "Dogs and cats over 8 kg with carrier, in an IATA-compliant crate, only on direct Discover Airlines flights to/from Frankfurt or Munich (no connections); short and medium haul only on A320. Register at least 72 hours before departure. No published hold weight maximum."
+      },
+      "notes": "Cabin: dogs and cats only, up to 2 animals in one carrier, 8 kg including carrier, bag up to 55 × 40 × 23 cm (118 cm total). Minimum age 15 weeks (6 months to/from the USA). Advance registration and confirmation required, plus the cabin-pet form at check-in. No cabin pets to/from Reykjavik, Shannon, Savonlinna, Malé, Mahé or the UK, or to Mauritius. To the USA, dogs only via Philadelphia (PHL) with CDC documents. Hold: only on direct Discover flights to/from Frankfurt or Munich. Max 2 animals per passenger.",
+      "notes_fa": "کابین: فقط سگ و گربه، حداکثر ۲ حیوان در یک کیف، مجموعاً تا ۸ کیلوگرم، کیف تا ۵۵ × ۴۰ × ۲۳ سانتی‌متر. حداقل سن ۱۵ هفته (برای آمریکا ۶ ماه). ثبت و تأیید قبلی لازم است. به/از ریکیاویک، شانون، ساوونلینا، ماله، ماهه و بریتانیا، و به موریس در کابین پذیرفته نمی‌شود. سگ به آمریکا فقط از فیلادلفیا. بار: فقط پرواز مستقیم دیسکاور از/به فرانکفورت یا مونیخ؛ ثبت ۷۲ ساعت قبل.",
+      "verification_note": "Shannon (Ireland) and Savonlinna (Finland) are single-airport exclusions and are not blocked country-wide; check them on the airline page.",
+      "sources": [
+        "https://www.discover-airlines.com/xx/en/book/special-requests/pets/animal-in-cabin",
+        "https://www.discover-airlines.com/xx/en/book/special-requests/pets/animal-cargo-hold"
+      ],
+      "reviewed_on": "2026-12-09"
     }
   ],
   "countries": [
@@ -7221,11 +7273,11 @@
     ]
   },
   "catalog_info": {
-    "total": 164,
-    "reviewed": 160,
+    "total": 165,
+    "reviewed": 161,
     "unverified": 3,
     "scope": "Major and regionally relevant passenger airlines; not an exhaustive list of all licensed airlines worldwide.",
-    "updated_on": "2026-12-06",
+    "updated_on": "2026-12-09",
     "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default.",
     "ceased": 1
   },

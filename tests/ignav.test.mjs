@@ -125,3 +125,12 @@ test('short operator name MEA maps to Middle East Airlines', () => {
   const code = airlineNameIndex(data.policy);
   assert.equal(code('MEA', 'ME'), 'ME');
 });
+
+test('HOP! maps to Air France; Discover Airlines is a reviewed airline', () => {
+  const code = airlineNameIndex(data.policy);
+  assert.equal(code('HOP!', 'AF'), 'AF');
+  assert.equal(code('Discover Airlines', 'LH'), '4Y');
+  const d4y = data.policy.airlines.find(a => a.id === '4Y');
+  assert.equal(d4y.cabin_max_kg, 8);
+  assert.ok(d4y.sources.every(s => s.startsWith('https://www.discover-airlines.com/')));
+});

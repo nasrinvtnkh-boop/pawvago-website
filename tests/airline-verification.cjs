@@ -6,7 +6,7 @@ const find=id=>d.airlines.find(a=>a.id===id);
 const base={species:'dog',petKg:4,cabinKg:1,crateKg:5,cabinDims:[40,25,20],crateDims:[70,50,50],breed:'Labrador',snub:false,from:'FR',to:'PT',placement:'any'};
 const ev=(id,extra={})=>c.window.PawVagoAirMatcher.evaluate([find(id)],{...base,...extra}).entries[0];
 
-assert.equal(d.airlines.length,164);
+assert.equal(d.airlines.length,165);
 for(const a of d.airlines){
   assert.ok(['reviewed','unverified','ceased_operations'].includes(a.policy_status),a.id);
   if(a.policy_status==='reviewed'){
