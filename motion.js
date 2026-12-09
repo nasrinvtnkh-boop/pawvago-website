@@ -60,7 +60,7 @@
     document.addEventListener("click", e => {
       if (!nav.contains(e.target) && !toggle.contains(e.target)) closeMenu();
     });
-    window.matchMedia("(min-width: 1181px)").addEventListener?.("change", e => {
+    window.matchMedia("(min-width: 1360px)").addEventListener?.("change", e => {
       if (e.matches) closeMenu();
     });
   }

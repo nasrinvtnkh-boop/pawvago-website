@@ -249,6 +249,24 @@ test('dashboard: the logo and the browser Back button return to the home page', 
   await expect(page.locator('#homeView')).toHaveClass(/active/);
 });
 
+test('wide screens show the menu links in the header bar; narrow screens keep the Menu button', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  for (const href of ['#journey-lab', '/places', '#how', '#mobile-app', '#contact']) {
+    await expect(page.locator(`.site-nav .desktop-nav a[href="${href}"]`)).toBeVisible();
+  }
+  await expect(page.locator('.site-nav .pv-menu-toggle')).toBeHidden();
+  const fits = await page.evaluate(() => {
+    const links = [...document.querySelectorAll('.site-nav .desktop-nav a')].map(a => a.getBoundingClientRect());
+    const picker = document.querySelector('.site-nav .pv-language-picker').getBoundingClientRect();
+    return Math.max(...links.map(r => r.right)) < picker.left;
+  });
+  expect(fits).toBe(true);
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await expect(page.locator('.site-nav .pv-menu-toggle')).toBeVisible();
+  await expect(page.locator('.site-nav .desktop-nav a[href="#how"]')).toBeHidden();
+});
+
 test('keyboard visitors can open and close the airline directory', async ({ page }) => {
   await page.goto('/');
   await memberAtHome(page);

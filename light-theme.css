@@ -179,3 +179,29 @@ html body .site-nav .pv-language-menu :is(ul, ol, [role="listbox"], .pv-language
 html body .site-nav .pv-language-menu > summary, html body .site-nav .pv-language-menu > summary * { color: #fff !important; }
 /* Small "verified on" chips in the airline directory */
 html body .pvj-policy-chip { color: var(--lt-muted) !important; }
+
+/* ---------- Header links shown in the bar on wide screens (the Menu button stays on narrow screens) ---------- */
+@media (min-width: 1360px) {
+  html body .site-nav > .brand { margin-right: 0 !important; }
+  html body .site-nav .desktop-nav:not(.pv-mobile-open) {
+    display: flex !important; align-items: center; gap: clamp(12px, 1.2vw, 24px);
+    order: 0; margin: 0 auto 0 clamp(14px, 1.6vw, 36px) !important; padding: 0 !important;
+    position: static !important; background: none !important; border: 0 !important; box-shadow: none !important;
+    flex-wrap: nowrap; min-width: 0;
+  }
+  html body .site-nav .desktop-nav a {
+    color: var(--lt-ink) !important; font-size: 14px !important; font-weight: 600 !important; white-space: nowrap;
+    padding: 8px 2px !important; border-radius: 0 !important; background: none !important; transform: none !important;
+    position: relative; text-decoration: none;
+  }
+  html body .site-nav .desktop-nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; border-radius: 2px;
+    background: var(--lt-accent) !important; transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+  }
+  html body .site-nav .desktop-nav a:hover, html body .site-nav .desktop-nav a:focus-visible { color: var(--lt-accent) !important; }
+  html body .site-nav .desktop-nav a:hover::after, html body .site-nav .desktop-nav a:focus-visible::after { transform: scaleX(1); }
+  html body .site-nav .pv-menu-toggle { display: none !important; }
+}
+@media (min-width: 1360px) and (prefers-reduced-motion: reduce) {
+  html body .site-nav .desktop-nav a::after { transition: none; }
+}
