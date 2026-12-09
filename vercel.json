@@ -118,6 +118,14 @@
       "destination": "/api/airline-page?lang=fr"
     },
     {
+      "source": "/airline-pet-carrier-size",
+      "destination": "/api/airline-page?view=carrier"
+    },
+    {
+      "source": "/fr/taille-sac-animal-avion",
+      "destination": "/api/airline-page?lang=fr&view=carrier"
+    },
+    {
       "source": "/fr",
       "destination": "/fr/index.html"
     },

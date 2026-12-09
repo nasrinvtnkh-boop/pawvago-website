@@ -101,3 +101,20 @@ test('destination guides: every rule has an official source, EN + FR with hrefla
   }
   assert.match(guidesIndex(data, 'fr'), /Grande-Bretagne/);
 });
+
+test('carrier size page: computed table, FAQ JSON-LD, hreflang and sitemap entry', async () => {
+  const { carrierPage, carrierData, CARRIER_BASE } = await import('../api/airline-page.js');
+  const d = carrierData(snap);
+  assert.ok(d.sized.length > 0 && d.typical);
+  for (const lang of ['en', 'fr']) {
+    const html = carrierPage(snap, lang);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://www\\.pawvago\\.com${CARRIER_BASE[lang]}">`));
+    assert.match(html, /hreflang="fr"/);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.equal((html.match(/<tr><th scope="row">/g) || []).length, d.sized.length);
+  }
+  const { buildSitemap } = await load('sitemap.js');
+  const xml = buildSitemap([], snap, null);
+  assert.match(xml, /\/airline-pet-carrier-size</);
+  assert.match(xml, /\/fr\/taille-sac-animal-avion</);
+});
