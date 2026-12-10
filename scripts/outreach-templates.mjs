@@ -3,7 +3,7 @@ export const SENDER = { name: 'Nasrin – PawVago', email: 'contact@pawvago.com'
 export const REPLY_DOMAIN = 'reply.pawvago.com';
 export const LEGAL = "PawVago — 24 rue du Château d'Eau, appt 006, 44240 La Chapelle-sur-Erdre — SIREN 133 507 962 — contact@pawvago.com";
 
-const INTRO = 'Je m’appelle Nasrin et je lance PawVago à Paris : une plateforme qui aide les propriétaires de chiens, chats, oiseaux et NAC à voyager sereinement (règles des compagnies, entrée par pays, documents) et à trouver les bonnes adresses sur place, en plusieurs langues.';
+const INTRO = 'Je m’appelle Nasrin et je lance PawVago en France : une plateforme qui aide les propriétaires de chiens, chats, oiseaux et NAC à voyager sereinement (règles des compagnies, entrée par pays, documents) et à trouver les bonnes adresses sur place, en plusieurs langues.';
 const PRICE = 'Votre fiche est gratuite et le restera, sans engagement.';
 const PERKS = 'Elle inclut un lien direct vers votre site et votre téléphone, visible par des voyageurs du monde entier.';
 const REPLY = 'Pour compléter ou corriger votre fiche, répondez simplement à cet e-mail';
@@ -16,15 +16,15 @@ const BODY = {
       '{{page}}', PRICE, PERKS,
       `${REPLY} : horaires, animaux que vous soignez (NAC, oiseaux…), documents de voyage.`]
   }),
-  pet_shop: n => ({
-    subject: `${n} apparaît sur la carte PawVago de Paris`,
+  pet_shop: (n, city) => ({
+    subject: `${n} apparaît sur la carte PawVago de ${city}`,
     lines: [INTRO,
       'Les voyageurs et les nouveaux arrivants cherchent des commerces de confiance près de chez eux. Votre boutique apparaît déjà sur notre carte :',
       '{{page}}', PRICE, PERKS,
       `${REPLY} : horaires, animaux concernés, photos.`]
   }),
-  hotel: n => ({
-    subject: `${n} listé comme hôtel acceptant les animaux à Paris`,
+  hotel: (n, city) => ({
+    subject: `${n} listé comme hôtel acceptant les animaux à ${city}`,
     lines: [INTRO,
       'Les voyageurs avec un animal cherchent des hôtels qui annoncent clairement leurs conditions. D’après OpenStreetMap, votre établissement accepte les animaux ; il apparaît donc sur notre carte :',
       '{{page}}', PRICE, PERKS,
@@ -72,10 +72,10 @@ const WORDS = {
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-/** Build one email. kind: 'first' | 'followup'. lang: 'fr' (default) | 'en'. city: shown in English copy. */
+/** Build one email. kind: 'first' | 'followup'. lang: 'fr' (default) | 'en'. city: the business's city, shown in the copy. */
 export function buildEmail({ category, name, pageUrl, unsubscribeUrl, kind = 'first', lang = 'fr', city = 'London' }) {
   const W = WORDS[lang] || WORDS.fr;
-  const t = lang === 'en' ? (BODY_EN[category] || BODY_EN.pet_shop)(name, city) : (BODY[category] || BODY.pet_shop)(name);
+  const t = lang === 'en' ? (BODY_EN[category] || BODY_EN.pet_shop)(name, city) : (BODY[category] || BODY.pet_shop)(name, city);
   const lines = kind === 'followup' ? W.follow : t.lines;
   const subject = kind === 'followup' ? `${W.re}${t.subject}` : t.subject;
   const foot = `${W.why} ${W.stop}: ${unsubscribeUrl}\n${LEGAL}`;

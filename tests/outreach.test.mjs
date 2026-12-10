@@ -77,3 +77,15 @@ test('one quota per Paris day: a second run the same day sends only what is left
   assert.equal(remainingToday(40, 25), 15);
   assert.equal(remainingToday(20, 30), 0);
 });
+
+test('French emails name the business city, never a hard-coded Paris', async () => {
+  const { buildEmail } = await import('../scripts/outreach-templates.mjs');
+  for (const category of ['vet', 'pet_shop', 'grooming', 'hotel', 'boarding']) {
+    for (const kind of ['first', 'followup']) {
+      const m = buildEmail({ category, name: 'Clinique Test', pageUrl: 'https://www.pawvago.com/places/nantes/vet/x', unsubscribeUrl: 'https://www.pawvago.com/unsubscribe?t=1', kind, lang: 'fr', city: 'Nantes' });
+      assert.doesNotMatch(m.subject + m.text, /Paris/, `${category}/${kind}`);
+    }
+  }
+  const shop = buildEmail({ category: 'pet_shop', name: 'A', pageUrl: 'p', unsubscribeUrl: 'u', lang: 'fr', city: 'Nantes' });
+  assert.match(shop.subject, /carte PawVago de Nantes/);
+});
