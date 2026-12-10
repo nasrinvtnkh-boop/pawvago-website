@@ -1,4 +1,5 @@
-/* PawVago: the journey builder is a members' tool. Visitors see an invitation; signed-in members use it in the dashboard. */
+/* PawVago journey builder. Visitors use it on the home page and see their airline results; saving the trip and the full
+   document checklist ask for a free account. Signed-in members use it in the dashboard. */
 (() => {
   const $ = id => document.getElementById(id);
   const lab = $('journey-lab');
@@ -120,29 +121,70 @@
       directory.hidden = !member;
       directory.style.display = member ? '' : 'none';
     }
+    invite.hidden = !member;
+    invite.style.display = member ? '' : 'none';
     const place = member && open ? slot() : null;
     if (place) {
       if (lab.parentElement !== place) place.append(lab);
       lab.hidden = false;
     } else {
       if (lab.parentElement !== home.parentElement) home.after(lab);
-      lab.hidden = true;
+      lab.hidden = member;
     }
+    if (member) unlockResults(); else gateResults();
   }
+
+  // Visitors: results stay visible; the document checklist shows its first items, then a free-account invitation.
+  const SAVE = {
+    en: {title: 'Save this trip and get your full checklist', body: n => n > 0 ? `Create a free account to see all ${n} documents for this route, tick them off and keep this trip.` : 'Create a free account to keep this trip and its checklist.', signup: 'Create free account', login: 'Log in'},
+    fr: {title: 'Enregistrez ce voyage et obtenez la liste complète', body: n => n > 0 ? `Créez un compte gratuit pour voir les ${n} documents de ce trajet, les cocher et garder ce voyage.` : 'Créez un compte gratuit pour garder ce voyage et sa liste de documents.', signup: 'Créer un compte gratuit', login: 'Connexion'},
+    fa: {title: 'این سفر را ذخیره کنید و فهرست کامل مدارک را بگیرید', body: n => n > 0 ? `با ساخت حساب رایگان، هر ${n} مدرک این مسیر را ببینید، تیک بزنید و سفر را نگه دارید.` : 'با ساخت حساب رایگان این سفر و فهرست مدارکش را نگه دارید.', signup: 'ساخت حساب رایگان', login: 'ورود'}
+  };
+  const FREE_DOCS = 2;
+  function gateResults() {
+    const results = $('pvj-results');
+    if (!results || results.querySelector('.pv-save-trip')) return;
+    const docs = results.querySelector('.pvj-docs');
+    const hasResult = docs || results.querySelector('.pvj-match-card, .pvj-ground, .pvj-diagnostic');
+    if (!hasResult) return;
+    const items = docs ? Array.from(docs.querySelectorAll('label')) : [];
+    const lock = el => { el.hidden = true; el.style.display = 'none'; el.dataset.pvLocked = '1'; };
+    items.slice(FREE_DOCS).forEach(lock);
+    docs?.querySelectorAll('progress, .pvj-doc-progress').forEach(lock);
+    const L = SAVE[document.documentElement.lang] || SAVE[(document.documentElement.lang || '').slice(0, 2)] || SAVE.en;
+    const box = document.createElement('div');
+    box.className = 'pv-save-trip pv-journey-invite';
+    box.innerHTML = '<div class="pv-invite-copy"><h3></h3><p></p></div><div class="pv-invite-actions">' +
+      '<button type="button" class="pv-invite-primary" data-pv-auth="signup"></button><button type="button" class="pv-invite-secondary" data-pv-auth="login"></button></div>';
+    box.querySelector('h3').textContent = L.title;
+    box.querySelector('p').textContent = L.body(items.length);
+    box.querySelector('.pv-invite-primary').textContent = L.signup;
+    box.querySelector('.pv-invite-secondary').textContent = L.login;
+    box.addEventListener('click', e => { const b = e.target.closest('[data-pv-auth]'); if (b && typeof auth === 'function') auth(b.dataset.pvAuth); });
+    (docs || results.lastElementChild || results).after(box);
+  }
+  function unlockResults() {
+    const results = $('pvj-results');
+    if (!results) return;
+    results.querySelectorAll('[data-pv-locked]').forEach(el => { el.hidden = false; el.style.display = ''; delete el.dataset.pvLocked; });
+    results.querySelector('.pv-save-trip')?.remove();
+  }
+  const resultsBox = $('pvj-results');
+  if (resultsBox) new MutationObserver(() => { if (!signedIn()) gateResults(); }).observe(resultsBox, {childList: true});
 
   // Links to the journey builder: visitors go to the invitation, members to the dashboard.
   document.addEventListener('click', event => {
     const rules = event.target.closest('a[href="#policy-library"], a[href="#airline-directory"]');
     if (rules && !signedIn()) {
       event.preventDefault();
-      invite.scrollIntoView({behavior: 'smooth', block: 'start'});
+      location.href = document.documentElement.lang === 'fr' ? '/fr/compagnies-aeriennes' : '/airlines';
       return;
     }
     const link = event.target.closest('a[href="#journey-lab"]');
     if (!link) return;
     event.preventDefault();
     if (signedIn()) goToTrips();
-    else invite.scrollIntoView({behavior: 'smooth', block: 'start'});
+    else lab.scrollIntoView({behavior: 'smooth', block: 'start'});
   }, true);
 
   let timer;
@@ -155,8 +197,7 @@
   sync();
   window.addEventListener('load', () => {
     sync();
-    if (!signedIn() && /^#(policy-library|airline-directory)$/.test(location.hash)) invite.scrollIntoView({block: 'start'});
-    if (location.hash === '#journey-lab') (signedIn() ? goToTrips() : invite.scrollIntoView({block: 'start'}));
+    if (location.hash === '#journey-lab') (signedIn() ? goToTrips() : lab.scrollIntoView({block: 'start'}));
   });
   // Persian labels for the invitation.
   const T = {
