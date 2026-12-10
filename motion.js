@@ -44,8 +44,28 @@
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Open navigation menu");
     };
+    // Narrow screens: the account buttons live in the menu (the bar keeps logo, language and menu).
+    // Each copy clicks the real button, so login, sign-up and dashboard work exactly as in the bar.
+    const narrow = window.matchMedia("(max-width: 759px)");
+    const syncAccount = () => {
+      nav.querySelector(".pv-nav-account")?.remove();
+      const real = [...document.querySelectorAll("#authActions button")];
+      if (!narrow.matches || !real.length) return;
+      const box = document.createElement("div");
+      box.className = "pv-nav-account";
+      real.forEach(btn => {
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = ["signupBtn", "dashBtn"].includes(btn.id) || btn.classList.contains("nav-cta") ? "pv-nav-account-primary" : "pv-nav-account-secondary";
+        copy.textContent = btn.textContent.trim();
+        copy.addEventListener("click", () => { closeMenu(); btn.click(); });
+        box.append(copy);
+      });
+      nav.append(box);
+    };
     toggle.addEventListener("click", () => {
       const open = !nav.classList.contains("pv-mobile-open");
+      if (open) syncAccount();
       nav.classList.toggle("pv-mobile-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
