@@ -43,8 +43,9 @@ test('navigation and on-page anchors work', async ({ page }) => {
     await expect(page.locator(href)).toHaveCount(1);
   }
   await page.locator('.pv-hero-cta').click();
-  await expect(page.locator('#journey-invite')).toBeInViewport();
-  await expect(page.locator('#journey-lab')).toBeHidden();
+  await expect(page.locator('#journey-lab')).toBeVisible();
+  await expect(page.locator('#pvj-heading')).toBeInViewport();
+  await expect(page.locator('#journey-invite')).toBeHidden();
 });
 
 test('mobile menu opens and closes accessibly', async ({ page }) => {
@@ -132,8 +133,9 @@ test('scroll line advances and back-to-top is clickable above the AI button', as
 test('travel tools are visible and the airline directory opens on demand', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#travel-tools')).toBeVisible();
-  await expect(page.locator('#journey-invite')).toBeVisible();
-  await expect(page.locator('#journey-lab')).toBeHidden();
+  // Visitors use the journey builder on the home page; members get the invitation card and the builder in the dashboard.
+  await expect(page.locator('#journey-lab')).toBeVisible();
+  await expect(page.locator('#journey-invite')).toBeHidden();
   const directory = page.locator('#airline-directory');
   await expect(directory).toBeHidden();
   await memberAtHome(page);
@@ -145,11 +147,30 @@ test('travel tools are visible and the airline directory opens on demand', async
   await expect(page.locator('#pvj-directory-search')).toBeHidden();
 });
 
-test('airline rules are for members: visitors are sent to the invitation', async ({ page }) => {
+test('airline rules search is for members: visitors are sent to the public airline pages', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.pv-hero-secondary').click();
-  await expect(page.locator('#journey-invite')).toBeInViewport();
   await expect(page.locator('#airline-directory')).toBeHidden();
+  await page.locator('.pv-hero-secondary').click();
+  await expect(page).toHaveURL(/\/airlines$/);
+});
+
+test('visitors see their results; the full checklist and saving ask for a free account', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => window.PawVagoMembers && document.getElementById('pvj-results'));
+  await page.evaluate(() => {
+    document.getElementById('pvj-results').innerHTML = '<div class="pvj-docs"><h4>Document preparation checklist</h4>' +
+      [1, 2, 3, 4, 5].map(i => '<label><input type="checkbox" data-pvj-doc="' + i + '"><span>Doc ' + i + '</span></label>').join('') +
+      '<progress id="pvj-doc-meter" value="0" max="5"></progress><div id="pvj-doc-progress" class="pvj-doc-progress">0 of 5</div></div>';
+  });
+  await expect(page.locator('.pv-save-trip')).toBeVisible();
+  await expect(page.locator('.pv-save-trip')).toContainText('all 5 documents');
+  await expect(page.locator('.pvj-docs label:visible')).toHaveCount(2);
+  await page.locator('.pv-save-trip [data-pv-auth="signup"]').click();
+  await expect(page.locator('#authModal')).toBeVisible();
+  await page.locator('#closeModal').click();
+  await memberAtHome(page);
+  await expect(page.locator('.pv-save-trip')).toHaveCount(0);
+  await expect(page.locator('.pvj-docs [data-pv-locked]')).toHaveCount(0);
 });
 
 test('Plan a trip shows the full builder (no trip card); one city field per end of the route', async ({ page }) => {
@@ -284,7 +305,7 @@ test('reduced-motion visitors get the full content without animation', async ({ 
   await expect(page.locator('.pv-scroll-guide')).toBeHidden();
   expect(await page.locator('.pv-reveal').count()).toBe(0);
   expect(await page.locator('.hero h1').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-  await expect(page.locator('#journey-invite')).toBeVisible();
+  await expect(page.locator('#journey-lab')).toBeVisible();
 });
 
 test('airline catalogue loads and KLM can be found', async ({ page }) => {
