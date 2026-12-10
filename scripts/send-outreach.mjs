@@ -1,6 +1,6 @@
 /* Daily partner outreach through Brevo: new emails + one follow-up after 7 days.
    Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, BREVO_API_KEY, DRY_RUN=1.
-   outreach_settings: sending_enabled, cities, daily_limit (cap for all cities together), ramp_start.
+   outreach_settings: sending_enabled, cities (French cities first, in this order, then the rest), daily_limit (cap for all cities together), ramp_start.
    The daily total warms up from ramp_start (20, 40, 80, then daily_limit) so pawvago.com does not land in spam.
    Replies go to r-<token>@reply.pawvago.com and are handled by api/outreach-inbound.js. */
 import { readFileSync } from 'node:fs';
@@ -35,14 +35,18 @@ let budget = remainingToday(quota, sentToday);
 console.log(`Daily budget today: ${quota} emails for ${CITIES.length} cities; already sent today: ${sentToday}; left: ${budget}.`);
 if (budget <= 0) { console.log("Today's emails have already been sent: nothing more to send."); process.exit(0); }
 const totals = [];
-for (const [i, CITY] of CITIES.entries()) {
+// French cities come first, in the order listed in outreach_settings.cities, and each one may use all of the budget
+// that is left. The other cities then share what remains fairly.
+const priority = c => CITY_DATA[CITY_ID[c.toLowerCase()]]?.country_code === 'FR';
+const ORDERED = [...CITIES.filter(priority), ...CITIES.filter(c => !priority(c))];
+for (const [i, CITY] of ORDERED.entries()) {
   if (budget <= 0) break;
   const cityId = CITY_ID[CITY.toLowerCase()];
   if (!cityId) { console.warn(`${CITY}: not in data/places-cities.json, skipped`); continue; }
   const cityLang = CITY_DATA[cityId].language;
   const lang = LANG_OK.has(cityLang) ? cityLang : 'en';
-  // Share what is left fairly between the remaining cities; unused room rolls over to the next ones.
-  const LIMIT = Math.max(1, Math.ceil(budget / (CITIES.length - i)));
+  // Unused room rolls over to the next cities.
+  const LIMIT = priority(CITY) ? budget : Math.max(1, Math.ceil(budget / (ORDERED.length - i)));
   const queued = await rest('rpc/queue_outreach', { method: 'POST', body: { p_city: CITY, p_language: lang } });
   console.log(`${CITY}: newly queued ${queued}`);
 
