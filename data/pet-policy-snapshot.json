@@ -6923,14 +6923,18 @@
       "name": "Kenya",
       "region": "Africa",
       "pet_entry": {
-        "source": "https://assets.publishing.service.gov.uk/media/5bc702eaed915d0b01a1bd0b/2913NFG_.pdf",
+        "source": "https://kenyaembassyspain.es/wp-content/uploads/2024/11/CONDITIONS-FOR-CANINE-IMPORT.pdf",
         "extra_sources": [
+          "https://assets.publishing.service.gov.uk/media/5bc702eaed915d0b01a1bd0b/2913NFG_.pdf",
           "https://micor.agriculture.gov.au/live-animals/Pages/kenya/cats.aspx"
         ],
         "checklist": [
-          "Obtain an import permit from Kenya's Director of Veterinary Services before travel; it covers one consignment and is valid for up to 90 days."
+          "Obtain an import permit from Kenya's Director of Veterinary Services before travel; it covers one consignment, is valid for a maximum of 30 days and must travel with the animal.",
+          "Carry an international veterinary certificate dated no more than 48 hours before departure.",
+          "Unless the pet has lived in a rabies-free country since birth or for the last 6 months: microchip, rabies vaccination given at 3 months or older, and a rabies antibody result of at least 0.5 IU/ml from blood taken 3 to 24 months before shipment. If conditions are not met, quarantine of up to 6 months at the owner's cost may be required.",
+          "Kenya's conditions say dogs and cats must travel as manifest cargo, not as checked baggage or in the cabin."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-10"
       }
     },
     {
@@ -7093,11 +7097,16 @@
       "name": "Azerbaijan",
       "region": "Asia",
       "pet_entry": {
-        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/unknown-requirements",
-        "checklist": [
-          "USDA has not been officially told Azerbaijan's pet import requirements. Contact Azerbaijan's veterinary authority before booking; carry proof of current rabies vaccination and an endorsed health certificate."
+        "source": "https://afsa.gov.az/storage/pages/1478/1682479816.pdf",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/unknown-requirements"
         ],
-        "reviewed_on": "2026-12-06"
+        "checklist": [
+          "Azerbaijan's Food Safety Agency (AFSA) veterinary requirements for importing dogs and cats (Order Ü-12, 16 May 2018) require a veterinary certificate signed by the exporting country's state veterinarian, in English and in the exporting country's language.",
+          "Dogs and cats not vaccinated in the last 6 months must be vaccinated at least 14 days before dispatch: against rabies (dogs also against distemper, hepatitis, parvovirus, adenovirus and leptospirosis; cats also against panleukopenia).",
+          "The same requirements set 21 days of pre-export quarantine under official supervision, tests (toxoplasmosis for dogs, dermatophytosis for cats) and 30 days of quarantine after arrival. They are written for animal consignments; confirm with AFSA whether they apply to a personal pet before booking."
+        ],
+        "reviewed_on": "2026-12-10"
       }
     },
     {
