@@ -118,6 +118,22 @@
       "destination": "/api/airline-page?lang=fr"
     },
     {
+      "source": "/pet-friendly-airlines",
+      "destination": "/api/airline-page?view=pet-airlines"
+    },
+    {
+      "source": "/fr/compagnies-aeriennes-animaux",
+      "destination": "/api/airline-page?lang=fr&view=pet-airlines"
+    },
+    {
+      "source": "/which-airlines-take-my-pet",
+      "destination": "/api/airline-page?view=tool"
+    },
+    {
+      "source": "/fr/quelle-compagnie-accepte-mon-animal",
+      "destination": "/api/airline-page?lang=fr&view=tool"
+    },
+    {
       "source": "/airline-pet-carrier-size",
       "destination": "/api/airline-page?view=carrier"
     },
