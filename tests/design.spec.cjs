@@ -288,6 +288,31 @@ test('wide screens show the menu links in the header bar; narrow screens keep th
   await expect(page.locator('.site-nav .desktop-nav a[href="#how"]')).toBeHidden();
 });
 
+test('phone header is one row; account buttons are in the menu and open the real login', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/');
+  const height = await page.locator('.site-nav').evaluate(n => n.getBoundingClientRect().height);
+  expect(height).toBeLessThan(80);
+  await expect(page.locator('#authActions')).toBeHidden();
+  await page.locator('.pv-menu-toggle').click();
+  const menu = page.locator('.desktop-nav.pv-mobile-open');
+  await expect(menu.locator('a[href="#how"]')).toBeVisible();
+  const link = await menu.locator('a[href="#how"]').evaluate(a => [getComputedStyle(a).color, getComputedStyle(a.closest('.desktop-nav')).backgroundColor]);
+  expect(link[0]).not.toBe(link[1]);
+  await expect(menu.locator('.pv-nav-account button')).toHaveCount(2);
+  await menu.locator('.pv-nav-account-secondary').click();
+  await expect(page.locator('.desktop-nav')).not.toHaveClass(/pv-mobile-open/);
+  await expect(page.locator('#authModal, .auth-modal, [role="dialog"]').first()).toBeVisible();
+});
+
+test('tablet header fits on one row with the account buttons', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('#loginBtn')).toBeVisible();
+  const height = await page.locator('.site-nav').evaluate(n => n.getBoundingClientRect().height);
+  expect(height).toBeLessThan(90);
+});
+
 test('keyboard visitors can open and close the airline directory', async ({ page }) => {
   await page.goto('/');
   await memberAtHome(page);
