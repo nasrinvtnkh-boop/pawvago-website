@@ -6,3 +6,11 @@
 #pvTripBuilderSlot>.pvj-section{border-radius:24px;overflow:hidden}
 .pv-builder-save-note{margin:12px 0 0;font-weight:600;color:#2f6b4f}
 .pv-builder-save-note.error{color:#b42318}
+
+/* Smart Timeline reminders (smart-timeline.js) */
+.pv-smart{margin:4px 0 16px;padding:14px 16px;border:1px solid rgba(30,58,95,.14);border-radius:14px;background:rgba(195,163,111,.08)}
+.pv-smart p{margin:6px 0 10px}
+.pv-smart-list{margin:8px 0 12px;padding-inline-start:20px;display:grid;gap:8px}
+.pv-smart-list li span{display:block;font-size:.85rem;color:#4A5E73}
+.pv-smart-list li.pv-smart-sent{opacity:.6}
+.pv-smart-error{color:#b42318;font-weight:600}
