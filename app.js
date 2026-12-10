@@ -631,6 +631,10 @@ async function saveTripFromBuilder({from, to, date, fromCode, toCode, mode}) {
   trip = {...result.data, from, to, date};
   tripEditingId = trip.id;
   await loadTravelData();
+  if (trip.smart_reminders && window.PawVagoSmartTimeline) {
+    try { await window.PawVagoSmartTimeline.sync(sb, {userId: user.id, trip, compliance: tripCompliance()}); }
+    catch (e) { console.error('Smart Timeline sync error:', e?.message || e); }
+  }
   render();
   return '';
 }
@@ -1570,6 +1574,8 @@ function renderEngine() {
           Smart timeline
         </h3>
 
+        <div id="pvSmartReminders" class="pv-smart" aria-live="polite"></div>
+
         ${
           timelineRows
             ? `
@@ -1863,6 +1869,7 @@ function render() {
 
   bindTripCard();
   mountChecklist();
+  mountSmartReminders();
   $('add')?.addEventListener('click', openPet);
   $('edit')?.addEventListener('click', openPet);
 }
@@ -1874,6 +1881,14 @@ function mountChecklist() {
   const box = old.cloneNode(false); // fresh element: no listeners from an earlier mount
   old.replaceWith(box);
   window.PawVagoChecklist.mount(box, {client: sb, userId: user?.id, trip, mode: tripMode(), compliance: tripCompliance()});
+}
+/* Smart Timeline email reminders for the trip (smart-timeline.js, saved in trip_reminders). */
+function mountSmartReminders() {
+  const old = $('pvSmartReminders');
+  if (typeof old?.cloneNode !== 'function' || !trip?.id || !window.PawVagoSmartTimeline) return;
+  const box = old.cloneNode(false);
+  old.replaceWith(box);
+  window.PawVagoSmartTimeline.mount(box, {client: sb, userId: user?.id, email: user?.email, trip, compliance: tripCompliance()});
 }
 // A mode change redraws the dashboard: timeline steps and checklist transport items follow the mode.
 document.addEventListener?.('pawvago:trip-mode', async () => {
