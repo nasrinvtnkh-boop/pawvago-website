@@ -89,6 +89,10 @@ for hl, href in (('en', 'https://www.pawvago.com/'), ('fr', 'https://www.pawvago
 for a in soup.find_all('a', href=True):
     if a['href'] == '/airlines':
         a['href'] = '/fr/compagnies-aeriennes'
+    elif a['href'] == '/pet-friendly-airlines':
+        a['href'] = '/fr/compagnies-aeriennes-animaux'
+    elif a['href'] == '/which-airlines-take-my-pet':
+        a['href'] = '/fr/quelle-compagnie-accepte-mon-animal'
     elif a['href'] == '/guides':
         a['href'] = '/fr/guides'
     elif a['href'] == '/privacy':
