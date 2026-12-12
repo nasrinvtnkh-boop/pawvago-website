@@ -2427,6 +2427,1447 @@
     }
    ],
    "reviewed_on": "2026-12-07"
+  },
+  {
+   "code": "RU",
+   "slug": "russia",
+   "slug_fr": "russie",
+   "name_en": "Russia",
+   "name_fr": "Russie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Up to two dogs or cats travelling with their owner can enter with an international veterinary passport, a vet examination within 14 days and a valid rabies vaccination, with no permit or quarantine.",
+   "answer_fr": "Oui. Jusqu’à deux chiens ou chats voyageant avec leur propriétaire peuvent entrer avec un passeport vétérinaire international, un examen vétérinaire dans les 14 jours et une vaccination antirabique valide, sans permis ni quarantaine.",
+   "rules": [
+    {
+     "title_en": "Passport and permit",
+     "title_fr": "Passeport et permis",
+     "en": "Up to two dogs or cats travelling with their owner can enter with an international veterinary passport, with no Rosselkhoznadzor permit and no quarantine. More than two pets, or a pet travelling without its owner, needs a permit and a Form No. 15 veterinary certificate.",
+     "fr": "Jusqu’à deux chiens ou chats voyageant avec leur propriétaire peuvent entrer avec un passeport vétérinaire international, sans permis du Rosselkhoznadzor et sans quarantaine. Au-delà de deux animaux, ou pour un animal voyageant sans son propriétaire, il faut un permis et un certificat vétérinaire du formulaire n° 15.",
+     "source": "https://fsvps.gov.ru/puteshestvujushhim-s-pitomcami-vvoz-vyvo/instrukcija-kak-vvezti-domashnee-zhivotnoe-v-rossiju/",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-russian-federation"
+    },
+    {
+     "title_en": "Vet examination",
+     "title_fr": "Examen vétérinaire",
+     "en": "The passport must record a clinical examination by a vet in the departure country within 14 days before travel.",
+     "fr": "Le passeport doit mentionner un examen clinique réalisé par un vétérinaire du pays de départ dans les 14 jours précédant le voyage.",
+     "source": "https://fsvps.gov.ru/puteshestvujushhim-s-pitomcami-vvoz-vyvo/instrukcija-kak-vvezti-domashnee-zhivotnoe-v-rossiju/",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-russian-federation"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "All dogs and cats must be vaccinated against rabies. A vaccination not given within the last 12 months must be done at least 20 days before travel; a 3-year rabies vaccine is accepted if a vet confirms it is still valid, or with an antibody result of at least 0.5 IU/ml.",
+     "fr": "Tous les chiens et chats doivent être vaccinés contre la rage. Une vaccination qui n’a pas été faite au cours des 12 derniers mois doit être réalisée au moins 20 jours avant le voyage ; un vaccin antirabique valable 3 ans est accepté si un vétérinaire confirme qu’il est toujours valide, ou avec un résultat de titrage des anticorps d’au moins 0,5 UI/ml.",
+     "source": "https://fsvps.gov.ru/puteshestvujushhim-s-pitomcami-vvoz-vyvo/instrukcija-kak-vvezti-domashnee-zhivotnoe-v-rossiju/",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-russian-federation"
+    },
+    {
+     "title_en": "Other vaccines and entry",
+     "title_fr": "Autres vaccins et entrée",
+     "en": "Dogs also need vaccines against distemper, hepatitis, parvovirus, adenovirus and leptospirosis, and cats against panleukopenia. Pets must enter through a checkpoint with veterinary control.",
+     "fr": "Les chiens doivent aussi être vaccinés contre la maladie de Carré, l’hépatite, la parvovirose, l’adénovirose et la leptospirose, et les chats contre la panleucopénie. Les animaux doivent entrer par un point de passage doté d’un contrôle vétérinaire.",
+     "source": "https://fsvps.gov.ru/puteshestvujushhim-s-pitomcami-vvoz-vyvo/instrukcija-kak-vvezti-domashnee-zhivotnoe-v-rossiju/",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-russian-federation"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "BY",
+   "slug": "belarus",
+   "slug_fr": "bielorussie",
+   "name_en": "Belarus",
+   "name_fr": "Biélorussie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. According to USDA, up to five dogs and/or cats can enter without special permission or quarantine, with an EAEU Form 15 health certificate and a valid rabies vaccination.",
+   "answer_fr": "Oui. Selon l’USDA, jusqu’à cinq chiens et/ou chats peuvent entrer sans autorisation spéciale ni quarantaine, avec un certificat sanitaire UEEA (formulaire 15) et une vaccination antirabique valide.",
+   "rules": [
+    {
+     "title_en": "Number of pets",
+     "title_fr": "Nombre d’animaux",
+     "en": "Belarus applies Eurasian Economic Union (EAEU) veterinary rules. According to USDA, a traveller may bring up to five dogs and/or cats in total without special permission or import quarantine.",
+     "fr": "La Biélorussie applique les règles vétérinaires de l’Union économique eurasiatique (UEEA). Selon l’USDA, un voyageur peut emmener jusqu’à cinq chiens et/ou chats au total sans autorisation spéciale ni quarantaine à l’importation.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-belarus",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/russia-dog-cat-guidance_0.pdf"
+    },
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs an official veterinary health certificate (EAEU Form 15). From the U.S., it must be issued and endorsed by USDA within 5 days of travel.",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire officiel (formulaire 15 de l’UEEA). Au départ des États-Unis, il doit être délivré et visé par l’USDA dans les 5 jours précédant le voyage.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-belarus",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/russia-dog-cat-guidance_0.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "Pets over 3 months need a rabies vaccination given within the last 12 months (or a valid multi-year vaccine, or an antibody result of at least 0.5 IU/ml). A lapsed vaccination must be renewed at least 20 days before travel.",
+     "fr": "Les animaux de plus de 3 mois doivent avoir reçu un vaccin antirabique au cours des 12 derniers mois (ou un vaccin pluriannuel valide, ou un résultat de titrage des anticorps d’au moins 0,5 UI/ml). Une vaccination expirée doit être renouvelée au moins 20 jours avant le voyage.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-belarus",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/russia-dog-cat-guidance_0.pdf"
+    },
+    {
+     "title_en": "Other vaccines and documents",
+     "title_fr": "Autres vaccins et documents",
+     "en": "Dogs also need vaccines against distemper, adenovirus, parvovirus and leptospirosis, and cats against panleukopenia. Belarus's embassy says documents must be translated into Russian or Belarusian.",
+     "fr": "Les chiens doivent aussi être vaccinés contre la maladie de Carré, l’adénovirose, la parvovirose et la leptospirose, et les chats contre la panleucopénie. Selon l’ambassade de Biélorussie, les documents doivent être traduits en russe ou en biélorusse.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-belarus",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/russia-dog-cat-guidance_0.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "AL",
+   "slug": "albania",
+   "slug_fr": "albanie",
+   "name_en": "Albania",
+   "name_fr": "Albanie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Pets enter through a Border Inspection Point with a microchip or tattoo and a passport or health certificate confirming rabies vaccination; according to USDA, pets from non-listed countries also need a rabies antibody test.",
+   "answer_fr": "Oui. Les animaux entrent par un poste d’inspection frontalier avec une puce électronique ou un tatouage et un passeport ou un certificat sanitaire attestant la vaccination antirabique ; selon l’USDA, ceux venant de pays non listés ont aussi besoin d’un titrage des anticorps antirabiques.",
+   "rules": [
+    {
+     "title_en": "Border inspection and documents",
+     "title_fr": "Contrôle frontalier et documents",
+     "en": "Pets must enter through a Border Inspection Point, where a vet checks them. They need a passport or official health certificate signed by an official vet confirming rabies vaccination.",
+     "fr": "Les animaux doivent entrer par un poste d’inspection frontalier, où un vétérinaire les contrôle. Ils doivent avoir un passeport ou un certificat sanitaire officiel signé par un vétérinaire officiel attestant la vaccination antirabique.",
+     "source": "https://punetejashtme.gov.al/en/udhetimi-i-shtetasve-te-huaj-me-kafshe-ne-republiken-e-shqiperise/",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-albania"
+    },
+    {
+     "title_en": "Microchip or tattoo",
+     "title_fr": "Puce ou tatouage",
+     "en": "The pet must be identified with a microchip or a clearly legible tattoo.",
+     "fr": "L’animal doit être identifié par une puce électronique ou un tatouage clairement lisible.",
+     "source": "https://punetejashtme.gov.al/en/udhetimi-i-shtetasve-te-huaj-me-kafshe-ne-republiken-e-shqiperise/",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-albania"
+    },
+    {
+     "title_en": "Young unvaccinated pets",
+     "title_fr": "Jeunes animaux non vaccinés",
+     "en": "Unvaccinated pets under 3 months may enter only if they have stayed in their birth country with no contact with wild animals, or if they travel with their mother.",
+     "fr": "Les animaux non vaccinés de moins de 3 mois ne peuvent entrer que s’ils sont restés dans leur pays de naissance sans contact avec des animaux sauvages, ou s’ils voyagent avec leur mère.",
+     "source": "https://punetejashtme.gov.al/en/udhetimi-i-shtetasve-te-huaj-me-kafshe-ne-republiken-e-shqiperise/",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-albania"
+    },
+    {
+     "title_en": "Rabies antibody test",
+     "title_fr": "Titrage des anticorps antirabiques",
+     "en": "According to USDA, pets from countries not on the EU's list of listed countries (or transiting through one) need a rabies antibody test of at least 0.5 IU/ml; pets from the EU or listed countries only need a current rabies vaccination.",
+     "fr": "Selon l’USDA, les animaux venant de pays qui ne figurent pas sur la liste des pays listés de l’UE (ou qui transitent par l’un d’eux) doivent avoir un titrage des anticorps antirabiques d’au moins 0,5 UI/ml ; ceux venant de l’UE ou de pays listés n’ont besoin que d’une vaccination antirabique à jour.",
+     "source": "https://punetejashtme.gov.al/en/udhetimi-i-shtetasve-te-huaj-me-kafshe-ne-republiken-e-shqiperise/",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-albania"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "MK",
+   "slug": "north-macedonia",
+   "slug_fr": "macedoine-du-nord",
+   "name_en": "North Macedonia",
+   "name_fr": "Macédoine du Nord",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Up to five pets per person can enter with a microchip, a rabies vaccination given at least 21 days before entry, and an EU pet passport or official health certificate with an owner declaration.",
+   "answer_fr": "Oui. Jusqu’à cinq animaux par personne peuvent entrer avec une puce électronique, une vaccination antirabique faite au moins 21 jours avant l’entrée et un passeport européen pour animaux de compagnie ou un certificat sanitaire officiel accompagné d’une déclaration du propriétaire.",
+   "rules": [
+    {
+     "title_en": "Microchip",
+     "title_fr": "Puce électronique",
+     "en": "The pet must have a microchip.",
+     "fr": "L’animal doit être identifié par une puce électronique.",
+     "source": "https://fva.gov.mk/images/%D0%9F%D0%BE%D1%81%D1%82%D0%B5%D1%80-_%D0%9D%D0%BE%D0%B2%D0%B8_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0_%D0%B7%D0%B0_%D0%B2%D0%BB%D0%B5%D0%B7_%D0%B8_%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B7%D0%B8%D1%82_%D0%BD%D0%B0_%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8_%D0%BC%D0%B8%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D0%B8.pdf",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/north-macedonia-dog-cat-hc.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "Rabies vaccination counts only if given at 12 weeks or older, and 21 days must pass before entry, so the pet must be at least 15 weeks old.",
+     "fr": "La vaccination antirabique n’est valable que si elle a été faite à 12 semaines ou plus, et 21 jours doivent s’écouler avant l’entrée : l’animal doit donc avoir au moins 15 semaines.",
+     "source": "https://fva.gov.mk/images/%D0%9F%D0%BE%D1%81%D1%82%D0%B5%D1%80-_%D0%9D%D0%BE%D0%B2%D0%B8_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0_%D0%B7%D0%B0_%D0%B2%D0%BB%D0%B5%D0%B7_%D0%B8_%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B7%D0%B8%D1%82_%D0%BD%D0%B0_%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8_%D0%BC%D0%B8%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D0%B8.pdf",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/north-macedonia-dog-cat-hc.pdf"
+    },
+    {
+     "title_en": "Passport or health certificate",
+     "title_fr": "Passeport ou certificat sanitaire",
+     "en": "Pets from EU or EFTA countries travel with an EU pet passport. Pets from other countries need a veterinary health certificate endorsed by the official authority, plus a written owner declaration.",
+     "fr": "Les animaux venant de pays de l’UE ou de l’AELE voyagent avec un passeport européen pour animaux de compagnie. Ceux venant d’autres pays ont besoin d’un certificat sanitaire vétérinaire visé par l’autorité officielle, ainsi que d’une déclaration écrite du propriétaire.",
+     "source": "https://fva.gov.mk/images/%D0%9F%D0%BE%D1%81%D1%82%D0%B5%D1%80-_%D0%9D%D0%BE%D0%B2%D0%B8_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0_%D0%B7%D0%B0_%D0%B2%D0%BB%D0%B5%D0%B7_%D0%B8_%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B7%D0%B8%D1%82_%D0%BD%D0%B0_%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8_%D0%BC%D0%B8%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D0%B8.pdf",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/north-macedonia-dog-cat-hc.pdf"
+    },
+    {
+     "title_en": "Limits and entry points",
+     "title_fr": "Limites et points d’entrée",
+     "en": "Up to five pets per person (more only for competitions, shows or sports events), entering through a designated travellers' point of entry. According to USDA, pets from countries not on the EU list need a rabies antibody test.",
+     "fr": "Jusqu’à cinq animaux par personne (davantage uniquement pour des compétitions, expositions ou manifestations sportives), avec entrée par un point d’entrée des voyageurs désigné. Selon l’USDA, les animaux venant de pays qui ne figurent pas sur la liste de l’UE doivent avoir un titrage des anticorps antirabiques.",
+     "source": "https://fva.gov.mk/images/%D0%9F%D0%BE%D1%81%D1%82%D0%B5%D1%80-_%D0%9D%D0%BE%D0%B2%D0%B8_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0_%D0%B7%D0%B0_%D0%B2%D0%BB%D0%B5%D0%B7_%D0%B8_%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B7%D0%B8%D1%82_%D0%BD%D0%B0_%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8_%D0%BC%D0%B8%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D0%B8.pdf",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/north-macedonia-dog-cat-hc.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "BA",
+   "slug": "bosnia-and-herzegovina",
+   "slug_fr": "bosnie-herzegovine",
+   "name_en": "Bosnia and Herzegovina",
+   "name_fr": "Bosnie-Herzégovine",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Dogs and cats need a microchip, a rabies vaccination and an EU pet passport or official health certificate; pets from countries not on the EU list also need a rabies antibody test.",
+   "answer_fr": "Oui. Les chiens et chats doivent avoir une puce électronique, une vaccination antirabique et un passeport européen ou un certificat sanitaire officiel ; ceux venant de pays hors de la liste de l’UE ont aussi besoin d’un titrage des anticorps antirabiques.",
+   "rules": [
+    {
+     "title_en": "Microchip and rabies vaccination",
+     "title_fr": "Puce et vaccin antirabique",
+     "en": "The dog or cat must have a microchip (or a clearly readable tattoo applied before 3 July 2011). Rabies vaccination must be given after the microchip, at 12 weeks or older; a first vaccination is valid 21 days after it is given.",
+     "fr": "Le chien ou le chat doit être identifié par une puce électronique (ou un tatouage clairement lisible réalisé avant le 3 juillet 2011). La vaccination antirabique doit être faite après la pose de la puce, à 12 semaines ou plus ; une primovaccination est valable 21 jours après son administration.",
+     "source": "https://vet.gov.ba/en/dokument/d346"
+    },
+    {
+     "title_en": "Passport or health certificate",
+     "title_fr": "Passeport ou certificat sanitaire",
+     "en": "Pets from EU-listed countries travel with an EU pet passport. Pets from other countries need an animal health certificate from an official vet, valid for 10 days from issue.",
+     "fr": "Les animaux venant de pays listés par l’UE voyagent avec un passeport européen pour animaux de compagnie. Ceux venant d’autres pays ont besoin d’un certificat sanitaire délivré par un vétérinaire officiel, valable 10 jours à compter de sa délivrance.",
+     "source": "https://vet.gov.ba/en/dokument/d346"
+    },
+    {
+     "title_en": "Rabies antibody test",
+     "title_fr": "Titrage des anticorps antirabiques",
+     "en": "Pets from countries not on the EU list need a rabies antibody test of at least 0.5 IU/ml, on blood taken at least 30 days after vaccination and at least 3 months before travel.",
+     "fr": "Les animaux venant de pays qui ne figurent pas sur la liste de l’UE doivent avoir un titrage des anticorps antirabiques d’au moins 0,5 UI/ml, sur une prise de sang effectuée au moins 30 jours après la vaccination et au moins 3 mois avant le voyage.",
+     "source": "https://vet.gov.ba/en/dokument/d346"
+    },
+    {
+     "title_en": "Entry points and limits",
+     "title_fr": "Points d’entrée et limites",
+     "en": "Pets must enter through a designated travellers' point of entry. More than five pets are treated as a commercial import.",
+     "fr": "Les animaux doivent entrer par un point d’entrée des voyageurs désigné. Au-delà de cinq animaux, il s’agit d’une importation commerciale.",
+     "source": "https://vet.gov.ba/en/dokument/d346"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "ME",
+   "slug": "montenegro",
+   "slug_fr": "montenegro",
+   "name_en": "Montenegro",
+   "name_fr": "Monténégro",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. No import permit is needed; dogs and cats need a microchip, a rabies vaccination at least 21 days before travel and a health certificate, plus a rabies antibody test if coming from a country not on the EU list.",
+   "answer_fr": "Oui. Aucun permis d’importation n’est nécessaire ; les chiens et chats doivent avoir une puce électronique, une vaccination antirabique faite au moins 21 jours avant le voyage et un certificat sanitaire, ainsi qu’un titrage des anticorps antirabiques s’ils viennent d’un pays hors de la liste de l’UE.",
+   "rules": [
+    {
+     "title_en": "No import permit",
+     "title_fr": "Pas de permis d’importation",
+     "en": "No import permit is needed for cats and dogs.",
+     "fr": "Aucun permis d’importation n’est nécessaire pour les chats et les chiens.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/us-pets-to-montenegro_june-2025_fillable.pdf",
+     "source2": "https://assets.publishing.service.gov.uk/media/68e79d5657038b5739b985b7/7240EHC-guidance.pdf"
+    },
+    {
+     "title_en": "Microchip and rabies vaccination",
+     "title_fr": "Puce et vaccin antirabique",
+     "en": "The pet needs a microchip (or a readable tattoo applied before 3 July 2011) and a rabies vaccination given at 12 weeks or older, at least 21 days before travel.",
+     "fr": "L’animal doit avoir une puce électronique (ou un tatouage lisible réalisé avant le 3 juillet 2011) et une vaccination antirabique faite à 12 semaines ou plus, au moins 21 jours avant le voyage.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/us-pets-to-montenegro_june-2025_fillable.pdf",
+     "source2": "https://assets.publishing.service.gov.uk/media/68e79d5657038b5739b985b7/7240EHC-guidance.pdf"
+    },
+    {
+     "title_en": "Rabies antibody test",
+     "title_fr": "Titrage des anticorps antirabiques",
+     "en": "Pets from countries not on the EU list need a rabies antibody test of at least 0.5 IU/ml, on blood taken at least 30 days after vaccination and at least 3 months before travel.",
+     "fr": "Les animaux venant de pays qui ne figurent pas sur la liste de l’UE doivent avoir un titrage des anticorps antirabiques d’au moins 0,5 UI/ml, sur une prise de sang effectuée au moins 30 jours après la vaccination et au moins 3 mois avant le voyage.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/us-pets-to-montenegro_june-2025_fillable.pdf",
+     "source2": "https://assets.publishing.service.gov.uk/media/68e79d5657038b5739b985b7/7240EHC-guidance.pdf"
+    },
+    {
+     "title_en": "Health certificate and limits",
+     "title_fr": "Certificat sanitaire et limites",
+     "en": "The health certificate is valid for 10 days from issue. Up to five pets for non-commercial travel; more only for pets over 6 months going to shows or sports events.",
+     "fr": "Le certificat sanitaire est valable 10 jours à compter de sa délivrance. Jusqu’à cinq animaux pour un voyage non commercial ; davantage uniquement pour des animaux de plus de 6 mois se rendant à des expositions ou manifestations sportives.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/us-pets-to-montenegro_june-2025_fillable.pdf",
+     "source2": "https://assets.publishing.service.gov.uk/media/68e79d5657038b5739b985b7/7240EHC-guidance.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "MD",
+   "slug": "moldova",
+   "slug_fr": "moldavie",
+   "name_en": "Moldova",
+   "name_fr": "Moldavie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Up to five pets can travel with their owner on a non-commercial trip, declared at the border with a health certificate, proof of rabies vaccination and a microchip.",
+   "answer_fr": "Oui. Jusqu’à cinq animaux peuvent voyager avec leur propriétaire lors d’un voyage non commercial, déclarés à la frontière avec un certificat sanitaire, une preuve de vaccination antirabique et une puce électronique.",
+   "rules": [
+    {
+     "title_en": "Number of pets",
+     "title_fr": "Nombre d’animaux",
+     "en": "Up to five pets may travel with their owner on a non-commercial trip.",
+     "fr": "Jusqu’à cinq animaux peuvent voyager avec leur propriétaire lors d’un voyage non commercial.",
+     "source": "https://customs.gov.md/en/articles/animale-de-companie-1919-ro",
+     "source2": "https://customs.gov.md/en/articles/e-bine-sa-stim-regulile-si-conditiile-de-traversare-a-frontierei-cu-animale-de-companie-2165-ro"
+    },
+    {
+     "title_en": "Declaration and documents",
+     "title_fr": "Déclaration et documents",
+     "en": "Declare the pet in writing at the border. A valid veterinary health certificate, proof of rabies vaccination and microchip identification are required.",
+     "fr": "Déclarez l’animal par écrit à la frontière. Un certificat sanitaire vétérinaire valide, une preuve de vaccination antirabique et une identification par puce électronique sont exigés.",
+     "source": "https://customs.gov.md/en/articles/animale-de-companie-1919-ro",
+     "source2": "https://customs.gov.md/en/articles/e-bine-sa-stim-regulile-si-conditiile-de-traversare-a-frontierei-cu-animale-de-companie-2165-ro"
+    },
+    {
+     "title_en": "Border vet check",
+     "title_fr": "Contrôle vétérinaire à la frontière",
+     "en": "On entry, show the pet's ID document to the border vet, at a crossing with an ANSA inspection post such as Chișinău Airport, Sculeni or Ungheni.",
+     "fr": "À l’entrée, présentez le document d’identification de l’animal au vétérinaire de la frontière, à un point de passage doté d’un poste d’inspection de l’ANSA, comme l’aéroport de Chișinău, Sculeni ou Ungheni.",
+     "source": "https://customs.gov.md/en/articles/animale-de-companie-1919-ro",
+     "source2": "https://customs.gov.md/en/articles/e-bine-sa-stim-regulile-si-conditiile-de-traversare-a-frontierei-cu-animale-de-companie-2165-ro"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "AD",
+   "slug": "andorra",
+   "slug_fr": "andorre",
+   "name_en": "Andorra",
+   "name_fr": "Andorre",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Up to 5 dogs, cats or ferrets can enter on a non-commercial trip with a microchip, a rabies vaccination and a pet passport or official health certificate; you travel through France or Spain.",
+   "answer_fr": "Oui. Jusqu’à 5 chiens, chats ou furets peuvent entrer lors d’un voyage non commercial avec une puce électronique, une vaccination antirabique et un passeport pour animaux ou un certificat sanitaire officiel ; vous passez par la France ou l’Espagne.",
+   "rules": [
+    {
+     "title_en": "Scope of the rules",
+     "title_fr": "Champ d’application",
+     "en": "These rules apply to non-commercial travel with up to 5 dogs, cats or ferrets.",
+     "fr": "Ces règles s’appliquent aux voyages non commerciaux avec jusqu’à 5 chiens, chats ou furets.",
+     "source": "https://www.govern.ad/en/ministries-and-secretaries-of-state/ministry-of-foreign-affairs/travel-to-andorra"
+    },
+    {
+     "title_en": "Microchip or tattoo",
+     "title_fr": "Puce ou tatouage",
+     "en": "Each pet needs a microchip, or a clearly legible tattoo applied before 3 July 2011.",
+     "fr": "Chaque animal doit avoir une puce électronique, ou un tatouage clairement lisible réalisé avant le 3 juillet 2011.",
+     "source": "https://www.govern.ad/en/ministries-and-secretaries-of-state/ministry-of-foreign-affairs/travel-to-andorra"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "Each pet must be vaccinated against rabies; after a first vaccination, protection starts only after 21 days.",
+     "fr": "Chaque animal doit être vacciné contre la rage ; après une primovaccination, la protection ne commence qu’au bout de 21 jours.",
+     "source": "https://www.govern.ad/en/ministries-and-secretaries-of-state/ministry-of-foreign-affairs/travel-to-andorra"
+    },
+    {
+     "title_en": "Passport or health certificate",
+     "title_fr": "Passeport ou certificat sanitaire",
+     "en": "Pets from the EU and other listed European countries need a pet passport; pets from any other country need an official animal health certificate. Andorra has no airport, so you also travel through France or Spain.",
+     "fr": "Les animaux venant de l’UE et d’autres pays européens listés doivent avoir un passeport pour animaux de compagnie ; ceux venant de tout autre pays ont besoin d’un certificat sanitaire officiel. L’Andorre n’a pas d’aéroport : vous passez donc aussi par la France ou l’Espagne.",
+     "source": "https://www.govern.ad/en/ministries-and-secretaries-of-state/ministry-of-foreign-affairs/travel-to-andorra"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "MC",
+   "slug": "monaco",
+   "slug_fr": "monaco",
+   "name_en": "Monaco",
+   "name_fr": "Monaco",
+   "fr_prep": "à ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, except Category 1 attack dogs, which are banned. Monaco publishes no separate health rules for visiting pets, so meet France's EU entry rules, since you arrive through France.",
+   "answer_fr": "Oui, sauf les chiens d’attaque de catégorie 1, qui sont interdits. Monaco ne publie pas de règles sanitaires propres aux animaux en visite : respectez les règles d’entrée de l’UE appliquées par la France, puisque vous arrivez par la France.",
+   "rules": [
+    {
+     "title_en": "Banned attack dogs",
+     "title_fr": "Chiens d’attaque interdits",
+     "en": "Category 1 'attack dogs' may not be brought into Monaco: dogs without a recognised pedigree that look like Staffordshire or American Staffordshire terriers ('pit-bulls'), Mastiffs ('boerbulls') or Tosas.",
+     "fr": "Les « chiens d’attaque » de catégorie 1 ne peuvent pas être introduits à Monaco : chiens sans pedigree reconnu ressemblant aux Staffordshire terriers ou American Staffordshire terriers (« pit-bulls »), aux Mastiffs (« boerbulls ») ou aux Tosas.",
+     "source": "https://legimonaco.mc/tnc/loi/2008/10-28-1.351/",
+     "source2": "https://legimonaco.mc/tnc/arrete-ministeriel/2009/01-05-2009-12@2009.01.10/"
+    },
+    {
+     "title_en": "Category 2 guard dogs",
+     "title_fr": "Chiens de garde de catégorie 2",
+     "en": "Pedigree Staffordshire terriers, American Staffordshire terriers, Rottweilers and Tosas, and Rottweiler-type dogs, are Category 2 guard dogs under Monaco's dog law.",
+     "fr": "Les Staffordshire terriers, American Staffordshire terriers, Rottweilers et Tosas inscrits à un livre généalogique, ainsi que les chiens de type Rottweiler, sont des chiens de garde de catégorie 2 au sens de la loi monégasque sur les chiens.",
+     "source": "https://legimonaco.mc/tnc/loi/2008/10-28-1.351/",
+     "source2": "https://legimonaco.mc/tnc/arrete-ministeriel/2009/01-05-2009-12@2009.01.10/"
+    },
+    {
+     "title_en": "Health rules via France",
+     "title_fr": "Règles sanitaires via la France",
+     "en": "Monaco does not publish separate health rules for visiting pets. You arrive through France, so meet France's EU entry rules for the journey.",
+     "fr": "Monaco ne publie pas de règles sanitaires distinctes pour les animaux en visite. Vous arrivez par la France : respectez donc les règles d’entrée de l’UE appliquées par la France pour le trajet.",
+     "source": "https://legimonaco.mc/tnc/loi/2008/10-28-1.351/",
+     "source2": "https://legimonaco.mc/tnc/arrete-ministeriel/2009/01-05-2009-12@2009.01.10/"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "SM",
+   "slug": "san-marino",
+   "slug_fr": "saint-marin",
+   "name_en": "San Marino",
+   "name_fr": "Saint-Marin",
+   "fr_prep": "à ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Pets arriving from outside Italy need a microchip and a passport showing a valid rabies vaccination; the rules date from 2004, so confirm them with San Marino's veterinary service (ISS).",
+   "answer_fr": "Oui. Les animaux qui ne viennent pas d’Italie doivent avoir une puce électronique et un passeport attestant une vaccination antirabique valide ; ces règles datent de 2004, confirmez-les donc auprès du service vétérinaire de Saint-Marin (ISS).",
+   "rules": [
+    {
+     "title_en": "Travel from Italy",
+     "title_fr": "Voyage depuis l’Italie",
+     "en": "Pets travelling between Italy and San Marino are not subject to San Marino's pet-travel decree (Decree 114/2004).",
+     "fr": "Les animaux qui voyagent entre l’Italie et Saint-Marin ne sont pas soumis au décret saint-marinais sur les déplacements d’animaux de compagnie (décret 114/2004).",
+     "source": "https://www.iss.sm/on-line/home/dipartimento-prevenzione/prevenzione-e-sanita-pubblica/uoc-sanita-veterinaria-e-igiene-alimentare/igiene-urbana-veterinaria/igiene-urbana-veterinaria---normativa/documento49000664.html"
+    },
+    {
+     "title_en": "Microchip and passport",
+     "title_fr": "Puce et passeport",
+     "en": "Pets from other countries need an ISO-compatible microchip (or a clearly legible tattoo) and a passport from the competent authority showing a valid rabies vaccination.",
+     "fr": "Les animaux venant d’autres pays doivent avoir une puce électronique compatible ISO (ou un tatouage clairement lisible) et un passeport délivré par l’autorité compétente attestant une vaccination antirabique valide.",
+     "source": "https://www.iss.sm/on-line/home/dipartimento-prevenzione/prevenzione-e-sanita-pubblica/uoc-sanita-veterinaria-e-igiene-alimentare/igiene-urbana-veterinaria/igiene-urbana-veterinaria---normativa/documento49000664.html"
+    },
+    {
+     "title_en": "Confirm current rules",
+     "title_fr": "Règles à confirmer",
+     "en": "The decree dates from 2004. You arrive through Italy, so meet Italy's EU entry rules for the journey, and confirm current rules with San Marino's veterinary service (ISS).",
+     "fr": "Le décret date de 2004. Vous arrivez par l’Italie : respectez donc les règles d’entrée de l’UE appliquées par l’Italie pour le trajet, et confirmez les règles en vigueur auprès du service vétérinaire de Saint-Marin (ISS).",
+     "source": "https://www.iss.sm/on-line/home/dipartimento-prevenzione/prevenzione-e-sanita-pubblica/uoc-sanita-veterinaria-e-igiene-alimentare/igiene-urbana-veterinaria/igiene-urbana-veterinaria---normativa/documento49000664.html"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "DZ",
+   "slug": "algeria",
+   "slug_fr": "algerie",
+   "name_en": "Algeria",
+   "name_fr": "Algérie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Probably, with an official health certificate, a current rabies vaccination and deworming; but USDA says Algeria has not officially informed it of its full requirements, so confirm with Algeria's veterinary services or embassy.",
+   "answer_fr": "Probablement, avec un certificat sanitaire officiel, une vaccination antirabique à jour et un vermifuge ; mais l’USDA indique que l’Algérie ne lui a pas communiqué officiellement toutes ses exigences : vérifiez auprès des services vétérinaires algériens ou de l’ambassade.",
+   "rules": [
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "Your dog or cat needs an official veterinary health certificate; from the U.S. it must be issued and endorsed within 10 days before departure.",
+     "fr": "Votre chien ou chat doit avoir un certificat sanitaire vétérinaire officiel ; au départ des États-Unis, il doit être délivré et visé dans les 10 jours précédant le départ.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-algeria"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "The rabies vaccination must be current; bring a copy of the rabies vaccination certificate.",
+     "fr": "La vaccination antirabique doit être à jour ; emportez une copie du certificat de vaccination antirabique.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-algeria"
+    },
+    {
+     "title_en": "Deworming and confirmation",
+     "title_fr": "Vermifuge et vérification",
+     "en": "Deworm your pet before departure. USDA says Algeria has not officially informed it of its full requirements, so confirm with Algeria's veterinary services or embassy.",
+     "fr": "Vermifugez votre animal avant le départ. L’USDA indique que l’Algérie ne lui a pas communiqué officiellement l’ensemble de ses exigences : vérifiez auprès des services vétérinaires algériens ou de l’ambassade d’Algérie.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-algeria"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "SN",
+   "slug": "senegal",
+   "slug_fr": "senegal",
+   "name_en": "Senegal",
+   "name_fr": "Sénégal",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. According to USDA, you need an import permit from Senegal's veterinary services, a health certificate issued within 21 days of travel and a rabies vaccination.",
+   "answer_fr": "Oui. Selon l’USDA, il faut un permis d’importation des services vétérinaires sénégalais, un certificat sanitaire délivré dans les 21 jours précédant le voyage et une vaccination antirabique.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d’importation",
+     "en": "According to USDA, get an import permit from Senegal's veterinary services before travel; it is valid for 3 months from issue.",
+     "fr": "Selon l’USDA, obtenez un permis d’importation auprès des services vétérinaires du Sénégal avant le voyage ; il est valable 3 mois à compter de sa délivrance.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-senegal",
+     "source2": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-senegal-certificate-6367"
+    },
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs a veterinary health certificate issued within 21 days of travel (USDA).",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire délivré dans les 21 jours précédant le voyage (USDA).",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-senegal",
+     "source2": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-senegal-certificate-6367"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "The pet must be vaccinated against rabies; a first vaccination must be given at least 21 days before travel.",
+     "fr": "L’animal doit être vacciné contre la rage ; une primovaccination doit être faite au moins 21 jours avant le voyage.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-senegal",
+     "source2": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-senegal-certificate-6367"
+    },
+    {
+     "title_en": "Documents to carry",
+     "title_fr": "Documents à emporter",
+     "en": "Carry the import permit, the health certificate and the rabies vaccination certificate with the pet.",
+     "fr": "Gardez avec l’animal le permis d’importation, le certificat sanitaire et le certificat de vaccination antirabique.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-senegal",
+     "source2": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-senegal-certificate-6367"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "CI",
+   "slug": "cote-divoire",
+   "slug_fr": "cote-d-ivoire",
+   "name_en": "Côte d'Ivoire",
+   "name_fr": "Côte d’Ivoire",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. You need an import permit from the Directorate of Veterinary Services, a health certificate issued within 10 days of travel, a current rabies vaccination and certification that the pet has been free of mange for 6 months.",
+   "answer_fr": "Oui. Il faut un permis d’importation de la Direction des services vétérinaires, un certificat sanitaire délivré dans les 10 jours précédant le voyage, une vaccination antirabique à jour et une attestation que l’animal est indemne de gale depuis 6 mois.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d’importation",
+     "en": "Get an import permit from Côte d'Ivoire's Directorate of Veterinary Services before travel, applying with a copy of the health certificate and the vaccination record.",
+     "fr": "Obtenez un permis d’importation auprès de la Direction des services vétérinaires de Côte d’Ivoire avant le voyage, en joignant à la demande une copie du certificat sanitaire et du carnet de vaccination.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ivory-coast",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/ivory-coast-cat-dog.pdf"
+    },
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs a veterinary health certificate issued within 10 days of travel.",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire délivré dans les 10 jours précédant le voyage.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ivory-coast",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/ivory-coast-cat-dog.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "The rabies vaccination must be current; after a first vaccination, or a booster given after the previous one lapsed, wait at least 21 days before entry.",
+     "fr": "La vaccination antirabique doit être à jour ; après une primovaccination, ou un rappel fait après l’expiration du précédent vaccin, attendez au moins 21 jours avant l’entrée.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ivory-coast",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/ivory-coast-cat-dog.pdf"
+    },
+    {
+     "title_en": "Free of mange",
+     "title_fr": "Indemne de gale",
+     "en": "The vet must certify the pet has been free of mange for at least the last 6 months.",
+     "fr": "Le vétérinaire doit certifier que l’animal est indemne de gale depuis au moins les 6 derniers mois.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ivory-coast",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/ivory-coast-cat-dog.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "CM",
+   "slug": "cameroon",
+   "slug_fr": "cameroun",
+   "name_en": "Cameroon",
+   "name_fr": "Cameroun",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an official health certificate and a rabies vaccination given 30 days to 12 months before departure; check with Cameroon's veterinary authorities whether you also need an import permit.",
+   "answer_fr": "Oui, avec un certificat sanitaire officiel et une vaccination antirabique faite entre 30 jours et 12 mois avant le départ ; vérifiez auprès des autorités vétérinaires camerounaises si un permis d’importation est aussi nécessaire.",
+   "rules": [
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs an official veterinary health certificate; the UK version requires a vet examination no more than 48 hours before departure.",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire officiel ; la version britannique exige un examen vétérinaire au plus tard 48 heures avant le départ.",
+     "source": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-cameroon-certificate-3038",
+     "source2": "https://assets.publishing.service.gov.uk/media/5bc5c928e5274a362f62c1a4/3038EHC_V3.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "The pet must be vaccinated against rabies between 30 days and 12 months before departure, with a copy of the rabies certificate attached (UK certificate).",
+     "fr": "L’animal doit être vacciné contre la rage entre 30 jours et 12 mois avant le départ, avec une copie du certificat antirabique jointe (certificat britannique).",
+     "source": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-cameroon-certificate-3038",
+     "source2": "https://assets.publishing.service.gov.uk/media/5bc5c928e5274a362f62c1a4/3038EHC_V3.pdf"
+    },
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d’importation",
+     "en": "Check with Cameroon's veterinary authorities whether you need an import permit; the certificate lists one only 'if applicable'.",
+     "fr": "Vérifiez auprès des autorités vétérinaires du Cameroun si un permis d’importation est nécessaire ; le certificat ne le mentionne que « le cas échéant ».",
+     "source": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-cameroon-certificate-3038",
+     "source2": "https://assets.publishing.service.gov.uk/media/5bc5c928e5274a362f62c1a4/3038EHC_V3.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "MU",
+   "slug": "mauritius",
+   "slug_fr": "maurice",
+   "name_en": "Mauritius",
+   "name_fr": "Maurice",
+   "fr_prep": "à ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an import permit from the Division of Veterinary Services and at least five working days of quarantine at Réduit; dogs also need a microchip, rabies vaccination and antibody test, and some breeds are banned.",
+   "answer_fr": "Oui, avec un permis d’importation de la Division des services vétérinaires et au moins cinq jours ouvrables de quarantaine à Réduit ; les chiens doivent aussi avoir une puce, un vaccin antirabique et un titrage des anticorps, et certaines races sont interdites.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d’importation",
+     "en": "Get an import permit from the Division of Veterinary Services before travel; its number and date must appear on the health certificate. Conditions are set on each permit.",
+     "fr": "Obtenez un permis d’importation auprès de la Division des services vétérinaires avant le voyage ; son numéro et sa date doivent figurer sur le certificat sanitaire. Les conditions sont fixées pour chaque permis.",
+     "source": "https://micor.agriculture.gov.au/live-animals/mauritius/dogs",
+     "source2": "https://assets.publishing.service.gov.uk/media/5bc711d240f0b63867a73290/4045EHC_V4.pdf"
+    },
+    {
+     "title_en": "Microchip, vaccine and antibody test",
+     "title_fr": "Puce, vaccin et titrage",
+     "en": "Dogs need a microchip, a rabies vaccination and a rabies antibody test of at least 0.5 IU/ml (UK certificate).",
+     "fr": "Les chiens doivent avoir une puce électronique, une vaccination antirabique et un titrage des anticorps antirabiques d’au moins 0,5 UI/ml (certificat britannique).",
+     "source": "https://micor.agriculture.gov.au/live-animals/mauritius/dogs",
+     "source2": "https://assets.publishing.service.gov.uk/media/5bc711d240f0b63867a73290/4045EHC_V4.pdf"
+    },
+    {
+     "title_en": "Quarantine on arrival",
+     "title_fr": "Quarantaine à l’arrivée",
+     "en": "Dogs and cats spend at least five working days in quarantine at the Division of Veterinary Services, Réduit.",
+     "fr": "Les chiens et les chats passent au moins cinq jours ouvrables en quarantaine à la Division des services vétérinaires, à Réduit.",
+     "source": "https://micor.agriculture.gov.au/live-animals/mauritius/dogs",
+     "source2": "https://assets.publishing.service.gov.uk/media/5bc711d240f0b63867a73290/4045EHC_V4.pdf"
+    },
+    {
+     "title_en": "Banned breeds and sterilisation",
+     "title_fr": "Races interdites et stérilisation",
+     "en": "Banned dog breeds include pit bull types, American Staffordshire Terrier, Dogo Argentino, Fila Brasileiro, Japanese Tosa and Boerboel. The UK certificate also requires dogs to be sterilised.",
+     "fr": "Les races de chiens interdites comprennent les types pit-bull, l’American Staffordshire Terrier, le Dogo Argentino, le Fila Brasileiro, le Tosa japonais et le Boerboel. Le certificat britannique exige aussi que les chiens soient stérilisés.",
+     "source": "https://micor.agriculture.gov.au/live-animals/mauritius/dogs",
+     "source2": "https://assets.publishing.service.gov.uk/media/5bc711d240f0b63867a73290/4045EHC_V4.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "SC",
+   "slug": "seychelles",
+   "slug_fr": "seychelles",
+   "name_en": "Seychelles",
+   "name_fr": "Seychelles",
+   "fr_prep": "aux ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an import permit from the Seychelles Agricultural Agency, a health certificate issued within 48 hours of departure, vaccinations and two weeks of quarantine; many large dog breeds must be sterilised.",
+   "answer_fr": "Oui, avec un permis d’importation de la Seychelles Agricultural Agency, un certificat sanitaire délivré dans les 48 heures avant le départ, des vaccins et deux semaines de quarantaine ; de nombreuses grandes races de chiens doivent être stérilisées.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d’importation",
+     "en": "Get an import permit from the Seychelles Agricultural Agency before travel.",
+     "fr": "Obtenez un permis d’importation auprès de la Seychelles Agricultural Agency avant le voyage.",
+     "source": "https://micor.agriculture.gov.au/live-animals/seychelles/dogs",
+     "source2": "https://assets.publishing.service.gov.uk/media/65aa8f7e14e2b6000f09a65e/2932NFG.pdf"
+    },
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs a health certificate issued within 48 hours before departure, stating it is in good health and treated against parasites.",
+     "fr": "L’animal doit avoir un certificat sanitaire délivré dans les 48 heures précédant le départ, attestant qu’il est en bonne santé et a reçu un traitement antiparasitaire.",
+     "source": "https://micor.agriculture.gov.au/live-animals/seychelles/dogs",
+     "source2": "https://assets.publishing.service.gov.uk/media/65aa8f7e14e2b6000f09a65e/2932NFG.pdf"
+    },
+    {
+     "title_en": "Vaccinations",
+     "title_fr": "Vaccinations",
+     "en": "Vaccinate dogs against rabies and other core diseases, and cats against core feline diseases, 30 days to 12 months before export (UK guidance).",
+     "fr": "Vaccinez les chiens contre la rage et les autres maladies principales, et les chats contre les principales maladies félines, entre 30 jours et 12 mois avant l’exportation (guide britannique).",
+     "source": "https://micor.agriculture.gov.au/live-animals/seychelles/dogs",
+     "source2": "https://assets.publishing.service.gov.uk/media/65aa8f7e14e2b6000f09a65e/2932NFG.pdf"
+    },
+    {
+     "title_en": "Quarantine and sterilisation",
+     "title_fr": "Quarantaine et stérilisation",
+     "en": "Expect two weeks of quarantine after arrival at the Union Vale small-animal station. Dogs of many large breeds (e.g. German Shepherd, Rottweiler) must be sterilised to enter.",
+     "fr": "Prévoyez deux semaines de quarantaine après l’arrivée à la station pour petits animaux d’Union Vale. Les chiens de nombreuses grandes races (par exemple berger allemand, rottweiler) doivent être stérilisés pour entrer.",
+     "source": "https://micor.agriculture.gov.au/live-animals/seychelles/dogs",
+     "source2": "https://assets.publishing.service.gov.uk/media/65aa8f7e14e2b6000f09a65e/2932NFG.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "GH",
+   "slug": "ghana",
+   "slug_fr": "ghana",
+   "name_en": "Ghana",
+   "name_fr": "Ghana",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an import permit from the Veterinary Services Directorate, notice to the Chief Veterinary Officer at least 4 weeks ahead, a rabies vaccination and a vet examination within 48 hours of export.",
+   "answer_fr": "Oui, avec un permis d’importation de la Veterinary Services Directorate, un préavis au vétérinaire en chef au moins 4 semaines à l’avance, une vaccination antirabique et un examen vétérinaire dans les 48 heures avant l’exportation.",
+   "rules": [
+    {
+     "title_en": "Import permit and notice",
+     "title_fr": "Permis et préavis",
+     "en": "Get an import permit from Ghana's Veterinary Services Directorate, and notify Ghana's Chief Veterinary Officer at least 4 weeks before arrival.",
+     "fr": "Obtenez un permis d’importation auprès de la Veterinary Services Directorate du Ghana, et prévenez le vétérinaire en chef (Chief Veterinary Officer) du Ghana au moins 4 semaines avant l’arrivée.",
+     "source": "https://assets.publishing.service.gov.uk/media/5bc5f5bbe5274a36357d5169/3901NFG.pdf",
+     "source2": "https://micor.agriculture.gov.au/live-animals/ghana/dogs"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "The pet must be vaccinated against rabies no more than 6 months before export, with the rabies certificate attached to the health certificate (UK guidance).",
+     "fr": "L’animal doit être vacciné contre la rage au plus tard 6 mois avant l’exportation, avec le certificat antirabique joint au certificat sanitaire (guide britannique).",
+     "source": "https://assets.publishing.service.gov.uk/media/5bc5f5bbe5274a36357d5169/3901NFG.pdf",
+     "source2": "https://micor.agriculture.gov.au/live-animals/ghana/dogs"
+    },
+    {
+     "title_en": "Vet exam and dog vaccines",
+     "title_fr": "Examen et vaccins du chien",
+     "en": "A vet must examine the pet within 48 hours before export. Dogs also need distemper, hepatitis, parvovirus, leptospirosis and parainfluenza vaccinations.",
+     "fr": "Un vétérinaire doit examiner l’animal dans les 48 heures précédant l’exportation. Les chiens doivent aussi être vaccinés contre la maladie de Carré, l’hépatite, la parvovirose, la leptospirose et la parainfluenza.",
+     "source": "https://assets.publishing.service.gov.uk/media/5bc5f5bbe5274a36357d5169/3901NFG.pdf",
+     "source2": "https://micor.agriculture.gov.au/live-animals/ghana/dogs"
+    },
+    {
+     "title_en": "Dog blood tests",
+     "title_fr": "Analyses de sang du chien",
+     "en": "UK guidance says a dog's permit is issued only after negative tests for Brucella canis, Babesia gibsoni, heartworm and Leishmania.",
+     "fr": "Selon le guide britannique, le permis d’un chien n’est délivré qu’après des tests négatifs à Brucella canis, Babesia gibsoni, la dirofilariose et la leishmaniose.",
+     "source": "https://assets.publishing.service.gov.uk/media/5bc5f5bbe5274a36357d5169/3901NFG.pdf",
+     "source2": "https://micor.agriculture.gov.au/live-animals/ghana/dogs"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "NG",
+   "slug": "nigeria",
+   "slug_fr": "nigeria",
+   "name_en": "Nigeria",
+   "name_fr": "Nigeria",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with a microchip, a rabies vaccination within one year before departure and an official health certificate; a rabies antibody test may also be required depending on your departure country, so confirm which applies.",
+   "answer_fr": "Oui, avec une puce électronique, une vaccination antirabique faite dans l’année précédant le départ et un certificat sanitaire officiel ; un titrage des anticorps antirabiques peut aussi être exigé selon le pays de départ, vérifiez ce qui s’applique.",
+   "rules": [
+    {
+     "title_en": "Microchip",
+     "title_fr": "Puce électronique",
+     "en": "Dogs and cats must be microchipped.",
+     "fr": "Les chiens et les chats doivent être identifiés par une puce électronique.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/nigeria-dog-cat_0.pdf",
+     "source2": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-nigeria-certificate-3713"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "The pet needs a rabies vaccination given within one year before departure.",
+     "fr": "L’animal doit avoir reçu une vaccination antirabique dans l’année précédant le départ.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/nigeria-dog-cat_0.pdf",
+     "source2": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-nigeria-certificate-3713"
+    },
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs an official veterinary health certificate; the UK version requires an examination within 48 hours of export.",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire officiel ; la version britannique exige un examen dans les 48 heures précédant l’exportation.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/nigeria-dog-cat_0.pdf",
+     "source2": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-nigeria-certificate-3713"
+    },
+    {
+     "title_en": "Rabies antibody test",
+     "title_fr": "Titrage des anticorps antirabiques",
+     "en": "The UK certificate also requires a rabies antibody test of at least 0.5 IU/ml on blood taken 3 to 24 months before export; the U.S. certificate does not. Confirm which applies to your departure country.",
+     "fr": "Le certificat britannique exige aussi un titrage des anticorps antirabiques d’au moins 0,5 UI/ml sur une prise de sang effectuée entre 3 et 24 mois avant l’exportation ; le certificat des États-Unis ne l’exige pas. Vérifiez ce qui s’applique à votre pays de départ.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/nigeria-dog-cat_0.pdf",
+     "source2": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-nigeria-certificate-3713"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "TZ",
+   "slug": "tanzania",
+   "slug_fr": "tanzanie",
+   "name_en": "Tanzania",
+   "name_fr": "Tanzanie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an import permit from the Director of Veterinary Services, health and vaccination certificates and a rabies vaccination 1 month to 3 years before entry, through designated ports where quarantine rules apply.",
+   "answer_fr": "Oui, avec un permis d’importation du directeur des services vétérinaires, des certificats sanitaire et de vaccination et une vaccination antirabique faite entre 1 mois et 3 ans avant l’entrée, par des ports désignés où des règles de quarantaine s’appliquent.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d’importation",
+     "en": "Get an import permit from Tanzania's Director of Veterinary Services before travel, by letter giving the species, breed, age and port of entry, with vaccination certificates attached.",
+     "fr": "Obtenez un permis d’importation auprès du directeur des services vétérinaires de Tanzanie avant le voyage, par courrier indiquant l’espèce, la race, l’âge et le port d’entrée, avec les certificats de vaccination joints.",
+     "source": "https://www.us.tzembassy.go.tz/services/import-permit-food-plants-pets-and-animal-products",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-tanzania"
+    },
+    {
+     "title_en": "Certificates and rabies vaccine",
+     "title_fr": "Certificats et vaccin antirabique",
+     "en": "Bring health and vaccination certificates; rabies vaccination must be at least 1 month and not more than 3 years before entry.",
+     "fr": "Emportez les certificats sanitaire et de vaccination ; la vaccination antirabique doit avoir été faite au moins 1 mois et au plus 3 ans avant l’entrée.",
+     "source": "https://www.us.tzembassy.go.tz/services/import-permit-food-plants-pets-and-animal-products",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-tanzania"
+    },
+    {
+     "title_en": "Entry ports and quarantine",
+     "title_fr": "Ports d’entrée et quarantaine",
+     "en": "Pets enter only through designated ports, where a vet examines them; quarantine rules apply.",
+     "fr": "Les animaux n’entrent que par des ports désignés, où un vétérinaire les examine ; des règles de quarantaine s’appliquent.",
+     "source": "https://www.us.tzembassy.go.tz/services/import-permit-food-plants-pets-and-animal-products",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-tanzania"
+    },
+    {
+     "title_en": "Other vaccines",
+     "title_fr": "Autres vaccins",
+     "en": "Dogs need distemper and parvovirus vaccinations, and cats feline panleukopenia vaccination, before export (UK guidance).",
+     "fr": "Les chiens doivent être vaccinés contre la maladie de Carré et la parvovirose, et les chats contre la panleucopénie féline, avant l’exportation (guide britannique).",
+     "source": "https://www.us.tzembassy.go.tz/services/import-permit-food-plants-pets-and-animal-products",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-tanzania"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "ET",
+   "slug": "ethiopia",
+   "slug_fr": "ethiopie",
+   "name_en": "Ethiopia",
+   "name_fr": "Éthiopie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with a microchip, a current rabies vaccination and an official health certificate confirming the pet is free of contagious disease.",
+   "answer_fr": "Oui, avec une puce électronique, une vaccination antirabique à jour et un certificat sanitaire officiel attestant que l’animal est indemne de maladie contagieuse.",
+   "rules": [
+    {
+     "title_en": "Microchip",
+     "title_fr": "Puce électronique",
+     "en": "The pet must be microchipped.",
+     "fr": "L’animal doit être identifié par une puce électronique.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/pet-dogs-cats-ethiopia.pdf",
+     "source2": "https://www.aphis.usda.gov/pet-travel/pet-travel-united-states-ethopia"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "The rabies vaccination must be current; the UK certificate requires it at least 30 days before export.",
+     "fr": "La vaccination antirabique doit être à jour ; le certificat britannique exige qu’elle ait été faite au moins 30 jours avant l’exportation.",
+     "source": "https://www.aphis.usda.gov/sites/default/files/pet-dogs-cats-ethiopia.pdf",
+     "source2": "https://www.aphis.usda.gov/pet-travel/pet-travel-united-states-ethopia"
+    },
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs an official veterinary health certificate confirming it is free of contagious disease, valid 10 days (UK) or 30 days (U.S.).",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire officiel attestant qu’il est indemne de maladie contagieuse, valable 10 jours (Royaume-Uni) ou 30 jours (États-Unis).",
+     "source": "https://www.aphis.usda.gov/sites/default/files/pet-dogs-cats-ethiopia.pdf",
+     "source2": "https://www.aphis.usda.gov/pet-travel/pet-travel-united-states-ethopia"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "PK",
+   "slug": "pakistan",
+   "slug_fr": "pakistan",
+   "name_en": "Pakistan",
+   "name_fr": "Pakistan",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with a veterinary health certificate on Pakistan's Form II recording the microchip or tattoo number; confirm current rules with the Animal Quarantine Department before travel.",
+   "answer_fr": "Oui, avec un certificat sanitaire vétérinaire sur le formulaire II du Pakistan indiquant le numéro de puce ou de tatouage ; vérifiez les règles en vigueur auprès de l’Animal Quarantine Department avant le voyage.",
+   "rules": [
+    {
+     "title_en": "Health certificate (Form II)",
+     "title_fr": "Certificat sanitaire (formulaire II)",
+     "en": "The pet needs a veterinary health certificate on Pakistan's Form II, stating it was examined and is free from the contagious diseases listed by Pakistan's Animal Quarantine Department.",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire établi sur le formulaire II du Pakistan, attestant qu’il a été examiné et qu’il est indemne des maladies contagieuses listées par le service de quarantaine animale du Pakistan (Animal Quarantine Department).",
+     "source": "https://www.tipp.gov.pk/upload/files/Health%20Certificate%20for%20Importation%20of%20%20Dogs,%20Cats%20abd%20other%20Pet%20Animals..pdf",
+     "source2": "https://www.aphis.usda.gov/print/pdf/node/3676"
+    },
+    {
+     "title_en": "Identification and confirmation",
+     "title_fr": "Identification et vérification",
+     "en": "The certificate confirms the pet meets Pakistan's animal quarantine laws and records its microchip or tattoo number. Confirm current rules with the Animal Quarantine Department before travel.",
+     "fr": "Le certificat confirme que l’animal respecte les lois pakistanaises sur la quarantaine animale et indique son numéro de puce électronique ou de tatouage. Vérifiez les règles en vigueur auprès de l’Animal Quarantine Department avant le voyage.",
+     "source": "https://www.tipp.gov.pk/upload/files/Health%20Certificate%20for%20Importation%20of%20%20Dogs,%20Cats%20abd%20other%20Pet%20Animals..pdf",
+     "source2": "https://www.aphis.usda.gov/print/pdf/node/3676"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "LK",
+   "slug": "sri-lanka",
+   "slug_fr": "sri-lanka",
+   "name_en": "Sri Lanka",
+   "name_fr": "Sri Lanka",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an import permit from DAPH (pets arriving without one are sent back), a health certificate, an ISO microchip, full vaccinations including rabies, and at least 30 days of home quarantine.",
+   "answer_fr": "Oui, avec un permis d’importation du DAPH (un animal arrivant sans permis est renvoyé), un certificat sanitaire, une puce ISO, des vaccins complets dont l’antirabique, et au moins 30 jours de quarantaine à domicile.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d’importation",
+     "en": "Get an import permit from the Director General of the Department of Animal Production and Health (DAPH) before travel; a pet that arrives without it is sent back.",
+     "fr": "Obtenez un permis d’importation auprès du directeur général du Department of Animal Production and Health (DAPH) avant le voyage ; un animal qui arrive sans ce permis est renvoyé.",
+     "source": "https://daph.gov.lk/services/imp1",
+     "source2": "https://daph.gov.lk/services/Quar"
+    },
+    {
+     "title_en": "Health certificate and microchip",
+     "title_fr": "Certificat sanitaire et puce",
+     "en": "Bring an international veterinary health certificate issued within 10 days before export, plus vaccination records; the pet needs an ISO microchip whose number appears on all documents (Australian government guidance).",
+     "fr": "Emportez un certificat sanitaire vétérinaire international délivré dans les 10 jours précédant l’exportation, ainsi que le carnet de vaccination ; l’animal doit avoir une puce ISO dont le numéro figure sur tous les documents (selon le gouvernement australien).",
+     "source": "https://daph.gov.lk/services/imp1",
+     "source2": "https://daph.gov.lk/services/Quar"
+    },
+    {
+     "title_en": "Vaccines and dog tests",
+     "title_fr": "Vaccins et tests du chien",
+     "en": "Dogs and cats must be fully vaccinated, including against rabies. Dogs also need negative leishmaniasis and heartworm tests within one month before departure (Australian government guidance).",
+     "fr": "Les chiens et les chats doivent avoir tous leurs vaccins, y compris contre la rage. Les chiens doivent aussi avoir des tests négatifs de leishmaniose et de dirofilariose dans le mois précédant le départ (selon le gouvernement australien).",
+     "source": "https://daph.gov.lk/services/imp1",
+     "source2": "https://daph.gov.lk/services/Quar"
+    },
+    {
+     "title_en": "Quarantine on arrival",
+     "title_fr": "Quarantaine à l’arrivée",
+     "en": "Every imported animal is quarantined for at least 30 days; for pets this is home quarantine at a declared address.",
+     "fr": "Tout animal importé est placé en quarantaine pendant au moins 30 jours ; pour les animaux de compagnie, il s’agit d’une quarantaine à domicile à une adresse déclarée.",
+     "source": "https://daph.gov.lk/services/imp1",
+     "source2": "https://daph.gov.lk/services/Quar"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "NP",
+   "slug": "nepal",
+   "slug_fr": "nepal",
+   "name_en": "Nepal",
+   "name_fr": "Népal",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with a veterinary health certificate issued within 10 days before arrival, a rabies vaccination card, and notice to the airport Animal Quarantine Office at least 72 hours before landing.",
+   "answer_fr": "Oui, avec un certificat sanitaire vétérinaire délivré dans les 10 jours précédant l’arrivée, un carnet de vaccination antirabique et un préavis au bureau de quarantaine animale de l’aéroport au moins 72 heures avant l’atterrissage.",
+   "rules": [
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "Carry a veterinary health certificate issued within 10 days before arrival (valid 30 days) and the pet's rabies vaccination card.",
+     "fr": "Emportez un certificat sanitaire vétérinaire délivré dans les 10 jours précédant l’arrivée (valable 30 jours) et le carnet de vaccination antirabique de l’animal.",
+     "source": "https://uk.nepalembassy.gov.np/pages/taking-pets-to-nepal/",
+     "source2": "https://www.mpi.govt.nz/dmsdocument/10991/direct"
+    },
+    {
+     "title_en": "Notify quarantine office",
+     "title_fr": "Prévenir la quarantaine",
+     "en": "Tell the Animal Quarantine Office at Tribhuvan International Airport your arrival time at least 72 hours before landing.",
+     "fr": "Communiquez votre heure d’arrivée au bureau de quarantaine animale de l’aéroport international de Tribhuvan au moins 72 heures avant l’atterrissage.",
+     "source": "https://uk.nepalembassy.gov.np/pages/taking-pets-to-nepal/",
+     "source2": "https://www.mpi.govt.nz/dmsdocument/10991/direct"
+    },
+    {
+     "title_en": "Vaccinations",
+     "title_fr": "Vaccinations",
+     "en": "Rabies vaccination 30 days to 12 months before export; dogs also need distemper, parvovirus and hepatitis vaccines (New Zealand government notice, 2016).",
+     "fr": "Vaccination antirabique entre 30 jours et 12 mois avant l’exportation ; les chiens doivent aussi être vaccinés contre la maladie de Carré, la parvovirose et l’hépatite (avis du gouvernement néo-zélandais, 2016).",
+     "source": "https://uk.nepalembassy.gov.np/pages/taking-pets-to-nepal/",
+     "source2": "https://www.mpi.govt.nz/dmsdocument/10991/direct"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "KH",
+   "slug": "cambodia",
+   "slug_fr": "cambodge",
+   "name_en": "Cambodia",
+   "name_fr": "Cambodge",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an import permit from Cambodia's Ministry of Agriculture, Forestry and Fisheries, a rabies vaccination and other core vaccines, and an official health certificate.",
+   "answer_fr": "Oui, avec un permis d’importation du ministère cambodgien de l’Agriculture, des Forêts et de la Pêche, une vaccination antirabique et les autres vaccins essentiels, et un certificat sanitaire officiel.",
+   "rules": [
+    {
+     "title_en": "Import permit",
+     "title_fr": "Permis d’importation",
+     "en": "Get an import permit (or letter of permission) from Cambodia's Ministry of Agriculture, Forestry and Fisheries before travel.",
+     "fr": "Obtenez un permis d’importation (ou une lettre d’autorisation) auprès du ministère de l’Agriculture, des Forêts et de la Pêche du Cambodge avant le voyage.",
+     "source": "https://www.mpi.govt.nz/dmsdocument/27897/direct",
+     "source2": "https://micor.agriculture.gov.au/live-animals/Pages/cambodia/cats.aspx"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "Dogs must be vaccinated against rabies at least 14 days and no more than 1 year before departure; cats at least 21 days and no more than 1 year.",
+     "fr": "Les chiens doivent être vaccinés contre la rage au moins 14 jours et au plus 1 an avant le départ ; les chats au moins 21 jours et au plus 1 an.",
+     "source": "https://www.mpi.govt.nz/dmsdocument/27897/direct",
+     "source2": "https://micor.agriculture.gov.au/live-animals/Pages/cambodia/cats.aspx"
+    },
+    {
+     "title_en": "Other vaccines",
+     "title_fr": "Autres vaccins",
+     "en": "Dogs also need hepatitis, parvovirus, distemper and leptospirosis vaccines; cats need panleucopenia, rhinotracheitis and calicivirus vaccines.",
+     "fr": "Les chiens doivent aussi être vaccinés contre l’hépatite, la parvovirose, la maladie de Carré et la leptospirose ; les chats contre la panleucopénie, la rhinotrachéite et la calicivirose.",
+     "source": "https://www.mpi.govt.nz/dmsdocument/27897/direct",
+     "source2": "https://micor.agriculture.gov.au/live-animals/Pages/cambodia/cats.aspx"
+    },
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "Bring an official veterinary health certificate stating the pet was inspected and is free of contagious disease (New Zealand government notice, 2018).",
+     "fr": "Emportez un certificat sanitaire vétérinaire officiel attestant que l’animal a été examiné et qu’il est indemne de maladie contagieuse (avis du gouvernement néo-zélandais, 2018).",
+     "source": "https://www.mpi.govt.nz/dmsdocument/27897/direct",
+     "source2": "https://micor.agriculture.gov.au/live-animals/Pages/cambodia/cats.aspx"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "MV",
+   "slug": "maldives",
+   "slug_fr": "maldives",
+   "name_en": "Maldives",
+   "name_fr": "Maldives",
+   "fr_prep": "aux ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Dogs are restricted and need a valid permit or licence from the authorities. Cats can enter with an import permit, vaccinations including rabies, parasite treatment and a vet examination.",
+   "answer_fr": "Les chiens font l’objet de restrictions et nécessitent un permis ou une licence valide des autorités. Les chats peuvent entrer avec un permis d’importation, des vaccins dont l’antirabique, un traitement antiparasitaire et un examen vétérinaire.",
+   "rules": [
+    {
+     "title_en": "Dogs restricted",
+     "title_fr": "Chiens soumis à restrictions",
+     "en": "Dogs are a restricted import: a traveller may not bring a dog into the Maldives without a valid permit or licence from the authorities.",
+     "fr": "Les chiens sont soumis à des restrictions d’importation : un voyageur ne peut pas introduire un chien aux Maldives sans permis ou licence valide délivré par les autorités.",
+     "source": "https://www.caa.gov.mv/attachments/mMHtTZLT0BWlXO8wUVGIlDnt7GQLOMAHSqIl4l5i.pdf",
+     "source2": "https://assets.publishing.service.gov.uk/media/68e77c1357038b5739b9858d/8919NFG.pdf"
+    },
+    {
+     "title_en": "Import permit for cats",
+     "title_fr": "Permis d’importation (chats)",
+     "en": "For cats, an import permit from the Maldives veterinary authorities is needed before travel.",
+     "fr": "Pour les chats, un permis d’importation des autorités vétérinaires des Maldives est nécessaire avant le voyage.",
+     "source": "https://www.caa.gov.mv/attachments/mMHtTZLT0BWlXO8wUVGIlDnt7GQLOMAHSqIl4l5i.pdf",
+     "source2": "https://assets.publishing.service.gov.uk/media/68e77c1357038b5739b9858d/8919NFG.pdf"
+    },
+    {
+     "title_en": "Cat vaccinations",
+     "title_fr": "Vaccins du chat",
+     "en": "Cats must be vaccinated against rabies 30 days to 12 months before export, and against calicivirus, rhinotracheitis and panleukopenia (UK guidance).",
+     "fr": "Les chats doivent être vaccinés contre la rage entre 30 jours et 12 mois avant l’exportation, ainsi que contre la calicivirose, la rhinotrachéite et la panleucopénie (guide britannique).",
+     "source": "https://www.caa.gov.mv/attachments/mMHtTZLT0BWlXO8wUVGIlDnt7GQLOMAHSqIl4l5i.pdf",
+     "source2": "https://assets.publishing.service.gov.uk/media/68e77c1357038b5739b9858d/8919NFG.pdf"
+    },
+    {
+     "title_en": "Parasite treatment and vet exam",
+     "title_fr": "Antiparasitaire et examen",
+     "en": "Treat cats for internal and external parasites between 1 month and 14 days before arrival, with a vet examination within 72 hours of export (UK guidance).",
+     "fr": "Traitez les chats contre les parasites internes et externes entre 1 mois et 14 jours avant l’arrivée, avec un examen vétérinaire dans les 72 heures précédant l’exportation (guide britannique).",
+     "source": "https://www.caa.gov.mv/attachments/mMHtTZLT0BWlXO8wUVGIlDnt7GQLOMAHSqIl4l5i.pdf",
+     "source2": "https://assets.publishing.service.gov.uk/media/68e77c1357038b5739b9858d/8919NFG.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "KZ",
+   "slug": "kazakhstan",
+   "slug_fr": "kazakhstan",
+   "name_en": "Kazakhstan",
+   "name_fr": "Kazakhstan",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Up to 5 dogs and/or cats can enter without quarantine with an EAEU veterinary certificate and a valid rabies vaccination; UK guidance also mentions an import permit, so confirm before travel.",
+   "answer_fr": "Oui. Jusqu’à 5 chiens et/ou chats peuvent entrer sans quarantaine avec un certificat vétérinaire de l’UEEA et une vaccination antirabique valide ; le guide britannique mentionne aussi un permis d’importation, vérifiez avant le voyage.",
+   "rules": [
+    {
+     "title_en": "EAEU health certificate",
+     "title_fr": "Certificat sanitaire UEEA",
+     "en": "Kazakhstan uses the Eurasian Economic Union (EAEU) veterinary certificate for dogs and cats; from the U.S., it must be signed and USDA-endorsed within 5 days before travel.",
+     "fr": "Le Kazakhstan utilise le certificat vétérinaire de l’Union économique eurasiatique (UEEA) pour les chiens et les chats ; au départ des États-Unis, il doit être signé et visé par l’USDA dans les 5 jours précédant le voyage.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-kazakhstan",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/arm-kaz-kry-dog-cat.pdf"
+    },
+    {
+     "title_en": "Number of pets",
+     "title_fr": "Nombre d’animaux",
+     "en": "Up to 5 dogs and/or cats in total; with 5 or fewer, no quarantine is required (USDA).",
+     "fr": "Jusqu’à 5 chiens et/ou chats au total ; avec 5 animaux ou moins, aucune quarantaine n’est exigée (USDA).",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-kazakhstan",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/arm-kaz-kry-dog-cat.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "Rabies vaccination at least 20 days before travel and still valid; pets under 3 months are exempt.",
+     "fr": "Vaccination antirabique faite au moins 20 jours avant le voyage et toujours valide ; les animaux de moins de 3 mois en sont exemptés.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-kazakhstan",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/arm-kaz-kry-dog-cat.pdf"
+    },
+    {
+     "title_en": "Other vaccines and permit",
+     "title_fr": "Autres vaccins et permis",
+     "en": "Dogs also need distemper, hepatitis, parvovirus, adenovirus and leptospirosis vaccines, and cats panleukopenia. UK guidance also mentions an import permit from Kazakhstan's veterinary authorities: confirm before travel.",
+     "fr": "Les chiens doivent aussi être vaccinés contre la maladie de Carré, l’hépatite, la parvovirose, l’adénovirose et la leptospirose, et les chats contre la panleucopénie. Le guide britannique mentionne aussi un permis d’importation des autorités vétérinaires du Kazakhstan : vérifiez avant le voyage.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-kazakhstan",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/arm-kaz-kry-dog-cat.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "UZ",
+   "slug": "uzbekistan",
+   "slug_fr": "ouzbekistan",
+   "name_en": "Uzbekistan",
+   "name_fr": "Ouzbékistan",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with a veterinary health certificate from the departure country and a rabies vaccination valid at the time of travel; validity periods differ between the U.S. and UK certificates.",
+   "answer_fr": "Oui, avec un certificat sanitaire vétérinaire du pays de départ et une vaccination antirabique valide au moment du voyage ; les durées de validité diffèrent entre les certificats des États-Unis et du Royaume-Uni.",
+   "rules": [
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs a veterinary health certificate from the departure country; the U.S. form requires a microchip number for each animal.",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire du pays de départ ; le formulaire des États-Unis exige un numéro de puce électronique pour chaque animal.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-uzbekistan",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/uzbekistan-dog-cat-hc.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "The rabies vaccination must be valid at the time of travel; the UK cat certificate (November 2026) asks for vaccination between 14 days and 6 months before export.",
+     "fr": "La vaccination antirabique doit être valide au moment du voyage ; le certificat britannique pour les chats (novembre 2026) exige une vaccination faite entre 14 jours et 6 mois avant l’exportation.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-uzbekistan",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/uzbekistan-dog-cat-hc.pdf"
+    },
+    {
+     "title_en": "Certificate validity",
+     "title_fr": "Validité du certificat",
+     "en": "The U.S. certificate is valid 30 days; the UK cat certificate is valid 10 days and needs a vet examination within 72 hours before travel.",
+     "fr": "Le certificat des États-Unis est valable 30 jours ; le certificat britannique pour les chats est valable 10 jours et exige un examen vétérinaire dans les 72 heures précédant le voyage.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-uzbekistan",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/uzbekistan-dog-cat-hc.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "LB",
+   "slug": "lebanon",
+   "slug_fr": "liban",
+   "name_en": "Lebanon",
+   "name_fr": "Liban",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Likely, with a rabies vaccination and a health certificate, but Lebanon has not published full requirements: confirm with the Ministry of Agriculture's Directorate of Animal Resources before travel.",
+   "answer_fr": "Probablement, avec une vaccination antirabique et un certificat sanitaire, mais le Liban n’a pas publié l’ensemble de ses exigences : vérifiez auprès de la Direction des ressources animales du ministère de l’Agriculture avant le voyage.",
+   "rules": [
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "Rabies vaccination at least 30 days and no more than 12 months before travel (UK certificate agreed with Lebanon).",
+     "fr": "Vaccination antirabique au moins 30 jours et au plus 12 mois avant le voyage (certificat britannique convenu avec le Liban).",
+     "source": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-lebanon-certificate-3910",
+     "source2": "https://assets.publishing.service.gov.uk/media/68efcb438427701993d5e134/3910EHC-guidance.pdf"
+    },
+    {
+     "title_en": "Vet exam and health certificate",
+     "title_fr": "Examen et certificat sanitaire",
+     "en": "An official vet examines the pet within 96 hours before departure and issues a health certificate valid for 7 days (UK certificate).",
+     "fr": "Un vétérinaire officiel examine l’animal dans les 96 heures précédant le départ et délivre un certificat sanitaire valable 7 jours (certificat britannique).",
+     "source": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-lebanon-certificate-3910",
+     "source2": "https://assets.publishing.service.gov.uk/media/68efcb438427701993d5e134/3910EHC-guidance.pdf"
+    },
+    {
+     "title_en": "Confirm requirements",
+     "title_fr": "Exigences à vérifier",
+     "en": "Lebanon has not published full requirements: confirm with the Ministry of Agriculture's Directorate of Animal Resources before travel.",
+     "fr": "Le Liban n’a pas publié l’ensemble de ses exigences : vérifiez auprès de la Direction des ressources animales du ministère de l’Agriculture avant le voyage.",
+     "source": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-lebanon-certificate-3910",
+     "source2": "https://assets.publishing.service.gov.uk/media/68efcb438427701993d5e134/3910EHC-guidance.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "IQ",
+   "slug": "iraq",
+   "slug_fr": "irak",
+   "name_en": "Iraq",
+   "name_fr": "Irak",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with a veterinary health certificate from a licensed vet recording the microchip (or name) and rabies vaccination; the pet must come from an area not quarantined for rabies.",
+   "answer_fr": "Oui, avec un certificat sanitaire vétérinaire établi par un vétérinaire agréé indiquant la puce (ou le nom) et la vaccination antirabique ; l’animal doit venir d’une zone non placée en quarantaine pour la rage.",
+   "rules": [
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs a veterinary health certificate from a licensed vet recording its microchip (or name) and rabies vaccination; the U.S. certificate is valid 30 days.",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire établi par un vétérinaire agréé, indiquant sa puce électronique (ou son nom) et sa vaccination antirabique ; le certificat des États-Unis est valable 30 jours.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-iraq",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/iraq-dog-cat_2.pdf"
+    },
+    {
+     "title_en": "Rabies-free origin",
+     "title_fr": "Origine indemne de rage",
+     "en": "The pet must come from an area not quarantined for rabies and must not have been exposed to rabies.",
+     "fr": "L’animal doit venir d’une zone non placée en quarantaine pour la rage et ne doit pas avoir été exposé à la rage.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-iraq",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/iraq-dog-cat_2.pdf"
+    },
+    {
+     "title_en": "UK route requirements",
+     "title_fr": "Exigences depuis le Royaume-Uni",
+     "en": "From the UK, the certificate must also be legalised by the Iraqi Embassy in London; the vet examination is within 96 hours before export and the certificate is valid 14 days.",
+     "fr": "Au départ du Royaume-Uni, le certificat doit aussi être légalisé par l’ambassade d’Irak à Londres ; l’examen vétérinaire a lieu dans les 96 heures précédant l’exportation et le certificat est valable 14 jours.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-iraq",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/iraq-dog-cat_2.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "MN",
+   "slug": "mongolia",
+   "slug_fr": "mongolie",
+   "name_en": "Mongolia",
+   "name_fr": "Mongolie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. Pet dogs and cats travelling with their owner need no import permit, but need an ISO microchip, a rabies vaccination 30 days to 12 months before travel and a veterinary health certificate.",
+   "answer_fr": "Oui. Les chiens et chats voyageant avec leur propriétaire n’ont pas besoin de permis d’importation, mais doivent avoir une puce ISO, une vaccination antirabique faite entre 30 jours et 12 mois avant le voyage et un certificat sanitaire vétérinaire.",
+   "rules": [
+    {
+     "title_en": "No import permit",
+     "title_fr": "Pas de permis d’importation",
+     "en": "Pet dogs and cats travelling with their owner need no import permit (commercial imports do).",
+     "fr": "Les chiens et chats de compagnie voyageant avec leur propriétaire n’ont pas besoin de permis d’importation (les importations commerciales, si).",
+     "source": "https://assets.publishing.service.gov.uk/media/6a5659b72cbe5d1c179a64c7/8976NFG.pdf",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-united-states-mongolia"
+    },
+    {
+     "title_en": "Microchip",
+     "title_fr": "Puce électronique",
+     "en": "The pet needs an ISO 15-digit microchip, implanted before the rabies vaccination.",
+     "fr": "L’animal doit avoir une puce électronique ISO à 15 chiffres, posée avant la vaccination antirabique.",
+     "source": "https://assets.publishing.service.gov.uk/media/6a5659b72cbe5d1c179a64c7/8976NFG.pdf",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-united-states-mongolia"
+    },
+    {
+     "title_en": "Vaccinations",
+     "title_fr": "Vaccinations",
+     "en": "Rabies vaccination at least 30 days and no more than 12 months before travel; dogs should also be vaccinated against distemper, hepatitis, leptospirosis and parvovirus.",
+     "fr": "Vaccination antirabique au moins 30 jours et au plus 12 mois avant le voyage ; les chiens devraient aussi être vaccinés contre la maladie de Carré, l’hépatite, la leptospirose et la parvovirose.",
+     "source": "https://assets.publishing.service.gov.uk/media/6a5659b72cbe5d1c179a64c7/8976NFG.pdf",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-united-states-mongolia"
+    },
+    {
+     "title_en": "Health certificate",
+     "title_fr": "Certificat sanitaire",
+     "en": "The pet needs a veterinary health certificate; on the UK route the vet examination is within 48 hours of export (certificate valid 10 days); the U.S. certificate is valid 30 days.",
+     "fr": "L’animal doit avoir un certificat sanitaire vétérinaire ; au départ du Royaume-Uni, l’examen vétérinaire a lieu dans les 48 heures précédant l’exportation (certificat valable 10 jours) ; le certificat des États-Unis est valable 30 jours.",
+     "source": "https://assets.publishing.service.gov.uk/media/6a5659b72cbe5d1c179a64c7/8976NFG.pdf",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-united-states-mongolia"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "FJ",
+   "slug": "fiji",
+   "slug_fr": "fidji",
+   "name_en": "Fiji",
+   "name_fr": "Fidji",
+   "fr_prep": "aux ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, only directly from approved countries, with an import permit from the Biosecurity Authority of Fiji, a microchip, a health certificate and quarantine at the BAF station (7 or 30 days); some breeds are banned.",
+   "answer_fr": "Oui, uniquement directement depuis des pays agréés, avec un permis d’importation de la Biosecurity Authority of Fiji, une puce électronique, un certificat sanitaire et une quarantaine à la station de la BAF (7 ou 30 jours) ; certaines races sont interdites.",
+   "rules": [
+    {
+     "title_en": "Import permit and approved countries",
+     "title_fr": "Permis et pays agréés",
+     "en": "Get an import permit from the Biosecurity Authority of Fiji before the pet leaves. Pets can come only directly from approved countries: Group A (Australia, New Zealand and Pacific islands) or Group B (e.g. USA, Canada, UK, most of the EU, Japan, Singapore).",
+     "fr": "Obtenez un permis d’importation auprès de la Biosecurity Authority of Fiji (BAF) avant le départ de l’animal. Les animaux ne peuvent venir que directement de pays agréés : groupe A (Australie, Nouvelle-Zélande et îles du Pacifique) ou groupe B (par exemple États-Unis, Canada, Royaume-Uni, la plupart des pays de l’UE, Japon, Singapour).",
+     "source": "https://baf.com.fj/wp-content/uploads/2024/10/BAF-Notice-for-BRINGING-CATS-AND-DOGS-INTO-FIJI-Sep-2024.pdf",
+     "source2": "https://www.baf.com.fj/bringing-catsdogs-and-other-pets-to-fijidr-bhaheedr-sian/"
+    },
+    {
+     "title_en": "Microchip and health certificate",
+     "title_fr": "Puce et certificat sanitaire",
+     "en": "The pet needs an ISO-compatible microchip and a health certificate from the home country. Cats and dogs under 4 months cannot enter.",
+     "fr": "L’animal doit avoir une puce électronique compatible ISO et un certificat sanitaire du pays d’origine. Les chats et chiens de moins de 4 mois ne peuvent pas entrer.",
+     "source": "https://baf.com.fj/wp-content/uploads/2024/10/BAF-Notice-for-BRINGING-CATS-AND-DOGS-INTO-FIJI-Sep-2024.pdf",
+     "source2": "https://www.baf.com.fj/bringing-catsdogs-and-other-pets-to-fijidr-bhaheedr-sian/"
+    },
+    {
+     "title_en": "Rabies vaccine and antibody test",
+     "title_fr": "Vaccin et titrage antirabiques",
+     "en": "Pets from Group B countries need a rabies vaccination and a rabies antibody test (at least 0.5 IU/ml) taken 180 to 365 days before export.",
+     "fr": "Les animaux venant de pays du groupe B doivent avoir une vaccination antirabique et un titrage des anticorps antirabiques (au moins 0,5 UI/ml) réalisé entre 180 et 365 jours avant l’exportation.",
+     "source": "https://baf.com.fj/wp-content/uploads/2024/10/BAF-Notice-for-BRINGING-CATS-AND-DOGS-INTO-FIJI-Sep-2024.pdf",
+     "source2": "https://www.baf.com.fj/bringing-catsdogs-and-other-pets-to-fijidr-bhaheedr-sian/"
+    },
+    {
+     "title_en": "Quarantine and banned breeds",
+     "title_fr": "Quarantaine et races interdites",
+     "en": "All pets are quarantined at the BAF station: at least 7 days from Group A, 30 days from Group B; home quarantine is not allowed. Dogo Argentino, Fila Brasileiro, Japanese Tosa, pit bull terriers and their crosses are banned.",
+     "fr": "Tous les animaux sont placés en quarantaine à la station de la BAF : au moins 7 jours pour le groupe A, 30 jours pour le groupe B ; la quarantaine à domicile n’est pas autorisée. Le Dogo Argentino, le Fila Brasileiro, le Tosa japonais, les pit-bull terriers et leurs croisements sont interdits.",
+     "source": "https://baf.com.fj/wp-content/uploads/2024/10/BAF-Notice-for-BRINGING-CATS-AND-DOGS-INTO-FIJI-Sep-2024.pdf",
+     "source2": "https://www.baf.com.fj/bringing-catsdogs-and-other-pets-to-fijidr-bhaheedr-sian/"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "PF",
+   "slug": "french-polynesia",
+   "slug_fr": "polynesie-francaise",
+   "name_en": "French Polynesia",
+   "name_fr": "Polynésie française",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an import permit from the Direction de la Biosécurité (apply about 7 months ahead), a microchip, rabies vaccination and antibody test, parasite treatments and a health certificate; Category 1 dogs are banned.",
+   "answer_fr": "Oui, avec un permis d’importation de la Direction de la biosécurité (à demander environ 7 mois à l’avance), une puce, un vaccin antirabique et un titrage des anticorps, des traitements antiparasitaires et un certificat sanitaire ; les chiens de catégorie 1 sont interdits.",
+   "rules": [
+    {
+     "title_en": "Import permit and health certificate",
+     "title_fr": "Permis et certificat sanitaire",
+     "en": "Apply online for an import permit from the Direction de la Biosécurité (DBS), ideally about 7 months before departure; the pet also needs a health certificate signed by an official vet in the exporting country.",
+     "fr": "Demandez en ligne un permis d’importation auprès de la Direction de la biosécurité (DBS), idéalement environ 7 mois avant le départ ; l’animal doit aussi avoir un certificat sanitaire signé par un vétérinaire officiel du pays d’exportation.",
+     "source": "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/",
+     "source2": "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/emmener-son-animal-de-compagnie-par-avion/"
+    },
+    {
+     "title_en": "Microchip, rabies vaccine and test",
+     "title_fr": "Puce, vaccin et titrage antirabiques",
+     "en": "The pet needs a microchip and a valid rabies vaccination (a first vaccination counts only from 21 days), plus a rabies antibody test from an approved lab, valid from 3 months after the blood sample and for 1 year.",
+     "fr": "L’animal doit avoir une puce électronique et une vaccination antirabique valide (une primovaccination n’est valable qu’à partir de 21 jours), ainsi qu’un titrage des anticorps antirabiques réalisé par un laboratoire agréé, valable à partir de 3 mois après la prise de sang et pendant 1 an.",
+     "source": "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/",
+     "source2": "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/emmener-son-animal-de-compagnie-par-avion/"
+    },
+    {
+     "title_en": "Parasite treatments and tests",
+     "title_fr": "Antiparasitaires et tests",
+     "en": "Give two internal and external parasite treatments before departure, and dogs need a negative leishmaniasis test within 30 days before departure.",
+     "fr": "Administrez deux traitements contre les parasites internes et externes avant le départ ; les chiens doivent aussi avoir un test de leishmaniose négatif dans les 30 jours précédant le départ.",
+     "source": "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/",
+     "source2": "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/emmener-son-animal-de-compagnie-par-avion/"
+    },
+    {
+     "title_en": "Banned dogs and arrival",
+     "title_fr": "Chiens interdits et arrivée",
+     "en": "Category 1 dogs are banned. By air, cats and dogs must travel as manifested cargo, and a DBS vet inspects the pet on arrival by appointment.",
+     "fr": "Les chiens de catégorie 1 sont interdits. Par avion, chats et chiens doivent voyager en fret manifesté, et un vétérinaire de la DBS inspecte l’animal à l’arrivée sur rendez-vous.",
+     "source": "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/",
+     "source2": "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/emmener-son-animal-de-compagnie-par-avion/"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "NC",
+   "slug": "new-caledonia",
+   "slug_fr": "nouvelle-caledonie",
+   "name_en": "New Caledonia",
+   "name_fr": "Nouvelle-Calédonie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, strictly: each pet needs a single-use DAVAR/SIVAP import permit, 6 months in an approved country, a microchip, rabies vaccination and antibody test, parasite treatments and, for dogs, at least 10 days of quarantine.",
+   "answer_fr": "Oui, sous conditions strictes : chaque animal doit avoir un permis d’importation à usage unique de la DAVAR/SIVAP, avoir vécu 6 mois dans un pays agréé et avoir une puce, un vaccin antirabique, un titrage des anticorps et des traitements antiparasitaires ; les chiens font au moins 10 jours de quarantaine.",
+   "rules": [
+    {
+     "title_en": "Import permit and approved countries",
+     "title_fr": "Permis et pays agréés",
+     "en": "Every dog and cat needs a single-use import permit from New Caledonia's veterinary service (DAVAR/SIVAP). Under the published protocols, pets must have lived in an approved country (for dogs: France, Germany, Belgium, Switzerland or Sweden) for the 6 months before departure.",
+     "fr": "Chaque chien et chat doit avoir un permis d’importation à usage unique délivré par le service vétérinaire de Nouvelle-Calédonie (DAVAR/SIVAP). Selon les protocoles publiés, les animaux doivent avoir vécu dans un pays agréé (pour les chiens : France, Allemagne, Belgique, Suisse ou Suède) pendant les 6 mois précédant le départ.",
+     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+     "source2": "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf"
+    },
+    {
+     "title_en": "Microchip, rabies vaccine and test",
+     "title_fr": "Puce, vaccin et titrage antirabiques",
+     "en": "The pet needs a microchip and a rabies vaccination (a first vaccination more than 6 months before departure), plus a rabies antibody test of at least 0.5 IU/ml taken more than 3 months and less than 1 year before departure.",
+     "fr": "L’animal doit avoir une puce électronique et une vaccination antirabique (une primovaccination plus de 6 mois avant le départ), ainsi qu’un titrage des anticorps antirabiques d’au moins 0,5 UI/ml réalisé plus de 3 mois et moins de 1 an avant le départ.",
+     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+     "source2": "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf"
+    },
+    {
+     "title_en": "Parasite treatments and blood tests",
+     "title_fr": "Antiparasitaires et analyses",
+     "en": "Two internal parasite treatments (within 45 days and within 7 days before departure) and a flea and tick treatment are required; dogs also need blood tests for ehrlichiosis, brucellosis, leishmaniasis and babesiosis.",
+     "fr": "Deux traitements contre les parasites internes (dans les 45 jours et dans les 7 jours précédant le départ) et un traitement contre les puces et les tiques sont exigés ; les chiens doivent aussi avoir des analyses de sang pour l’ehrlichiose, la brucellose, la leishmaniose et la babésiose.",
+     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+     "source2": "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf"
+    },
+    {
+     "title_en": "Health certificate and quarantine",
+     "title_fr": "Certificat sanitaire et quarantaine",
+     "en": "An official vet signs the health certificate within 7 days before departure. Dogs are quarantined for at least 10 days after arrival.",
+     "fr": "Un vétérinaire officiel signe le certificat sanitaire dans les 7 jours précédant le départ. Les chiens sont placés en quarantaine pendant au moins 10 jours après leur arrivée.",
+     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+     "source2": "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-12"
   }
  ]
 }

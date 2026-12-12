@@ -7168,6 +7168,588 @@
         ],
         "reviewed_on": "2026-12-07"
       }
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://fsvps.gov.ru/puteshestvujushhim-s-pitomcami-vvoz-vyvo/instrukcija-kak-vvezti-domashnee-zhivotnoe-v-rossiju/",
+        "checklist": [
+          "Up to two dogs or cats travelling with their owner can enter with an international veterinary passport, with no Rosselkhoznadzor permit and no quarantine. More than two pets, or a pet travelling without its owner, needs a permit and a Form No. 15 veterinary certificate.",
+          "The passport must record a clinical examination by a vet in the departure country within 14 days before travel.",
+          "All dogs and cats must be vaccinated against rabies. A vaccination not given within the last 12 months must be done at least 20 days before travel; a 3-year rabies vaccine is accepted if a vet confirms it is still valid, or with an antibody result of at least 0.5 IU/ml.",
+          "Dogs also need vaccines against distemper, hepatitis, parvovirus, adenovirus and leptospirosis, and cats against panleukopenia. Pets must enter through a checkpoint with veterinary control."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-russian-federation"
+        ]
+      }
+    },
+    {
+      "code": "BY",
+      "name": "Belarus",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-belarus",
+        "checklist": [
+          "Belarus applies Eurasian Economic Union (EAEU) veterinary rules. According to USDA, a traveller may bring up to five dogs and/or cats in total without special permission or import quarantine.",
+          "The pet needs an official veterinary health certificate (EAEU Form 15). From the U.S., it must be issued and endorsed by USDA within 5 days of travel.",
+          "Pets over 3 months need a rabies vaccination given within the last 12 months (or a valid multi-year vaccine, or an antibody result of at least 0.5 IU/ml). A lapsed vaccination must be renewed at least 20 days before travel.",
+          "Dogs also need vaccines against distemper, adenovirus, parvovirus and leptospirosis, and cats against panleukopenia. Belarus's embassy says documents must be translated into Russian or Belarusian."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/sites/default/files/russia-dog-cat-guidance_0.pdf",
+          "https://uae.mfa.gov.by/ru/visit_Belarus/importation_animals/"
+        ]
+      }
+    },
+    {
+      "code": "AL",
+      "name": "Albania",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://punetejashtme.gov.al/en/udhetimi-i-shtetasve-te-huaj-me-kafshe-ne-republiken-e-shqiperise/",
+        "checklist": [
+          "Pets must enter through a Border Inspection Point, where a vet checks them. They need a passport or official health certificate signed by an official vet confirming rabies vaccination.",
+          "The pet must be identified with a microchip or a clearly legible tattoo.",
+          "Unvaccinated pets under 3 months may enter only if they have stayed in their birth country with no contact with wild animals, or if they travel with their mother.",
+          "According to USDA, pets from countries not on the EU's list of listed countries (or transiting through one) need a rabies antibody test of at least 0.5 IU/ml; pets from the EU or listed countries only need a current rabies vaccination."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-albania"
+        ]
+      }
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://fva.gov.mk/images/%D0%9F%D0%BE%D1%81%D1%82%D0%B5%D1%80-_%D0%9D%D0%BE%D0%B2%D0%B8_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0_%D0%B7%D0%B0_%D0%B2%D0%BB%D0%B5%D0%B7_%D0%B8_%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B7%D0%B8%D1%82_%D0%BD%D0%B0_%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8_%D0%BC%D0%B8%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D0%B8.pdf",
+        "checklist": [
+          "The pet must have a microchip.",
+          "Rabies vaccination counts only if given at 12 weeks or older, and 21 days must pass before entry, so the pet must be at least 15 weeks old.",
+          "Pets from EU or EFTA countries travel with an EU pet passport. Pets from other countries need a veterinary health certificate endorsed by the official authority, plus a written owner declaration.",
+          "Up to five pets per person (more only for competitions, shows or sports events), entering through a designated travellers' point of entry. According to USDA, pets from countries not on the EU list need a rabies antibody test."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/sites/default/files/north-macedonia-dog-cat-hc.pdf"
+        ]
+      }
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia and Herzegovina",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://vet.gov.ba/en/dokument/d346",
+        "checklist": [
+          "The dog or cat must have a microchip (or a clearly readable tattoo applied before 3 July 2011). Rabies vaccination must be given after the microchip, at 12 weeks or older; a first vaccination is valid 21 days after it is given.",
+          "Pets from EU-listed countries travel with an EU pet passport. Pets from other countries need an animal health certificate from an official vet, valid for 10 days from issue.",
+          "Pets from countries not on the EU list need a rabies antibody test of at least 0.5 IU/ml, on blood taken at least 30 days after vaccination and at least 3 months before travel.",
+          "Pets must enter through a designated travellers' point of entry. More than five pets are treated as a commercial import."
+        ],
+        "reviewed_on": "2026-12-12"
+      }
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/sites/default/files/us-pets-to-montenegro_june-2025_fillable.pdf",
+        "checklist": [
+          "No import permit is needed for cats and dogs.",
+          "The pet needs a microchip (or a readable tattoo applied before 3 July 2011) and a rabies vaccination given at 12 weeks or older, at least 21 days before travel.",
+          "Pets from countries not on the EU list need a rabies antibody test of at least 0.5 IU/ml, on blood taken at least 30 days after vaccination and at least 3 months before travel.",
+          "The health certificate is valid for 10 days from issue. Up to five pets for non-commercial travel; more only for pets over 6 months going to shows or sports events."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://assets.publishing.service.gov.uk/media/68e79d5657038b5739b985b7/7240EHC-guidance.pdf"
+        ]
+      }
+    },
+    {
+      "code": "MD",
+      "name": "Moldova",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://customs.gov.md/en/articles/animale-de-companie-1919-ro",
+        "checklist": [
+          "Up to five pets may travel with their owner on a non-commercial trip.",
+          "Declare the pet in writing at the border. A valid veterinary health certificate, proof of rabies vaccination and microchip identification are required.",
+          "On entry, show the pet's ID document to the border vet, at a crossing with an ANSA inspection post such as Chișinău Airport, Sculeni or Ungheni."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://customs.gov.md/en/articles/e-bine-sa-stim-regulile-si-conditiile-de-traversare-a-frontierei-cu-animale-de-companie-2165-ro"
+        ]
+      }
+    },
+    {
+      "code": "AD",
+      "name": "Andorra",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://www.govern.ad/en/ministries-and-secretaries-of-state/ministry-of-foreign-affairs/travel-to-andorra",
+        "checklist": [
+          "These rules apply to non-commercial travel with up to 5 dogs, cats or ferrets.",
+          "Each pet needs a microchip, or a clearly legible tattoo applied before 3 July 2011.",
+          "Each pet must be vaccinated against rabies; after a first vaccination, protection starts only after 21 days.",
+          "Pets from the EU and other listed European countries need a pet passport; pets from any other country need an official animal health certificate. Andorra has no airport, so you also travel through France or Spain."
+        ],
+        "reviewed_on": "2026-12-12"
+      }
+    },
+    {
+      "code": "MC",
+      "name": "Monaco",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://legimonaco.mc/tnc/loi/2008/10-28-1.351/",
+        "checklist": [
+          "Category 1 'attack dogs' may not be brought into Monaco: dogs without a recognised pedigree that look like Staffordshire or American Staffordshire terriers ('pit-bulls'), Mastiffs ('boerbulls') or Tosas.",
+          "Pedigree Staffordshire terriers, American Staffordshire terriers, Rottweilers and Tosas, and Rottweiler-type dogs, are Category 2 guard dogs under Monaco's dog law.",
+          "Monaco does not publish separate health rules for visiting pets. You arrive through France, so meet France's EU entry rules for the journey."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://legimonaco.mc/tnc/arrete-ministeriel/2009/01-05-2009-12@2009.01.10/"
+        ]
+      }
+    },
+    {
+      "code": "SM",
+      "name": "San Marino",
+      "region": "Europe (non-EU)",
+      "pet_entry": {
+        "source": "https://www.iss.sm/on-line/home/dipartimento-prevenzione/prevenzione-e-sanita-pubblica/uoc-sanita-veterinaria-e-igiene-alimentare/igiene-urbana-veterinaria/igiene-urbana-veterinaria---normativa/documento49000664.html",
+        "checklist": [
+          "Pets travelling between Italy and San Marino are not subject to San Marino's pet-travel decree (Decree 114/2004).",
+          "Pets from other countries need an ISO-compatible microchip (or a clearly legible tattoo) and a passport from the competent authority showing a valid rabies vaccination.",
+          "The decree dates from 2004. You arrive through Italy, so meet Italy's EU entry rules for the journey, and confirm current rules with San Marino's veterinary service (ISS)."
+        ],
+        "reviewed_on": "2026-12-12"
+      }
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-algeria",
+        "checklist": [
+          "Your dog or cat needs an official veterinary health certificate; from the U.S. it must be issued and endorsed within 10 days before departure.",
+          "The rabies vaccination must be current; bring a copy of the rabies vaccination certificate.",
+          "Deworm your pet before departure. USDA says Algeria has not officially informed it of its full requirements, so confirm with Algeria's veterinary services or embassy."
+        ],
+        "reviewed_on": "2026-12-12"
+      }
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-senegal",
+        "checklist": [
+          "According to USDA, get an import permit from Senegal's veterinary services before travel; it is valid for 3 months from issue.",
+          "The pet needs a veterinary health certificate issued within 21 days of travel (USDA).",
+          "The pet must be vaccinated against rabies; a first vaccination must be given at least 21 days before travel.",
+          "Carry the import permit, the health certificate and the rabies vaccination certificate with the pet."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-senegal-certificate-6367"
+        ]
+      }
+    },
+    {
+      "code": "CI",
+      "name": "Côte d'Ivoire",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ivory-coast",
+        "checklist": [
+          "Get an import permit from Côte d'Ivoire's Directorate of Veterinary Services before travel, applying with a copy of the health certificate and the vaccination record.",
+          "The pet needs a veterinary health certificate issued within 10 days of travel.",
+          "The rabies vaccination must be current; after a first vaccination, or a booster given after the previous one lapsed, wait at least 21 days before entry.",
+          "The vet must certify the pet has been free of mange for at least the last 6 months."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/sites/default/files/ivory-coast-cat-dog.pdf"
+        ]
+      }
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-cameroon-certificate-3038",
+        "checklist": [
+          "The pet needs an official veterinary health certificate; the UK version requires a vet examination no more than 48 hours before departure.",
+          "The pet must be vaccinated against rabies between 30 days and 12 months before departure, with a copy of the rabies certificate attached (UK certificate).",
+          "Check with Cameroon's veterinary authorities whether you need an import permit; the certificate lists one only 'if applicable'."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://assets.publishing.service.gov.uk/media/5bc5c928e5274a362f62c1a4/3038EHC_V3.pdf",
+          "https://www.aphis.usda.gov/pet-travel/pet-travel-united-states-cameroon"
+        ]
+      }
+    },
+    {
+      "code": "MU",
+      "name": "Mauritius",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://micor.agriculture.gov.au/live-animals/mauritius/dogs",
+        "checklist": [
+          "Get an import permit from the Division of Veterinary Services before travel; its number and date must appear on the health certificate. Conditions are set on each permit.",
+          "Dogs need a microchip, a rabies vaccination and a rabies antibody test of at least 0.5 IU/ml (UK certificate).",
+          "Dogs and cats spend at least five working days in quarantine at the Division of Veterinary Services, Réduit.",
+          "Banned dog breeds include pit bull types, American Staffordshire Terrier, Dogo Argentino, Fila Brasileiro, Japanese Tosa and Boerboel. The UK certificate also requires dogs to be sterilised."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://assets.publishing.service.gov.uk/media/5bc711d240f0b63867a73290/4045EHC_V4.pdf",
+          "https://micor.agriculture.gov.au/live-animals/mauritius/cats"
+        ]
+      }
+    },
+    {
+      "code": "SC",
+      "name": "Seychelles",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://micor.agriculture.gov.au/live-animals/seychelles/dogs",
+        "checklist": [
+          "Get an import permit from the Seychelles Agricultural Agency before travel.",
+          "The pet needs a health certificate issued within 48 hours before departure, stating it is in good health and treated against parasites.",
+          "Vaccinate dogs against rabies and other core diseases, and cats against core feline diseases, 30 days to 12 months before export (UK guidance).",
+          "Expect two weeks of quarantine after arrival at the Union Vale small-animal station. Dogs of many large breeds (e.g. German Shepherd, Rottweiler) must be sterilised to enter."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://assets.publishing.service.gov.uk/media/65aa8f7e14e2b6000f09a65e/2932NFG.pdf"
+        ]
+      }
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://assets.publishing.service.gov.uk/media/5bc5f5bbe5274a36357d5169/3901NFG.pdf",
+        "checklist": [
+          "Get an import permit from Ghana's Veterinary Services Directorate, and notify Ghana's Chief Veterinary Officer at least 4 weeks before arrival.",
+          "The pet must be vaccinated against rabies no more than 6 months before export, with the rabies certificate attached to the health certificate (UK guidance).",
+          "A vet must examine the pet within 48 hours before export. Dogs also need distemper, hepatitis, parvovirus, leptospirosis and parainfluenza vaccinations.",
+          "UK guidance says a dog's permit is issued only after negative tests for Brucella canis, Babesia gibsoni, heartworm and Leishmania."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://micor.agriculture.gov.au/live-animals/ghana/dogs",
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ghana"
+        ]
+      }
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/sites/default/files/nigeria-dog-cat_0.pdf",
+        "checklist": [
+          "Dogs and cats must be microchipped.",
+          "The pet needs a rabies vaccination given within one year before departure.",
+          "The pet needs an official veterinary health certificate; the UK version requires an examination within 48 hours of export.",
+          "The UK certificate also requires a rabies antibody test of at least 0.5 IU/ml on blood taken 3 to 24 months before export; the U.S. certificate does not. Confirm which applies to your departure country."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-nigeria-certificate-3713"
+        ]
+      }
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://www.us.tzembassy.go.tz/services/import-permit-food-plants-pets-and-animal-products",
+        "checklist": [
+          "Get an import permit from Tanzania's Director of Veterinary Services before travel, by letter giving the species, breed, age and port of entry, with vaccination certificates attached.",
+          "Bring health and vaccination certificates; rabies vaccination must be at least 1 month and not more than 3 years before entry.",
+          "Pets enter only through designated ports, where a vet examines them; quarantine rules apply.",
+          "Dogs need distemper and parvovirus vaccinations, and cats feline panleukopenia vaccination, before export (UK guidance)."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-tanzania",
+          "https://assets.publishing.service.gov.uk/media/654259d9d36c91000d935baf/3129NFG.pdf"
+        ]
+      }
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "region": "Africa",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/sites/default/files/pet-dogs-cats-ethiopia.pdf",
+        "checklist": [
+          "The pet must be microchipped.",
+          "The rabies vaccination must be current; the UK certificate requires it at least 30 days before export.",
+          "The pet needs an official veterinary health certificate confirming it is free of contagious disease, valid 10 days (UK) or 30 days (U.S.)."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/pet-travel-united-states-ethopia",
+          "https://assets.publishing.service.gov.uk/media/5bc5ee3a40f0b6386a796bb5/6543EHC_V3.pdf"
+        ]
+      }
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.tipp.gov.pk/upload/files/Health%20Certificate%20for%20Importation%20of%20%20Dogs,%20Cats%20abd%20other%20Pet%20Animals..pdf",
+        "checklist": [
+          "The pet needs a veterinary health certificate on Pakistan's Form II, stating it was examined and is free from the contagious diseases listed by Pakistan's Animal Quarantine Department.",
+          "The certificate confirms the pet meets Pakistan's animal quarantine laws and records its microchip or tattoo number. Confirm current rules with the Animal Quarantine Department before travel."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/print/pdf/node/3676"
+        ]
+      }
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://daph.gov.lk/services/imp1",
+        "checklist": [
+          "Get an import permit from the Director General of the Department of Animal Production and Health (DAPH) before travel; a pet that arrives without it is sent back.",
+          "Bring an international veterinary health certificate issued within 10 days before export, plus vaccination records; the pet needs an ISO microchip whose number appears on all documents (Australian government guidance).",
+          "Dogs and cats must be fully vaccinated, including against rabies. Dogs also need negative leishmaniasis and heartworm tests within one month before departure (Australian government guidance).",
+          "Every imported animal is quarantined for at least 30 days; for pets this is home quarantine at a declared address."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://daph.gov.lk/services/Quar",
+          "https://micor.agriculture.gov.au/live-animals/sri_lanka/dogs"
+        ]
+      }
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://uk.nepalembassy.gov.np/pages/taking-pets-to-nepal/",
+        "checklist": [
+          "Carry a veterinary health certificate issued within 10 days before arrival (valid 30 days) and the pet's rabies vaccination card.",
+          "Tell the Animal Quarantine Office at Tribhuvan International Airport your arrival time at least 72 hours before landing.",
+          "Rabies vaccination 30 days to 12 months before export; dogs also need distemper, parvovirus and hepatitis vaccines (New Zealand government notice, 2016)."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.mpi.govt.nz/dmsdocument/10991/direct"
+        ]
+      }
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.mpi.govt.nz/dmsdocument/27897/direct",
+        "checklist": [
+          "Get an import permit (or letter of permission) from Cambodia's Ministry of Agriculture, Forestry and Fisheries before travel.",
+          "Dogs must be vaccinated against rabies at least 14 days and no more than 1 year before departure; cats at least 21 days and no more than 1 year.",
+          "Dogs also need hepatitis, parvovirus, distemper and leptospirosis vaccines; cats need panleucopenia, rhinotracheitis and calicivirus vaccines.",
+          "Bring an official veterinary health certificate stating the pet was inspected and is free of contagious disease (New Zealand government notice, 2018)."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://micor.agriculture.gov.au/live-animals/Pages/cambodia/cats.aspx"
+        ]
+      }
+    },
+    {
+      "code": "MV",
+      "name": "Maldives",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.caa.gov.mv/attachments/mMHtTZLT0BWlXO8wUVGIlDnt7GQLOMAHSqIl4l5i.pdf",
+        "checklist": [
+          "Dogs are a restricted import: a traveller may not bring a dog into the Maldives without a valid permit or licence from the authorities.",
+          "For cats, an import permit from the Maldives veterinary authorities is needed before travel.",
+          "Cats must be vaccinated against rabies 30 days to 12 months before export, and against calicivirus, rhinotracheitis and panleukopenia (UK guidance).",
+          "Treat cats for internal and external parasites between 1 month and 14 days before arrival, with a vet examination within 72 hours of export (UK guidance)."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://assets.publishing.service.gov.uk/media/68e77c1357038b5739b9858d/8919NFG.pdf"
+        ]
+      }
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-kazakhstan",
+        "checklist": [
+          "Kazakhstan uses the Eurasian Economic Union (EAEU) veterinary certificate for dogs and cats; from the U.S., it must be signed and USDA-endorsed within 5 days before travel.",
+          "Up to 5 dogs and/or cats in total; with 5 or fewer, no quarantine is required (USDA).",
+          "Rabies vaccination at least 20 days before travel and still valid; pets under 3 months are exempt.",
+          "Dogs also need distemper, hepatitis, parvovirus, adenovirus and leptospirosis vaccines, and cats panleukopenia. UK guidance also mentions an import permit from Kazakhstan's veterinary authorities: confirm before travel."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/sites/default/files/arm-kaz-kry-dog-cat.pdf",
+          "https://assets.publishing.service.gov.uk/media/65aa576bed27ca000d27b2ab/3458NFG.pdf"
+        ]
+      }
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-uzbekistan",
+        "checklist": [
+          "The pet needs a veterinary health certificate from the departure country; the U.S. form requires a microchip number for each animal.",
+          "The rabies vaccination must be valid at the time of travel; the UK cat certificate (November 2026) asks for vaccination between 14 days and 6 months before export.",
+          "The U.S. certificate is valid 30 days; the UK cat certificate is valid 10 days and needs a vet examination within 72 hours before travel."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/sites/default/files/uzbekistan-dog-cat-hc.pdf",
+          "https://www.gov.uk/export-health-certificates/export-cats-to-uzbekistan-certificate-8996"
+        ]
+      }
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-lebanon-certificate-3910",
+        "checklist": [
+          "Rabies vaccination at least 30 days and no more than 12 months before travel (UK certificate agreed with Lebanon).",
+          "An official vet examines the pet within 96 hours before departure and issues a health certificate valid for 7 days (UK certificate).",
+          "Lebanon has not published full requirements: confirm with the Ministry of Agriculture's Directorate of Animal Resources before travel."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://assets.publishing.service.gov.uk/media/68efcb438427701993d5e134/3910EHC-guidance.pdf",
+          "https://micor.agriculture.gov.au/live-animals/Pages/lebanon/dogs.aspx"
+        ]
+      }
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "region": "Middle East",
+      "pet_entry": {
+        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-iraq",
+        "checklist": [
+          "The pet needs a veterinary health certificate from a licensed vet recording its microchip (or name) and rabies vaccination; the U.S. certificate is valid 30 days.",
+          "The pet must come from an area not quarantined for rabies and must not have been exposed to rabies.",
+          "From the UK, the certificate must also be legalised by the Iraqi Embassy in London; the vet examination is within 96 hours before export and the certificate is valid 14 days."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/sites/default/files/iraq-dog-cat_2.pdf",
+          "https://assets.publishing.service.gov.uk/media/65ba739f3be8ad000da08203/2911NFG.pdf"
+        ]
+      }
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "region": "Asia",
+      "pet_entry": {
+        "source": "https://assets.publishing.service.gov.uk/media/6a5659b72cbe5d1c179a64c7/8976NFG.pdf",
+        "checklist": [
+          "Pet dogs and cats travelling with their owner need no import permit (commercial imports do).",
+          "The pet needs an ISO 15-digit microchip, implanted before the rabies vaccination.",
+          "Rabies vaccination at least 30 days and no more than 12 months before travel; dogs should also be vaccinated against distemper, hepatitis, leptospirosis and parvovirus.",
+          "The pet needs a veterinary health certificate; on the UK route the vet examination is within 48 hours of export (certificate valid 10 days); the U.S. certificate is valid 30 days."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-united-states-mongolia"
+        ]
+      }
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "region": "Oceania",
+      "pet_entry": {
+        "source": "https://baf.com.fj/wp-content/uploads/2024/10/BAF-Notice-for-BRINGING-CATS-AND-DOGS-INTO-FIJI-Sep-2024.pdf",
+        "checklist": [
+          "Get an import permit from the Biosecurity Authority of Fiji before the pet leaves. Pets can come only directly from approved countries: Group A (Australia, New Zealand and Pacific islands) or Group B (e.g. USA, Canada, UK, most of the EU, Japan, Singapore).",
+          "The pet needs an ISO-compatible microchip and a health certificate from the home country. Cats and dogs under 4 months cannot enter.",
+          "Pets from Group B countries need a rabies vaccination and a rabies antibody test (at least 0.5 IU/ml) taken 180 to 365 days before export.",
+          "All pets are quarantined at the BAF station: at least 7 days from Group A, 30 days from Group B; home quarantine is not allowed. Dogo Argentino, Fila Brasileiro, Japanese Tosa, pit bull terriers and their crosses are banned."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.baf.com.fj/bringing-catsdogs-and-other-pets-to-fijidr-bhaheedr-sian/"
+        ]
+      }
+    },
+    {
+      "code": "PF",
+      "name": "French Polynesia",
+      "region": "Oceania",
+      "pet_entry": {
+        "source": "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/",
+        "checklist": [
+          "Apply online for an import permit from the Direction de la Biosécurité (DBS), ideally about 7 months before departure; the pet also needs a health certificate signed by an official vet in the exporting country.",
+          "The pet needs a microchip and a valid rabies vaccination (a first vaccination counts only from 21 days), plus a rabies antibody test from an approved lab, valid from 3 months after the blood sample and for 1 year.",
+          "Give two internal and external parasite treatments before departure, and dogs need a negative leishmaniasis test within 30 days before departure.",
+          "Category 1 dogs are banned. By air, cats and dogs must travel as manifested cargo, and a DBS vet inspects the pet on arrival by appointment."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.service-public.pf/biosecurite/accueil/particuliers/importation-de-chiens/emmener-son-animal-de-compagnie-par-avion/"
+        ]
+      }
+    },
+    {
+      "code": "NC",
+      "name": "New Caledonia",
+      "region": "Oceania",
+      "pet_entry": {
+        "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+        "checklist": [
+          "Every dog and cat needs a single-use import permit from New Caledonia's veterinary service (DAVAR/SIVAP). Under the published protocols, pets must have lived in an approved country (for dogs: France, Germany, Belgium, Switzerland or Sweden) for the 6 months before departure.",
+          "The pet needs a microchip and a rabies vaccination (a first vaccination more than 6 months before departure), plus a rabies antibody test of at least 0.5 IU/ml taken more than 3 months and less than 1 year before departure.",
+          "Two internal parasite treatments (within 45 days and within 7 days before departure) and a flea and tick treatment are required; dogs also need blood tests for ehrlichiosis, brucellosis, leishmaniasis and babesiosis.",
+          "An official vet signs the health certificate within 7 days before departure. Dogs are quarantined for at least 10 days after arrival."
+        ],
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf",
+          "https://davar.gouv.nc/node/25700"
+        ]
+      }
     }
   ],
   "official_sources": {
