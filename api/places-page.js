@@ -108,6 +108,7 @@ const T = {
     policy: { yes: 'Animaux acceptés', leashed: 'Chiens acceptés en laisse', chain: 'Animaux généralement acceptés par la chaîne (supplément), à confirmer avec l’hôtel', unknown: 'Politique non confirmée', no: 'Animaux non acceptés' },
     claimQ: 'Cet établissement est à vous ?', claimP: 'Complétez votre fiche gratuitement : photos, horaires, animaux acceptés.', claimBtn: 'Revendiquer cette fiche',
     fixQ: 'Une information est fausse ?', fixBtn: 'Signaler une correction',
+    badgeQ: 'Vous êtes l’établissement ? Affichez votre fiche sur votre site', badgeP: 'Copiez ce code dans votre site pour montrer que vous êtes sur PawVago :',
     suggestQ: 'Vous connaissez une adresse qui manque ?', suggestBtn: 'Proposer un lieu',
     name: 'Nom', yourName: 'Votre nom', role: 'Votre fonction', proof: 'Comment pouvons-nous vérifier ? (e-mail pro, téléphone…)', note: 'Votre message', send: 'Envoyer',
     signIn: 'Connectez-vous à PawVago pour envoyer ce formulaire.', signInBtn: 'Se connecter', thanks: 'Merci ! Nous vérifions et revenons vers vous.', error: 'Envoi impossible. Réessayez plus tard.',
@@ -136,6 +137,7 @@ const T = {
     policy: { yes: 'Pets accepted', leashed: 'Dogs accepted on a leash', chain: 'The chain generally accepts pets (fee), confirm with the hotel', unknown: 'Pet policy not confirmed', no: 'Pets not accepted' },
     claimQ: 'Is this your business?', claimP: 'Complete your listing for free: photos, opening hours, pets you accept.', claimBtn: 'Claim this listing',
     fixQ: 'Something wrong?', fixBtn: 'Suggest a correction',
+    badgeQ: 'Is this your business? Show your listing on your website', badgeP: 'Copy this code into your website to show you are on PawVago:',
     suggestQ: 'Know a place that is missing?', suggestBtn: 'Suggest a place',
     name: 'Name', yourName: 'Your name', role: 'Your role', proof: 'How can we verify? (work email, phone…)', note: 'Your message', send: 'Send',
     signIn: 'Sign in to PawVago to send this form.', signInBtn: 'Sign in', thanks: 'Thank you! We will check and get back to you.', error: 'Could not send. Please try again later.',
@@ -164,6 +166,7 @@ const T = {
     policy: { yes: 'Admite mascotas', leashed: 'Admite perros con correa', chain: 'La cadena suele admitir mascotas (suplemento), confírmalo con el hotel', unknown: 'Política no confirmada', no: 'No admite mascotas' },
     claimQ: '¿Es tu negocio?', claimP: 'Completa tu ficha gratis: fotos, horario, mascotas que aceptas.', claimBtn: 'Reclamar esta ficha',
     fixQ: '¿Algo no es correcto?', fixBtn: 'Sugerir una corrección',
+    badgeQ: '¿Es su negocio? Muestre su ficha en su sitio web', badgeP: 'Copie este código en su sitio web para mostrar que está en PawVago:',
     suggestQ: '¿Conoces un lugar que falta?', suggestBtn: 'Sugerir un lugar',
     name: 'Nombre', yourName: 'Tu nombre', role: 'Tu cargo', proof: '¿Cómo podemos verificarlo? (email profesional, teléfono…)', note: 'Tu mensaje', send: 'Enviar',
     signIn: 'Inicia sesión en PawVago para enviar este formulario.', signInBtn: 'Iniciar sesión', thanks: '¡Gracias! Lo revisamos y te respondemos.', error: 'No se pudo enviar. Inténtalo más tarde.',
@@ -192,6 +195,7 @@ const T = {
     policy: { yes: 'حیوان خانگی پذیرفته می‌شود', leashed: 'سگ با قلاده پذیرفته می‌شود', chain: 'این زنجیره معمولاً حیوان می‌پذیرد (با هزینه)؛ با هتل تأیید کنید', unknown: 'سیاست پذیرش تأیید نشده', no: 'حیوان خانگی پذیرفته نمی‌شود' },
     claimQ: 'این کسب‌وکار مال شماست؟', claimP: 'پروفایلتان را رایگان کامل کنید: عکس، ساعت کاری و حیواناتی که می‌پذیرید.', claimBtn: 'ثبت مالکیت این صفحه',
     fixQ: 'اطلاعات اشتباه است؟', fixBtn: 'پیشنهاد اصلاح',
+    badgeQ: 'این کسب‌وکار شماست؟ صفحه‌تان را در سایت خودتان نشان دهید', badgeP: 'این کد را در سایت خود بگذارید تا نشان دهید در PawVago هستید:',
     suggestQ: 'جایی را می‌شناسید که اینجا نیست؟', suggestBtn: 'پیشنهاد یک مکان',
     name: 'نام', yourName: 'نام شما', role: 'سمت شما', proof: 'چطور تأیید کنیم؟ (ایمیل کاری، تلفن…)', note: 'پیام شما', send: 'ارسال',
     signIn: 'برای ارسال این فرم وارد PawVago شوید.', signInBtn: 'ورود', thanks: 'ممنون! بررسی می‌کنیم و خبر می‌دهیم.', error: 'ارسال نشد. بعداً دوباره امتحان کنید.',
@@ -217,6 +221,21 @@ async function load(cityName, filter = '') {
 const GENERIC_NAMES = new Set(['espace canin', 'dog park', 'parque para perros', 'unnamed', 'lieu']);
 export const placeIndexable = p => !!p.is_claimed ||
   (!GENERIC_NAMES.has(String(p.name || '').trim().toLowerCase()) && !!(p.website_url || p.phone || p.opening_hours));
+
+// Same business imported twice (same city, category and name, under ~80 m apart): only the record with the lowest id
+// is indexed; the copy points its canonical at it. Branches of a chain are farther apart and stay separate pages.
+const NEAR = 0.0008;
+const nameKey = n => String(n || '').trim().toLowerCase();
+export const twinOf = (p, rows) => rows.find(o => o.id !== p.id && o.slug && o.category === p.category && nameKey(o.name) === nameKey(p.name)
+  && String(o.id) < String(p.id) && Math.abs(o.latitude - p.latitude) < NEAR && Math.abs(o.longitude - p.longitude) < NEAR) || null;
+// Copy-paste HTML for a business to link to its PawVago page (a real link from their site helps both in search).
+export const badgeCode = url => `<a href="${url}" target="_blank" rel="noopener"><img src="${SITE}/assets/featured-on-pawvago.svg" alt="Featured on PawVago" width="200" height="56"></a>`;
+// A short place label that tells branches apart in titles: district, else the street part of the address.
+export const placeArea = (p, cityName) => {
+  if (p.district && p.district !== cityName) return p.district;
+  const first = String(p.address || '').split(',')[0].trim();
+  return first && first.toLowerCase() !== String(cityName).toLowerCase() && !/^\d{4,}/.test(first) ? first : '';
+};
 
 const path = (city, cat, slug) => `/places/${city}${cat ? '/' + cat : ''}${slug ? '/' + encodeURIComponent(slug) : ''}`;
 const withHl = (p, hl, def) => hl === def ? p : `${p}?hl=${hl}`;
@@ -307,11 +326,12 @@ function indexPage(hl) {
 
 const SCHEMA = { vet: 'VeterinaryCare', pet_shop: 'PetStore', grooming: 'LocalBusiness', boarding: 'LocalBusiness', hotel: 'Hotel', dog_park: 'Park', pet_sitter: 'LocalBusiness', pet_taxi: 'LocalBusiness' };
 
-function placePage(cityId, city, p, hl, def) {
+function placePage(cityId, city, p, hl, def, twin = null) {
   const L = T[hl];
   const sp = (p.species || []).map(s => `<li>${esc(L.sp[s])}</li>`).join('');
   const dir = `https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`;
-  const title = `${p.name} — ${L.one[p.category]}, ${city.name}`;
+  const area = placeArea(p, city.name);
+  const title = `${p.name} — ${L.one[p.category]}, ${area ? `${area}, ` : ''}${city.name}`;
   const has = [p.phone && L.hasWords.phone, p.website_url && L.hasWords.site, p.opening_hours && L.hasWords.hours].filter(Boolean);
   const where = p.district && p.district !== city.name ? `${p.district}, ${city.name}` : city.name;
   const desc = L.placeDesc(p.name, L.one[p.category], where, (p.species || []).map(s => L.sp[s]).join(', '), has);
@@ -331,6 +351,7 @@ ${p.opening_hours ? `<dt>${esc(L.hours)}</dt><dd dir="ltr">${esc(p.opening_hours
 <div id="pvp-map" class="pvp-map pvp-map-small" role="region" aria-label="${esc(L.map)}"></div>
 ${p.is_claimed ? '' : `<section class="pvp-cta"><h2>${esc(L.claimQ)}</h2><p>${esc(L.claimP)}</p><button type="button" class="pvp-btn" data-open="claim">${esc(L.claimBtn)}</button>
 ${form('claim', L, `<label>${esc(L.yourName)}<input name="contact_name" required minlength="2" maxlength="120"></label><label>${esc(L.role)}<input name="role" maxlength="80"></label><label>${esc(L.proof)}<input name="proof" maxlength="600"></label>`)}</section>`}
+${!twin && placeIndexable(p) ? `<section class="pvp-cta pvp-quiet"><h2>${esc(L.badgeQ)}</h2><p>${esc(L.badgeP)}</p><p><img src="/assets/featured-on-pawvago.svg" alt="Featured on PawVago" width="200" height="56"></p><textarea readonly rows="3" style="width:100%;font:12px monospace" aria-label="HTML">${esc(badgeCode(SITE + path(cityId, p.category, p.slug)))}</textarea></section>` : ''}
 <section class="pvp-cta pvp-quiet"><h2>${esc(L.fixQ)}</h2><button type="button" class="pvp-btn pvp-ghost" data-open="fix">${esc(L.fixBtn)}</button>${form('fix', L)}</section>
 <p class="pvp-source">${osm ? `<a href="${esc(osm)}" rel="noopener">OpenStreetMap</a> · ` : ''}${esc(L.updated)} ${esc(String(p.updated_at || '').slice(0, 10))}</p>
 <p><a href="${esc(withHl(path(cityId, p.category), hl, def))}">← ${esc(L.cat[p.category])}</a></p></article>`;
@@ -340,7 +361,7 @@ ${form('claim', L, `<label>${esc(L.yourName)}<input name="contact_name" required
   if (p.phone) ld.telephone = p.phone;
   if (p.opening_hours) ld.openingHours = p.opening_hours;
   if (p.category === 'hotel' && ['yes', 'leashed'].includes(p.pet_policy)) ld.petsAllowed = true;
-  return layout({ hl, def, title, desc, canonicalPath: path(cityId, p.category, p.slug), body, jsonld: ld, robots: placeIndexable(p) ? 'index,follow' : 'noindex,follow',
+  return layout({ hl, def, title, desc, canonicalPath: path(cityId, p.category, (twin || p).slug), body, jsonld: ld, robots: !twin && placeIndexable(p) ? 'index,follow' : 'noindex,follow',
     data: { mode: 'place', city: city.name, id: p.id, name: p.name, category: p.category, center: [p.latitude, p.longitude], zoom: 16, points: [[p.id, p.latitude, p.longitude, p.category, p.name, '', '']] } });
 }
 
@@ -372,7 +393,8 @@ export default async function handler(req, res) {
     if (slug) {
       const rows = await load(city.name, `&category=eq.${cat}&slug=eq.${encodeURIComponent(slug)}`);
       if (!rows.length) return notFound(res, hl);
-      html = placePage(cityId, city, rows[0], hl, def);
+      const same = await load(city.name, `&category=eq.${cat}&name=eq.${encodeURIComponent(rows[0].name)}`).catch(() => []);
+      html = placePage(cityId, city, rows[0], hl, def, twinOf(rows[0], same));
     } else {
       html = cityPage(cityId, city, await load(city.name), hl, def, cat);
     }

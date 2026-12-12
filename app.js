@@ -628,6 +628,7 @@ async function saveTripFromBuilder({from, to, date, fromCode, toCode, mode}) {
     ? await sb.from('trips').update(data).eq('id', tripEditingId).eq('user_id', user.id).select().single()
     : await sb.from('trips').insert(data).select().single();
   if (result.error) { console.error('Trip save error:', result.error); return result.error.message || 'Trip could not be saved.'; }
+  if (!editing) pvConversion('other_trip_created');
   trip = {...result.data, from, to, date};
   tripEditingId = trip.id;
   await loadTravelData();
@@ -1967,6 +1968,8 @@ async function submitAuth(event) {
     result.data.session?.user ||
     null;
 
+  if (mode === 'signup') pvConversion('signup_account');
+
 
   if (
     mode === 'signup' &&
@@ -2365,4 +2368,9 @@ bindStaticEvents();
 
 refresh();
 
-
+// Records a conversion in Rampify (signup and first save of a trip) so search traffic can be tied to real sign-ups.
+// Labels start with Rampify's goal name. No personal data is sent.
+function pvConversion(label) {
+  try { if (window.rampify && typeof window.rampify.trackConversion === 'function') window.rampify.trackConversion({label}); }
+  catch (e) { /* analytics must never break the app */ }
+}

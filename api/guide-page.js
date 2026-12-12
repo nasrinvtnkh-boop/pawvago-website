@@ -142,7 +142,8 @@ function layout({ lang, title, desc, path, body, jsonld }) {
 export function guidePage(c, data, lang = 'en') {
   const L = T[lang];
   YEAR = String(data.reviewed_on).slice(0, 4);
-  const reviewed = new Date(`${data.reviewed_on}T00:00:00Z`).toLocaleDateString(L.date, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const rev = c.reviewed_on || data.reviewed_on;
+  const reviewed = new Date(`${rev}T00:00:00Z`).toLocaleDateString(L.date, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const rules = rulesOf(c, lang, data);
   const extras = (c.extra || []).map(r => ({ title: r[`title_${lang}`], text: r[lang], source: r.source, source2: r.source2 }));
   const cities = (c.cities || []).map(id => `<li><a href="/places/${id}${lang === 'fr' ? '?hl=fr' : ''}">${esc(CITY_NAMES[id] || cap(id))}</a></li>`).join('');
@@ -161,7 +162,7 @@ ${cities ? `<h2>${esc(L.arrive(c))}</h2><p>${esc(L.arriveP)}</p><ul class="pva-l
 <p class="pva-note">${esc(L.reviewed(reviewed))} ${esc(L.confirm)}</p>
 <h2>${lang === 'fr' ? 'Autres destinations' : 'Other destinations'}</h2><ul class="pva-list">${others}</ul>`;
   const path = l => `${GUIDE_BASE[l]}/${slugOf(c, l)}`;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: L.h1(c), inLanguage: lang, dateModified: data.reviewed_on,
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: L.h1(c), inLanguage: lang, dateModified: rev,
     author: { '@type': 'Organization', name: 'PawVago', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'PawVago', logo: { '@type': 'ImageObject', url: SITE + '/logo.svg' } },
     mainEntityOfPage: SITE + path(lang) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
