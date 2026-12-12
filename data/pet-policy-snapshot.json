@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "reviewed_on": "2026-12-06",
+  "reviewed_on": "2026-12-12",
   "quality": "Selected global airline directory, NOT a complete registry of every operating airline; reviewed pet rules are strictly separated from unreviewed carriers. No real-time flight inventory, seat or pet-space availability.",
   "source_scope": "Non-commercial personal dog/cat travel. Country entry coverage varies. Per-airline dates and official sources apply; null fields are unverified.",
   "airlines": [
@@ -2392,29 +2392,21 @@
           }
         ]
       },
-      "notes": "Cabin: 8 kg combined; soft carrier 55 × 40 × 23 cm on Finnair or 55 × 40 × 20 cm on Norra; hard carriers 35 × 30 × 20 cm. Hold: 75 kg on Finnair, 50 kg on Norra. Crate limits: Airbus 122 × 81 × 89, Norra E90 101 × 68 × 76, ATR 81 × 57 × 53 cm.",
-      "reviewed_on": "2026-11-16",
+      "notes": "Cabin: 8 kg combined; soft carrier 55 × 40 × 23 cm on Finnair and Norra; hard carriers 35 × 30 × 20 cm. Hold: 75 kg on Finnair, 50 kg on Norra. Crate limits: Airbus 122 × 81 × 89, Norra E90 101 × 68 × 76, ATR 81 × 57 × 53 cm.",
+      "reviewed_on": "2026-12-12",
       "soft_carrier": true,
       "reservation_required": true,
-      "notes_fa": "کابین: حیوان و کیف تا ۸ کیلوگرم؛ کیف نرم در فین‌ایر ۵۵ × ۴۰ × ۲۳ و در نورا ۵۵ × ۴۰ × ۲۰؛ باکس سخت ۳۵ × ۳۰ × ۲۰ سانتی‌متر. بار: فین‌ایر ۷۵ و نورا ۵۰ کیلوگرم. باکس: ایرباس ۱۲۲ × ۸۱ × ۸۹، نورا E90 برابر ۱۰۱ × ۶۸ × ۷۶ و ATR برابر ۸۱ × ۵۷ × ۵۳ سانتی‌متر.",
+      "notes_fa": "کابین: حیوان و کیف تا ۸ کیلوگرم؛ کیف نرم در فین‌ایر و نورا ۵۵ × ۴۰ × ۲۳؛ باکس سخت ۳۵ × ۳۰ × ۲۰ سانتی‌متر. بار: فین‌ایر ۷۵ و نورا ۵۰ کیلوگرم. باکس: ایرباس ۱۲۲ × ۸۱ × ۸۹، نورا E90 برابر ۱۰۱ × ۶۸ × ۷۶ و ATR برابر ۸۱ × ۵۷ × ۵۳ سانتی‌متر.",
       "sources": [
         "https://www.finnair.com/gb-en/pets-on-finnair-flights"
       ],
       "cabin_dimension_variants": [
         {
-          "label": "Finnair soft carrier",
+          "label": "Soft carrier (Finnair and Norra)",
           "dimensions_cm": [
             55,
             40,
             23
-          ]
-        },
-        {
-          "label": "Norra soft carrier",
-          "dimensions_cm": [
-            55,
-            40,
-            20
           ]
         },
         {
@@ -3427,7 +3419,7 @@
         "https://webtest.kuwaitairways.com/en/is/animals-on-board",
         "https://kuwaitairways.com/en/is/animals-on-board"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-12"
     },
     {
       "id": "LA",
@@ -5930,10 +5922,12 @@
       "pet_entry": {
         "source": "https://www.argentina.gob.ar/senasa/informacion-al-viajero/ingresar-o-regresar-al-pais/ingresos-con-perros-yo-gatos",
         "checklist": [
-          "Carry an International Veterinary Certificate (CVI) or a valid official passport endorsed by the veterinary authority of the country of departure.",
-          "Document rabies vaccination, parasite treatment and the veterinary health exam as required by SENASA."
+          "Carry an International Veterinary Certificate (CVI) issued, signed and sealed by the official veterinary authority of the country of origin (one language must be Spanish), or an official passport endorsed by that authority (Spanish or English).",
+          "A vet must examine the pet within 10 days before the CVI is issued, and treat it for internal and external parasites within 15 days before. The CVI is valid for 60 calendar days.",
+          "Rabies vaccination must be valid on the day of entry; a first vaccination must have been given at least 21 days before arrival. Pets under 3 months need age certification instead. Accompanied pets need no prior SENASA import permit."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-argentina"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-argentina",
+        "reviewed_on": "2026-12-12"
       }
     },
     {
@@ -6697,13 +6691,13 @@
       "name": "Saudi Arabia",
       "region": "Middle East",
       "pet_entry": {
-        "source": "https://www.mewa.gov.sa//en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf",
+        "source": "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf",
         "checklist": [
           "Register on MEWA's Anaam platform and obtain an import permit; it is valid for 30 days from issue.",
           "Dogs and cats must be identified with an electronic chip, and at least 6 months of rabies-vaccine validity must remain.",
           "Only permitted dog breeds may be imported; several breeds and their crosses are prohibited."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-12"
       }
     },
     {
@@ -6881,14 +6875,16 @@
       "name": "New Zealand",
       "region": "Oceania",
       "pet_entry": {
-        "source": "https://www.govt.nz/browse/immigration-and-visas/bringing-things-into-nz/bringing-pets-into-new-zealand",
+        "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz",
         "extra_sources": [
+          "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz/bringing-cats-and-dogs-to-nz-using-the-2026-import-health-standard/step-by-step-guide-to-bringing-cats-and-dogs-to-nz-2026",
           "https://www.mpi.govt.nz/dmsdocument/1575/direct"
         ],
         "checklist": [
           "Cats and dogs may only come from MPI-approved countries; all except those from Australia need an MPI import permit.",
           "Pets from countries other than Australia go straight to an MPI-approved quarantine facility for at least 10 days.",
-          "Some cat and dog types and breeds are banned."
+          "Some cat and dog types and breeds are banned.",
+          "MPI's new Cats and Dogs Import Health Standard (2026) applies from 1 July 2026; the 2021 standard is still accepted during a 9-month transition, and from 1 April 2027 all cats and dogs must meet the 2026 requirements. Check which standard applies with MPI or your pet transporter."
         ],
         "reviewed_on": "2026-12-06"
       }
@@ -6995,16 +6991,18 @@
       "name": "Malaysia",
       "region": "Asia",
       "pet_entry": {
-        "source": "https://www.kln.gov.my/web/aus_canberra/other_information/-/asset_publisher/2TQe/content/import-of-animal-cats-and-dogs-to-malaysia",
+        "source": "https://www.dvs.gov.my/index.php/pages/view/1941",
         "extra_sources": [
+          "https://www.dvs.gov.my/dvs/resources/user_1/2026/BKPBV/IMPORT%20EKSPORT/(R2)-CatsNdogs-SCHEDULED_COUNTRIES-revised131213-_notis.pdf",
+          "https://www.kln.gov.my/web/aus_canberra/other_information/-/asset_publisher/2TQe/content/import-of-animal-cats-and-dogs-to-malaysia",
           "https://micor.agriculture.gov.au/live-animals/Pages/malaysia/dog.aspx"
         ],
         "checklist": [
-          "Obtain an import permit from Malaysia's Department of Veterinary Services (Peninsular Malaysia); Sabah and Sarawak have separate rules.",
-          "Carry a valid veterinary health certificate from the departure country.",
+          "Obtain an import permit from the Malaysian Quarantine and Inspection Services (MAQIS) through the ePermit system, and book quarantine at a MAQIS station (Peninsular Malaysia); Sabah and Sarawak have separate rules.",
+          "Carry a veterinary health certificate issued by the competent veterinary authority of the exporting country.",
           "Since 28 December 2024, dogs and cats are placed in approved quarantine for at least 14 days on arrival (per the Australian government's Malaysia entry). Restricted dog breeds need prior written approval."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-12"
       }
     },
     {
@@ -7030,14 +7028,16 @@
       "pet_entry": {
         "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
         "extra_sources": [
+          "https://www.bai.gov.ph/Stakeholders/NewPetImport",
           "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines"
         ],
         "checklist": [
           "Obtain an approved Sanitary and Phytosanitary Import Clearance (SPSIC) from the Bureau of Animal Industry before travel.",
           "On arrival, show the printed SPSIC and the original export/international veterinary health certificate to the BAI Veterinary Quarantine Officer.",
-          "Pets must be at least 4 months old and dewormed for internal and external parasites."
+          "Pets must be at least 4 months old and dewormed for internal and external parasites.",
+          "For SPSICs approved from 1 January 2027 (BAI Memorandum Circular No. 60): pets must be at least 18 weeks old when applying, vaccinated against rabies at 12 weeks or older, and have a rabies antibody test (FAVN or RFFIT) of at least 0.5 IU/ml on blood drawn at least 30 days after the first vaccination. Hand-carried pets also need the signed Form 1 and a copy of the test result on arrival."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-12"
       }
     },
     {
