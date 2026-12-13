@@ -37,9 +37,12 @@
     if (speciesOk(small.species) && weightOk && sizeOk) {
       const exact = small.max_kg != null || small.dims_cm || small.max_linear_cm;
       const rule = small.size_rule ? t(" Condition: " + small.size_rule + ".", " شرط: " + small.size_rule + ".") : "";
-      const dimsNote = (small.dims_cm || small.max_linear_cm) && !p.dims ? t(" Enter carrier dimensions to check the size limit.", " ابعاد کیف را وارد کنید تا اندازه هم چک شود.") : "";
+      const sizeText = small.dims_cm ? small.dims_cm.join(" × ") + " cm" : small.max_linear_cm ? "L + W + H ≤ " + small.max_linear_cm + " cm" : "";
+      const limitNote = !p.dims ? (small.max_kg != null && !p.carrierKg ? t(" Limit " + num(small.max_kg, 1) + " kg includes the carrier.", " سقف " + num(small.max_kg, 1) + " کیلوگرم شامل کیف است.") : "") +
+        (sizeText ? t(" Carrier up to " + sizeText + ".", " کیف تا " + sizeText + ".") : "") : "";
+      const dimsNote = "";
       return {kind: exact && !small.size_rule && !dimsNote && !op.verification_note ? "potential" : "review",
-        text: t("In a carrier: ", "داخل کیف: ") + (small.fare || "") + "." + rule + dimsNote};
+        text: t("In a carrier: ", "داخل کیف: ") + (small.fare || "") + "." + rule + limitNote};
     }
     if (large.allowed && p.species === "dog" && speciesOk(large.species || ["dog"]) && (large.max_kg == null || p.petKg <= large.max_kg + 0.0001)) {
       const extras = [large.leash && t("leash", "قلاده"), large.muzzle && t("muzzle", "پوزه‌بند")].filter(Boolean).join(t(" and ", " و "));
