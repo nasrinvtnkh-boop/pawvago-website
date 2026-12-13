@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Production SEO smoke test: checks status codes, robots, canonicals and redirects on live URLs,
 // then samples the sitemap and checks that every sampled URL is a 200, indexable page whose canonical is itself.
-// Usage: node scripts/seo-smoke.mjs [https://www.pawvago.com] [samplesPerType]
+// Usage: node scripts/seo-smoke.mjs [https://www.pawvago.com] [samplesPerType | all]
+//   "all" checks every sitemap URL (about 6,500 requests, a few minutes).
 const BASE = (process.argv[2] || 'https://www.pawvago.com').replace(/\/$/, '');
-const SAMPLE = Number(process.argv[3] || 8);
+const ALL = process.argv[3] === 'all';
+const SAMPLE = ALL ? Infinity : Number(process.argv[3] || 8);
 const SITE = 'https://www.pawvago.com';
 
 const robotsOf = h => (h.match(/<meta name="robots" content="([^"]+)"/) || h.match(/<meta content="([^"]+)" name="robots"/) || [])[1] || null;
@@ -41,7 +43,16 @@ const CHECKS = [
   ['/places/paris', 200, 'index,follow', '/places/paris'],
   ['/places/paris?hl=en', 200, 'index,follow', '/places/paris?hl=en'],
   ['/places/paris?hl=fr', 301, null, '/places/paris'],
+  ['/places/paris?hl=es', 200, 'index,follow', '/places/paris?hl=es'],
+  ['/places/paris?hl=fa', 200, 'index,follow', '/places/paris?hl=fa'],
   ['/places/paris/vet', 200, 'index,follow', '/places/paris/vet'],
+  ['/places/london?hl=fr', 200, 'index,follow', '/places/london?hl=fr'],
+  ['/places/paris/vet/clinique-veterinaire-clignancourt-paris-sevetys-75018', 200, 'index,follow', '/places/paris/vet/clinique-veterinaire-clignancourt-paris-sevetys-75018'],
+  ['/places/paris/vet/clinique-veterinaire-clignancourt-paris-sevetys-75018?hl=en', 200, 'index,follow', '/places/paris/vet/clinique-veterinaire-clignancourt-paris-sevetys-75018'],
+  ['/places/paris/vet/no-such-place', 404, 'noindex', null],
+  ['/guides/nowhere', 404, 'noindex', null],
+  ['/fr/compagnies-aeriennes', 200, 'index,follow', '/fr/compagnies-aeriennes'],
+  ['/fr/guides', 200, 'index,follow', '/fr/guides'],
   ['/places/nowhere', 404, 'noindex', null],
   ['/reset-password.html', 200, 'noindex,nofollow', null],
   ['/this-page-does-not-exist', 404, 'noindex', null]
@@ -74,15 +85,20 @@ const type = l => l.replace(SITE, '').split('/').filter(Boolean).map((s, i) => i
 const groups = {};
 for (const l of locs) (groups[type(l)] ||= []).push(l);
 const sample = Object.values(groups).flatMap(g => g.sort(() => Math.random() - 0.5).slice(0, SAMPLE));
-for (const l of sample) {
+// No sitemap URL may redirect, 404, be noindex or point its canonical elsewhere.
+async function checkLoc(l) {
   const path = l.slice(SITE.length);
   let r;
-  try { r = await get(path); } catch (e) { fail(path, `fetch failed (${e.message})`); continue; }
-  if (r.status !== 200) { fail(path, `sitemap URL returns ${r.status}`); continue; }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try { r = await get(path); break; } catch (e) { if (attempt) { fail(path, `fetch failed (${e.message})`); return; } }
+  }
+  if (r.status !== 200) { fail(path, `sitemap URL returns ${r.status}${r.location ? ' → ' + r.location : ''}`); return; }
   if (robotsOf(r.body) !== 'index,follow') fail(path, `sitemap URL has robots "${robotsOf(r.body)}"`);
   if (r.xrobots && /noindex/i.test(r.xrobots)) fail(path, `sitemap URL has X-Robots-Tag ${r.xrobots}`);
   if (canonicalOf(r.body) !== l) fail(path, `sitemap URL canonical ${canonicalOf(r.body)}`);
 }
+const queue = [...sample];
+await Promise.all(Array.from({ length: ALL ? 6 : 3 }, async () => { while (queue.length) await checkLoc(queue.shift()); }));
 
 console.log(`Checked ${CHECKS.length} fixed URLs and ${sample.length} sitemap URLs (of ${locs.length}) on ${BASE}.`);
 if (fails.length) { console.error(`${fails.length} SEO problem(s):\n- ` + fails.join('\n- ')); process.exit(1); }

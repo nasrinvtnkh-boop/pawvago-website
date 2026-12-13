@@ -1,7 +1,8 @@
 name: SEO production checks
 
-# Checks the live site: status codes, robots tags, canonicals, redirects and a sample of sitemap URLs.
-# Runs every day and on demand (for example right after a deploy).
+# Checks the live site: status codes, robots tags, canonicals, redirects, 404s and sitemap URLs.
+# Daily: a sample of every sitemap URL type. Sunday, or on demand with scope "all": every sitemap URL.
+# On failure it opens (or comments on) a GitHub issue labelled seo-alert, which emails the repository owner.
 on:
   schedule:
     - cron: '41 5 * * *'
@@ -11,14 +12,23 @@ on:
         description: 'Site to check'
         default: 'https://www.pawvago.com'
         type: string
+      scope:
+        description: 'Sitemap URLs per page type, or "all"'
+        default: '6'
+        type: string
 
 permissions:
   contents: read
+  issues: write
+
+concurrency:
+  group: seo-smoke
+  cancel-in-progress: false
 
 jobs:
   seo:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -29,4 +39,25 @@ jobs:
       - name: Check live SEO signals
         env:
           BASE_URL: ${{ inputs.base_url || 'https://www.pawvago.com' }}
-        run: node scripts/seo-smoke.mjs "$BASE_URL" 6
+          SCOPE: ${{ inputs.scope || '' }}
+        run: |
+          if [ -z "$SCOPE" ]; then
+            if [ "$(date -u +%u)" = "7" ]; then SCOPE=all; else SCOPE=6; fi
+          fi
+          node scripts/seo-smoke.mjs "$BASE_URL" "$SCOPE" 2>&1 | tee seo-report.txt
+          exit "${PIPESTATUS[0]}"
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="SEO production check failed: $RUN_URL"$'\n\n```\n'"$(tail -c 60000 seo-report.txt 2>/dev/null)"$'\n```'
+          gh api "repos/$REPO/labels" -f name=seo-alert -f color=d73a4a -f description="SEO production check failed" >/dev/null 2>&1 || true
+          num=$(gh api "repos/$REPO/issues?labels=seo-alert&state=open&per_page=1" --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh api "repos/$REPO/issues/$num/comments" -f body="$body" >/dev/null
+          else
+            gh api "repos/$REPO/issues" -f title="SEO production check failed" -f body="$body" -f 'labels[]=seo-alert' >/dev/null
+          fi

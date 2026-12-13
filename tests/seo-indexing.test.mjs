@@ -54,7 +54,7 @@ const guidePages = (await import('../api/guide-page.js'));
 // ---------- 1. Where noindex can come from ----------
 test('every noindex directive lives in a known place (no global or accidental noindex)', async () => {
   const allowed = {
-    'api/places-page.js': 'thin, ?hl= and empty place pages, and 404s',
+    'api/places-page.js': 'thin and empty place pages, and 404s',
     'api/airline-page.js': 'unverified airlines and 404s',
     'api/guide-page.js': '404s',
     'api/unsubscribe.js': 'private unsubscribe page',
@@ -115,7 +115,7 @@ test('duplicate URLs of static pages redirect permanently to the canonical URL',
 });
 
 // ---------- 3. Places ----------
-test('place pages: rich page indexable in its own language only; stubs, ?hl= versions and generic names are noindex', async () => {
+test('place pages: rich page indexable, ?hl= versions canonical to it, stubs and generic names noindex', async () => {
   const rich = await call(places.default, { city: 'paris', category: 'vet', slug: 'clinique-rich-75011' });
   assert.equal(rich.code, 200);
   assert.equal(robotsOf(rich.body), 'index,follow');
@@ -124,8 +124,16 @@ test('place pages: rich page indexable in its own language only; stubs, ?hl= ver
   assert.match(rich.body, /"@type":"VeterinaryCare"/);
   assert.match(rich.body, /<h1>Clinique Rich<\/h1>/, 'content is in the server HTML');
 
-  const en = await call(places.default, { city: 'paris', category: 'vet', slug: 'clinique-rich-75011', hl: 'en' });
-  assert.equal(robotsOf(en.body), 'noindex,follow');
+  // ?hl= versions repeat the same business data: canonical to the city-language page, not noindex.
+  for (const hl of ['en', 'es', 'fa']) {
+    const v = await call(places.default, { city: 'paris', category: 'vet', slug: 'clinique-rich-75011', hl });
+    assert.equal(v.code, 200);
+    assert.equal(robotsOf(v.body), 'index,follow', hl);
+    assert.equal(canonicalOf(v.body), `${SITE}/places/paris/vet/clinique-rich-75011`, hl);
+    assert.deepEqual(hreflangs(v.body), {});
+  }
+  const stubEn = await call(places.default, { city: 'paris', category: 'vet', slug: 'stub-vet-1', hl: 'en' });
+  assert.equal(robotsOf(stubEn.body), 'noindex,follow');
   for (const slug of ['stub-vet-1']) assert.equal(robotsOf((await call(places.default, { city: 'paris', category: 'vet', slug })).body), 'noindex,follow');
   assert.equal(robotsOf((await call(places.default, { city: 'paris', category: 'dog_park', slug: 'espace-canin-2' })).body), 'noindex,follow');
 });
@@ -140,6 +148,21 @@ test('places: redundant or unknown ?hl= redirects to the clean URL; missing page
   for (const q of [{ city: 'nowhere' }, { city: 'paris', category: 'nope' }, { city: 'paris', category: 'vet', slug: 'missing' }]) {
     const r = await call(places.default, q);
     assert.equal(r.code, 404); assert.match(robotsOf(r.body), /^noindex/); assert.equal(canonicalOf(r.body), undefined);
+  }
+});
+
+test('valid city and category pages are indexable in all 4 languages, with self canonical', async () => {
+  for (const id of Object.keys(places.CITIES)) {
+    const def = places.cityLang(places.CITIES[id]);
+    for (const hl of ['fr', 'en', 'es', 'fa']) {
+      const q = hl === def ? { city: id } : { city: id, hl };
+      const r = await call(places.default, q);
+      if (id !== 'paris') continue; // fixtures only hold Paris places; other cities render empty (noindex) here
+      assert.equal(r.code, 200); assert.equal(robotsOf(r.body), 'index,follow', `${id} ${hl}`);
+      assert.equal(canonicalOf(r.body), `${SITE}/places/${id}${hl === def ? '' : '?hl=' + hl}`);
+      const v = await call(places.default, { ...q, category: 'vet' });
+      assert.equal(robotsOf(v.body), 'index,follow', `${id}/vet ${hl}`);
+    }
   }
 });
 
