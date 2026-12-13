@@ -31,7 +31,7 @@ for(const [region,codes] of Object.entries(regions))for(const code of codes.spli
 }
 assert.ok(byCode.TR.pet_entry.checklist.some(x=>/at most 2/.test(x)),'Turkey two-animal limit');
 assert.ok(byCode.JP.pet_entry.checklist.some(x=>/180 days/.test(x)&&/0\.5 IU\/ml/.test(x)),'Japan 180-day rule');
-assert.ok(byCode.AE.pet_entry.checklist.some(x=>/manifested cargo/.test(x)),'UAE cargo-only entry');
+assert.ok(byCode.AE.pet_entry.checklist.some(x=>/Etihad .*cabin into Abu Dhabi/.test(x)&&/Dubai as cargo only/.test(x)),'UAE arrival depends on airline: Etihad cabin to Abu Dhabi, Dubai cargo only');
 assert.ok(byCode.AU.pet_entry.checklist.some(x=>/Bengal cats/.test(x)),'Australia Bengal ban');
 assert.ok(byCode.HK.pet_entry.checklist.some(x=>/Group IIIA/.test(x)),'Hong Kong quarantine groups');
 

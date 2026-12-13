@@ -2233,12 +2233,12 @@
         "source": "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets",
         "snub_nosed_restricted": null
       },
-      "notes": "Dogs and cats: at least 16 weeks old and up to 8 kg including carrier. Under seat: 40 × 40 × 22 cm; purchased extra seat: 50 × 43 × 50 cm. Submit the form seven days ahead and documents 72 hours ahead. The official page lists airport-specific exclusions and excludes US flights in both directions.",
-      "reviewed_on": "2026-11-18",
+      "notes": "Dogs and cats on Etihad-operated flights to and from Abu Dhabi: at least 16 weeks old and up to 8 kg including carrier; one pet per person. Under seat: 40 × 40 × 22 cm; purchased extra seat: 50 × 43 × 50 cm. Submit the form seven days ahead and documents 72 hours ahead. Excluded: all US flights and some airports (e.g. London, Manchester, Hong Kong, Melbourne, Sydney). Pit bull, Staffordshire, mastiff, Tosa, Rottweiler, Doberman, Presa Canario and Boxer types are not accepted.",
+      "reviewed_on": "2026-12-13",
       "soft_carrier": null,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "سگ و گربهٔ حداقل ۱۶ هفته، مجموعاً تا ۸ کیلوگرم. زیر صندلی: ۴۰ × ۴۰ × ۲۲؛ با صندلی اضافه: ۵۰ × ۴۳ × ۵۰ سانتی‌متر. فرم را ۷ روز و مدارک را ۷۲ ساعت قبل بفرستید. پروازهای آمریکا در هر دو جهت و برخی فرودگاه‌های دیگر مستثنا هستند.",
+      "notes_fa": "سگ و گربه در پروازهای خود اتحاد به/از ابوظبی: حداقل ۱۶ هفته و با کیف تا ۸ کیلوگرم؛ هر نفر یک حیوان. زیر صندلی ۴۰ × ۴۰ × ۲۲؛ با صندلی اضافه ۵۰ × ۴۳ × ۵۰ سانتی‌متر. فرم ۷ روز و مدارک ۷۲ ساعت قبل. همهٔ پروازهای آمریکا و برخی فرودگاه‌ها (مثل لندن، منچستر، هنگ‌کنگ، ملبورن، سیدنی) مستثنا هستند. نژادهای پیت‌بول، استافوردشایر، ماستیف، توسا، روتوایلر، دوبرمن، پرسا کاناریو و باکسر پذیرفته نمی‌شوند.",
       "sources": [
         "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
       ],
@@ -6715,13 +6715,14 @@
       "pet_entry": {
         "source": "https://www.moccae.gov.ae/en/services/export-import-services/import-permit-pets.aspx",
         "extra_sources": [
-          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates",
+          "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
         ],
         "checklist": [
           "Obtain a MOCCAE import permit before travel; it is valid for 30 days.",
           "Each person may import at most 2 cats, 2 dogs, or 1 cat and 1 dog per year; pets must be microchipped and at least 15 weeks old.",
           "Pets from countries the UAE classes as high-risk for rabies need a rabies antibody titre of at least 0.5 IU/ml.",
-          "USDA guidance states that pets must enter the UAE as manifested cargo, not in the cabin or as checked baggage. Confirm with your airline."
+          "How a pet may arrive depends on the airline: Etihad carries small dogs and cats (up to 8 kg with carrier) in the cabin into Abu Dhabi, with a MOCCAE import permit naming Zayed International Airport as port of entry and a health certificate signed within 5 days of travel; Emirates and flydubai carry pets into Dubai as cargo only. Confirm with your airline."
         ],
         "reviewed_on": "2026-12-06"
       }
