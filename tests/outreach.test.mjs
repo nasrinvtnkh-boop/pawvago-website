@@ -89,3 +89,16 @@ test('French emails name the business city, never a hard-coded Paris', async () 
   const shop = buildEmail({ category: 'pet_shop', name: 'A', pageUrl: 'p', unsubscribeUrl: 'u', lang: 'fr', city: 'Nantes' });
   assert.match(shop.subject, /carte PawVago de Nantes/);
 });
+
+test('emails go out only on Paris weekdays between 09:00 and 17:00, winter and summer', async () => {
+  const { parisSendWindow } = await import('../scripts/outreach-ramp.mjs');
+  const at = iso => parisSendWindow(new Date(iso)).ok;
+  assert.equal(at('2026-12-14T08:00:00Z'), true);   // Mon 09:00 Paris (winter)
+  assert.equal(at('2026-12-14T07:59:00Z'), false);  // Mon 08:59
+  assert.equal(at('2026-12-14T15:59:00Z'), true);   // Mon 16:59
+  assert.equal(at('2026-12-14T16:00:00Z'), false);  // Mon 17:00
+  assert.equal(at('2026-12-12T01:22:00Z'), false);  // the late run that went out at 02:22
+  assert.equal(at('2026-12-13T10:00:00Z'), false);  // Sunday
+  assert.equal(at('2026-06-15T07:00:00Z'), true);   // Mon 09:00 Paris (summer)
+  assert.equal(at('2026-06-15T15:00:00Z'), false);  // Mon 17:00 Paris (summer)
+});

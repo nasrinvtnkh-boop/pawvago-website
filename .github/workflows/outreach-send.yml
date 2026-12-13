@@ -2,7 +2,10 @@ name: Send partner outreach emails
 
 on:
   schedule:
-    - cron: '3 8 * * 1-5' # weekdays 09:03 Paris in winter (08:03 UTC); 10:03 during summer time
+    # GitHub often starts scheduled runs hours late, so several runs are scheduled through the day.
+    # The script sends only Mon-Fri 09:00-17:00 Paris time and only one daily quota, so extra runs send nothing.
+    - cron: '3 7,8 * * 1-5'   # 08:03/09:03 Paris in winter, 09:03/10:03 in summer (the 08:03 one waits in winter)
+    - cron: '17 9-15 * * 1-5' # hourly retries until 16:17 Paris in winter
   workflow_dispatch:
     inputs:
       dry_run:

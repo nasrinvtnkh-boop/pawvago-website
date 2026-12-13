@@ -21,3 +21,15 @@ export function parisDayStart(now = new Date()) {
 export function remainingToday(budget, sentToday) {
   return Math.max(0, budget - Math.max(0, sentToday || 0));
 }
+
+/* Partner emails go out only on Paris weekdays between 09:00 and 17:00, so a late GitHub run
+   (scheduled jobs are sometimes delayed by many hours) never sends at night or in the evening. */
+export const SEND_START_HOUR = 9;
+export const SEND_END_HOUR = 17;
+export function parisSendWindow(now = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(p => [p.type, p.value]));
+  const hour = +parts.hour, weekday = parts.weekday;
+  const workday = !['Sat', 'Sun'].includes(weekday);
+  return { ok: workday && hour >= SEND_START_HOUR && hour < SEND_END_HOUR, hour, minute: +parts.minute, weekday };
+}
