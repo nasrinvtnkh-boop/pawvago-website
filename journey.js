@@ -498,6 +498,7 @@
       '<div><strong>' + potential.length + '</strong><small>' + safe(tFa("Pet accepted (initial screen)", "پذیرش حیوان (بررسی اولیه)")) + '</small></div>' +
       '<div><strong>' + (review.length + noPolicy.length) + '</strong><small>' + safe(tFa("To confirm with the airline", "نیازمند تأیید ایرلاین")) + '</small></div>' +
       '<div><strong>' + blocked.length + '</strong><small>' + safe(tFa("Pet not accepted", "عدم پذیرش حیوان")) + '</small></div></div>' + sourceNote +
+      (!p.dims && review.length && p.placement !== "hold" && p.placement !== "cargo" ? '<p class="pvj-diagnostic pvj-caution">' + safe(tFa("Most airlines are waiting for your cabin bag size. Open “Cabin bag dimensions” and enter length, width and height to finish the check.", "بیشتر ایرلاین‌ها منتظر ابعاد کیف کابین هستند. «ابعاد کیف کابین» را باز کنید و طول، عرض و ارتفاع را وارد کنید تا بررسی کامل شود.")) + '</p>' : '') +
       '<p class="pvj-match-warning">' + safe(analysis.warning) + '</p>' +
       group(tFa("Route available, pet accepted (initial screen)", "مسیر موجود، پذیرش حیوان (بررسی اولیه)"), potential, potential.map(card).join("")) +
       group(tFa("Route available, pet acceptance to confirm", "مسیر موجود، پذیرش حیوان نیازمند تأیید"), review, review.map(card).join("")) +
