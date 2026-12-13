@@ -273,15 +273,15 @@
   }
   const cityOnly = value => String(value || "").split(",")[0].trim();
 
-  const shortNosedRows = (airline, species, breed, results) => {
+  const shortNosedRows = (airline, species, breed, results, placement) => {
     if (!window.PawVagoAirMatcher?.shortNosedPolicy) return "";
     const fa = document.documentElement.lang === "fa";
     const labels = fa
-      ? {eligible:"مجاز با شرایط",blocked:"غیرمجاز",restricted:"محدودیت دارد"}
-      : {eligible:"Allowed with conditions",blocked:"Not allowed",restricted:"Restricted"};
+      ? {eligible:"مجاز با شرایط",blocked:"غیرمجاز",restricted:"محدودیت دارد",unknown:"قانون نژاد منتشر نشده"}
+      : {eligible:"Allowed with conditions",blocked:"Not allowed",restricted:"Restricted",unknown:"No breed rule published"};
     const explanations = fa
-      ? {eligible:"وزن، ابعاد باکس و شرایط پرواز را بررسی کنید.",restricted:"پذیرش را برای همین نژاد و مسیر در منبع ایرلاین بررسی کنید."}
-      : {eligible:"Check weight, carrier dimensions and flight conditions.",restricted:"Check the airline’s rules for the exact breed and route."};
+      ? {eligible:"وزن، ابعاد باکس و شرایط پرواز را بررسی کنید.",restricted:"پذیرش را برای همین نژاد و مسیر در منبع ایرلاین بررسی کنید.",unknown:"ایرلاین برای نژادهای پوزه‌کوتاه در این حالت قانون جداگانه‌ای منتشر نکرده است؛ پیش از رزرو تأیید کنید."}
+      : {eligible:"Check weight, carrier dimensions and flight conditions.",restricted:"Check the airline’s rules for the exact breed and route.",unknown:"The airline publishes no separate rule for short-nosed breeds here; confirm before booking."};
     const modes = fa
       ? {cabin:"کابین کنار مسافر",hold:"سوت همراه مسافر",cargo:"کارگو با رزرو جدا"}
       : {cabin:"Passenger cabin",hold:"Checked hold",cargo:"Cargo · separate booking"};
@@ -290,9 +290,10 @@
       const rule = window.PawVagoAirMatcher.shortNosedPolicy(airline,mode,species,breed);
       const result = results?.[mode];
       const outcome = result?.kind === "blocked" ? "blocked" : rule.status;
-      if (outcome === "unknown") return "";
+      const chosen = placement === mode || (placement === "auto" && mode !== "cargo");
+      if (outcome === "unknown" && !chosen) return "";
       const reason = outcome === "blocked" ? result?.reasons[0] : explanations[outcome];
-      const official = result?.kind === "blocked" && rule.status !== "blocked"
+      const official = (result?.kind === "blocked" && rule.status !== "blocked") || outcome === "unknown"
         ? (mode === "hold" ? airline.hold?.source : airline.source)
         : rule.source;
       return '<li><div class="pvj-short-nosed-line"><strong>' + safe(name) +
@@ -483,7 +484,7 @@
         '<div class="pvj-match-card-head"><h4>' + safe(airline.name) + '</h4>' +
         (p.snub ? "" : '<span class="pvj-match-card-tag">' + safe((best.method === "hold" ? "Checked hold" : "Cabin") + " · " + showStatus(best)) + '</span>') + '</div>' +
         routeBlock(routeOf.get(airline.id)) +
-        (p.snub ? shortNosedRows(airline, p.species, ui.breed.value, {cabin, hold}) + '<details class="pvj-short-nosed-details"><summary>' +
+        (p.snub ? shortNosedRows(airline, p.species, ui.breed.value, {cabin, hold}, p.placement) + '<details class="pvj-short-nosed-details"><summary>' +
           safe(tFa("Weight, carrier and flight details", "جزئیات وزن، باکس و پرواز")) + '</summary>' + explanation + '</details>' : explanation) +
         (airline.reviewed_on ? '<small class="pvj-policy-chip">Reviewed ' + safe(airline.reviewed_on) + '</small>' : '') +
         (refUrl ? sourceLink(refUrl, "Official " + airline.name + " animal transport rules ↗") : '') + '</article>';
@@ -495,6 +496,7 @@
     const group = (title, list, html) => list.length ? '<div class="pvj-match-group-heading"><span>' + safe(title) + '</span><small>' + list.length + '</small></div><div class="pvj-match-list">' + html + '</div>' : '';
     box.innerHTML = distanceBlock + '<div class="pvj-match-overview"><div><strong>' + items.length + '</strong><small>' + safe(tFa("Airlines flying this route", "ایرلاین‌های این مسیر")) + '</small></div>' +
       '<div><strong>' + potential.length + '</strong><small>' + safe(tFa("Pet accepted (initial screen)", "پذیرش حیوان (بررسی اولیه)")) + '</small></div>' +
+      '<div><strong>' + (review.length + noPolicy.length) + '</strong><small>' + safe(tFa("To confirm with the airline", "نیازمند تأیید ایرلاین")) + '</small></div>' +
       '<div><strong>' + blocked.length + '</strong><small>' + safe(tFa("Pet not accepted", "عدم پذیرش حیوان")) + '</small></div></div>' + sourceNote +
       '<p class="pvj-match-warning">' + safe(analysis.warning) + '</p>' +
       group(tFa("Route available, pet accepted (initial screen)", "مسیر موجود، پذیرش حیوان (بررسی اولیه)"), potential, potential.map(card).join("")) +

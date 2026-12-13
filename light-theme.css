@@ -205,3 +205,10 @@ html body .pvj-policy-chip { color: var(--lt-muted) !important; }
 @media (min-width: 1360px) and (prefers-reduced-motion: reduce) {
   html body .site-nav .desktop-nav a::after { transition: none; }
 }
+
+/* Route results on the light theme: text that journey.css colours for the old dark panel. */
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side .pvj-results :is(.pvj-match-group-heading, .pvj-match-group-heading span) { color: var(--lt-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side .pvj-results :is(.pvj-match-group-heading small, .pvj-match-overview small) { color: var(--lt-muted) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side .pvj-results .pvj-short-nosed-details,
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side .pvj-results .pvj-short-nosed-details summary { color: var(--lt-ink) !important; }
+html body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side .pvj-results a.pvj-source-link { color: var(--lt-sage-ink) !important; }
