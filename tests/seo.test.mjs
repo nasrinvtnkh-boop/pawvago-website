@@ -25,7 +25,8 @@ test('airline pages are server-rendered with the full policy text', async () => 
 test('sitemap lists home, airlines and public places', async () => {
   const { buildSitemap } = await load('sitemap.js');
   const xml = buildSitemap([
-    { category: 'vet', slug: 'clinique-a-75011', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z', name: 'Clinique A', phone: '+33100000000' },
+    { category: 'vet', slug: 'clinique-a-75011', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z', name: 'Clinique A', phone: '+33100000000', address: '12 rue de la Roquette, 75011 Paris' },
+    { category: 'vet', slug: 'stub-75011', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z', name: 'Stub', phone: '+33100000001', address: 'Paris' },
     { category: 'dog_park', slug: 'espace-canin-12345', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z', name: 'Espace canin' },
     { category: 'pet_shop', slug: 'boutique-b-75012', city_name: 'Paris', updated_at: '2026-12-07T10:00:00Z', name: 'Boutique B' }], snap);
   assert.doesNotMatch(xml, /espace-canin-12345/, 'generic-name place left out');
@@ -33,6 +34,7 @@ test('sitemap lists home, airlines and public places', async () => {
   assert.match(xml, /\/places\/paris\/dog_park<\/loc>/, 'category page still listed');
   assert.match(xml, /<loc>https:\/\/www\.pawvago\.com\/<\/loc>/);
   assert.match(xml, /\/places\/paris\/vet\/clinique-a-75011/);
+  assert.doesNotMatch(xml, /stub-75011/, 'name + one phone + city-only address is a stub, left out');
   assert.match(xml, /\/places\/paris<\/loc>/);
   assert.match(xml, /\/airlines\/[a-z0-9-]+<\/loc>/);
 });
@@ -47,7 +49,11 @@ test('robots.txt allows crawling and points to the sitemap', async () => {
 test('thin place pages are noindex', async () => {
   const { placeIndexable } = await import('../api/places-page.js');
   assert.equal(placeIndexable({ name: 'Domvet' }), false);
-  assert.equal(placeIndexable({ name: 'Domvet', phone: '+331' }), true);
+  assert.equal(placeIndexable({ name: 'Domvet', phone: '+331' }), false, 'one phone number and no street address is a stub');
+  assert.equal(placeIndexable({ name: 'Domvet', phone: '+331', address: 'Paris', city_name: 'Paris' }), false);
+  assert.equal(placeIndexable({ name: 'Domvet', phone: '+331', address: '3 rue X, 75011 Paris' }), true);
+  assert.equal(placeIndexable({ name: 'Domvet', phone: '+331', website_url: 'https://d.fr' }), true, 'two contact facts');
+  assert.equal(placeIndexable({ name: 'Domvet', verified_at: '2026-12-01' }), true);
   assert.equal(placeIndexable({ name: 'Espace canin', opening_hours: '24/7' }), false);
   assert.equal(placeIndexable({ name: 'Espace canin', is_claimed: true }), true);
 });

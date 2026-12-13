@@ -1,0 +1,32 @@
+name: SEO production checks
+
+# Checks the live site: status codes, robots tags, canonicals, redirects and a sample of sitemap URLs.
+# Runs every day and on demand (for example right after a deploy).
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Site to check'
+        default: 'https://www.pawvago.com'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Check live SEO signals
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://www.pawvago.com' }}
+        run: node scripts/seo-smoke.mjs "$BASE_URL" 6

@@ -97,7 +97,7 @@ function layout({ lang, title, desc, path, body, jsonld, robots = 'index,follow'
   return `<!doctype html><html lang="${lang}" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title>
 <meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}"><meta name="theme-color" content="#1E3A5F">
-<link rel="canonical" href="${SITE}${esc(self)}">${alt}
+${robots.startsWith('noindex') && !path ? '' : `<link rel="canonical" href="${SITE}${esc(self)}">`}${alt}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${esc(self)}"><meta property="og:image" content="${SITE}/pawvago-preview.png"><meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/places.css?v=3">
@@ -129,6 +129,14 @@ ${lang === 'en' ? `<p class="pva-note">${esc(snap.quality || '')}</p>` : ''}`;
   return layout({ lang, title: L.idxTitle, desc: L.idxDesc(list.length), path: l => BASE[l], body,
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.idxH1, url: `${SITE}${BASE[lang]}`, inLanguage: lang } });
 }
+
+const HUBS = {
+  en: [['Airlines that accept pets', '/pet-friendly-airlines'], ['Pet carrier size by airline', '/airline-pet-carrier-size'],
+    ['Which airlines take my pet?', '/which-airlines-take-my-pet'], ['Entry rules by destination', '/guides']],
+  fr: [['Compagnies qui acceptent les animaux', '/fr/compagnies-aeriennes-animaux'], ['Taille du sac de transport par compagnie', '/fr/taille-sac-animal-avion'],
+    ['Quelle compagnie accepte mon animal ?', '/fr/quelle-compagnie-accepte-mon-animal'], ['Règles d\u2019entrée par pays', '/fr/guides']]
+};
+const hubLinks = lang => `<section><h2>${lang === 'fr' ? 'Comparer et préparer' : 'Compare and prepare'}</h2><ul class="pva-list">${HUBS[lang].map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>`;
 
 export function airlinePage(a, snap, lang = 'en') {
   const L = T[lang];
@@ -169,6 +177,7 @@ ${notes}
 ${sources.length ? `<section><h2>${esc(L.sources)}</h2><ul>${sources.map(s => `<li><a href="${esc(s)}" rel="noopener" target="_blank">${esc(new URL(s).hostname.replace(/^www\./, ''))}</a></li>`).join('')}</ul></section>` : ''}
 <p><a class="pva-cta" href="/#journey-lab">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.confirm(a.name))}</p>
+${hubLinks(lang)}
 ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul class="pva-list">${others.map(x => `<li><a href="${BASE[lang]}/${airlineSlug(x.name)}">${esc(x.name)}</a></li>`).join('')}</ul></section>` : ''}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'PawVago', item: SITE + '/' },
@@ -491,7 +500,12 @@ export default async function handler(req, res) {
   const origin = host && /^[a-z0-9.-]+(:\d+)?$/i.test(host) ? `https://${host}` : SITE;
   try {
     const snap = await loadSnapshot(origin);
-    const slug = String(req.query?.slug || '').toLowerCase().slice(0, 100);
+    const raw = String(req.query?.slug || '').slice(0, 100);
+    const slug = raw.toLowerCase();
+    // One URL per airline: /airlines/AIR-FRANCE goes to /airlines/air-france.
+    if (raw !== slug && snap.airlines.some(x => airlineSlug(x.name) === slug)) {
+      res.setHeader('Location', `${BASE[lang]}/${slug}`); res.setHeader('Cache-Control', 'public, s-maxage=86400'); return res.status(301).end();
+    }
     let html;
     if (req.query?.view === 'carrier') html = carrierPage(snap, lang);
     else if (req.query?.view === 'pet-airlines') html = petAirlinesPage(snap, lang);

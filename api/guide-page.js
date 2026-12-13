@@ -2,6 +2,8 @@
 // Every rule comes from data/destination-guides.json, written from official sources (EU, national governments),
 // and each rule shows its source link. EU countries share the EU pet-travel rules plus their own extras.
 
+import { CITIES, cityLang } from './places-page.js';
+
 const SITE = 'https://www.pawvago.com';
 export const GUIDE_BASE = { en: '/guides', fr: '/fr/guides' };
 let cache = null;
@@ -139,13 +141,22 @@ function layout({ lang, title, desc, path, body, jsonld }) {
 </body></html>`;
 }
 
+// Hub pages every guide links to, so the airline and tool pages are reachable from each destination guide.
+const RELATED = {
+  en: [['Airlines that accept pets', '/pet-friendly-airlines'], ['Pet carrier size by airline', '/airline-pet-carrier-size'],
+    ['Which airlines take my pet?', '/which-airlines-take-my-pet'], ['All airline pet policies', '/airlines']],
+  fr: [['Compagnies qui acceptent les animaux', '/fr/compagnies-aeriennes-animaux'], ['Taille du sac de transport par compagnie', '/fr/taille-sac-animal-avion'],
+    ['Quelle compagnie accepte mon animal ?', '/fr/quelle-compagnie-accepte-mon-animal'], ['Règles de toutes les compagnies', '/fr/compagnies-aeriennes']]
+};
+export const relatedLinks = lang => `<section><h2>${lang === 'fr' ? 'Préparer le vol' : 'Plan the flight'}</h2><ul class="pva-list">${RELATED[lang].map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>`;
+
 export function guidePage(c, data, lang = 'en') {
   const L = T[lang];
   YEAR = String(data.reviewed_on).slice(0, 4);
   const reviewed = new Date(`${data.reviewed_on}T00:00:00Z`).toLocaleDateString(L.date, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const rules = rulesOf(c, lang, data);
   const extras = (c.extra || []).map(r => ({ title: r[`title_${lang}`], text: r[lang], source: r.source, source2: r.source2 }));
-  const cities = (c.cities || []).map(id => `<li><a href="/places/${id}${lang === 'fr' ? '?hl=fr' : ''}">${esc(CITY_NAMES[id] || cap(id))}</a></li>`).join('');
+  const cities = (c.cities || []).map(id => `<li><a href="/places/${id}${lang === 'fr' && cityLang(CITIES[id]) !== 'fr' ? '?hl=fr' : ''}">${esc(CITY_NAMES[id] || cap(id))}</a></li>`).join('');
   const others = data.countries.filter(x => x.code !== c.code).map(x => `<li><a href="${GUIDE_BASE[lang]}/${slugOf(x, lang)}">${esc(cap(bare(lang === 'fr' ? x.name_fr : x.name_en)))}</a></li>`).join('');
   const name = lang === 'fr' ? c.name_fr : bare(c.name_en);
   const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › <a href="${GUIDE_BASE[lang]}">${esc(L.home)}</a> › ${esc(cap(name))}</nav>
@@ -159,6 +170,7 @@ ${extras.length ? `<h2>${esc(L.extras(c))}</h2>${extras.map(r => ruleHtml(r, L))
 ${cities ? `<h2>${esc(L.arrive(c))}</h2><p>${esc(L.arriveP)}</p><ul class="pva-list">${cities}</ul>` : ''}
 <p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.reviewed(reviewed))} ${esc(L.confirm)}</p>
+${relatedLinks(lang)}
 <h2>${lang === 'fr' ? 'Autres destinations' : 'Other destinations'}</h2><ul class="pva-list">${others}</ul>`;
   const path = l => `${GUIDE_BASE[l]}/${slugOf(c, l)}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: L.h1(c), inLanguage: lang, dateModified: data.reviewed_on,
@@ -188,7 +200,12 @@ export default async function handler(req, res) {
   const origin = h && /^[a-z0-9.-]+(:\d+)?$/i.test(h) ? `https://${h}` : SITE;
   try {
     const data = await loadGuides(origin);
-    const slug = String(req.query?.slug || '').toLowerCase().slice(0, 80);
+    const raw = String(req.query?.slug || '').slice(0, 80);
+    const slug = raw.toLowerCase();
+    // One URL per guide: /guides/Italy and /guides/ITALY go to /guides/italy.
+    if (raw !== slug && data.countries.some(x => slugOf(x, lang) === slug)) {
+      res.setHeader('Location', `${GUIDE_BASE[lang]}/${slug}`); res.setHeader('Cache-Control', 'public, s-maxage=86400'); return res.status(301).end();
+    }
     let html;
     if (!slug) html = guidesIndex(data, lang);
     else {
