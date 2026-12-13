@@ -43,3 +43,12 @@ assert.equal(ev('LY',{from:'IL',to:'AE'}).hold.kind,'blocked');
 assert.ok(ev('GQ',{from:'GR',to:'GR'}).hold.reasons.some(r=>r.includes('SKY express')));
 assert.ok(ev('IA',{from:'IQ',to:'IQ'}).cabin.reasons[0].includes('Iraqi'));
 console.log('airline verification: ok');
+// Auto-carrier mode: no carrier entered; airline limits decide, sizes are shown, not asked.
+{
+  const auto=(id,extra={})=>c.window.PawVagoAirMatcher.evaluate([find(id)],{...base,cabinKg:undefined,crateKg:null,cabinDims:null,crateDims:null,breed:'Labrador',autoCarrier:true,...extra}).entries[0];
+  assert.ok(!auto('TK',{petKg:4}).cabin.reasons.some(r=>/Enter all three/.test(r)),'auto mode never asks for carrier dimensions');
+  assert.equal(auto('TK',{petKg:9}).cabin.kind,'blocked','pet alone above the cabin limit');
+  assert.ok(auto('TK',{petKg:7.5}).cabin.reasons.some(r=>/less than 1 kg for the carrier/.test(r)),'too little room for a carrier');
+  assert.ok(!auto('TK',{petKg:10,placement:'hold'}).hold.reasons.some(r=>/hard crate weight|rigid crate dimensions/.test(r)),'auto mode never asks for crate weight or size');
+}
+console.log('airline auto-carrier: ok');
