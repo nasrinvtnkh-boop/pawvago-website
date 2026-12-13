@@ -213,24 +213,36 @@ async function load(cityName, filter = '') {
   return (await r.json()).sort((a, b) => (rank[a.plan] ?? 2) - (rank[b.plan] ?? 2));
 }
 
-// A place page goes to Google only when it says something useful: a real name plus a website, phone or opening hours,
-// or a business that claimed it. Thin pages stay on the map and city lists but are noindex and left out of the sitemap.
+// A place page goes to Google only when it says something useful, or when a business claimed or we verified it.
+// Useful = a real name, at least one way to reach it (website, phone or opening hours) AND either a street address
+// or two of those contact facts. A name + one phone number + "Paris" as the address is an automatically imported stub:
+// it stays on the map and in the city lists, but is noindex and left out of the sitemap.
 const GENERIC_NAMES = new Set(['espace canin', 'dog park', 'parque para perros', 'unnamed', 'lieu']);
-export const placeIndexable = p => !!p.is_claimed ||
-  (!GENERIC_NAMES.has(String(p.name || '').trim().toLowerCase()) && !!(p.website_url || p.phone || p.opening_hours));
+export const hasStreetAddress = (p, cityName = p.city_name) => {
+  const a = String(p.address || '').trim();
+  return a.length > 3 && /\d/.test(a) && a.toLowerCase() !== String(cityName || '').trim().toLowerCase();
+};
+export const placeIndexable = (p, cityName = p.city_name) => {
+  if (p.is_claimed || p.verified_at) return true;
+  if (GENERIC_NAMES.has(String(p.name || '').trim().toLowerCase())) return false;
+  const facts = [p.website_url, p.phone, p.opening_hours].filter(Boolean).length;
+  return facts >= 1 && (hasStreetAddress(p, cityName) || facts >= 2);
+};
 
 const path = (city, cat, slug) => `/places/${city}${cat ? '/' + cat : ''}${slug ? '/' + encodeURIComponent(slug) : ''}`;
 const withHl = (p, hl, def) => hl === def ? p : `${p}?hl=${hl}`;
+export const cityLang = c => LANGS.includes(c?.language) ? c.language : 'en';
 
-function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robots = 'index,follow' }) {
+function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robots = 'index,follow', hreflang = true, canonicalLang = hl }) {
   const L = T[hl];
-  const alt = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${withHl(canonicalPath, l, def)}">`).join('') +
-    `<link rel="alternate" hreflang="x-default" href="${SITE}${canonicalPath}">`;
+  // x-default is the English version, as on the home page. No hreflang on noindex pages or single-language pages.
+  const alt = hreflang && robots.startsWith('index') ? LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${withHl(canonicalPath, l, def)}">`).join('') +
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${withHl(canonicalPath, 'en', def)}">` : '';
   const switcher = LANGS.map(l => `<a href="${esc(withHl(canonicalPath, l, def))}"${l === hl ? ' aria-current="true"' : ''} lang="${l}">${{ fr: 'FR', en: 'EN', es: 'ES', fa: 'فا' }[l]}</a>`).join('');
   return `<!doctype html><html lang="${hl}" dir="${hl === 'fa' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title>
 <meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}"><meta name="theme-color" content="#1E3A5F">
-<link rel="canonical" href="${SITE}${esc(withHl(canonicalPath, hl, def))}">${alt}
+<link rel="canonical" href="${SITE}${esc(withHl(canonicalPath, canonicalLang, def))}">${alt}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -285,8 +297,10 @@ ${form('suggest', L, `<label>${esc(L.name)}<input name="name" required maxlength
 <div class="pvp-split"><div id="pvp-map" class="pvp-map" role="region" aria-label="${esc(L.map)}"></div>
 <ul class="pvp-list" aria-label="${esc(L.list)}">${shown.map(p => card(p, L, cityId, hl, def)).join('') || `<li class="pvp-empty">${esc(L.none)}</li>`}</ul></div>${suggest}`;
   const points = shown.map(p => [p.id, p.latitude, p.longitude, p.category, p.name, withHl(path(cityId, p.category, p.slug), hl, def), (p.species || []).join(' ')]);
+  // A city or category with no place yet is an empty shell: keep it for visitors, not for search engines.
   return layout({ hl, def, title, desc, canonicalPath: path(cityId, cat), body, data: { mode: 'city', city: city.name, center: city.center, zoom: city.zoom, points },
-    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url: SITE + path(cityId, cat) } });
+    robots: shown.length ? 'index,follow' : 'noindex,follow',
+    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, inLanguage: hl, url: SITE + withHl(path(cityId, cat), hl, def) } });
 }
 
 
@@ -301,9 +315,9 @@ function indexPage(hl) {
   const byCountry = {};
   for (const [id, c] of Object.entries(CITIES)) (byCountry[c.country_name] ||= []).push([id, c]);
   const body = `<h1>${esc(L.title)}</h1><p class="pvp-lead">${esc(L.lead)}</p>` + Object.entries(byCountry).map(([country, list]) =>
-    `<h2>${esc(country)}</h2><nav class="pvp-cats">${list.map(([id, c]) => `<a href="${esc(withHl(path(id), hl, 'en'))}">${esc(c.name)}</a>`).join('')}</nav>`).join('');
+    `<h2>${esc(country)}</h2><nav class="pvp-cats">${list.map(([id, c]) => `<a href="${esc(withHl(path(id), hl, cityLang(c)))}">${esc(c.name)}</a>`).join('')}</nav>`).join('');
   return layout({ hl, def: 'en', title: L.title, desc: L.lead, canonicalPath: '/places', body, data: { mode: 'index', center: [0, 0], zoom: 2, points: [] },
-    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.title, url: SITE + '/places' } });
+    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.title, inLanguage: hl, url: SITE + withHl('/places', hl, 'en') } });
 }
 
 const SCHEMA = { vet: 'VeterinaryCare', pet_shop: 'PetStore', grooming: 'LocalBusiness', boarding: 'LocalBusiness', hotel: 'Hotel', dog_park: 'Park', pet_sitter: 'LocalBusiness', pet_taxi: 'LocalBusiness' };
@@ -341,13 +355,17 @@ ${form('claim', L, `<label>${esc(L.yourName)}<input name="contact_name" required
   if (p.phone) ld.telephone = p.phone;
   if (p.opening_hours) ld.openingHours = p.opening_hours;
   if (p.category === 'hotel' && ['yes', 'leashed'].includes(p.pet_policy)) ld.petsAllowed = true;
-  return layout({ hl, def, title, desc, canonicalPath: path(cityId, p.category, p.slug), body, jsonld: ld, robots: placeIndexable(p) ? 'index,follow' : 'noindex,follow',
+  // Business details (name, address, hours) are not translated, so the ?hl= versions of a place page are duplicates of
+  // the city-language page: they point their canonical to it (no hreflang) so links and signals are consolidated there.
+  // Only thin pages are noindex, in every language.
+  const robots = placeIndexable(p, city.name) ? 'index,follow' : 'noindex,follow';
+  return layout({ hl, def, title, desc, canonicalPath: path(cityId, p.category, p.slug), body, jsonld: ld, robots, hreflang: false, canonicalLang: def,
     data: { mode: 'place', city: city.name, id: p.id, name: p.name, category: p.category, center: [p.latitude, p.longitude], zoom: 16, points: [[p.id, p.latitude, p.longitude, p.category, p.name, '', '']] } });
 }
 
 function notFound(res, hl = 'fr') {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=300');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
   return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/places.css?v=3"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
 }
 
@@ -356,6 +374,7 @@ export default async function handler(req, res) {
   const q = req.query || {};
   if (!q.city) {
     const hl = LANGS.includes(q.hl) ? q.hl : 'en';
+    if (q.hl !== undefined && hl === 'en') { res.setHeader('Location', '/places'); res.setHeader('Cache-Control', 'public, s-maxage=86400'); return res.status(301).end(); }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
     return res.status(200).send(indexPage(hl));
@@ -368,6 +387,12 @@ export default async function handler(req, res) {
   const cat = q.category ? String(q.category) : null;
   if (cat && !CATS.includes(cat)) return notFound(res, hl);
   const slug = q.slug ? String(q.slug).slice(0, 120) : null;
+  // ?hl= equal to the city's own language, or an unknown language, is a duplicate URL: send it to the clean one.
+  if (q.hl !== undefined && hl === def) {
+    res.setHeader('Location', path(cityId, cat, slug));
+    res.setHeader('Cache-Control', 'public, s-maxage=86400');
+    return res.status(301).end();
+  }
   try {
     let html;
     if (slug) {
