@@ -5,7 +5,7 @@
    Replies go to r-<token>@reply.pawvago.com and are handled by api/outreach-inbound.js. */
 import { readFileSync } from 'node:fs';
 import { buildEmail, replyAddress, SENDER } from './outreach-templates.mjs';
-import { dailyBudget, parisDayStart, remainingToday } from './outreach-ramp.mjs';
+import { dailyBudget, parisDayStart, parisSendWindow, remainingToday } from './outreach-ramp.mjs';
 
 const { SUPABASE_URL: SB, SUPABASE_SERVICE_ROLE_KEY: KEY, BREVO_API_KEY: BREVO } = process.env;
 const CITY_DATA = JSON.parse(readFileSync(new URL('../data/places-cities.json', import.meta.url), 'utf8'));
@@ -14,6 +14,12 @@ const LANG_OK = new Set(['fr', 'en']); // languages with email templates
 const DRY = process.env.DRY_RUN === '1';
 if (!SB || !KEY) { console.error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required'); process.exit(1); }
 if (!BREVO && !DRY) { console.log('BREVO_API_KEY is not set yet: nothing sent.'); process.exit(0); }
+
+const win = parisSendWindow();
+if (!win.ok && !DRY) {
+  console.log(`Outside the sending window (Paris ${win.weekday} ${String(win.hour).padStart(2, '0')}:${String(win.minute).padStart(2, '0')}; emails go out Mon-Fri 09:00-17:00): nothing sent.`);
+  process.exit(0);
+}
 
 async function rest(path, { method = 'GET', body, prefer } = {}) {
   const r = await fetch(`${SB}/rest/v1/${path}`, { method, body: body && JSON.stringify(body),
