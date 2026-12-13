@@ -41,5 +41,5 @@ assert.equal(ev('LY',{from:'IL',to:'FR',petKg:8.5,cabinKg:1}).cabin.kind,'blocke
 assert.equal(ev('LY',{from:'IL',to:'AE'}).hold.kind,'blocked');
 // Partial policies show their caveat; unverified airlines show the reason
 assert.ok(ev('GQ',{from:'GR',to:'GR'}).hold.reasons.some(r=>r.includes('SKY express')));
-assert.ok(ev('S7',{from:'RU',to:'RU'}).cabin.reasons[0].includes('S7'));
+assert.ok(ev('IA',{from:'IQ',to:'IQ'}).cabin.reasons[0].includes('Iraqi'));
 console.log('airline verification: ok');
