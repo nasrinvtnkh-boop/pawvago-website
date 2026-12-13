@@ -1230,5 +1230,23 @@
       -77.03
     ],
     "zoom": 11
+  },
+  "sharjah": {
+    "name": "Sharjah",
+    "country_code": "AE",
+    "country_name": "United Arab Emirates",
+    "language": "en",
+    "overpass_bbox": [
+      25.285,
+      55.375,
+      25.385,
+      55.56
+    ],
+    "center": [
+      25.34,
+      55.42
+    ],
+    "zoom": 12,
+    "name_lang": "en"
   }
 }

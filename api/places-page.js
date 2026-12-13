@@ -62,6 +62,7 @@ export const CITIES = {
   'hong-kong': { name: 'Hong Kong', country_code: 'HK', country_name: 'Hong Kong', language: 'en', center: [22.32, 114.17], zoom: 11 },
   dubai: { name: 'Dubai', country_code: 'AE', country_name: 'United Arab Emirates', language: 'en', center: [25.2, 55.27], zoom: 11 },
   'abu-dhabi': { name: 'Abu Dhabi', country_code: 'AE', country_name: 'United Arab Emirates', language: 'en', center: [24.45, 54.38], zoom: 11 },
+  sharjah: { name: 'Sharjah', country_code: 'AE', country_name: 'United Arab Emirates', language: 'en', center: [25.34, 55.42], zoom: 12 },
   'kuwait-city': { name: 'Kuwait City', country_code: 'KW', country_name: 'Kuwait', language: 'en', center: [29.33, 47.98], zoom: 11 },
   doha: { name: 'Doha', country_code: 'QA', country_name: 'Qatar', language: 'en', center: [25.29, 51.53], zoom: 11 },
   tehran: { name: 'Tehran', country_code: 'IR', country_name: 'Iran', language: 'fa', center: [35.69, 51.39], zoom: 11 },
