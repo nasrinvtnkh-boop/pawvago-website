@@ -389,3 +389,7 @@
 .pvj-carrier-facts div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(94,140,106,.08)}
 .pvj-carrier-facts dt{font-weight:800;margin:0}
 .pvj-carrier-facts dd{margin:0}
+
+/* Fields the trip checker no longer asks for stay hidden even where a label/details rule sets display. */
+.pvj-form [hidden]{display:none !important}
+.pvj-form .pvj-fields-two:has(> label[hidden]){grid-template-columns:1fr}

@@ -393,7 +393,7 @@
     const isAir = getMode() === "air";
     const placement = getPlacement();
     ui.airTransport.hidden = !isAir;
-    ui.crateBox.hidden = !isAir || (placement !== "auto" && placement !== "hold");
+    ui.crateBox.hidden = true; // crate size and weight come from each airline, not the form
     // Airline-only elements must not appear for rail or road journeys.
     const airlineBox = $("pvj-airline-box");
     if (airlineBox) { airlineBox.hidden = !isAir; airlineBox.style.display = isAir ? "" : "none"; }
