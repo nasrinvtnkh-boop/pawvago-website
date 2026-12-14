@@ -53,7 +53,7 @@ const candidates=sources.filter(s=>state.sources[s.id].pending_review&&!state.so
 const probe=!state.api_verified_at&&!candidates.length?sources.find(s=>texts.has(s.id)&&s.owners.includes('OS')):null;
 if(probe)candidates.push(probe); // One initial authenticated end-to-end API check.
 let analysisStatus='not_needed',analyzed=0;
-const maxAnalyses=3;
+const maxAnalyses=10;
 if(candidates.length){
   const token=await workflowToken();analysisStatus=token?'enabled':'workflow_identity_unavailable';
   if(token){for(const source of candidates.slice(0,maxAnalyses)){
