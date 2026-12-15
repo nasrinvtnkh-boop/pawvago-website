@@ -141,3 +141,33 @@ test('pet-friendly airlines and checker pages: canonical, hreflang, FAQ JSON-LD,
   const xml = buildSitemap([], snap, null);
   for (const p of [...Object.values(PET_BASE), ...Object.values(TOOL_BASE)]) assert.ok(xml.includes(`https://www.pawvago.com${p}<`), p);
 });
+
+test('sitemap language links are reciprocal and use translated destination slugs', async () => {
+  const { buildSitemap } = await load('sitemap.js');
+  const guides = JSON.parse(await readFile(new URL('../data/destination-guides.json', import.meta.url), 'utf8'));
+  const xml = buildSitemap([], snap, guides);
+  assert.match(xml, /xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
+  const links = new Map([...xml.matchAll(/<url><loc>(.*?)<\/loc>(.*?)<\/url>/g)].map(([, loc, body]) =>
+    [loc, [...body.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map(m => m.slice(1))]));
+  for (const [loc, pairs] of links) {
+    if (!pairs.length) continue;
+    assert.deepEqual(pairs.map(([lang]) => lang), ['en', 'fr', 'x-default']);
+    assert.ok(pairs.some(([, href]) => href === loc));
+    assert.equal(pairs[0][1], pairs[2][1]);
+    for (const [, href] of pairs) assert.deepEqual(links.get(href), pairs);
+  }
+  const site = 'https://www.pawvago.com';
+  for (const c of guides.countries) assert.equal(links.get(site + '/guides/' + c.slug)[1][1], site + '/fr/guides/' + c.slug_fr);
+  assert.equal(links.get(site + '/')[1][1], site + '/fr/');
+  assert.equal(links.get(site + '/airlines')[1][1], site + '/fr/compagnies-aeriennes');
+});
+
+test('updates in one category do not redate every category in a city', async () => {
+  const { buildSitemap } = await load('sitemap.js');
+  const xml = buildSitemap([
+    { city_name: 'Paris', category: 'vet', slug: 'one', updated_at: '2026-01-02' },
+    { city_name: 'Paris', category: 'shop', slug: 'two', updated_at: '2026-02-03' }
+  ]);
+  assert.ok(xml.includes('/paris/vet</loc><lastmod>2026-01-02</lastmod>'));
+  assert.ok(xml.includes('/paris/shop</loc><lastmod>2026-02-03</lastmod>'));
+});
