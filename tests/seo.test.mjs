@@ -171,3 +171,27 @@ test('updates in one category do not redate every category in a city', async () 
   assert.ok(xml.includes('/paris/vet</loc><lastmod>2026-01-02</lastmod>'));
   assert.ok(xml.includes('/paris/shop</loc><lastmod>2026-02-03</lastmod>'));
 });
+
+test('reviewed airline questions match visible answers and route to the localized checker', async () => {
+  const { airlinePage } = await import('../api/airline-page.js');
+  const reviewed = snap.airlines.filter(a => a.policy_status === 'reviewed');
+  assert.ok(reviewed.length);
+  for (const a of reviewed) for (const lang of ['en', 'fr']) {
+    const html = airlinePage(a, snap, lang);
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    const faq = ld.find(x => x['@type'] === 'FAQPage');
+    assert.equal(faq.lastReviewed, a.reviewed_on);
+    assert.ok(faq.citation.includes(a.source));
+    assert.ok(html.includes('rel="canonical" href="' + faq.url + '"'));
+    assert.ok(html.includes('href="' + (lang === 'fr' ? '/fr/' : '/') + '#journey-lab"'));
+    const required = a.reservation_required === true && (a.cabin_allowed === true || a.hold?.allowed === true);
+    assert.equal(faq.mainEntity.length, required ? 3 : 2);
+    if (required) {
+      const q = faq.mainEntity[2];
+      assert.ok(html.includes(q.name.replaceAll('&', '&amp;')));
+      assert.ok(html.includes(q.acceptedAnswer.text.replaceAll('&', '&amp;')));
+    }
+  }
+  const unverified = { ...reviewed[0], policy_status: 'pending', reservation_required: true };
+  assert.doesNotMatch(airlinePage(unverified, snap), /FAQPage|Do I need to book ahead/);
+});
