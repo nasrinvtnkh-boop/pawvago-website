@@ -65,3 +65,40 @@ export function validateAnalysis(value,text) {
   if(quoted>25||value.summary.length>1800)throw Error('Analysis exceeds evidence limit');
   return {assessment:value.assessment,summary:value.summary,changes:value.changes,requires_review:true};
 }
+
+// Cache only the most recent prior failure. Legacy provider codes may predate
+// the last attempted request, so never present them as current evidence.
+export function beginMonitorRun(item) {
+  if (item.analysis_error) {
+    item.previous_analysis_failure = {
+      attempted_at: item.analysis_attempted_at ?? null,
+      error: item.analysis_error,
+      provider_status: item.analysis_provider_status ?? null,
+      provider_code: item.analysis_provider_code ?? null
+    };
+  }
+  delete item.analysis_error;
+  delete item.analysis_provider_status;
+  delete item.analysis_provider_code;
+  delete item.analysis_attempted_at;
+  return item;
+}
+
+export function failureCounts(items) {
+  const counts = new Map();
+  for (const {failed,status} of items) {
+    if (failed) counts.set(status,(counts.get(status) || 0) + 1);
+  }
+  return Object.fromEntries([...counts].sort((a,b)=>b[1]-a[1]));
+}
+
+// A single, time-limited retry for transient source reads only.
+// Never retry the analysis API, access denials, rate limits or redirects.
+export async function readWithRetry(read, deadline, wait = ms=>new Promise(resolve=>setTimeout(resolve,ms))) {
+  const first = await read();
+  if (!['fetch_timeout','fetch_failed','http_500','http_502','http_503','http_504'].includes(first.error)
+      || Date.now()+21000 >= deadline) return {...first,attempts:1};
+  await wait(800+Math.floor(Math.random()*700));
+  const result = await read();
+  return {...result,attempts:2,first_error:first.error};
+}
