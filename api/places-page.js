@@ -246,7 +246,7 @@ function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robot
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="/places.css?v=3">
+<link rel="stylesheet" href="/places.css?v=4">
 ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="https://www.rampify.dev/tracker.js" data-site-id="14ccee4c-1dc2-4378-87b3-dcdf1cdccd94"></script>
@@ -257,7 +257,7 @@ ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script type="application/json" id="pvp-data">${json({ hl, ...data, t: { thanks: L.thanks, error: L.error, signIn: L.signIn, signInBtn: L.signInBtn, call: L.call, site: L.site, none: L.none, cat: L.one, sp: L.sp } })}</script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="/vendor/supabase.js?v=1"></script>
-<script src="/places.js?v=2" defer></script></body></html>`;
+<script src="/places.js?v=3" defer></script></body></html>`;
 }
 
 const chips = (L, counts) => `<div class="pvp-filters" role="group" aria-label="${esc(L.species)}">
@@ -294,7 +294,7 @@ ${form('suggest', L, `<label>${esc(L.name)}<input name="name" required maxlength
 <fieldset><legend>${esc(L.accepts)}</legend>${SPECIES.map(s => `<label class="pvp-check"><input type="checkbox" name="species" value="${s}">${esc(L.sp[s])}</label>`).join('')}</fieldset>`)}</section>`;
   const body = `<nav class="pvp-crumbs"><a href="/">${esc(L.home)}</a> / ${cat ? `<a href="${esc(withHl(path(cityId), hl, def))}">${esc(city.name)}</a> / ${esc(L.cat[cat])}` : esc(city.name)}</nav>
 <h1>${esc(title)}</h1><p class="pvp-lead">${esc(desc)}</p>${tabs}${chips(L, counts)}
-<div class="pvp-split"><div id="pvp-map" class="pvp-map" role="region" aria-label="${esc(L.map)}"></div>
+<div class="pvp-view" role="group" aria-label="${esc(L.map)} / ${esc(L.list)}"><button type="button" data-view="map" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>${esc(L.map)}</button><button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>${esc(L.list)}</button></div><div class="pvp-split" data-view="map"><div id="pvp-map" class="pvp-map" role="region" aria-label="${esc(L.map)}"></div>
 <ul class="pvp-list" aria-label="${esc(L.list)}">${shown.map(p => card(p, L, cityId, hl, def)).join('') || `<li class="pvp-empty">${esc(L.none)}</li>`}</ul></div>${suggest}`;
   const points = shown.map(p => [p.id, p.latitude, p.longitude, p.category, p.name, withHl(path(cityId, p.category, p.slug), hl, def), (p.species || []).join(' ')]);
   // A city or category with no place yet is an empty shell: keep it for visitors, not for search engines.
@@ -366,7 +366,7 @@ ${form('claim', L, `<label>${esc(L.yourName)}<input name="contact_name" required
 function notFound(res, hl = 'fr') {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
-  return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/places.css?v=3"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
+  return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/places.css?v=4"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
 }
 
 export default async function handler(req, res) {

@@ -75,26 +75,50 @@ html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system
 .pvp-main th,.pvp-main td{border:1px solid #d9e1ea;padding:8px 10px;text-align:left;vertical-align:top}
 .pvp-main th{background:#f2f6fa}
 
-/* Light theme (matches light-theme.css on the main site): white top bar, dark text, warm orange buttons. */
-.pvp-top { background: #fff; color: #1F2A37; border-bottom: 1px solid #F0E2D3; box-shadow: 0 6px 24px rgba(31,42,55,.06); }
-.pvp-brand { color: #1F2A37 !important; }
-.pvp-brand img { filter: brightness(0) saturate(100%) invert(14%) sepia(14%) saturate(900%) hue-rotate(176deg) brightness(95%); }
-.pvp-top a:not(.pvp-brand):not(.pvp-btn) { color: #1F2A37; }
-.pvp-cats a[aria-current] { background: #E8702A; border-color: #E8702A; color: #fff; }
-.pvp-cats a[aria-current] span:last-child { color: rgba(255,255,255,.85); }
-.pvp-chip[aria-pressed="true"] { background: #E8702A; border-color: #E8702A; color: #fff; }
-.pvp-chip:focus-visible, .pvp-btn:focus-visible, .pvp a:focus-visible { outline-color: #E8702A; }
-.pvp-card a:hover { border-color: #E8702A; }
-.pvp-btn { background: #E8702A; border-color: #E8702A; color: #fff !important; }
-.pvp-btn:hover { background: #D25F1C; border-color: #D25F1C; }
-.pvp-ghost { background: #fff; color: #E8702A !important; border-color: #E8702A; }
-.pvp-cta { border-inline-start-color: #E8702A; }
-.pvp-form button[type="submit"] { background: #E8702A; color: #fff; }
-.pvp-lang a { color: #5B6675 !important; }
-.pvp-lang a[aria-current] { background: #FDE7D6; color: #C25A1B !important; }
-:root { --ivory: #FFFFFF; --navy: #1F2A37; --ink: #1F2A37; }
-/* Second colour (sage green) for kickers, links and soft panels. */
-.pvp-main a:not(.pvp-btn):not(.pvp-ghost) { color: #46704F; }
-.pvp-crumbs a { color: #46704F; }
-.pvp-cta { background: #EEF4EF; border-color: #D5E4D8; border-inline-start-color: #5E8C6A; }
-.pvp-lang a[aria-current] { background: #EEF4EF; color: #46704F !important; }
+/* Teal and gold theme (matches teal-theme.css on the main site): white top bar, navy text,
+   teal for the one main action, Titi's gold for small marks. */
+:root { --ivory: #FFFFFF; --navy: #14263D; --ink: #14263D; --muted: #4F5F70; --line: #E9E0D3;
+  --teal: #1F6F78; --teal-hover: #185A62; --teal-ink: #17565E; --teal-soft: #E3F0F1;
+  --gold: #E3B35C; --gold-ink: #8A5F17; --gold-soft: #FBF0DA; --sand: #FAF6F0; --sand-2: #F3ECE1; }
+.pvp-top { background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: 0 6px 24px rgba(20,38,61,.05); position: sticky; top: 0; z-index: 1000; }
+.pvp-brand { color: var(--ink) !important; }
+.pvp-brand img { filter: brightness(0) saturate(100%) invert(12%) sepia(30%) saturate(1200%) hue-rotate(185deg) brightness(92%); }
+.pvp-lang a { color: var(--muted) !important; }
+.pvp-lang a[aria-current] { background: var(--teal-soft); color: var(--teal-ink) !important; }
+.pvp-main a:not(.pvp-btn):not(.pvp-ghost) { color: var(--teal-ink); }
+.pvp-crumbs a { color: var(--teal-ink); }
+.pvp h1 { color: var(--ink); }
+/* Category tabs: white chips; the current one is navy with white text (it was green on orange). */
+.pvp-cats a { color: var(--ink) !important; border-color: var(--line); }
+.pvp-cats a:hover { border-color: var(--teal); }
+.pvp-cats a[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff !important; }
+.pvp-cats a[aria-current] span:last-child { color: rgba(255,255,255,.8); }
+.pvp-chip { border-color: var(--line); }
+.pvp-chip[aria-pressed="true"] { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-ink); font-weight: 700; }
+.pvp-chip:focus-visible, .pvp-btn:focus-visible, .pvp a:focus-visible, .pvp-view button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.pvp-card a { border-color: var(--line); }
+.pvp-card a:hover { border-color: var(--teal); background: var(--sand); }
+.pvp-card .pvp-sp { color: var(--gold-ink); }
+.pvp-badge { color: var(--gold-ink); background: var(--gold-soft); }
+.pvp-tags li { background: var(--gold-soft); color: var(--gold-ink); }
+.pvp-btn { background: var(--teal); border-color: var(--teal); color: #fff !important; }
+.pvp-btn:hover { background: var(--teal-hover); border-color: var(--teal-hover); }
+.pvp-ghost { background: #fff; color: var(--navy) !important; border-color: var(--navy); }
+.pvp-ghost:hover { background: var(--sand-2); color: var(--navy) !important; }
+.pvp-cta { background: var(--sand); border-color: var(--line); border-inline-start-color: var(--gold); }
+.pvp-quiet { border-inline-start-color: var(--line); }
+.pvp-form button[type="submit"] { background: var(--teal); color: #fff; }
+.pvp-facts { border-color: var(--line); }
+.pvp-map { border-color: var(--line); background: #E9EEF0; }
+/* Map / list switch: phones only; on wide screens both show side by side. */
+.pvp-view { display: flex; gap: 4px; padding: 4px; margin: 0 0 12px; background: var(--sand-2); border-radius: 999px; }
+.pvp-view button { flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.pvp-view button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(20,38,61,.08); }
+.pvp-view svg { width: 18px; height: 18px; }
+@media (max-width: 899px) {
+  .pvp-split[data-view="map"] .pvp-list { display: none; }
+  .pvp-split[data-view="list"] .pvp-map { display: none; }
+  .pvp-split[data-view="map"] .pvp-map { height: 62vh; }
+}
+@media (min-width: 900px) { .pvp-view { display: none; } }
+.pvp-card a { color: var(--ink) !important; }

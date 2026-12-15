@@ -708,11 +708,12 @@
   ];
   // Language packs (i18n/<lang>.js) hold the UI strings for every language other than English.
   const packs=window.PawVagoI18n=window.PawVagoI18n||{};
+  Object.assign(persianText,{"Save your pets and their travel details": "حیوانات خانگی و اطلاعات سفرشان را ذخیره کنید", "Keep each trip and its document checklist in one place": "هر سفر و فهرست مدارکش را یک‌جا داشته باشید", "Find vets and pet-friendly places at your destination": "دامپزشک و مکان‌های مناسب حیوانات را در مقصد پیدا کنید", "Show password": "نمایش گذرواژه"});
   let currentLang='en', textMap=persianText, packPatterns=[], packToken=0;
   const loadPack=lang=>new Promise(resolve=>{
     if(packs[lang])return resolve(packs[lang]);
     const script=document.createElement('script');
-    script.src='/i18n/'+lang+'.js?v=3';
+    script.src='/i18n/'+lang+'.js?v=4';
     script.onload=()=>resolve(packs[lang]||null);
     script.onerror=()=>resolve(null);
     document.head.append(script);

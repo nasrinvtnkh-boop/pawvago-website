@@ -88,17 +88,18 @@ test('brand colours, typography and SEO metadata are present', async ({ page }) 
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /PawVago/);
   await expect(page.locator('link[href^="redesign.css"]')).toHaveCount(1);
   await expect(page.locator('link[href^="light-theme.css"]')).toHaveCount(1);
+  await expect(page.locator('link[href^="teal-theme.css"]')).toHaveCount(1);
   await expect(page.locator('a.skip-link')).toHaveAttribute('href', '#top');
   const cta = await page.locator('.pv-hero-cta').evaluate(n => {
     const s = getComputedStyle(n); return { bg: s.backgroundColor, color: s.color };
   });
-  // Light theme: warm orange buttons with white text on a white header and hero.
-  expect(cta.bg).toBe('rgb(232, 112, 42)');
+  // Teal theme: teal main button with white text on a white header and hero.
+  expect(cta.bg).toBe('rgb(31, 111, 120)');
   expect(cta.color).toBe('rgb(255, 255, 255)');
   const nav = await page.locator('.site-nav').evaluate(n => getComputedStyle(n).backgroundColor);
   expect(nav).toMatch(/^rgba?\(255, 255, 255/);
   const title = await page.locator('.pv-hero-band h1').evaluate(n => getComputedStyle(n).color);
-  expect(title).toBe('rgb(31, 42, 55)');
+  expect(title).toBe('rgb(20, 38, 61)');
 });
 
 test('save preview screenshots at desktop and mobile sizes', async ({ browser }) => {

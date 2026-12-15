@@ -1,0 +1,159 @@
+/* PawVago teal and gold theme (December 2026).
+   Loaded after light-theme.css. It re-points light-theme.css's variables from orange and sage to
+   teal (main buttons) and Titi's gold (small highlights), then calms the header and secondary buttons
+   so each screen has one clear main action. Remove this one <link> to go back to the orange theme. */
+:root {
+  --pv-teal: #1F6F78;
+  --pv-teal-hover: #185A62;
+  --pv-teal-ink: #17565E;      /* teal text on white and sand (AA at small sizes) */
+  --pv-teal-soft: #E3F0F1;
+  --pv-gold-tag: #E3B35C;      /* Titi's bone tag: dots, rules, small marks (not for text) */
+  --pv-gold-ink: #8A5F17;      /* gold text on white (AA at 18px+ and bold) */
+  --pv-gold-soft: #FBF0DA;
+  --pv-sand: #FAF6F0;
+  --pv-sand-2: #F3ECE1;
+  --pv-sand-line: #E9E0D3;
+  --pv-navy-ink: #14263D;
+  --pv-muted-ink: #4F5F70;
+
+  /* light-theme.css variables */
+  --lt-soft: var(--pv-sand);
+  --lt-soft-2: var(--pv-sand-2);
+  --lt-line: var(--pv-sand-line);
+  --lt-ink: var(--pv-navy-ink);
+  --lt-muted: var(--pv-muted-ink);
+  --lt-accent: var(--pv-teal);
+  --lt-accent-hover: var(--pv-teal-hover);
+  --lt-accent-soft: var(--pv-teal-soft);
+  --pv-raise: var(--pv-sand-2);
+  --pv-raise-2: var(--pv-teal-soft);
+  --pv-gold: var(--pv-teal);
+  --pv-gold-hover: var(--pv-teal-hover);
+  --pv-deep: var(--pv-navy-ink);
+  --pv-control: var(--pv-teal);
+  --pv-control-hover: var(--pv-teal-hover);
+  --lt-sage: var(--pv-teal);
+  --lt-sage-ink: var(--pv-teal-ink);
+  --lt-sage-soft: var(--pv-sand);
+  --lt-sage-line: var(--pv-sand-line);
+}
+
+/* ---------- Shadows and tints that light-theme.css wrote as orange literals ---------- */
+html:root body .btn, html:root body .btn.dark, html:root body .btn.ghost,
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pv-hero-cta, .pvj-submit, .pvj-directory-more, .pv-email-link, .pv-social-link),
+html:root body :is(.pv-invite-primary, #journey-invite .pv-invite-primary, .pv-ai-form button, .pv-back-to-top) {
+  box-shadow: 0 8px 20px rgba(31,111,120,.18) !important;
+}
+html:root body #pvTripPremium .pv-mode2.best { box-shadow: 0 0 0 3px rgba(31,111,120,.2) !important; background: var(--pv-teal-soft) !important; }
+html:root body #dashboardView .side-nav button:hover { background: var(--pv-sand-2) !important; }
+html:root body .pv-ai-toggle { box-shadow: 0 10px 26px rgba(31,111,120,.28) !important; }
+
+/* ---------- Header: one filled button (Create account); language, Log in and Menu are quiet ---------- */
+html:root body .site-nav .pv-language-picker,
+html:root body .site-nav .pv-menu-toggle,
+html:root body .site-nav :is(#authActions, .auth-actions) #loginBtn {
+  background: transparent !important; background-color: transparent !important;
+  color: var(--pv-navy-ink) !important; border: 1px solid var(--pv-sand-line) !important; box-shadow: none !important;
+}
+html:root body .site-nav :is(#authActions, .auth-actions) #loginBtn { border-color: transparent !important; }
+html:root body .site-nav .pv-language-picker :is(select, summary, span),
+html:root body .site-nav .pv-language-menu > summary, html:root body .site-nav .pv-language-menu > summary *,
+html:root body .site-nav .pv-menu-toggle .pv-menu-label,
+html:root body .site-nav :is(#authActions, .auth-actions) #loginBtn * { color: var(--pv-navy-ink) !important; background-color: transparent !important; border-color: transparent !important; }
+html:root body .site-nav .pv-language-picker::after { color: var(--pv-navy-ink) !important; border-color: var(--pv-navy-ink) !important; }
+html:root body .site-nav .pv-menu-toggle span { background: var(--pv-navy-ink) !important; }
+html:root body .site-nav .pv-menu-toggle .pv-menu-label { background: none !important; }
+html:root body .site-nav .pv-language-picker:hover, html:root body .site-nav .pv-menu-toggle:hover,
+html:root body .site-nav :is(#authActions, .auth-actions) #loginBtn:hover { background-color: var(--pv-sand-2) !important; }
+html:root body .site-nav :is(#authActions, .auth-actions) :is(#signupBtn, #dashBtn) {
+  background-color: var(--pv-teal) !important; border-color: var(--pv-teal) !important; color: #fff !important; box-shadow: none !important;
+}
+html:root body .site-nav :is(#authActions, .auth-actions) :is(#signupBtn, #dashBtn) * { color: #fff !important; }
+html:root body .site-nav :is(#authActions, .auth-actions) :is(#signupBtn, #dashBtn):hover { background-color: var(--pv-teal-hover) !important; }
+
+/* ---------- Hero: one main button, the second is an outline ---------- */
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 50%, var(--pv-sand) 100%) !important; }
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-secondary {
+  background: #fff !important; color: var(--pv-navy-ink) !important; border: 1.5px solid var(--pv-navy-ink) !important; box-shadow: none !important;
+}
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-secondary:hover { background: var(--pv-sand-2) !important; }
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band :is(.eyebrow, .pv-hero-kicker),
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band > * > p:first-child { color: var(--pv-teal-ink) !important; }
+html:root body .eyebrow-dot::before, html:root body .eyebrow-dot i, html:root body .eyebrow-dot { background: var(--pv-gold-tag) !important; }
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 span { color: var(--pv-teal) !important; -webkit-text-fill-color: currentColor !important; }
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-proof { border-inline-start: 3px solid var(--pv-gold-tag); padding-inline-start: 12px; }
+
+/* ---------- Travel tools: the four shortcut links are chips, not four more orange buttons ---------- */
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-jumps a {
+  background: #fff !important; color: var(--pv-navy-ink) !important; border: 1px solid var(--pv-sand-line) !important; box-shadow: none !important;
+}
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-jumps a:hover { background: var(--pv-teal-soft) !important; border-color: var(--pv-teal) !important; color: var(--pv-teal-ink) !important; }
+/* Section titles: the second line is gold-ink, kickers teal. */
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-heading h2 span, .pvj-library-top h2 span, .contact-card h2 span) { color: var(--pv-gold-ink) !important; -webkit-text-fill-color: currentColor !important; }
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-step { background: var(--pv-navy-ink) !important; color: #fff !important; }
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side { background: var(--pv-sand) !important; }
+html:root body .mp-trip-card { background: var(--pv-teal) !important; }
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pv-email-link, .pv-social-link) { background: var(--pv-navy-ink) !important; }
+
+/* ---------- Mobile: a smaller globe so the trip checker comes up sooner ---------- */
+@media (max-width: 600px) {
+  html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-media-3d { max-width: 260px !important; margin-block: 4px 0 !important; }
+  html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-actions { gap: 10px !important; }
+}
+
+/* ---------- Account dialog ---------- */
+html:root body #authModal { z-index: 2147483000 !important; }
+html:root body #authModal .modal-box { border-radius: 24px; }
+html:root body #authModal .modal-box > .eyebrow { padding-inline-end: 52px; }
+html:root body #authModal .modal-close {
+  background: var(--pv-sand-2) !important; color: var(--pv-navy-ink) !important; box-shadow: none !important; border: 0 !important;
+  width: 44px; height: 44px; inset-inline-end: 12px; inset-inline-start: auto; top: 12px;
+}
+html:root body #authModal .eyebrow { color: var(--pv-teal-ink) !important; }
+html:root body #authModal .auth-benefits { list-style: none; margin: 14px 0 4px; padding: 14px 16px; display: grid; gap: 8px; background: var(--pv-sand); border: 1px solid var(--pv-sand-line); border-radius: 16px; }
+html:root body #authModal .auth-benefits[hidden] { display: none; }
+html:root body #authModal .auth-benefits li { position: relative; padding-inline-start: 28px; font-size: 14px; line-height: 1.45; color: var(--pv-navy-ink); }
+html:root body #authModal .auth-benefits li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--pv-gold-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5F17' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+html:root body #authModal .auth-password { position: relative; display: block; margin-top: 6px; }
+html:root body #authModal .auth-password input { margin-top: 0 !important; padding-inline-end: 52px !important; }
+html:root body #authModal .auth-password-toggle {
+  position: absolute; inset-inline-end: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px;
+  display: grid; place-items: center; border: 0 !important; border-radius: 10px; background: transparent !important; box-shadow: none !important;
+  color: var(--pv-muted-ink) !important; cursor: pointer; padding: 0;
+}
+html:root body #authModal .auth-password-toggle:hover { color: var(--pv-teal-ink) !important; background: var(--pv-sand) !important; }
+html:root body #authModal .auth-password-toggle svg { width: 20px; height: 20px; }
+html:root body #authModal .auth-password-toggle .auth-eye-off { display: none; }
+html:root body #authModal .auth-password-toggle[aria-pressed="true"] .auth-eye { display: none; }
+html:root body #authModal .auth-password-toggle[aria-pressed="true"] .auth-eye-off { display: block; }
+html:root body #authModal input:focus { border-color: var(--pv-teal) !important; box-shadow: 0 0 0 4px var(--pv-teal-soft) !important; outline: none; }
+html:root body #authModal #authSubmit { background: var(--pv-teal) !important; color: #fff !important; border: 0 !important; box-shadow: 0 8px 20px rgba(31,111,120,.2) !important; min-height: 48px; }
+html:root body #authModal #authSubmit:hover { background: var(--pv-teal-hover) !important; }
+/* "Already have an account? Log in" is a plain text link, not a button. */
+html:root body #authModal .switch-btn {
+  display: block; width: 100%; margin: 14px 0 0; padding: 10px; min-height: 44px; text-align: center;
+  background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+  color: var(--pv-navy-ink) !important; font-size: 14px !important; font-weight: 600 !important;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--pv-gold-tag);
+}
+html:root body #authModal .switch-btn:hover { color: var(--pv-teal-ink) !important; }
+html:root body #authModal a[href="/reset-password.html"] { color: var(--pv-muted-ink) !important; font-size: 13px; }
+/* On phones the dialog slides up from the bottom, where thumbs are. */
+@media (max-width: 600px) {
+  html:root body #authModal { align-items: flex-end !important; padding: 0 !important; }
+  html:root body #authModal .modal-box {
+    width: 100% !important; max-width: none !important; border-radius: 24px 24px 0 0 !important; margin: 0 !important;
+    max-height: 92vh; overflow-y: auto; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)) !important;
+  }
+  html:root body #authModal .modal-box h2 { font-size: 26px !important; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 600px) {
+  html:root body #authModal:not(.hidden) .modal-box { animation: pvSheetUp .28s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pvSheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* ---------- Focus ---------- */
+html:root body :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--pv-teal) !important; outline-offset: 2px; }
