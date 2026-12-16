@@ -14,6 +14,9 @@
   --pv-sand-2: #F3ECE1;
   --pv-sand-line: #E9E0D3;
   --pv-navy-ink: #14263D;
+  /* Type: Young Serif for headings (one weight), Atkinson Hyperlegible Next for everything else. */
+  --pv-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --pv-text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --pv-muted-ink: #4F5F70;
 
   /* light-theme.css variables */
@@ -80,7 +83,6 @@ html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-secon
 html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band :is(.eyebrow, .pv-hero-kicker),
 html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-band > * > p:first-child { color: var(--pv-teal-ink) !important; }
 html:root body .eyebrow-dot::before, html:root body .eyebrow-dot i, html:root body .eyebrow-dot { background: var(--pv-gold-tag) !important; }
-html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 span { color: var(--pv-teal) !important; -webkit-text-fill-color: currentColor !important; }
 html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-proof { border-inline-start: 3px solid var(--pv-gold-tag); padding-inline-start: 12px; }
 
 /* ---------- Travel tools: the four shortcut links are chips, not four more orange buttons ---------- */
@@ -89,7 +91,6 @@ html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-
 }
 html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-explorer-jumps a:hover { background: var(--pv-teal-soft) !important; border-color: var(--pv-teal) !important; color: var(--pv-teal-ink) !important; }
 /* Section titles: the second line is gold-ink, kickers teal. */
-html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.pvj-heading h2 span, .pvj-library-top h2 span, .contact-card h2 span) { color: var(--pv-gold-ink) !important; -webkit-text-fill-color: currentColor !important; }
 html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-step { background: var(--pv-navy-ink) !important; color: #fff !important; }
 html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pvj-journey-side { background: var(--pv-sand) !important; }
 html:root body .mp-trip-card { background: var(--pv-teal) !important; }
@@ -169,6 +170,59 @@ html:root body #authModal a[href="/reset-password.html"] { color: var(--pv-muted
   html:root body #authModal:not(.hidden) .modal-box { animation: pvSheetUp .28s cubic-bezier(.2,.8,.2,1); }
   @keyframes pvSheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
+
+/* ---------- Typography (Latin scripts; Persian and Arabic keep Vazirmatn) ---------- */
+html:root:not([lang="fa"]):not([lang="ar"]) body,
+html:root:not([lang="fa"]):not([lang="ar"]) body :is(p, span, a, li, label, legend, small, strong, em, b, button, input, select, textarea, summary, div, td, th, dt, dd, figcaption, h4, h5, h6) {
+  font-family: var(--pv-text) !important;
+}
+html:root:not([lang="fa"]):not([lang="ar"]) body :is(h1, h2, h3),
+html:root:not([lang="fa"]):not([lang="ar"]) body :is(h1, h2, h3) span,
+html:root:not([lang="fa"]):not([lang="ar"]) body :is(.pvj-explorer-label strong, .mp-trip-card strong) {
+  font-family: var(--pv-display) !important;
+  font-weight: 400 !important;          /* Young Serif has one weight; no fake bold */
+  letter-spacing: -0.005em !important;
+  font-synthesis: none;
+}
+html:root:not([lang="fa"]):not([lang="ar"]) body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .hero h1 { line-height: 1.04 !important; font-size: clamp(40px, 5vw, 68px) !important; }
+html:root:not([lang="fa"]):not([lang="ar"]) body h2 { line-height: 1.12 !important; }
+/* Headlines are one colour: no accented second line. */
+html:root body :is(h1, h2, h3) span:not([class]), html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) :is(.hero h1, .pvj-heading h2, .pvj-library-top h2, .contact-card h2, .mp-copy h2, #mp-heading) span { color: inherit !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+/* Body copy: comfortable line length and leading. */
+html:root body :is(.hero-copy, .pvj-heading, .pvj-library-top) p { max-width: 62ch; line-height: 1.55; }
+
+/* Persian and Arabic: Vazirmatn everywhere, Atkinson for any Latin words. */
+html:root:is([lang="fa"],[lang="ar"]) body,
+html:root:is([lang="fa"],[lang="ar"]) body :is(p, span, a, li, label, legend, small, strong, em, b, button, input, select, textarea, summary, div, td, th, dt, dd, figcaption, h1, h2, h3, h4, h5, h6) {
+  font-family: "Vazirmatn", var(--pv-text) !important; letter-spacing: normal !important;
+}
+
+/* ---------- Labels: no tracked-out capitals ---------- */
+/* Decorative labels that only repeat the brand or the heading below them are removed. */
+html:root body :is(.pvj-explorer-kicker, .pvj-map-watermark, .mp-overline, #mobile-app .mp-copy .eyebrow),
+html:root body #journey-lab .pvj-heading .eyebrow,
+html:root body #authModal .modal-box > .eyebrow { display: none !important; }
+/* Labels that carry information stay, in sentence case. */
+html:root body :is(.eyebrow, .pvj-form label, .pvj-more label, .pvj-mode legend, .pvj-placement legend, .pvj-directory-toolbar label, .pvj-airline-picker > label) {
+  text-transform: none !important; letter-spacing: normal !important;
+}
+html:root body :is(.dash-top .eyebrow, #petModal .eyebrow, .pvj-library-top .eyebrow, .mp-demo-label, .pvj-map-labels small, .pv-social-caption) {
+  text-transform: lowercase !important; letter-spacing: normal !important; font-size: 14px !important; font-weight: 700 !important;
+}
+html:root body :is(.dash-top .eyebrow, #petModal .eyebrow, .pvj-library-top .eyebrow, .mp-demo-label, .pvj-map-labels small, .pv-social-caption) { display: inline-block; }
+html:root body :is(.dash-top .eyebrow, #petModal .eyebrow, .pvj-library-top .eyebrow, .mp-demo-label, .pvj-map-labels small, .pv-social-caption)::first-letter { text-transform: uppercase; }
+
+/* Labels with an icon or two parts: lowercase (first-letter cannot reach inside them). */
+html:root body :is(.mp-card-top, .mp-card-top em, .pvj-map-head > span) { text-transform: lowercase !important; letter-spacing: normal !important; }
+
+/* Phone mock-up tab bar: plain icons and labels, not five filled buttons (it was broken before). */
+html:root body #mobile-app .mp-tabs .mp-tab {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 12px !important;
+  color: var(--pv-muted-ink) !important; padding: 4px 2px !important; min-width: 0 !important; width: auto !important; height: auto !important;
+  font-size: 11px !important; font-weight: 700 !important; gap: 2px;
+}
+html:root body #mobile-app .mp-tabs .mp-tab span { font-size: 18px !important; color: inherit !important; }
+html:root body #mobile-app .mp-tabs .mp-tab-active { color: var(--pv-teal) !important; background: var(--pv-teal-soft) !important; }
 
 /* ---------- Focus ---------- */
 html:root body :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--pv-teal) !important; outline-offset: 2px; }

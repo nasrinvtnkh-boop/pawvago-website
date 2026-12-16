@@ -246,7 +246,7 @@ function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robot
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="/places.css?v=4">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2"><link rel="stylesheet" href="/places.css?v=5">
 ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="https://www.rampify.dev/tracker.js" data-site-id="14ccee4c-1dc2-4378-87b3-dcdf1cdccd94"></script>
@@ -366,7 +366,7 @@ ${form('claim', L, `<label>${esc(L.yourName)}<input name="contact_name" required
 function notFound(res, hl = 'fr') {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
-  return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/places.css?v=4"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
+  return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/assets/fonts/fonts.css?v=2"><link rel="stylesheet" href="/places.css?v=5"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
 }
 
 export default async function handler(req, res) {

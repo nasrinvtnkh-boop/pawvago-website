@@ -122,3 +122,8 @@ html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system
 }
 @media (min-width: 900px) { .pvp-view { display: none; } }
 .pvp-card a { color: var(--ink) !important; }
+
+/* Type: same pair as the main site. */
+body.pvp { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+html:not([dir="rtl"]) .pvp h1, html:not([dir="rtl"]) .pvp h2 { font-family: "Young Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+html[dir="rtl"] body.pvp, html[dir="rtl"] .pvp h1, html[dir="rtl"] .pvp h2 { font-family: Vazirmatn, Tahoma, ui-sans-serif, system-ui, sans-serif; }
