@@ -54,6 +54,17 @@ export function observe(source,previous,result,now,approval) {
     review_date_changed:!!prior.review_stamp&&prior.review_stamp!==source.review_stamp,
     pending_review:status==='content_changed'||prior.ai_draft_requires_review===true};
 }
+// Stable diagnostic codes for rejected analysis drafts (shown in the monitor report).
+export function analysisFailureCode(error) {
+  const m=String(error?.message||'');
+  if(error?.name==='TimeoutError'||error?.name==='AbortError')return 'local_timeout';
+  if(/truncated/i.test(m))return 'local_output_truncated';
+  if(/not JSON/i.test(m))return 'local_invalid_json';
+  if(/Evidence not present/.test(m))return 'local_evidence_not_in_source';
+  if(/exceeds evidence limit/.test(m))return 'local_evidence_over_limit';
+  if(/Invalid (analysis|proposed change)/.test(m))return 'local_invalid_schema';
+  return 'local_unexpected_error';
+}
 export function validateAnalysis(value,text) {
   if(!value||!['possible_policy_change','no_policy_change_detected','uncertain'].includes(value.assessment)||typeof value.summary!=='string'||!Array.isArray(value.changes)||value.changes.length>3)throw Error('Invalid analysis');
   let quoted=0;

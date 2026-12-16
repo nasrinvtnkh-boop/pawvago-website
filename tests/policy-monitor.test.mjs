@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign} from 'node:crypto';
-import {collectSources,policyText,readable,observe,validateAnalysis} from '../scripts/policy-monitor-core.mjs';
+import {analysisFailureCode,collectSources,policyText,readable,observe,validateAnalysis} from '../scripts/policy-monitor-core.mjs';
 import {verifyWorkflow} from '../api/policy-monitor-analysis.mjs';
 const source={url:'https://example.com/pets',owners:['XX'],review_stamp:'2026-11-16'};
 test('observations never update verified dates, preserve baseline and pending changes',()=>{
@@ -85,4 +85,15 @@ test('retry once within budget, leave permanent failures and review flags alone'
     assert.equal((await readWithRetry(read,0,wait)).attempts,1);
   }
   assert.deepEqual(failureCounts([{failed:true,status:'http_403',pending_review:true},{failed:false,status:'unchanged'}]),{http_403:1});
+});
+
+test('rejected analysis drafts report a specific local cause',()=>{
+ const draft={assessment:'possible_policy_change',summary:'x',changes:[{category:'cabin',description:'d',evidence:'maximum 9 kg'}]};
+ const code=fn=>{try{fn();}catch(e){return analysisFailureCode(e);}};
+ assert.equal(code(()=>validateAnalysis(draft,'Only 8 kg is allowed.')),'local_evidence_not_in_source');
+ assert.equal(code(()=>validateAnalysis({...draft,changes:[{...draft.changes[0],evidence:'a '.repeat(26).trim()}]},'a '.repeat(30))),'local_evidence_over_limit');
+ assert.equal(code(()=>validateAnalysis({assessment:'maybe'},'t')),'local_invalid_schema');
+ assert.equal(analysisFailureCode(Object.assign(Error('t'),{name:'TimeoutError'})),'local_timeout');
+ assert.equal(analysisFailureCode(Error('Analysis output truncated')),'local_output_truncated');
+ assert.equal(analysisFailureCode(Error('Analysis output is not JSON')),'local_invalid_json');
 });

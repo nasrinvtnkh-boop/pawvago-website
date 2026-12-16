@@ -1,7 +1,7 @@
 /* Private worker-to-worker endpoint. The OpenAI key never leaves Vercel. */
 import { createPublicKey, verify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { collectSources, validateAnalysis } from '../scripts/policy-monitor-core.mjs';
+import { analysisFailureCode, collectSources, validateAnalysis } from '../scripts/policy-monitor-core.mjs';
 const policy=JSON.parse(readFileSync(new URL('../data/pet-policy-snapshot.json',import.meta.url),'utf8'));
 const allowed=new Set(collectSources(policy).map(s=>s.url));
 let jwks,expires=0;
@@ -44,7 +44,13 @@ export default async function handler(req,res){
     }
     const json=await response.json(),message=json.choices?.[0]?.message;
     if(message?.refusal)return res.status(422).json({error:'Analysis requires manual review'});
-    const result=validateAnalysis(JSON.parse(message.content),text);
+    if(json.choices?.[0]?.finish_reason==='length')throw Error('Analysis output truncated');
+    let parsed;try{parsed=JSON.parse(message.content);}catch{throw Error('Analysis output is not JSON');}
+    const result=validateAnalysis(parsed,text);
     return res.status(200).json({...result,source:url,analyzed_at:new Date().toISOString()});
-  }catch{return res.status(502).json({error:'Could not produce a grounded draft analysis'});}
+  }catch(error){
+    // Report which local check rejected the draft (no page text or model output), so the monitor shows the real cause.
+    const code=analysisFailureCode(error);console.error('policy-monitor-analysis rejected:',code);
+    return res.status(502).json({error:'Could not produce a grounded draft analysis',provider_code:code});
+  }
 }
