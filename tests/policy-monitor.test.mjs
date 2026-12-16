@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign} from 'node:crypto';
-import {collectSources,policyText,readable,observe,validateAnalysis} from '../scripts/policy-monitor-core.mjs';
+import {analysisFailureCode,comparable,collectSources,policyText,readable,observe,validateAnalysis} from '../scripts/policy-monitor-core.mjs';
 import {verifyWorkflow} from '../api/policy-monitor-analysis.mjs';
 const source={url:'https://example.com/pets',owners:['XX'],review_stamp:'2026-11-16'};
 test('observations never update verified dates, preserve baseline and pending changes',()=>{
@@ -56,4 +56,55 @@ test('public requests cannot invoke paid analysis and authenticated output stays
   response=fakeResponse();await handler({method:'POST',headers:{authorization:'Bearer '+trusted},body:{url:'https://www.vueling.com/en/vueling-services/prepare-your-trip/pets-on-board',text:'Pets in cabin 10 kg. '.repeat(25),reference:{id:'VY'}}},response);
   assert.equal(response.code,200);assert.equal(response.body.requires_review,true);assert.equal(calls,1);
  }finally{globalThis.fetch=original;if(key===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=key;}
+});
+
+import {beginMonitorRun,failureCounts,readWithRetry} from '../scripts/policy-monitor-core.mjs';
+
+test('legacy provider codes cannot leak into a later generic failure or skipped run',()=>{
+  const item=beginMonitorRun({analysis_error:'analysis_http_502',analysis_provider_status:401,analysis_provider_code:'expired_secret_key',pending_review:true});
+  assert.equal(item.previous_analysis_failure.provider_status,401);
+  assert.equal(item.previous_analysis_failure.attempted_at,null);
+  assert.equal(item.analysis_error,undefined);
+  item.analysis_error='analysis_failed';
+  item.analysis_attempted_at='2026-12-15T00:00:00Z';
+  assert.equal(item.analysis_provider_code,undefined);
+  beginMonitorRun(item);
+  assert.equal(item.previous_analysis_failure.provider_status,null);
+  assert.equal(item.analysis_attempted_at,undefined);
+  assert.equal(item.pending_review,true);
+});
+test('retry once within budget, leave permanent failures and review flags alone',async()=>{
+  const wait=async()=>{};
+  let calls=0;
+  const r=await readWithRetry(async()=>++calls===1?{error:'fetch_timeout'}:{text:'pets'},Infinity,wait);
+  assert.equal(r.text,'pets');
+  assert.equal(r.attempts,2);
+  for(const error of ['http_403','http_401','http_404','http_429','cross_origin_redirect_requires_review','unreadable_or_blocked_page','http_503']){
+    const read=async()=>({error});
+    assert.equal((await readWithRetry(read,Infinity,wait)).attempts,error==='http_503'?2:1);
+    assert.equal((await readWithRetry(read,0,wait)).attempts,1);
+  }
+  assert.deepEqual(failureCounts([{failed:true,status:'http_403',pending_review:true},{failed:false,status:'unchanged'}]),{http_403:1});
+});
+
+test('rejected analysis drafts report a specific local cause',()=>{
+ const draft={assessment:'possible_policy_change',summary:'x',changes:[{category:'cabin',description:'d',evidence:'maximum 9 kg'}]};
+ const code=fn=>{try{fn();}catch(e){return analysisFailureCode(e);}};
+ assert.equal(code(()=>validateAnalysis(draft,'Only 8 kg is allowed.')),'local_evidence_not_in_source');
+ assert.equal(code(()=>validateAnalysis({...draft,changes:[{...draft.changes[0],evidence:'a '.repeat(26).trim()}]},'a '.repeat(30))),'local_evidence_over_limit');
+ assert.equal(code(()=>validateAnalysis({assessment:'maybe'},'t')),'local_invalid_schema');
+ assert.equal(analysisFailureCode(Object.assign(Error('t'),{name:'TimeoutError'})),'local_timeout');
+ assert.equal(analysisFailureCode(Error('Analysis output truncated')),'local_output_truncated');
+ assert.equal(analysisFailureCode(Error('Analysis output is not JSON')),'local_invalid_json');
+});
+
+test('evidence matching tolerates typography but not different words or numbers',()=>{
+ const src='Les animaux de moins de 8 kg (sac compris) voyagent en cabine — « réservation obligatoire ».';
+ const d=e=>({assessment:'possible_policy_change',summary:'s',changes:[{category:'cabin',description:'d',evidence:e}]});
+ assert.equal(validateAnalysis(d('moins de 8 kg sac compris'),src).requires_review,true);
+ assert.equal(validateAnalysis(d('"Réservation obligatoire"'),src).requires_review,true);
+ assert.equal(validateAnalysis(d('animaux de moins … 8 kg'),src).requires_review,true);
+ assert.throws(()=>validateAnalysis(d('moins de 9 kg'),src));
+ assert.throws(()=>validateAnalysis(d('less than 8 kg'),src));
+ assert.equal(comparable('It’s 8,5 kg.'),comparable("it's 8.5 KG"));
 });

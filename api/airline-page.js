@@ -97,7 +97,7 @@ function layout({ lang, title, desc, path, body, jsonld, robots = 'index,follow'
   return `<!doctype html><html lang="${lang}" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title>
 <meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}"><meta name="theme-color" content="#1E3A5F">
-<link rel="canonical" href="${SITE}${esc(self)}">${alt}
+${robots.startsWith('noindex') && !path ? '' : `<link rel="canonical" href="${SITE}${esc(self)}">`}${alt}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${esc(self)}"><meta property="og:image" content="${SITE}/pawvago-preview.png"><meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/places.css?v=3">
@@ -130,6 +130,14 @@ ${lang === 'en' ? `<p class="pva-note">${esc(snap.quality || '')}</p>` : ''}`;
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.idxH1, url: `${SITE}${BASE[lang]}`, inLanguage: lang } });
 }
 
+const HUBS = {
+  en: [['Airlines that accept pets', '/pet-friendly-airlines'], ['Pet carrier size by airline', '/airline-pet-carrier-size'],
+    ['Which airlines take my pet?', '/which-airlines-take-my-pet'], ['Entry rules by destination', '/guides']],
+  fr: [['Compagnies qui acceptent les animaux', '/fr/compagnies-aeriennes-animaux'], ['Taille du sac de transport par compagnie', '/fr/taille-sac-animal-avion'],
+    ['Quelle compagnie accepte mon animal ?', '/fr/quelle-compagnie-accepte-mon-animal'], ['Règles d\u2019entrée par pays', '/fr/guides']]
+};
+const hubLinks = lang => `<section><h2>${lang === 'fr' ? 'Comparer et préparer' : 'Compare and prepare'}</h2><ul class="pva-list">${HUBS[lang].map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>`;
+
 export function airlinePage(a, snap, lang = 'en') {
   const L = T[lang];
   const yn = v => v === true ? L.yes : v === false ? L.no : L.np;
@@ -155,28 +163,43 @@ export function airlinePage(a, snap, lang = 'en') {
   const slug = airlineSlug(a.name);
   const cabinAnswer = a.cabin_allowed === true ? L.aCabinYes(a.name, a.cabin_max_kg, cabinDims) : a.cabin_allowed === false ? L.aCabinNo(a.name) : L.aCabinNp(a.name);
   const holdAnswer = h.allowed === true ? L.aHoldYes(h.max_combined_kg) : h.allowed === false ? L.aHoldNo(a.name) : L.aHoldNp(a.name);
+  const questions = [[L.qCabin(a.name), cabinAnswer], [L.qHold(a.name), holdAnswer]];
+  if (verified && a.reservation_required === true && (a.cabin_allowed === true || h.allowed === true)) {
+    questions.push(lang === 'fr'
+      ? [`Dois-je réserver à l’avance pour mon animal avec ${a.name} ?`,
+         `Oui. ${a.name} exige une réservation pour votre animal. Avant d’acheter votre billet, vérifiez auprès de la compagnie qu’il reste une place pour votre animal sur ce vol.`]
+      : [`Do I need to book ahead for my pet on ${a.name}?`,
+         `Yes. ${a.name} requires an advance reservation for your pet. Before buying your ticket, ask the airline to confirm space for your pet on your flight.`]);
+  }
+  const home = lang === 'fr' ? '/fr/' : '/';
   // Free-text notes exist in English only: shown on the English page.
   const notes = lang === 'en' && a.notes ? `<section class="pva-box"><h2>${esc(L.details)}</h2><p>${esc(a.notes)}</p></section>` : '';
-  const body = `<nav class="pvp-crumbs"><a href="/">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(a.name)}</nav>
+  const body = `<nav class="pvp-crumbs"><a href="${home}">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(a.name)}</nav>
 <h1>${esc(L.h1(a.name))}</h1>
 ${ceased ? `<p class="pva-box"><strong>${esc(L.ceased(a.name, fmtDate(a.ceased_on, L)))}</strong> ${esc(L.seeOthers)}</p>` : ''}
 ${!verified && !ceased ? `<p class="pva-box">${L.unverified}</p>` : ''}
 <p class="pvp-lead">${esc(L.lead(a.name, fmtDate(a.reviewed_on, L)))}</p>
 <dl class="pva-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 ${notes}
-<section><h2>${esc(L.qCabin(a.name))}</h2><p>${esc(cabinAnswer)}</p>
-<h2>${esc(L.qHold(a.name))}</h2><p>${esc(holdAnswer)}</p></section>
+<section>${questions.map(([question, answer]) => `<h2>${esc(question)}</h2><p>${esc(answer)}</p>`).join('')}</section>
 ${sources.length ? `<section><h2>${esc(L.sources)}</h2><ul>${sources.map(s => `<li><a href="${esc(s)}" rel="noopener" target="_blank">${esc(new URL(s).hostname.replace(/^www\./, ''))}</a></li>`).join('')}</ul></section>` : ''}
-<p><a class="pva-cta" href="/#journey-lab">${esc(L.cta)}</a></p>
+<p><a class="pva-cta" href="${home}#journey-lab">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.confirm(a.name))}</p>
+${hubLinks(lang)}
 ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul class="pva-list">${others.map(x => `<li><a href="${BASE[lang]}/${airlineSlug(x.name)}">${esc(x.name)}</a></li>`).join('')}</ul></section>` : ''}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'PawVago', item: SITE + '/' },
+    { '@type': 'ListItem', position: 1, name: 'PawVago', item: SITE + home },
     { '@type': 'ListItem', position: 2, name: L.airlines, item: SITE + BASE[lang] },
     { '@type': 'ListItem', position: 3, name: a.name, item: `${SITE}${BASE[lang]}/${slug}` }] }];
-  if (verified) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: [
-    { '@type': 'Question', name: L.qCabin(a.name), acceptedAnswer: { '@type': 'Answer', text: cabinAnswer } },
-    { '@type': 'Question', name: L.qHold(a.name), acceptedAnswer: { '@type': 'Answer', text: holdAnswer } }] });
+  if (verified) ld.push({
+    '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
+    url: SITE + BASE[lang] + '/' + slug, name: L.h1(a.name),
+    ...(a.reviewed_on ? { lastReviewed: a.reviewed_on } : {}),
+    ...(sources.length ? { citation: sources } : {}),
+    mainEntity: questions.map(([name, text]) => ({
+      '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text }
+    }))
+  });
   const cabinD = a.cabin_allowed === true ? L.dCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.dNoCabin : L.dCabinNp;
   const holdD = h.allowed === true ? L.dHoldYes : h.allowed === false ? L.dHoldNo : L.dHoldNp;
   return layout({ lang, title: L.title(a.name), desc: L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, body, jsonld: ld,
@@ -491,7 +514,12 @@ export default async function handler(req, res) {
   const origin = host && /^[a-z0-9.-]+(:\d+)?$/i.test(host) ? `https://${host}` : SITE;
   try {
     const snap = await loadSnapshot(origin);
-    const slug = String(req.query?.slug || '').toLowerCase().slice(0, 100);
+    const raw = String(req.query?.slug || '').slice(0, 100);
+    const slug = raw.toLowerCase();
+    // One URL per airline: /airlines/AIR-FRANCE goes to /airlines/air-france.
+    if (raw !== slug && snap.airlines.some(x => airlineSlug(x.name) === slug)) {
+      res.setHeader('Location', `${BASE[lang]}/${slug}`); res.setHeader('Cache-Control', 'public, s-maxage=86400'); return res.status(301).end();
+    }
     let html;
     if (req.query?.view === 'carrier') html = carrierPage(snap, lang);
     else if (req.query?.view === 'pet-airlines') html = petAirlinesPage(snap, lang);

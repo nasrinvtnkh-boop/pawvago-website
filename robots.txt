@@ -1,8 +1,8 @@
-# PawVago: all public pages are open to search engines.
+# PawVago: public pages are open to search engines.
+# Pages that must stay out of Google (password reset, unsubscribe, thin or unverified pages) carry a noindex tag:
+# they are not blocked here, because a blocked page cannot show its noindex to Google.
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /reset-password
-Disallow: /unsubscribe
 
 Sitemap: https://www.pawvago.com/sitemap.xml

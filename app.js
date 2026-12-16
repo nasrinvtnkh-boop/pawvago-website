@@ -418,6 +418,14 @@ function auth(newMode) {
       : "Don't have an account? Create account";
   }
 
+  // Reasons to sign up are shown for a new account only.
+  if ($('authBenefits')) $('authBenefits').hidden = mode !== 'signup';
+  if ($('password')) {
+    $('password').type = 'password';
+    $('password').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+  }
+  $('togglePassword')?.setAttribute('aria-pressed', 'false');
+
   $('authNotice').textContent = '';
   $('authNotice').className = 'notice';
 
@@ -1138,7 +1146,7 @@ function buildDocuments() {
   const result = tripCompliance();
   if (!result) return [{title: cabinText('Destination rules not loaded', 'قوانین مقصد بارگیری نشد'), detail: '', verification: 'unavailable'}];
   const rows = result.items.map(item => ({
-    title: complianceText(item.title), detail: complianceText(item.detail), due: item.due,
+    title: complianceText(item.title), detail: complianceText(item.detail), due: item.due, planningOnly: item.planningOnly,
     mandatory: item.mandatory, source: item.source, verification: item.verification
   }));
   result.notes.forEach(note => rows.push({title: cabinText('Note', 'نکته'), detail: complianceText(note), note: true}));
@@ -1160,6 +1168,7 @@ function buildTimeline() {
       title: complianceText(item.title),
       detail: range
         ? cabinText('Between ' + fmtDate(item.due.earliest) + ' and ' + fmtDate(item.due.latest) + '.', 'بین ' + fmtDate(item.due.earliest) + ' و ' + fmtDate(item.due.latest) + '.')
+        : item.planningOnly ? cabinText('Planning target if a new titre is needed: ' + fmtDate(item.due.latest) + '.', 'تاریخ پیشنهادی در صورت نیاز به آزمایش جدید: ' + fmtDate(item.due.latest) + '.')
         : cabinText('Latest date: ' + fmtDate(item.due.latest) + '.', 'آخرین مهلت: ' + fmtDate(item.due.latest) + '.')
     });
   });
@@ -1657,9 +1666,10 @@ const VERIFICATION_LABELS = {
   unavailable: ['Not verified - contact the authority', 'تأیید نشده - با مرجع تماس بگیرید'], outdated: ['Outdated - check the source', 'قدیمی - منبع را بررسی کنید']
 };
 function renderDocumentRows(rows = buildDocuments()) {
-  return rows.map(({title, detail, due, mandatory, source, verification, note}) => {
+  return rows.map(({title, detail, due, mandatory, source, verification, note, planningOnly}) => {
     const dueText = due?.earliest && due?.latest && due.earliest !== due.latest
       ? cabinText('Between ' + fmtDate(due.earliest) + ' and ' + fmtDate(due.latest), 'بین ' + fmtDate(due.earliest) + ' و ' + fmtDate(due.latest))
+      : due?.latest && planningOnly ? cabinText('Planning target if a new titre is needed: ' + fmtDate(due.latest), 'تاریخ پیشنهادی در صورت نیاز به آزمایش جدید: ' + fmtDate(due.latest))
       : due?.latest ? cabinText('By ' + fmtDate(due.latest), 'تا ' + fmtDate(due.latest)) : '';
     const label = VERIFICATION_LABELS[verification];
     return `
@@ -2199,7 +2209,7 @@ function dashboardAction(action) {
     return;
   }
   if (action === 'community') {
-    $('dashboardContent').innerHTML = '<div class="dash-card"><h2>PawVago community</h2><p>Connect with PawVago and share your pet travel experience.</p><p><a href="https://www.facebook.com/profile.php?id=61596122516525" target="_blank" rel="noopener noreferrer">Facebook →</a></p><p><a href="https://www.instagram.com/pawvago.ai/" target="_blank" rel="noopener noreferrer">Instagram →</a></p></div>';
+    $('dashboardContent').innerHTML = '<div class="dash-card"><h2>PawVago community</h2><p>Connect with PawVago and share your pet travel experience.</p><p><a href="https://www.facebook.com/profile.php?id=61596122516525" target="_blank" rel="noopener noreferrer">Facebook →</a></p><p><a href="https://www.instagram.com/pawvago.ai/" target="_blank" rel="noopener noreferrer">Instagram →</a></p><p><a href="https://www.youtube.com/@pawvagotravel" target="_blank" rel="noopener noreferrer">YouTube →</a></p></div>';
   }
 }
 
@@ -2271,6 +2281,17 @@ function bindStaticEvents() {
     'submit',
     savePet
   );
+
+
+  // Show or hide the password while typing it.
+  $('togglePassword')?.addEventListener('click', () => {
+    const field = $('password');
+    if (!field) return;
+    const show = field.type === 'password';
+    field.type = show ? 'text' : 'password';
+    $('togglePassword').setAttribute('aria-pressed', String(show));
+    field.focus();
+  });
 
 
   $('switchAuth')?.addEventListener(

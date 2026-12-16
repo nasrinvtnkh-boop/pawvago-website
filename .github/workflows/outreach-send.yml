@@ -2,7 +2,10 @@ name: Send partner outreach emails
 
 on:
   schedule:
-    - cron: '3 8 * * 1-5' # weekdays 09:03 Paris in winter (08:03 UTC); 10:03 during summer time
+    # GitHub often starts scheduled runs many hours late, or skips them. The script therefore plans the next
+    # sending day whenever it runs (Mon-Fri 09:00-17:00 Paris) and Brevo delivers at those times, so a run at
+    # night or on a weekend still works. One quota per day: extra runs send nothing.
+    - cron: '17 */3 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

@@ -273,15 +273,15 @@
   }
   const cityOnly = value => String(value || "").split(",")[0].trim();
 
-  const shortNosedRows = (airline, species, breed, results) => {
+  const shortNosedRows = (airline, species, breed, results, placement) => {
     if (!window.PawVagoAirMatcher?.shortNosedPolicy) return "";
     const fa = document.documentElement.lang === "fa";
     const labels = fa
-      ? {eligible:"مجاز با شرایط",blocked:"غیرمجاز",restricted:"محدودیت دارد"}
-      : {eligible:"Allowed with conditions",blocked:"Not allowed",restricted:"Restricted"};
+      ? {eligible:"مجاز با شرایط",blocked:"غیرمجاز",restricted:"محدودیت دارد",unknown:"قانون نژاد منتشر نشده"}
+      : {eligible:"Allowed with conditions",blocked:"Not allowed",restricted:"Restricted",unknown:"No breed rule published"};
     const explanations = fa
-      ? {eligible:"وزن، ابعاد باکس و شرایط پرواز را بررسی کنید.",restricted:"پذیرش را برای همین نژاد و مسیر در منبع ایرلاین بررسی کنید."}
-      : {eligible:"Check weight, carrier dimensions and flight conditions.",restricted:"Check the airline’s rules for the exact breed and route."};
+      ? {eligible:"وزن، ابعاد باکس و شرایط پرواز را بررسی کنید.",restricted:"پذیرش را برای همین نژاد و مسیر در منبع ایرلاین بررسی کنید.",unknown:"ایرلاین برای نژادهای پوزه‌کوتاه در این حالت قانون جداگانه‌ای منتشر نکرده است؛ پیش از رزرو تأیید کنید."}
+      : {eligible:"Check weight, carrier dimensions and flight conditions.",restricted:"Check the airline’s rules for the exact breed and route.",unknown:"The airline publishes no separate rule for short-nosed breeds here; confirm before booking."};
     const modes = fa
       ? {cabin:"کابین کنار مسافر",hold:"سوت همراه مسافر",cargo:"کارگو با رزرو جدا"}
       : {cabin:"Passenger cabin",hold:"Checked hold",cargo:"Cargo · separate booking"};
@@ -290,9 +290,10 @@
       const rule = window.PawVagoAirMatcher.shortNosedPolicy(airline,mode,species,breed);
       const result = results?.[mode];
       const outcome = result?.kind === "blocked" ? "blocked" : rule.status;
-      if (outcome === "unknown") return "";
+      const chosen = placement === mode || (placement === "auto" && mode !== "cargo");
+      if (outcome === "unknown" && !chosen) return "";
       const reason = outcome === "blocked" ? result?.reasons[0] : explanations[outcome];
-      const official = result?.kind === "blocked" && rule.status !== "blocked"
+      const official = (result?.kind === "blocked" && rule.status !== "blocked") || outcome === "unknown"
         ? (mode === "hold" ? airline.hold?.source : airline.source)
         : rule.source;
       return '<li><div class="pvj-short-nosed-line"><strong>' + safe(name) +
@@ -392,7 +393,7 @@
     const isAir = getMode() === "air";
     const placement = getPlacement();
     ui.airTransport.hidden = !isAir;
-    ui.crateBox.hidden = !isAir || (placement !== "auto" && placement !== "hold");
+    ui.crateBox.hidden = true; // crate size and weight come from each airline, not the form
     // Airline-only elements must not appear for rail or road journeys.
     const airlineBox = $("pvj-airline-box");
     if (airlineBox) { airlineBox.hidden = !isAir; airlineBox.style.display = isAir ? "" : "none"; }
@@ -468,7 +469,31 @@
     });
     const analysis = window.PawVagoAirMatcher.evaluate(adjusted, {petKg: p.petKg, cabinKg: p.carrierKg, crateKg: p.crateKg, species: p.species,
       cabinDims: p.dims, crateDims: p.crateDims, cabinDimensionsPartial: p.dimensionsPartial, crateDimensionsPartial: p.crateDimsPartial,
-      breed: ui.breed.value, snub: p.snub, from: p.from.code, to: p.to.code, placement: p.placement});
+      breed: ui.breed.value, snub: p.snub, from: p.from.code, to: p.to.code, placement: p.placement, autoCarrier: true});
+    const carrierFacts = (airline, petKg, placement) => {
+      const n = v => Number(v) > 0 ? Number(v) : null, kg = v => (Math.round(v * 10) / 10) + " kg", cm = d => d.join(" × ") + " cm";
+      const rows = [];
+      if ((placement === "cabin" || placement === "auto") && airline.cabin_allowed === true) {
+        const max = n(airline.cabin_max_kg), parts = [];
+        if (max) parts.push(tFa("Pet + carrier up to ", "حیوان + کیف تا ") + kg(max) + (petKg < max ? tFa(" (carrier up to " + kg(max - petKg) + " for your pet)", " (برای حیوان شما کیف تا " + kg(max - petKg) + ")") : ""));
+        if (Array.isArray(airline.dimensions_cm)) parts.push(tFa("carrier max ", "حداکثر ابعاد کیف ") + cm(airline.dimensions_cm));
+        (airline.cabin_dimension_variants || []).forEach(v => parts.push(v.label + ": " + cm(v.dimensions_cm)));
+        if (n(airline.cabin_max_linear_cm)) parts.push(tFa("length + width + height up to ", "مجموع طول، عرض و ارتفاع تا ") + n(airline.cabin_max_linear_cm) + " cm");
+        if (!Array.isArray(airline.dimensions_cm) && !(airline.cabin_dimension_variants || []).length && !n(airline.cabin_max_linear_cm)) parts.push(tFa("carrier size not published", "ابعاد کیف منتشر نشده"));
+        rows.push([tFa("Cabin carrier", "کیف کابین"), parts.join(" · ")]);
+      }
+      const hold = airline.hold || {};
+      if ((placement === "hold" || placement === "auto") && hold.allowed === true) {
+        const max = n(hold.max_combined_kg), parts = [];
+        if (max) parts.push(tFa("Pet + crate up to ", "حیوان + باکس تا ") + kg(max));
+        if (Array.isArray(hold.dimensions_cm)) parts.push(tFa("crate max ", "حداکثر ابعاد باکس ") + cm(hold.dimensions_cm));
+        (hold.dimension_variants || []).forEach(v => parts.push(v.label + ": " + cm(v.dimensions_cm)));
+        if (n(hold.max_linear_cm)) parts.push(tFa("length + width + height up to ", "مجموع طول، عرض و ارتفاع تا ") + n(hold.max_linear_cm) + " cm");
+        parts.push(tFa("rigid IATA crate your pet can stand and turn around in", "باکس سخت استاندارد IATA که حیوان در آن بایستد و بچرخد"));
+        rows.push([tFa("Hold crate", "باکس بار"), parts.join(" · ")]);
+      }
+      return rows.length ? '<dl class="pvj-carrier-facts">' + rows.map(([k, v]) => '<div><dt>' + safe(k) + '</dt><dd>' + safe(v) + '</dd></div>').join("") + '</dl>' : "";
+    };
     const showStatus = r => r.kind === "potential" ? "Passes initial policy screen" : r.kind === "review" ? "Check further" : "Not suitable under listed policy";
     const card = entry => {
       const {airline, best, cabin, hold} = entry;
@@ -482,8 +507,8 @@
       return '<article class="pvj-match-card pvj-match-' + safe(best.kind) + '" data-airline="' + safe(airline.id) + '">' +
         '<div class="pvj-match-card-head"><h4>' + safe(airline.name) + '</h4>' +
         (p.snub ? "" : '<span class="pvj-match-card-tag">' + safe((best.method === "hold" ? "Checked hold" : "Cabin") + " · " + showStatus(best)) + '</span>') + '</div>' +
-        routeBlock(routeOf.get(airline.id)) +
-        (p.snub ? shortNosedRows(airline, p.species, ui.breed.value, {cabin, hold}) + '<details class="pvj-short-nosed-details"><summary>' +
+        routeBlock(routeOf.get(airline.id)) + carrierFacts(airline, p.petKg, p.placement) +
+        (p.snub ? shortNosedRows(airline, p.species, ui.breed.value, {cabin, hold}, p.placement) + '<details class="pvj-short-nosed-details"><summary>' +
           safe(tFa("Weight, carrier and flight details", "جزئیات وزن، باکس و پرواز")) + '</summary>' + explanation + '</details>' : explanation) +
         (airline.reviewed_on ? '<small class="pvj-policy-chip">Reviewed ' + safe(airline.reviewed_on) + '</small>' : '') +
         (refUrl ? sourceLink(refUrl, "Official " + airline.name + " animal transport rules ↗") : '') + '</article>';
@@ -495,6 +520,7 @@
     const group = (title, list, html) => list.length ? '<div class="pvj-match-group-heading"><span>' + safe(title) + '</span><small>' + list.length + '</small></div><div class="pvj-match-list">' + html + '</div>' : '';
     box.innerHTML = distanceBlock + '<div class="pvj-match-overview"><div><strong>' + items.length + '</strong><small>' + safe(tFa("Airlines flying this route", "ایرلاین‌های این مسیر")) + '</small></div>' +
       '<div><strong>' + potential.length + '</strong><small>' + safe(tFa("Pet accepted (initial screen)", "پذیرش حیوان (بررسی اولیه)")) + '</small></div>' +
+      '<div><strong>' + (review.length + noPolicy.length) + '</strong><small>' + safe(tFa("To confirm with the airline", "نیازمند تأیید ایرلاین")) + '</small></div>' +
       '<div><strong>' + blocked.length + '</strong><small>' + safe(tFa("Pet not accepted", "عدم پذیرش حیوان")) + '</small></div></div>' + sourceNote +
       '<p class="pvj-match-warning">' + safe(analysis.warning) + '</p>' +
       group(tFa("Route available, pet accepted (initial screen)", "مسیر موجود، پذیرش حیوان (بررسی اولیه)"), potential, potential.map(card).join("")) +
@@ -514,19 +540,19 @@
     const species = ui.species.value;
     const snub = flatNosed(species);
     const petKg = Number(ui.weight.value);
-    const carrierKg = Number(ui.bag.value);
+    const carrierKg = 0; // not asked: each airline's carrier limits are shown instead
     const totalKg = petKg + carrierKg;
-    const dimsInput = [$("pvj-length").value, $("pvj-width").value, $("pvj-height").value];
+    const dimsInput = ["", "", ""];
     const dimensionsComplete = dimsInput.every(s => String(s).trim() !== "");
     const dimensionsPartial = dimsInput.some(s => String(s).trim() !== "") && !dimensionsComplete;
     const dims = dimensionsComplete ? dimsInput.map(Number) : null;
-    if (!from || !to || !(petKg > 0) || !(carrierKg > 0) || !ui.date.value) {
-      ui.results.innerHTML = '<p class="pvj-result-placeholder">Enter the departure, destination, travel date and pet / cabin bag weights to compare airlines automatically.</p>';
+    if (!from || !to || !(petKg > 0) || !ui.date.value) {
+      ui.results.innerHTML = '<p class="pvj-result-placeholder">Enter the departure, destination, travel date and your pet’s weight to compare airlines automatically.</p>';
       return;
     }
-    const crateValue = ui.crateWeight.value.trim();
+    const crateValue = "";
     const crateKg = crateValue ? Number(crateValue) : null;
-    const crateRaw = [$("pvj-crate-length").value,$("pvj-crate-width").value,$("pvj-crate-height").value];
+    const crateRaw = ["", "", ""];
     const crateDimsComplete = crateRaw.every(v => String(v).trim() !== "");
     const crateDimsPartial = crateRaw.some(v => String(v).trim() !== "") && !crateDimsComplete;
     const crateDims = crateDimsComplete ? crateRaw.map(Number) : null;
@@ -611,8 +637,8 @@
     else if (euThirdCountryEntry) {
       docItems.push("EU animal health certificate issued or endorsed by an official veterinarian in " + from.name + " (or a valid EU pet passport), with rabies vaccination given after microchipping and at least 21 days before entry");
       docItems.push(euTitreExempt
-        ? "No rabies antibody test needed: " + from.name + " is a listed country under Regulation (EU) 2026/131 (applies if the pet has only been in listed countries or the EU)"
-        : "Rabies antibody titre of at least 0.5 IU/ml on blood taken at least 30 days after vaccination, then wait 3 months from the blood sample before entering the EU");
+        ? "No rabies antibody test needed: " + from.name + " is on the EU exemption list (applies if the pet has only been in listed countries or the EU)"
+        : "If a new rabies antibody test is required: sample at least 30 days after primary vaccination and at least 90 days before issuance of the EU health certificate (result at least 0.5 IU/ml). No 90-day wait for a pet habitually resident in the EU returning with a favourable result recorded in its passport before leaving the EU. A satisfactory result does not need repeating if rabies boosters have stayed valid without a gap.");
     }
     else if (gbEntry) {
       docItems.push("Valid approved pet travel document for Great Britain");
