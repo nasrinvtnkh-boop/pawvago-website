@@ -3,7 +3,9 @@ import { emailKind } from './places-core.mjs';
 
 const EMAIL = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi;
 const FREE = /^(gmail|googlemail|yahoo|hotmail|outlook|live|orange|wanadoo|free|sfr|laposte|icloud|me|aol|gmx|protonmail|neuf|bbox)\./i;
-const SKIP = /(example|sentry|wixpress|domain|email|yourdomain|votre|test)\.|\.(png|jpe?g|gif|svg|webp)$/i;
+// Data-protection / legal / technical mailboxes are not business contacts: never cold-email them.
+const NOT_CONTACT = /^(dpo|rgpd|gdpr|privacy|dataprotection|data-protection|donnees|donneespersonnelles|cnil|legal|juridique|abuse|webmaster|postmaster|noreply|no-reply|unsubscribe)[@._-]/i;
+const SKIP = /(example|sentry|wixpress|domain|email|yourdomain|votre|test|pawvago)\.|\.(png|jpe?g|gif|svg|webp)$/i;
 
 export function decode(html) {
   return String(html)
@@ -16,7 +18,7 @@ export function extractEmails(html) {
   const out = new Set();
   for (const m of decode(html).matchAll(EMAIL)) {
     const e = m[0].toLowerCase().replace(/^mailto:/, '').replace(/\.+$/, '');
-    if (!SKIP.test(e)) out.add(e);
+    if (!SKIP.test(e) && !NOT_CONTACT.test(e)) out.add(e);
   }
   return [...out];
 }

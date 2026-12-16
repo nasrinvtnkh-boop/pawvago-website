@@ -1,5 +1,6 @@
-// /sitemap.xml: every page that should be in Google.
-// Home, the airline guides (reviewed only), the places index, each city, its category pages and each public place.
+// /sitemap.xml: every page that should be in Google, and only those: canonical, indexable URLs.
+// Home, the airline guides (reviewed only), destination guides, the places index, each city, its category pages and each
+// place that passes placeIndexable (the same rule the page uses for its robots tag). No ?hl= variants, no .html paths.
 
 import { CITIES, placeIndexable } from './places-page.js';
 import { loadSnapshot, airlineSlug, indexable, BASE, CARRIER_BASE, PET_BASE, TOOL_BASE } from './airline-page.js';
@@ -9,12 +10,22 @@ const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
 const ANON = 'sb_publishable_xMRGDw5Z8nLRBDLOMFTCFw_Yu3yB7BV';
 const SITE = 'https://www.pawvago.com';
 const xml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
-const day = d => (d ? new Date(d) : new Date()).toISOString().slice(0, 10);
+function lastModified(value) {
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? '<lastmod>' + new Date(ms).toISOString().slice(0, 10) + '</lastmod>' : '';
+}
+
+function alternates(paths) {
+  if (!paths) return '';
+  return ['en', 'fr', 'x-default'].map(lang =>
+    `<xhtml:link rel="alternate" hreflang="${lang}" href="${xml(SITE + paths[lang === 'x-default' ? 'en' : lang])}"/>`
+  ).join('');
+}
 
 async function allPlaces() {
   const out = [];
   for (let from = 0; from < 100000; from += 1000) {
-    const r = await fetch(`${SB}/rest/v1/service_providers?select=category,slug,city_name,updated_at,name,website_url,phone,opening_hours,is_claimed&is_active=eq.true&order=id.asc`,
+    const r = await fetch(`${SB}/rest/v1/service_providers?select=category,slug,city_name,updated_at,name,address,website_url,phone,opening_hours,is_claimed,verified_at&is_active=eq.true&order=id.asc`,
       { headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, Range: `${from}-${from + 999}` }, signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error('supabase ' + r.status);
     const rows = await r.json();
@@ -25,32 +36,34 @@ async function allPlaces() {
 }
 
 export function buildSitemap(places, snap, guides = null) {
-  const urls = [{ loc: '/', priority: '1.0', changefreq: 'weekly' }, { loc: '/fr/', priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/mentions-legales', priority: '0.2' }, { loc: '/privacy', priority: '0.2' }, { loc: '/confidentialite', priority: '0.2' }];
+  const home = { en: '/', fr: '/fr/' };
+  const urls = [{ loc: '/', paths: home, priority: '1.0', changefreq: 'weekly' }, { loc: '/fr/', paths: home, priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/mentions-legales', priority: '0.2' }, { loc: '/privacy', priority: '0.2' }, { loc: '/confidentialite', priority: '0.2' }];
   if (snap) {
     for (const base of Object.values(BASE)) {
-      urls.push({ loc: base, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
-      for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, lastmod: a.reviewed_on || snap.reviewed_on, priority: '0.8' });
+      urls.push({ loc: base, paths: BASE, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
+      for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, paths: { en: `${BASE.en}/${airlineSlug(a.name)}`, fr: `${BASE.fr}/${airlineSlug(a.name)}` }, lastmod: a.reviewed_on || snap.reviewed_on, priority: '0.8' });
     }
   }
-  if (snap) for (const loc of [...Object.values(PET_BASE), ...Object.values(TOOL_BASE), ...Object.values(CARRIER_BASE)]) urls.push({ loc, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
+  if (snap) for (const paths of [PET_BASE, TOOL_BASE, CARRIER_BASE]) for (const loc of Object.values(paths)) urls.push({ loc, paths, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
   if (guides) for (const lang of ['en', 'fr']) {
-    urls.push({ loc: GUIDE_BASE[lang], lastmod: guides.reviewed_on, priority: '0.9', changefreq: 'weekly' });
-    for (const c of guides.countries) urls.push({ loc: `${GUIDE_BASE[lang]}/${lang === 'fr' ? c.slug_fr : c.slug}`, lastmod: guides.reviewed_on, priority: '0.9' });
+    urls.push({ loc: GUIDE_BASE[lang], paths: GUIDE_BASE, lastmod: guides.reviewed_on, priority: '0.9', changefreq: 'weekly' });
+    for (const c of guides.countries) urls.push({ loc: `${GUIDE_BASE[lang]}/${lang === 'fr' ? c.slug_fr : c.slug}`, paths: { en: `${GUIDE_BASE.en}/${c.slug}`, fr: `${GUIDE_BASE.fr}/${c.slug_fr}` }, lastmod: guides.reviewed_on, priority: '0.9' });
   }
   urls.push({ loc: '/places', priority: '0.8', changefreq: 'weekly' });
   const idByName = Object.fromEntries(Object.entries(CITIES).map(([id, c]) => [c.name, id]));
-  const cityLast = {}, cats = new Set();
+  const cityLast = {}, cats = new Map();
   for (const p of places) {
     const id = idByName[p.city_name];
     if (!id || !p.slug) continue;
     cityLast[id] = cityLast[id] > p.updated_at ? cityLast[id] : p.updated_at;
-    cats.add(`${id}/${p.category}`);
+    const category = `${id}/${p.category}`;
+    if (!cats.has(category) || Date.parse(p.updated_at) > (Date.parse(cats.get(category)) || 0)) cats.set(category, p.updated_at);
     if (placeIndexable(p)) urls.push({ loc: `/places/${id}/${p.category}/${encodeURIComponent(p.slug)}`, lastmod: p.updated_at, priority: '0.5' });
   }
   for (const id of Object.keys(cityLast)) urls.push({ loc: `/places/${id}`, lastmod: cityLast[id], priority: '0.7', changefreq: 'weekly' });
-  for (const c of cats) urls.push({ loc: `/places/${c}`, lastmod: cityLast[c.split('/')[0]], priority: '0.6', changefreq: 'weekly' });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map(u => `<url><loc>${xml(SITE + u.loc)}</loc>${u.lastmod ? `<lastmod>${day(u.lastmod)}</lastmod>` : ''}${u.changefreq ? `<changefreq>${u.changefreq}</changefreq>` : ''}<priority>${u.priority}</priority></url>`).join('\n') +
+  for (const [c, lastmod] of cats) urls.push({ loc: `/places/${c}`, lastmod, priority: '0.6', changefreq: 'weekly' });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    urls.map(u => `<url><loc>${xml(SITE + u.loc)}</loc>${lastModified(u.lastmod)}${alternates(u.paths)}${u.changefreq ? `<changefreq>${u.changefreq}</changefreq>` : ''}<priority>${u.priority}</priority></url>`).join('\n') +
     '\n</urlset>\n';
 }
 
@@ -60,7 +73,8 @@ export default async function handler(req, res) {
   try {
     const [places, snap, guides] = await Promise.all([allPlaces(), loadSnapshot(origin).catch(() => null), loadGuides(origin).catch(() => null)]);
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
+    // Retry missing guide data on the next request instead of caching an incomplete sitemap.
+    res.setHeader('Cache-Control', snap && guides ? 'public, s-maxage=21600, stale-while-revalidate=86400' : 'no-store');
     return res.status(200).send(buildSitemap(places, snap, guides));
   } catch (error) {
     console.error('sitemap', error?.message);

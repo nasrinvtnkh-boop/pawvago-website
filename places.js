@@ -10,8 +10,10 @@
 
   // ---- Map ----
   const markers = new Map();
+  let leafletMap = null;
   if (window.L && document.getElementById('pvp-map')) {
     const map = L.map('pvp-map', { preferCanvas: true, scrollWheelZoom: false }).setView(D.center, D.zoom);
+    leafletMap = map;
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
@@ -35,6 +37,16 @@
       const x = markers.get(li.dataset.id); if (x) { x.m.openPopup(); }
     }));
   }
+
+  // ---- Map / list switch (phones) ----
+  const split = document.querySelector('.pvp-split');
+  document.querySelectorAll('.pvp-view button').forEach(btn => btn.addEventListener('click', () => {
+    if (!split) return;
+    split.dataset.view = btn.dataset.view;
+    document.querySelectorAll('.pvp-view button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    // Leaflet measures its box when shown again.
+    if (btn.dataset.view === 'map' && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 0);
+  }));
 
   // ---- Pet species filter ----
   document.querySelectorAll('.pvp-chip').forEach(btn => btn.addEventListener('click', () => {

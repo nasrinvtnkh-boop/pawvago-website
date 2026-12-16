@@ -57,10 +57,11 @@ async function run(){
   context.document.documentElement.lang = 'en';
   vm.runInContext("const savedRoute=trip; pet.species='Dog'; trip={from:'Istanbul, Türkiye',to:'Paris, France',date:'2026-11-21'}; render()",context);
   assert.match(content.innerHTML,/Rabies antibody titre test/);
-  assert.match(content.innerHTML,/3 months after the sample/);
+  assert.match(content.innerHTML,/90 days before the health certificate is issued/);
   assert.match(content.innerHTML,/within 10 days/);
   assert.match(content.innerHTML,/douane\.gouv\.fr/);
-  assert.match(content.innerHTML,/By Aug 21, 2026/, 'titre blood sample 3 months before entry');
+  assert.match(content.innerHTML,/Planning target if a new titre is needed: Aug 13, 2026/);
+  assert.match(content.innerHTML,/recorded in its passport before leaving the EU/);
   vm.runInContext("trip.from='Toronto, Canada'; render()",context);
   assert.doesNotMatch(content.innerHTML,/Rabies antibody titre test/);
   assert.match(content.innerHTML,/EU animal health certificate/);

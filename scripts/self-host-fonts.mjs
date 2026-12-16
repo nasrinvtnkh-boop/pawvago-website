@@ -4,7 +4,7 @@
 import { mkdir, writeFile, readdir, unlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
-const CSS_URL = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Poppins:wght@600&family=Vazirmatn:wght@400;500;700;800&display=swap';
+const CSS_URL = 'https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Vazirmatn:wght@400;500;700;800&display=swap';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const DIR = new URL('../assets/fonts/', import.meta.url);
 
@@ -12,7 +12,7 @@ const res = await fetch(CSS_URL, { headers: { 'User-Agent': UA } });
 if (!res.ok) throw new Error('Google Fonts CSS ' + res.status);
 let css = await res.text();
 const urls = [...new Set(css.match(/https:\/\/fonts\.gstatic\.com\/[^)\s]+\.woff2/g) || [])];
-if (urls.length < 10) throw new Error('Unexpected font list: ' + urls.length);
+if (urls.length < 5) throw new Error('Unexpected font list: ' + urls.length);
 
 await mkdir(DIR, { recursive: true });
 for (const f of await readdir(DIR)) if (f.endsWith('.woff2')) await unlink(new URL(f, DIR));

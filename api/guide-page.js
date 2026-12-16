@@ -2,6 +2,8 @@
 // Every rule comes from data/destination-guides.json, written from official sources (EU, national governments),
 // and each rule shows its source link. EU countries share the EU pet-travel rules plus their own extras.
 
+import { CITIES, cityLang } from './places-page.js';
+
 const SITE = 'https://www.pawvago.com';
 export const GUIDE_BASE = { en: '/guides', fr: '/fr/guides' };
 let cache = null;
@@ -88,8 +90,8 @@ function euRules(c, lang, src) {
       en ? 'An official vet in the departure country issues an EU animal health certificate no more than 10 days before arrival, with a written declaration that the move is non-commercial. Entry is generally through a designated travellers\u2019 point of entry.'
         : 'Un vétérinaire officiel du pays de départ délivre un certificat sanitaire de l\u2019UE au plus 10 jours avant l\u2019arrivée, avec une déclaration écrite de déplacement non commercial. L\u2019entrée se fait en général par un point d\u2019entrée désigné pour les voyageurs.'],
     [en ? 'Rabies antibody test (most non-EU countries)' : 'Titrage des anticorps antirabiques (la plupart des pays hors UE)',
-      en ? 'From most non-EU countries, a blood test is needed: at least 30 days after the vaccination, done by an authorised vet and a designated lab. Then wait 3 months from the blood sample before travelling.'
-        : 'Depuis la plupart des pays hors UE, une prise de sang est nécessaire : au moins 30 jours après le vaccin, par un vétérinaire habilité et un laboratoire agréé. Il faut ensuite attendre 3 mois après la prise de sang avant de voyager.'],
+      en ? 'From most non-EU countries, a blood test is needed: the sample must be taken at least 30 days after primary vaccination and at least 90 days before the health certificate is issued. The 90-day wait does not apply to an EU-resident pet returning with a favourable test recorded in its passport before it left the EU.'
+        : 'Depuis la plupart des pays hors UE, une prise de sang est nécessaire : au moins 30 jours après la primovaccination et au moins 90 jours avant la délivrance du certificat sanitaire. Ce délai de 90 jours ne s’applique pas au retour d’un animal résidant habituellement dans l’UE si un résultat favorable a été inscrit dans son passeport avant son départ de l’UE.'],
   ];
   if (c.tapeworm) r.push([en ? 'Tapeworm treatment for dogs' : 'Traitement contre le ténia pour les chiens',
     en ? `Dogs travelling to ${c.name_en} must be treated against tapeworm 24 to 120 hours (1 to 5 days) before arrival. Not needed for direct travel from ${TW.filter(x => x[0] !== c.code).map(x => x[1]).join(', ')}.`
@@ -139,13 +141,22 @@ function layout({ lang, title, desc, path, body, jsonld }) {
 </body></html>`;
 }
 
+// Hub pages every guide links to, so the airline and tool pages are reachable from each destination guide.
+const RELATED = {
+  en: [['Airlines that accept pets', '/pet-friendly-airlines'], ['Pet carrier size by airline', '/airline-pet-carrier-size'],
+    ['Which airlines take my pet?', '/which-airlines-take-my-pet'], ['All airline pet policies', '/airlines']],
+  fr: [['Compagnies qui acceptent les animaux', '/fr/compagnies-aeriennes-animaux'], ['Taille du sac de transport par compagnie', '/fr/taille-sac-animal-avion'],
+    ['Quelle compagnie accepte mon animal ?', '/fr/quelle-compagnie-accepte-mon-animal'], ['Règles de toutes les compagnies', '/fr/compagnies-aeriennes']]
+};
+export const relatedLinks = lang => `<section><h2>${lang === 'fr' ? 'Préparer le vol' : 'Plan the flight'}</h2><ul class="pva-list">${RELATED[lang].map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>`;
+
 export function guidePage(c, data, lang = 'en') {
   const L = T[lang];
   YEAR = String(data.reviewed_on).slice(0, 4);
   const reviewed = new Date(`${data.reviewed_on}T00:00:00Z`).toLocaleDateString(L.date, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const rules = rulesOf(c, lang, data);
   const extras = (c.extra || []).map(r => ({ title: r[`title_${lang}`], text: r[lang], source: r.source, source2: r.source2 }));
-  const cities = (c.cities || []).map(id => `<li><a href="/places/${id}${lang === 'fr' ? '?hl=fr' : ''}">${esc(CITY_NAMES[id] || cap(id))}</a></li>`).join('');
+  const cities = (c.cities || []).map(id => `<li><a href="/places/${id}${lang === 'fr' && cityLang(CITIES[id]) !== 'fr' ? '?hl=fr' : ''}">${esc(CITY_NAMES[id] || cap(id))}</a></li>`).join('');
   const others = data.countries.filter(x => x.code !== c.code).map(x => `<li><a href="${GUIDE_BASE[lang]}/${slugOf(x, lang)}">${esc(cap(bare(lang === 'fr' ? x.name_fr : x.name_en)))}</a></li>`).join('');
   const name = lang === 'fr' ? c.name_fr : bare(c.name_en);
   const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › <a href="${GUIDE_BASE[lang]}">${esc(L.home)}</a> › ${esc(cap(name))}</nav>
@@ -159,6 +170,7 @@ ${extras.length ? `<h2>${esc(L.extras(c))}</h2>${extras.map(r => ruleHtml(r, L))
 ${cities ? `<h2>${esc(L.arrive(c))}</h2><p>${esc(L.arriveP)}</p><ul class="pva-list">${cities}</ul>` : ''}
 <p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.reviewed(reviewed))} ${esc(L.confirm)}</p>
+${relatedLinks(lang)}
 <h2>${lang === 'fr' ? 'Autres destinations' : 'Other destinations'}</h2><ul class="pva-list">${others}</ul>`;
   const path = l => `${GUIDE_BASE[l]}/${slugOf(c, l)}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: L.h1(c), inLanguage: lang, dateModified: data.reviewed_on,
@@ -188,7 +200,12 @@ export default async function handler(req, res) {
   const origin = h && /^[a-z0-9.-]+(:\d+)?$/i.test(h) ? `https://${h}` : SITE;
   try {
     const data = await loadGuides(origin);
-    const slug = String(req.query?.slug || '').toLowerCase().slice(0, 80);
+    const raw = String(req.query?.slug || '').slice(0, 80);
+    const slug = raw.toLowerCase();
+    // One URL per guide: /guides/Italy and /guides/ITALY go to /guides/italy.
+    if (raw !== slug && data.countries.some(x => slugOf(x, lang) === slug)) {
+      res.setHeader('Location', `${GUIDE_BASE[lang]}/${slug}`); res.setHeader('Cache-Control', 'public, s-maxage=86400'); return res.status(301).end();
+    }
     let html;
     if (!slug) html = guidesIndex(data, lang);
     else {

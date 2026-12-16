@@ -54,14 +54,69 @@ export function observe(source,previous,result,now,approval) {
     review_date_changed:!!prior.review_stamp&&prior.review_stamp!==source.review_stamp,
     pending_review:status==='content_changed'||prior.ai_draft_requires_review===true};
 }
+// Stable diagnostic codes for rejected analysis drafts (shown in the monitor report).
+export function analysisFailureCode(error) {
+  const m=String(error?.message||'');
+  if(error?.name==='TimeoutError'||error?.name==='AbortError')return 'local_timeout';
+  if(/truncated/i.test(m))return 'local_output_truncated';
+  if(/not JSON/i.test(m))return 'local_invalid_json';
+  if(/Evidence not present/.test(m))return 'local_evidence_not_in_source';
+  if(/exceeds evidence limit/.test(m))return 'local_evidence_over_limit';
+  if(/Invalid (analysis|proposed change)/.test(m))return 'local_invalid_schema';
+  return 'local_unexpected_error';
+}
+// Text form used only to check that evidence occurs in the source: same words and numbers, tolerant of punctuation and typography.
+export function comparable(value) {
+  return String(value).normalize('NFKC').toLowerCase().replace(/[\u2018\u2019\u201a\u201b\u2032`´]/g,"'").replace(/(\d)[.,](\d)/g,'$1.$2')
+    .replace(/[^\p{L}\p{N}.']+/gu,' ').replace(/(?<!\d)\.|\.(?!\d)/g,' ').replace(/'/g,'').replace(/\s+/g,' ').trim();
+}
 export function validateAnalysis(value,text) {
   if(!value||!['possible_policy_change','no_policy_change_detected','uncertain'].includes(value.assessment)||typeof value.summary!=='string'||!Array.isArray(value.changes)||value.changes.length>3)throw Error('Invalid analysis');
   let quoted=0;
   for(const change of value.changes){
     if(!change||!['cabin','hold','cargo','breed','documents','deadline','route','other'].includes(change.category)||!['string'].includes(typeof change.description)||typeof change.evidence!=='string')throw Error('Invalid proposed change');
     const quote=change.evidence.replace(/\s+/g,' ').trim();quoted+=quote.split(/\s+/).filter(Boolean).length;
-    if(!quote||!text.toLowerCase().includes(quote.toLowerCase()))throw Error('Evidence not present in retrieved source');
+    // Each fragment (a quote may be split by an ellipsis) must occur in the source, ignoring case, punctuation and quote styles.
+    const fragments=quote.split(/\s*(?:\.\.\.|…)\s*/).map(comparable).filter(Boolean),source=comparable(text);
+    if(!fragments.length||fragments.some(f=>!source.includes(f)))throw Error('Evidence not present in retrieved source');
   }
   if(quoted>25||value.summary.length>1800)throw Error('Analysis exceeds evidence limit');
   return {assessment:value.assessment,summary:value.summary,changes:value.changes,requires_review:true};
+}
+
+// Cache only the most recent prior failure. Legacy provider codes may predate
+// the last attempted request, so never present them as current evidence.
+export function beginMonitorRun(item) {
+  if (item.analysis_error) {
+    item.previous_analysis_failure = {
+      attempted_at: item.analysis_attempted_at ?? null,
+      error: item.analysis_error,
+      provider_status: item.analysis_provider_status ?? null,
+      provider_code: item.analysis_provider_code ?? null
+    };
+  }
+  delete item.analysis_error;
+  delete item.analysis_provider_status;
+  delete item.analysis_provider_code;
+  delete item.analysis_attempted_at;
+  return item;
+}
+
+export function failureCounts(items) {
+  const counts = new Map();
+  for (const {failed,status} of items) {
+    if (failed) counts.set(status,(counts.get(status) || 0) + 1);
+  }
+  return Object.fromEntries([...counts].sort((a,b)=>b[1]-a[1]));
+}
+
+// A single, time-limited retry for transient source reads only.
+// Never retry the analysis API, access denials, rate limits or redirects.
+export async function readWithRetry(read, deadline, wait = ms=>new Promise(resolve=>setTimeout(resolve,ms))) {
+  const first = await read();
+  if (!['fetch_timeout','fetch_failed','http_500','http_502','http_503','http_504'].includes(first.error)
+      || Date.now()+21000 >= deadline) return {...first,attempts:1};
+  await wait(800+Math.floor(Math.random()*700));
+  const result = await read();
+  return {...result,attempts:2,first_error:first.error};
 }
