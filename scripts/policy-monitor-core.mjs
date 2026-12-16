@@ -65,13 +65,20 @@ export function analysisFailureCode(error) {
   if(/Invalid (analysis|proposed change)/.test(m))return 'local_invalid_schema';
   return 'local_unexpected_error';
 }
+// Text form used only to check that evidence occurs in the source: same words and numbers, tolerant of punctuation and typography.
+export function comparable(value) {
+  return String(value).normalize('NFKC').toLowerCase().replace(/[\u2018\u2019\u201a\u201b\u2032`´]/g,"'").replace(/(\d)[.,](\d)/g,'$1.$2')
+    .replace(/[^\p{L}\p{N}.']+/gu,' ').replace(/(?<!\d)\.|\.(?!\d)/g,' ').replace(/'/g,'').replace(/\s+/g,' ').trim();
+}
 export function validateAnalysis(value,text) {
   if(!value||!['possible_policy_change','no_policy_change_detected','uncertain'].includes(value.assessment)||typeof value.summary!=='string'||!Array.isArray(value.changes)||value.changes.length>3)throw Error('Invalid analysis');
   let quoted=0;
   for(const change of value.changes){
     if(!change||!['cabin','hold','cargo','breed','documents','deadline','route','other'].includes(change.category)||!['string'].includes(typeof change.description)||typeof change.evidence!=='string')throw Error('Invalid proposed change');
     const quote=change.evidence.replace(/\s+/g,' ').trim();quoted+=quote.split(/\s+/).filter(Boolean).length;
-    if(!quote||!text.toLowerCase().includes(quote.toLowerCase()))throw Error('Evidence not present in retrieved source');
+    // Each fragment (a quote may be split by an ellipsis) must occur in the source, ignoring case, punctuation and quote styles.
+    const fragments=quote.split(/\s*(?:\.\.\.|…)\s*/).map(comparable).filter(Boolean),source=comparable(text);
+    if(!fragments.length||fragments.some(f=>!source.includes(f)))throw Error('Evidence not present in retrieved source');
   }
   if(quoted>25||value.summary.length>1800)throw Error('Analysis exceeds evidence limit');
   return {assessment:value.assessment,summary:value.summary,changes:value.changes,requires_review:true};
