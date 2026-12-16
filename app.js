@@ -2206,7 +2206,7 @@ function dashboardAction(action) {
     return;
   }
   if (action === 'community') {
-    $('dashboardContent').innerHTML = '<div class="dash-card"><h2>PawVago community</h2><p>Connect with PawVago and share your pet travel experience.</p><p><a href="https://www.facebook.com/profile.php?id=61596122516525" target="_blank" rel="noopener noreferrer">Facebook →</a></p><p><a href="https://www.instagram.com/pawvago.ai/" target="_blank" rel="noopener noreferrer">Instagram →</a></p></div>';
+    $('dashboardContent').innerHTML = '<div class="dash-card"><h2>PawVago community</h2><p>Connect with PawVago and share your pet travel experience.</p><p><a href="https://www.facebook.com/profile.php?id=61596122516525" target="_blank" rel="noopener noreferrer">Facebook →</a></p><p><a href="https://www.instagram.com/pawvago.ai/" target="_blank" rel="noopener noreferrer">Instagram →</a></p><p><a href="https://www.youtube.com/@pawvagotravel" target="_blank" rel="noopener noreferrer">YouTube →</a></p></div>';
   }
 }
 

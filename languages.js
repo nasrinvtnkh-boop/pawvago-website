@@ -183,6 +183,7 @@
   "PawVago social media": "شبکه‌های اجتماعی پاواگو",
   "PawVago Instagram, opens in a new tab": "اینستاگرام پاواگو؛ در زبانهٔ جدید باز می‌شود",
   "PawVago Facebook, opens in a new tab": "فیسبوک پاواگو؛ در زبانهٔ جدید باز می‌شود",
+  "PawVago YouTube, opens in a new tab": "یوتیوب پاواگو؛ در زبانهٔ جدید باز می‌شود",
   "Instagram": "اینستاگرام",
   "Facebook": "فیسبوک",
   "PawVago home": "صفحهٔ اصلی پاواگو",
