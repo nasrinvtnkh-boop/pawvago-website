@@ -3521,20 +3521,31 @@
       "id": "JT",
       "name": "Lion Air",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468359-ketentuan-membawa-hewan-peliharaan",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468359-ketentuan-membawa-hewan-peliharaan",
+        "requires_hard_crate": true,
+        "country_allowlist": [
+          "ID"
+        ],
+        "notes": "Lion Air domestic flights only, as checked baggage: pet must be healthy and not pregnant, in a locked, leak-proof cage, with a quarantine letter (valid 1 day from issue) stating it is free from disease and not a protected animal. Charged as excess baggage per kg on pet plus cage, minimum 5 kg; not part of the free or prepaid allowance. No maximum weight or cage size is published."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision.",
-      "verification_note": "Lion Air Group's support portal (https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468359-ketentuan-membawa-hewan-peliharaan) states pets are accepted only on Lion Air domestic flights, not in the cabin, as checked excess baggage in a locked leak-proof cage with a quarantine letter (minimum 5 kg charge). Not yet marked reviewed because the live page text could not be read directly. Confirm with Lion Air.",
-      "reviewed_on": "2026-12-07"
+      "notes": "No pets in the cabin. Lion Air domestic flights only: pets travel as checked baggage in a locked, leak-proof cage with a quarantine letter valid for 1 day. Charged as excess baggage on pet plus cage (minimum 5 kg). No weight or cage-size limit is published; confirm with Lion Air before booking.",
+      "notes_fa": "کابین مجاز نیست. فقط پروازهای داخلی لاین ایر: حیوان به‌صورت بار همراه در قفس قفل‌دار و ضدنشت، با گواهی قرنطینه که ۱ روز اعتبار دارد. هزینه به‌صورت اضافه‌بار برای وزن حیوان و قفس (حداقل ۵ کیلوگرم). سقف وزن و اندازهٔ قفس اعلام نشده است؛ پیش از رزرو با لاین ایر هماهنگ کنید.",
+      "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
+      "reservation_required": true,
+      "sources": [
+        "https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468359-ketentuan-membawa-hewan-peliharaan",
+        "https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468361-penghitungan-tarif-hewan-peliharaan-sebagai-bagasi"
+      ],
+      "reviewed_on": "2026-12-16"
     },
     {
       "id": "LO",
@@ -6352,11 +6363,20 @@
       "name": "Jamaica",
       "region": "Caribbean",
       "pet_entry": {
-        "source": "https://www.moa.gov.jm/sites/default/files/DECEMBER%202%202025%20update%20DOMESTIC%20IMPORT%20OF%20ANIMAL%20and%20animal%20products%20document%20for%20NMIA%20and%20MBJ.pdf",
+        "source": "https://moa.gov.jm/node/1232",
         "checklist": [
-          "Obtain a Veterinary Services Division import permit. Check origin eligibility and the health certificate conditions before booking."
+          "Obtain a Veterinary Import Permit from the Veterinary Services Division (preliminary application, then online via MOATRADE) before travel; pets arriving without one are refused entry. Pet passports are not recognised.",
+          "Direct import only from Category 1 countries (including the US, UK, Canada and Trinidad and Tobago); pets from other countries need at least 6 months' continuous residence in a Category 1 country first.",
+          "Microchip (ISO 11784/11785) before rabies vaccination, then a FAVN rabies antibody test 30 days after vaccination. A first-vaccinated puppy or kitten under 12 months does not qualify until 180 days after the primary vaccination; an adult (12 months or older) 3 months after.",
+          "Carry the original official veterinary export health certificate. The pet must arrive in Kingston unless the Director of Veterinary Services authorises otherwise; an inspector may order at least 14 days of quarantine.",
+          "Pets may travel in the cabin, as checked baggage or as manifested cargo (IATA-standard crate), subject to airline rules. Dogo Argentino, Fila Brasileiro, Japanese Tosa, Pit Bull Terrier and hybrids are prohibited."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-jamaica"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-jamaica",
+        "extra_sources": [
+          "https://www.moa.gov.jm/sites/default/files/Test_Vaccination_and_Treatment_Entry_Requirements.pdf",
+          "https://www.moa.gov.jm/sites/default/files/DECEMBER%202%202025%20update%20DOMESTIC%20IMPORT%20OF%20ANIMAL%20and%20animal%20products%20document%20for%20NMIA%20and%20MBJ.pdf"
+        ],
+        "reviewed_on": "2026-12-16"
       }
     },
     {
@@ -6478,9 +6498,10 @@
       "pet_entry": {
         "source": "https://agriculture.gov.tt/media-releases/pet-travel-into-trinidad-and-tobago/",
         "checklist": [
-          "Obtain an import permit and follow its veterinary conditions. The government permits pets to arrive in the cabin, as checked baggage or as cargo, subject to airline acceptance."
+          "Obtain an import permit from the Office of the Chief Veterinary Officer, applying at least 1.5 months before travel, and follow its veterinary conditions. Since 17 August 2022 pets may arrive in the cabin, as checked baggage or as cargo, subject to airline acceptance."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-trinidad-tobago"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-trinidad-tobago",
+        "reviewed_on": "2026-12-16"
       }
     },
     {
@@ -7165,7 +7186,7 @@
           "Dogs and cats not vaccinated in the last 6 months must be vaccinated at least 14 days before dispatch: against rabies (dogs also against distemper, hepatitis, parvovirus, adenovirus and leptospirosis; cats also against panleukopenia).",
           "The same requirements set 21 days of pre-export quarantine under official supervision, tests (toxoplasmosis for dogs, dermatophytosis for cats) and 30 days of quarantine after arrival. They are written for animal consignments; confirm with AFSA whether they apply to a personal pet before booking."
         ],
-        "reviewed_on": "2026-12-10"
+        "reviewed_on": "2026-12-16"
       }
     },
     {
@@ -7355,14 +7376,14 @@
   },
   "catalog_info": {
     "total": 165,
-    "reviewed": 162,
-    "unverified": 2,
+    "reviewed": 163,
+    "unverified": 1,
     "scope": "Major and regionally relevant passenger airlines; not an exhaustive list of all licensed airlines worldwide.",
-    "updated_on": "2026-12-13",
+    "updated_on": "2026-12-16",
     "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default.",
     "ceased": 1
   },
-  "updated_on": "2026-12-06",
+  "updated_on": "2026-12-16",
   "gb_requirements": {
     "source": "https://www.gov.uk/bring-pet-to-great-britain/which-pet-travel-document",
     "blood_test_source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
