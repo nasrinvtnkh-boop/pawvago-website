@@ -29,8 +29,8 @@
   // Territories that issue or accept the EU pet passport for non-commercial movements
   // (kept from the reviewed dashboard rules; EU-associated countries come from the snapshot).
   const PASSPORT_PARTNERS = new Set('AD CH FO GI GL IS LI MC NO SM VA'.split(' '));
-  // EU antibody-test rule: blood sample at least 30 days after vaccination, entry at least 3 months after the sample.
-  const TITRE_AFTER_VACCINE_DAYS = 30, TITRE_WAIT_MONTHS = 3;
+  // The EU wait is measured from sampling to certificate issuance; GB still uses calendar months.
+  const TITRE_AFTER_VACCINE_DAYS = 30, TITRE_WAIT_MONTHS = 3, EU_TITRE_WAIT_DAYS = 90;
   // An EU animal health certificate must be presented at the first EU entry point within 10 days of issue.
   const EU_CERT_VALID_DAYS = 10;
 
@@ -90,18 +90,18 @@
     const waitDays = Number(eu.primary_rabies_wait_days) || 21;
     const rabiesLatest = travel ? addDays(travel, -waitDays) : null;
 
-    const microchip = (source, reviewed, latest = rabiesLatest) => add({id: 'microchip', country: to.code,
+    const microchip = (source, reviewed, latest = rabiesLatest, planningOnly = false) => add({id: 'microchip', country: to.code,
       title: txt('Microchip identification', 'شناسایی با میکروچیپ'),
       detail: txt('ISO microchip implanted before (or on the day of) the rabies vaccination; the number must match every document.',
         'میکروچیپ استاندارد ISO باید پیش از واکسن هاری (یا همان روز) کاشته شود و شماره‌اش با همهٔ مدارک یکی باشد.'),
-      authority: txt('Veterinarian', 'دامپزشک'), due: span(null, latest),
+      authority: txt('Veterinarian', 'دامپزشک'), due: span(null, latest), planningOnly,
       source, verification: verificationOf(source, reviewed, today)});
-    const rabies = (source, reviewed, latest = rabiesLatest) => add({id: 'rabies', country: to.code,
+    const rabies = (source, reviewed, latest = rabiesLatest, planningOnly = false) => add({id: 'rabies', country: to.code,
       title: txt('Valid rabies vaccination', 'واکسن معتبر هاری'),
       detail: txt('After a first (primary) vaccination, wait at least ' + waitDays + ' days before entry. Boosters given before the previous one expires need no new wait.',
         'پس از واکسن اولیه دست‌کم ' + waitDays + ' روز تا ورود صبر کنید. یادآوری که پیش از انقضای واکسن قبلی زده شود انتظار تازه ندارد.'),
       authority: txt('Authorised veterinarian', 'دامپزشک مجاز'), validity: txt('As stated by the vaccine manufacturer', 'طبق اعلام سازندهٔ واکسن'),
-      due: span(null, latest), source, verification: verificationOf(source, reviewed, today)});
+      due: span(null, latest), planningOnly, source, verification: verificationOf(source, reviewed, today)});
     const tapeworm = source => {
       const hours = to.dog_tapeworm_hours;
       if (species !== 'dog' || !Array.isArray(hours)) return;
@@ -130,25 +130,27 @@
       } else {
         out.regime = 'eu-third-country';
         const exempt = (eu.titre_exempt_origins || []).includes(from.code);
-        const sampleLatest = travel ? addMonths(travel, -TITRE_WAIT_MONTHS) : null;
+        // We only know the date of entry. Use the earliest date in the standard certificate
+        // window as a conservative planning target, not a legal deadline or an eligibility test.
+        const earliestCertificate = travel && addDays(travel, -EU_CERT_VALID_DAYS);
+        const sampleLatest = earliestCertificate && addDays(earliestCertificate, -EU_TITRE_WAIT_DAYS);
         const vaccineLatest = exempt ? rabiesLatest : (sampleLatest && addDays(sampleLatest, -TITRE_AFTER_VACCINE_DAYS));
-        microchip(source, reviewed, vaccineLatest);
-        rabies(source, reviewed, vaccineLatest);
-        if (!exempt) add({id: 'rabies-titre', country: to.code,
-          title: txt('Rabies antibody titre test', 'آزمایش تیتر آنتی‌بادی هاری'),
-          detail: txt('Blood sample at least ' + TITRE_AFTER_VACCINE_DAYS + ' days after vaccination, tested in an EU-approved laboratory (at least 0.5 IU/ml); enter no sooner than ' + TITRE_WAIT_MONTHS + ' months after the sample.',
-            'نمونهٔ خون دست‌کم ' + TITRE_AFTER_VACCINE_DAYS + ' روز پس از واکسن، در آزمایشگاه مورد تأیید اتحادیه (حداقل ۰٫۵ واحد در میلی‌لیتر)؛ ورود زودتر از ' + TITRE_WAIT_MONTHS + ' ماه پس از نمونه‌گیری ممکن نیست.'),
-          authority: txt('EU-approved laboratory', 'آزمایشگاه مورد تأیید اتحادیه اروپا'),
-          validity: txt('Valid for life if boosters are kept up to date', 'با یادآورهای به‌موقع همیشه معتبر است'),
-          due: span(null, sampleLatest), source: eu.titre_exempt_source || source, verification: verificationOf(eu.titre_exempt_source || source, reviewed, today)});
+        microchip(source, reviewed, vaccineLatest, !exempt);
+        rabies(source, reviewed, vaccineLatest, !exempt);
+        if (!exempt) add({id: 'rabies-titre', country: to.code, mandatory: false, planningOnly: true,
+          title: txt('Rabies antibody titre test (if required)', 'آزمایش تیتر آنتی‌بادی هاری (در صورت نیاز)'),
+          detail: txt('If a new test is required, use a designated laboratory (at least 0.5 IU/ml). Take the sample at least 30 days after primary vaccination and at least 90 days before the health certificate is issued. The planning date assumes the certificate is issued 10 days before entry; use the actual issue date to check eligibility. No new test is needed after a satisfactory result if rabies boosters stay valid without a gap. The 90-day wait does not apply to a pet habitually resident in the EU returning with a favourable result recorded in its passport before leaving the EU.',
+            'اگر آزمایش جدید لازم است، نمونه را در آزمایشگاه تعیین‌شده بررسی کنید (حداقل ۰٫۵ واحد در میلی‌لیتر). نمونه‌گیری باید دست‌کم ۳۰ روز پس از واکسن اولیه و دست‌کم ۹۰ روز پیش از صدور گواهی سلامت باشد. تاریخ پیشنهادی بر پایهٔ صدور گواهی ۱۰ روز پیش از ورود است؛ برای بررسی شرایط، تاریخ واقعی صدور را ملاک قرار دهید. اگر نتیجهٔ قبلی قابل قبول بوده و واکسن‌های یادآور بدون وقفه تمدید شده‌اند، آزمایش تازه لازم نیست. انتظار ۹۰روزه برای بازگشت حیوانی که معمولاً در اتحادیهٔ اروپا زندگی می‌کند و نتیجهٔ قابل قبولش پیش از خروج در پاسپورت ثبت شده، اعمال نمی‌شود.'),
+          authority: txt('Designated laboratory', 'آزمایشگاه تعیین‌شده'),
+          due: span(null, sampleLatest), source: EU_ENTRY_RULES, verification: verificationOf(EU_ENTRY_RULES, reviewed, today)});
         else out.notes.push(txt(from.name + ' is on the EU list of countries exempt from the antibody test (if the pet has only been in listed countries or the EU).',
           from.name + ' در فهرست کشورهای معاف از آزمایش تیتر اتحادیه است (اگر حیوان فقط در کشورهای فهرست‌شده یا اتحادیه بوده باشد).'));
-        add({id: 'eu-health-certificate', country: to.code, title: txt('EU animal health certificate', 'گواهی رسمی سلامت حیوان اتحادیه اروپا'),
-          detail: txt('Issued or endorsed by the official veterinary authority of ' + from.name + '; present it at the first EU entry point within ' + EU_CERT_VALID_DAYS + ' days of issue.',
-            'صادرشده یا تأییدشده توسط مرجع رسمی دامپزشکی ' + from.name + '؛ ظرف ' + EU_CERT_VALID_DAYS + ' روز از صدور در اولین نقطهٔ ورود به اتحادیه ارائه شود.'),
+        add({id: 'eu-health-certificate', country: to.code, mandatory: false, title: txt('EU animal health certificate (unless a qualifying passport applies)', 'گواهی رسمی سلامت حیوان اتحادیه اروپا (مگر با پاسپورت واجد شرایط)'),
+          detail: txt('Issued or endorsed by the official veterinary authority of ' + from.name + '; present it at the first EU entry point within ' + EU_CERT_VALID_DAYS + ' days of issue. A pet returning to the EU can use its qualifying passport instead if it shows the vaccination and, where required, the favourable titre met the conditions before departure.',
+            'صادرشده یا تأییدشده توسط مرجع رسمی دامپزشکی ' + from.name + '؛ ظرف ' + EU_CERT_VALID_DAYS + ' روز از صدور در اولین نقطهٔ ورود به اتحادیه ارائه شود. برای بازگشت به اتحادیه، اگر پاسپورت واجد شرایط نشان دهد واکسن و در صورت نیاز تیتر قابل قبول پیش از خروج ثبت شده‌اند، می‌توان از همان پاسپورت استفاده کرد.'),
           authority: txt('Official veterinary authority of ' + from.name, 'مرجع رسمی دامپزشکی ' + from.name),
           validity: txt(EU_CERT_VALID_DAYS + ' days from issue to entry', EU_CERT_VALID_DAYS + ' روز از صدور تا ورود'),
-          due: span(travel && addDays(travel, -EU_CERT_VALID_DAYS), travel), source, verification: verificationOf(source, reviewed, today)});
+          due: span(earliestCertificate, travel), source, verification: verificationOf(source, reviewed, today)});
         add({id: 'eu-declaration', country: to.code, title: txt('Non-commercial movement declaration', 'اظهارنامهٔ جابه‌جایی غیرتجاری'),
           detail: txt('Signed declaration; present the pet and documents at a designated EU entry point.', 'اظهارنامهٔ امضاشده؛ حیوان و مدارک را در نقطهٔ مجاز ورود به اتحادیه ارائه کنید.'),
           due: span(null, travel), source, verification: verificationOf(source, reviewed, today)});

@@ -637,8 +637,8 @@
     else if (euThirdCountryEntry) {
       docItems.push("EU animal health certificate issued or endorsed by an official veterinarian in " + from.name + " (or a valid EU pet passport), with rabies vaccination given after microchipping and at least 21 days before entry");
       docItems.push(euTitreExempt
-        ? "No rabies antibody test needed: " + from.name + " is a listed country under Regulation (EU) 2026/131 (applies if the pet has only been in listed countries or the EU)"
-        : "Rabies antibody titre of at least 0.5 IU/ml on blood taken at least 30 days after vaccination, then wait 3 months from the blood sample before entering the EU");
+        ? "No rabies antibody test needed: " + from.name + " is on the EU exemption list (applies if the pet has only been in listed countries or the EU)"
+        : "If a new rabies antibody test is required: sample at least 30 days after primary vaccination and at least 90 days before issuance of the EU health certificate (result at least 0.5 IU/ml). No 90-day wait for a pet habitually resident in the EU returning with a favourable result recorded in its passport before leaving the EU. A satisfactory result does not need repeating if rabies boosters have stayed valid without a gap.");
     }
     else if (gbEntry) {
       docItems.push("Valid approved pet travel document for Great Britain");
