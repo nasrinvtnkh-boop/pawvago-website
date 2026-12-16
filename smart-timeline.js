@@ -35,9 +35,9 @@
         `Un vétérinaire doit administrer et noter le traitement entre le ${from} et le ${d}.`,
         `دامپزشک باید درمان انگل را بین ${from} و ${d} انجام دهد و ثبت کند.`)},
     'eu-health-certificate': {window: true, title: t('Official health certificate', 'Certificat sanitaire officiel', 'گواهی رسمی سلامت'),
-      detail: (d, from) => t(`Get the official health certificate between ${from} and ${d}. Book the vet appointment now.`,
-        `Obtenez le certificat sanitaire officiel entre le ${from} et le ${d}. Prenez rendez-vous chez le vétérinaire dès maintenant.`,
-        `گواهی رسمی سلامت را بین ${from} و ${d} بگیرید. همین حالا از دامپزشک وقت بگیرید.`)},
+      detail: (d, from) => t(`If required, get the official health certificate between ${from} and ${d}. Book the vet appointment now.`,
+        `Si nécessaire, obtenez le certificat sanitaire officiel entre le ${from} et le ${d}. Prenez rendez-vous chez le vétérinaire dès maintenant.`,
+        `در صورت نیاز، گواهی رسمی سلامت را بین ${from} و ${d} بگیرید. همین حالا از دامپزشک وقت بگیرید.`)},
     'gb-document': {lead: 7, title: t('Pet travel document for Great Britain', 'Document de voyage pour la Grande-Bretagne', 'مدرک سفر بریتانیا'),
       detail: d => t(`Have the approved pet travel document ready by ${d}.`,
         `Ayez le document de voyage agréé au plus tard le ${d}.`,
@@ -79,6 +79,12 @@
       if (rule.window && earliest) {
         add('doc:' + item.id, shift(earliest, -2), latest, rule.title,
           each(l => rule.detail(fmt(latest, l), fmt(earliest, l))[l]));
+      } else if (item.planningOnly) {
+        const detail = d => t(
+          `If a new EU rabies titre is needed, use ${d} as a planning target for this step. Ask your vet to check the certificate date and any valid titre already recorded in the pet passport.`,
+          `Si un nouveau titrage est nécessaire pour l’UE, utilisez le ${d} comme repère pour cette étape. Faites vérifier par votre vétérinaire la date du certificat et tout titrage valide déjà inscrit au passeport.`,
+          `اگر تیتر جدید برای اتحادیهٔ اروپا لازم است، ${d} تاریخ پیشنهادی این مرحله است. از دامپزشک بخواهید تاریخ گواهی و نتیجهٔ معتبر ثبت‌شده در پاسپورت را بررسی کند.`);
+        add('doc:' + item.id, shift(latest, -(rule.lead || 4)), latest, rule.title, each(l => detail(fmt(latest, l))[l]));
       } else {
         add('doc:' + item.id, shift(latest, -(rule.lead || 4)), latest, rule.title, each(l => rule.detail(fmt(latest, l))[l]));
       }

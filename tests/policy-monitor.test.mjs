@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign} from 'node:crypto';
-import {analysisFailureCode,collectSources,policyText,readable,observe,validateAnalysis} from '../scripts/policy-monitor-core.mjs';
+import {analysisFailureCode,comparable,collectSources,policyText,readable,observe,validateAnalysis} from '../scripts/policy-monitor-core.mjs';
 import {verifyWorkflow} from '../api/policy-monitor-analysis.mjs';
 const source={url:'https://example.com/pets',owners:['XX'],review_stamp:'2026-11-16'};
 test('observations never update verified dates, preserve baseline and pending changes',()=>{
@@ -96,4 +96,15 @@ test('rejected analysis drafts report a specific local cause',()=>{
  assert.equal(analysisFailureCode(Object.assign(Error('t'),{name:'TimeoutError'})),'local_timeout');
  assert.equal(analysisFailureCode(Error('Analysis output truncated')),'local_output_truncated');
  assert.equal(analysisFailureCode(Error('Analysis output is not JSON')),'local_invalid_json');
+});
+
+test('evidence matching tolerates typography but not different words or numbers',()=>{
+ const src='Les animaux de moins de 8 kg (sac compris) voyagent en cabine — « réservation obligatoire ».';
+ const d=e=>({assessment:'possible_policy_change',summary:'s',changes:[{category:'cabin',description:'d',evidence:e}]});
+ assert.equal(validateAnalysis(d('moins de 8 kg sac compris'),src).requires_review,true);
+ assert.equal(validateAnalysis(d('"Réservation obligatoire"'),src).requires_review,true);
+ assert.equal(validateAnalysis(d('animaux de moins … 8 kg'),src).requires_review,true);
+ assert.throws(()=>validateAnalysis(d('moins de 9 kg'),src));
+ assert.throws(()=>validateAnalysis(d('less than 8 kg'),src));
+ assert.equal(comparable('It’s 8,5 kg.'),comparable("it's 8.5 KG"));
 });

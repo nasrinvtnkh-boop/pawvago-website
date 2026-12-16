@@ -27,8 +27,10 @@ test('France to Spain: rabies vaccine 25 days before, vet letter 3 days before, 
 test('a route that needs an antibody test gets that reminder months ahead, and the official certificate window', () => {
   const s = plan('IR', 'FR', 'dog', '2027-06-15');
   const titre = step(s, 'doc:rabies-titre');
-  assert.equal(titre.deadline, '2027-03-15');
-  assert.equal(titre.remind_on, '2027-03-01');
+  assert.equal(titre.deadline, '2027-03-07');
+  assert.equal(titre.remind_on, '2027-02-21');
+  assert.match(titre.detail.en, /If a new EU rabies titre is needed/);
+  assert.match(titre.detail.fr, /Si un nouveau titrage est nécessaire/);
   const cert = step(s, 'doc:eu-health-certificate');
   assert.equal(cert.remind_on, '2027-06-03', 'two days before the 10-day window opens');
   assert.equal(step(s, 'vet-letter'), undefined, 'the official certificate replaces the vet letter');
