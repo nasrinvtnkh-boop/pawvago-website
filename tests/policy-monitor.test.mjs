@@ -57,3 +57,32 @@ test('public requests cannot invoke paid analysis and authenticated output stays
   assert.equal(response.code,200);assert.equal(response.body.requires_review,true);assert.equal(calls,1);
  }finally{globalThis.fetch=original;if(key===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=key;}
 });
+
+import {beginMonitorRun,failureCounts,readWithRetry} from '../scripts/policy-monitor-core.mjs';
+
+test('legacy provider codes cannot leak into a later generic failure or skipped run',()=>{
+  const item=beginMonitorRun({analysis_error:'analysis_http_502',analysis_provider_status:401,analysis_provider_code:'expired_secret_key',pending_review:true});
+  assert.equal(item.previous_analysis_failure.provider_status,401);
+  assert.equal(item.previous_analysis_failure.attempted_at,null);
+  assert.equal(item.analysis_error,undefined);
+  item.analysis_error='analysis_failed';
+  item.analysis_attempted_at='2026-12-15T00:00:00Z';
+  assert.equal(item.analysis_provider_code,undefined);
+  beginMonitorRun(item);
+  assert.equal(item.previous_analysis_failure.provider_status,null);
+  assert.equal(item.analysis_attempted_at,undefined);
+  assert.equal(item.pending_review,true);
+});
+test('retry once within budget, leave permanent failures and review flags alone',async()=>{
+  const wait=async()=>{};
+  let calls=0;
+  const r=await readWithRetry(async()=>++calls===1?{error:'fetch_timeout'}:{text:'pets'},Infinity,wait);
+  assert.equal(r.text,'pets');
+  assert.equal(r.attempts,2);
+  for(const error of ['http_403','http_401','http_404','http_429','cross_origin_redirect_requires_review','unreadable_or_blocked_page','http_503']){
+    const read=async()=>({error});
+    assert.equal((await readWithRetry(read,Infinity,wait)).attempts,error==='http_503'?2:1);
+    assert.equal((await readWithRetry(read,0,wait)).attempts,1);
+  }
+  assert.deepEqual(failureCounts([{failed:true,status:'http_403',pending_review:true},{failed:false,status:'unchanged'}]),{http_403:1});
+});

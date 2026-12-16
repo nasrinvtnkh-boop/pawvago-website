@@ -1719,7 +1719,7 @@
       "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": "https://www.csair.com/en/tourguide/luggage_service/pets/",
+      "source": "https://www.csair.com/newh5/en/tourguide/luggage_service/special_baggage/pets/",
       "hold": {
         "allowed": true,
         "max_combined_kg": 32,
@@ -1732,7 +1732,7 @@
       "notes": "No animals in the cabin except guide dogs. Household dogs, cats and birds travel as checked baggage in an oxygenated hold: one animal (or pair) per passenger, up to 32 kg. Short-nosed and aggressive breeds refused. Prior approval from China Southern required.",
       "notes_fa": "کابین مجاز نیست (فقط سگ راهنما). سگ، گربه و پرنده خانگی به‌صورت بار همراه: یک حیوان (یا یک جفت)، تا ۳۲ کیلوگرم. نژادهای پوزه‌کوتاه و تهاجمی ممنوع. تأیید قبلی لازم است.",
       "sources": [
-        "https://www.csair.com/en/tourguide/luggage_service/pets/",
+        "https://www.csair.com/newh5/en/tourguide/luggage_service/special_baggage/pets/",
         "https://www.csair.com/en/orders/order/kpxlgd/resource/1a7bdf7bb556f09bf16aafa319257144.pdf"
       ],
       "reviewed_on": "2026-12-06"
@@ -6323,7 +6323,7 @@
       "region": "Caribbean",
       "pet_entry": {
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-grenada",
-        "source": "https://www.gov.gd/agriculture/forms",
+        "source": "https://gndembassyprc.mofa.gov.gd/wp-content/uploads/2024/08/Instructions-for-Pet-Permit.pdf",
         "checklist": [
           "Obtain an import permit from the Veterinary Officer of the Ministry of Agriculture and present it on arrival. Notify the Government Veterinary Officer before you arrive.",
           "Rabies vaccination must have been given within the 12 months before arrival."
@@ -6746,7 +6746,7 @@
       "name": "Saudi Arabia",
       "region": "Middle East",
       "pet_entry": {
-        "source": "https://www.mewa.gov.sa//en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf",
+        "source": "https://www.mewa.gov.sa/shareddata/Naama/Documents/%D8%A5%D8%B0%D9%86%20%D8%AF%D8%AE%D9%88%D9%84%20%D9%88%20%D8%AE%D8%B1%D9%88%D8%AC%20%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9%20%282%29%20%281%29.pdf",
         "checklist": [
           "Register on MEWA's Anaam platform and obtain an import permit; it is valid for 30 days from issue.",
           "Dogs and cats must be identified with an electronic chip, and at least 6 months of rabies-vaccine validity must remain.",
