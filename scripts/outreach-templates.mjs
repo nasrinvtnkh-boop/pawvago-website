@@ -42,7 +42,8 @@ BODY.grooming = BODY.pet_shop;
 
 
 // ---- English (UK cities) ----
-const EN_INTRO = city => `My name is Nasrin and I’m launching PawVago in ${city}: a platform that helps people with dogs, cats, birds and exotic pets travel with less stress (airline rules, entry requirements, documents) and find the right places when they arrive, in several languages.`;
+// No city here: PawVago is not "launching" in each city we write to.
+const EN_INTRO = () => `My name is Nasrin and I’m the founder of PawVago, a platform that helps people with dogs, cats, birds and exotic pets travel with less stress (airline rules, entry requirements, documents) and find the right places when they arrive, in several languages.`;
 const EN_PRICE = 'Your listing is free and will stay free, with no commitment.';
 const EN_PERKS = 'It includes a direct link to your website and phone number, seen by travellers from around the world.';
 const EN_REPLY = 'To complete or correct your listing, simply reply to this email';
