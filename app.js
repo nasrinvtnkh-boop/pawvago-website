@@ -418,6 +418,14 @@ function auth(newMode) {
       : "Don't have an account? Create account";
   }
 
+  // Reasons to sign up are shown for a new account only.
+  if ($('authBenefits')) $('authBenefits').hidden = mode !== 'signup';
+  if ($('password')) {
+    $('password').type = 'password';
+    $('password').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+  }
+  $('togglePassword')?.setAttribute('aria-pressed', 'false');
+
   $('authNotice').textContent = '';
   $('authNotice').className = 'notice';
 
@@ -2271,6 +2279,17 @@ function bindStaticEvents() {
     'submit',
     savePet
   );
+
+
+  // Show or hide the password while typing it.
+  $('togglePassword')?.addEventListener('click', () => {
+    const field = $('password');
+    if (!field) return;
+    const show = field.type === 'password';
+    field.type = show ? 'text' : 'password';
+    $('togglePassword').setAttribute('aria-pressed', String(show));
+    field.focus();
+  });
 
 
   $('switchAuth')?.addEventListener(

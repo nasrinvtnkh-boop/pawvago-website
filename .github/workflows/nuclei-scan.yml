@@ -1,0 +1,91 @@
+name: Security scan (nuclei)
+
+# Manual, non-intrusive scan of PawVago's own site with ProjectDiscovery nuclei.
+# Only pawvago.com hosts are accepted as targets. DoS, fuzzing and intrusive templates are excluded,
+# and the request rate is kept low so the live site is not stressed.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'URL to scan (must be on pawvago.com)'
+        default: 'https://www.pawvago.com'
+        required: true
+      severity:
+        description: 'Severities to report'
+        default: 'medium,high,critical'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pawvago-nuclei-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NUCLEI_VERSION: '3.4.2'
+      TARGET: ${{ inputs.target }}
+      SEVERITY: ${{ inputs.severity }}
+    steps:
+      - name: Check target
+        run: |
+          if ! printf '%s' "$TARGET" | grep -Eq '^https://([a-z0-9-]+\.)?pawvago\.com(/[A-Za-z0-9._~/-]*)?$'; then
+            echo "::error::Only https://pawvago.com URLs may be scanned (got: $TARGET)"; exit 1
+          fi
+          if ! printf '%s' "$SEVERITY" | grep -Eq '^(info|low|medium|high|critical)(,(info|low|medium|high|critical))*$'; then
+            echo "::error::Invalid severity list: $SEVERITY"; exit 1
+          fi
+
+      - name: Install nuclei (pinned release, checksum verified)
+        run: |
+          base="https://github.com/projectdiscovery/nuclei/releases/download/v${NUCLEI_VERSION}"
+          zip="nuclei_${NUCLEI_VERSION}_linux_amd64.zip"
+          curl -fsSL -o "$zip" "$base/$zip"
+          curl -fsSL -o checksums.txt "$base/nuclei_${NUCLEI_VERSION}_checksums.txt"
+          grep " $zip\$" checksums.txt | sha256sum -c -
+          unzip -q "$zip" nuclei -d "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/nuclei" -version
+
+      - name: Update templates
+        run: nuclei -update-templates -silent || nuclei -update-templates
+
+      - name: Scan
+        run: |
+          mkdir -p nuclei-report
+          nuclei -u "$TARGET" \
+            -severity "$SEVERITY" \
+            -exclude-tags dos,fuzz,intrusive,bruteforce \
+            -rate-limit 10 -concurrency 5 -bulk-size 5 -timeout 10 -retries 1 \
+            -header 'User-Agent: PawVago-security-scan (+contact@pawvago.com)' \
+            -jsonl -o nuclei-report/findings.jsonl \
+            -markdown-export nuclei-report/markdown \
+            -stats -stats-interval 60 -no-color
+          touch nuclei-report/findings.jsonl
+
+      - name: Summary
+        if: always()
+        run: |
+          f=nuclei-report/findings.jsonl
+          {
+            echo "## nuclei scan of \`$TARGET\`"
+            echo
+            if [ -s "$f" ]; then
+              echo "| Severity | Template | Matched at |"
+              echo "| --- | --- | --- |"
+              jq -r '"| \(.info.severity) | \(.["template-id"]) — \(.info.name) | \(.["matched-at"] // .host) |"' "$f"
+            else
+              echo "No findings at severity: $SEVERITY"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: nuclei-report
+          path: nuclei-report/
+          retention-days: 30

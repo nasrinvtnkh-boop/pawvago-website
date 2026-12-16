@@ -1719,7 +1719,7 @@
       "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": "https://www.csair.com/en/tourguide/luggage_service/pets/",
+      "source": "https://www.csair.com/newh5/en/tourguide/luggage_service/special_baggage/pets/",
       "hold": {
         "allowed": true,
         "max_combined_kg": 32,
@@ -1732,7 +1732,7 @@
       "notes": "No animals in the cabin except guide dogs. Household dogs, cats and birds travel as checked baggage in an oxygenated hold: one animal (or pair) per passenger, up to 32 kg. Short-nosed and aggressive breeds refused. Prior approval from China Southern required.",
       "notes_fa": "کابین مجاز نیست (فقط سگ راهنما). سگ، گربه و پرنده خانگی به‌صورت بار همراه: یک حیوان (یا یک جفت)، تا ۳۲ کیلوگرم. نژادهای پوزه‌کوتاه و تهاجمی ممنوع. تأیید قبلی لازم است.",
       "sources": [
-        "https://www.csair.com/en/tourguide/luggage_service/pets/",
+        "https://www.csair.com/newh5/en/tourguide/luggage_service/special_baggage/pets/",
         "https://www.csair.com/en/orders/order/kpxlgd/resource/1a7bdf7bb556f09bf16aafa319257144.pdf"
       ],
       "reviewed_on": "2026-12-06"
@@ -2233,12 +2233,12 @@
         "source": "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets",
         "snub_nosed_restricted": null
       },
-      "notes": "Dogs and cats: at least 16 weeks old and up to 8 kg including carrier. Under seat: 40 × 40 × 22 cm; purchased extra seat: 50 × 43 × 50 cm. Submit the form seven days ahead and documents 72 hours ahead. The official page lists airport-specific exclusions and excludes US flights in both directions.",
-      "reviewed_on": "2026-11-18",
+      "notes": "Dogs and cats on Etihad-operated flights to and from Abu Dhabi: at least 16 weeks old and up to 8 kg including carrier; one pet per person. Under seat: 40 × 40 × 22 cm; purchased extra seat: 50 × 43 × 50 cm. Submit the form seven days ahead and documents 72 hours ahead. Excluded: all US flights and some airports (e.g. London, Manchester, Hong Kong, Melbourne, Sydney). Pit bull, Staffordshire, mastiff, Tosa, Rottweiler, Doberman, Presa Canario and Boxer types are not accepted.",
+      "reviewed_on": "2026-12-13",
       "soft_carrier": null,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "سگ و گربهٔ حداقل ۱۶ هفته، مجموعاً تا ۸ کیلوگرم. زیر صندلی: ۴۰ × ۴۰ × ۲۲؛ با صندلی اضافه: ۵۰ × ۴۳ × ۵۰ سانتی‌متر. فرم را ۷ روز و مدارک را ۷۲ ساعت قبل بفرستید. پروازهای آمریکا در هر دو جهت و برخی فرودگاه‌های دیگر مستثنا هستند.",
+      "notes_fa": "سگ و گربه در پروازهای خود اتحاد به/از ابوظبی: حداقل ۱۶ هفته و با کیف تا ۸ کیلوگرم؛ هر نفر یک حیوان. زیر صندلی ۴۰ × ۴۰ × ۲۲؛ با صندلی اضافه ۵۰ × ۴۳ × ۵۰ سانتی‌متر. فرم ۷ روز و مدارک ۷۲ ساعت قبل. همهٔ پروازهای آمریکا و برخی فرودگاه‌ها (مثل لندن، منچستر، هنگ‌کنگ، ملبورن، سیدنی) مستثنا هستند. نژادهای پیت‌بول، استافوردشایر، ماستیف، توسا، روتوایلر، دوبرمن، پرسا کاناریو و باکسر پذیرفته نمی‌شوند.",
       "sources": [
         "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
       ],
@@ -3513,20 +3513,31 @@
       "id": "JT",
       "name": "Lion Air",
       "region": "Asia",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": null,
+      "source": "https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468359-ketentuan-membawa-hewan-peliharaan",
       "hold": {
-        "allowed": null,
+        "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
-        "source": null
+        "source": "https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468359-ketentuan-membawa-hewan-peliharaan",
+        "requires_hard_crate": true,
+        "country_allowlist": [
+          "ID"
+        ],
+        "notes": "Lion Air domestic flights only, as checked baggage: pet must be healthy and not pregnant, in a locked, leak-proof cage, with a quarantine letter (valid 1 day from issue) stating it is free from disease and not a protected animal. Charged as excess baggage per kg on pet plus cage, minimum 5 kg; not part of the free or prepaid allowance. No maximum weight or cage size is published."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision.",
-      "verification_note": "Lion Air Group's support portal (https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468359-ketentuan-membawa-hewan-peliharaan) states pets are accepted only on Lion Air domestic flights, not in the cabin, as checked excess baggage in a locked leak-proof cage with a quarantine letter (minimum 5 kg charge). Not yet marked reviewed because the live page text could not be read directly. Confirm with Lion Air.",
-      "reviewed_on": "2026-12-07"
+      "notes": "No pets in the cabin. Lion Air domestic flights only: pets travel as checked baggage in a locked, leak-proof cage with a quarantine letter valid for 1 day. Charged as excess baggage on pet plus cage (minimum 5 kg). No weight or cage-size limit is published; confirm with Lion Air before booking.",
+      "notes_fa": "کابین مجاز نیست. فقط پروازهای داخلی لاین ایر: حیوان به‌صورت بار همراه در قفس قفل‌دار و ضدنشت، با گواهی قرنطینه که ۱ روز اعتبار دارد. هزینه به‌صورت اضافه‌بار برای وزن حیوان و قفس (حداقل ۵ کیلوگرم). سقف وزن و اندازهٔ قفس اعلام نشده است؛ پیش از رزرو با لاین ایر هماهنگ کنید.",
+      "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
+      "reservation_required": true,
+      "sources": [
+        "https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468359-ketentuan-membawa-hewan-peliharaan",
+        "https://lionairgroupsupport.freshdesk.com/support/solutions/articles/70000468361-penghitungan-tarif-hewan-peliharaan-sebagai-bagasi"
+      ],
+      "reviewed_on": "2026-12-16"
     },
     {
       "id": "LO",
@@ -4268,20 +4279,53 @@
       "id": "S7",
       "name": "S7 Airlines",
       "region": "Europe",
-      "policy_status": "unverified",
-      "cabin_allowed": null,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
-      "source": null,
+      "policy_status": "reviewed",
+      "cabin_allowed": true,
+      "cabin_max_kg": 10,
+      "dimensions_cm": [
+        55,
+        40,
+        25
+      ],
+      "source": "https://www.s7.ru/ru/help-center/articles/perevozka-zhivotnyh-pri-kakih-usloviyah-zhivotnoe-mozhno-perevozit-v-salone/",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
+        "allowed": true,
+        "max_combined_kg": 50,
         "dimensions_cm": null,
-        "source": null
+        "requires_hard_crate": true,
+        "source": "https://www.s7.ru/ru/help-center/articles/perevozka-zhivotnyh-hochu-oformit-perevozku-zhivotnogo-v-bagazhe-est-li-kakie-to-osobye-trebovaniya/",
+        "snub_nosed_restricted": null,
+        "notes": "Wooden or plastic crate (no wire-mesh cages) with lock, ventilation and waterproof base; animal and crate up to 50 kg, but up to 32 kg for most countries. Confirm in advance."
       },
-      "notes": "Pet policy not yet independently reviewed by PawVago. Contact the operating airline before making any travel decision.",
-      "verification_note": "S7 Airlines' old pet page link returns 404. Pet rules are now under s7.ru Help Center → Baggage and hand luggage → Carriage of animals (https://www.s7.ru/ru/help-center/category/bagazh-i-ruchnaya-klad/perevozka-zhivotnyh/), which could not be read automatically. S7 Cargo accepts live animals including dogs in IATA LAR containers (https://cargo.s7.ru/information/zhivye-zhivotnye). Confirm cabin and baggage rules with the airline.",
-      "reviewed_on": "2026-12-07"
+      "notes": "Cabin: carrier and pet up to 10 kg; hard carrier 55 × 40 × 20 cm or soft carrier 55 × 40 × 25 cm under the seat in front. Hold: animal and crate up to 50 kg (32 kg for most countries). Country limits apply, e.g. UAE, Ireland, Iran and Hong Kong cargo only; Turkey and Israel ban pit bull breeds.",
+      "reviewed_on": "2026-12-13",
+      "soft_carrier": true,
+      "cabin_dimension_variants": [
+        {
+          "label": "Hard carrier",
+          "dimensions_cm": [
+            55,
+            40,
+            20
+          ]
+        },
+        {
+          "label": "Soft carrier",
+          "dimensions_cm": [
+            55,
+            40,
+            25
+          ]
+        }
+      ],
+      "notes_fa": "کابین: حیوان و کیف مجموعاً تا ۱۰ کیلوگرم؛ کیف سخت ۵۵ × ۴۰ × ۲۰ یا کیف نرم ۵۵ × ۴۰ × ۲۵ سانتی‌متر زیر صندلی جلو. بار: حیوان و باکس تا ۵۰ کیلوگرم (برای بیشتر کشورها تا ۳۲ کیلوگرم). محدودیت‌های کشوری اعمال می‌شود؛ مثلاً امارات، ایرلند، ایران و هنگ‌کنگ فقط کارگو؛ ترکیه و اسرائیل نژاد پیت‌بول را نمی‌پذیرند.",
+      "sources": [
+        "https://www.s7.ru/ru/help-center/articles/perevozka-zhivotnyh-pri-kakih-usloviyah-zhivotnoe-mozhno-perevozit-v-salone/",
+        "https://www.s7.ru/ru/help-center/articles/perevozka-zhivotnyh-hochu-oformit-perevozku-zhivotnogo-v-bagazhe-est-li-kakie-to-osobye-trebovaniya/",
+        "https://www.s7.ru/ru/help-center/articles/perevozka-zhivotnyh-est-li-ogranicheniya-na-perevozku-zhivotnyh-v-drugie-strany/"
+      ],
+      "reservation_required": true,
+      "route_rule": "confirm_operating_route"
     },
     {
       "id": "SK",
@@ -5949,10 +5993,11 @@
       "pet_entry": {
         "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
         "checklist": [
-          "Carry a compliant international veterinary certificate or official pet passport issued or endorsed through the departure country’s veterinary authority.",
-          "Use the certificate model approved for the departure country and check its vaccination, examination and treatment deadlines."
+          "Carry an International Veterinary Certificate (CVI) or an official pet passport issued or endorsed by the departure country's veterinary authority (MAPA).",
+          "Use the certificate model approved for the departure country under Portaria MAPA nº 741/2024 and check its vaccination, examination and treatment deadlines."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-brazil"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-brazil",
+        "reviewed_on": "2026-12-13"
       }
     },
     {
@@ -5962,9 +6007,12 @@
       "pet_entry": {
         "source": "https://www.sag.gob.cl/tramites/solicitud-de-autorizacion-sanitaria-para-ingresar-chile-con-perros-y-gatos-mascotas",
         "checklist": [
-          "Carry the official veterinary certificate from the departure country and present it to SAG for entry inspection. Check the certificate requirements for the exam, rabies and parasite treatment."
+          "Carry the original official health certificate from the departure country's official veterinary authority, written in Spanish and in the departure country's official language; it is valid for at most 10 days (SAG).",
+          "A veterinarian must examine the pet within the 10 days before departure; rabies vaccination must be given at least 1 month and at most 12 months before departure (or a rabies antibody test done 3 to 24 months before travel).",
+          "Internal and external parasite treatment within the 30 days before departure, with product, dose and date on the certificate. Present the pet at the border control; no prior permit or fee is needed, and the pet must stay confined at home for 10 days after arrival."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-chile"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-chile",
+        "reviewed_on": "2026-12-13"
       }
     },
     {
@@ -5974,10 +6022,15 @@
       "pet_entry": {
         "source": "https://www.ica.gov.co/preguntas-frecuentes/impo-expo/animales-de-compania/que-se-debe-tener-en-cuenta-para-el-ingreso-de-per",
         "checklist": [
-          "Carry the departure country’s veterinary health certificate and current vaccination records.",
-          "Submit the SISPAP request where applicable and present the pet, documents and payment records to ICA for inspection and issuance of the CIS where required."
+          "Carry the departure country's health certificate, current vaccination records and payment records (ICA).",
+          "Submit the SISPAP request where applicable, then present the pet at the ICA office at the port, airport or border crossing for document and physical inspection and, where applicable, the Sanitary Inspection Certificate (CIS).",
+          "Colombian law (Ley 746 de 2002, art. 108-E) prohibits importing Staffordshire Terrier, American Staffordshire Terrier, Pit Bull Terrier, American Pit Bull Terrier and their crosses."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-colombia"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-colombia",
+        "extra_sources": [
+          "https://www.ica.gov.co/files/pdf/requerimiento_ingreso_salida_mascota.aspx"
+        ],
+        "reviewed_on": "2026-12-13"
       }
     },
     {
@@ -5987,9 +6040,11 @@
       "pet_entry": {
         "source": "https://www.agrocalidad.gob.ec/ingreso-al-ecuador-de-animales-de-compania-perros-y-gatos/",
         "checklist": [
-          "Carry an official export animal health certificate in Spanish or English issued by the departure country’s veterinary service."
+          "Carry an export zoosanitary certificate issued by the departure country's official veterinary service, in Spanish or English (Agrocalidad).",
+          "Pets arriving in the cabin or as accompanied baggage need only that certificate. Pets arriving as cargo also need an Agrocalidad import permit, with documents emailed to the arrival airport 72 hours before arrival."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ecuador"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ecuador",
+        "reviewed_on": "2026-12-13"
       }
     },
     {
@@ -6033,9 +6088,11 @@
       "pet_entry": {
         "source": "https://bienvenidoalperu.sunat.gob.pe/es.ingreso-al-peru-con-tus-mascotas.html",
         "checklist": [
-          "Bring vaccination documentation and present the pet to SENASA at arrival for inspection. Check the full SENASA certificate requirements linked by customs."
+          "Bring the pet's vaccination certificate and present the pet to SENASA for inspection on arrival.",
+          "You may bring more than one pet, but only one is exempt from import taxes (SUNAT)."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-peru"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-peru",
+        "reviewed_on": "2026-12-13"
       }
     },
     {
@@ -6045,9 +6102,11 @@
       "pet_entry": {
         "source": "https://senacsa.gov.py/servicios/sanidad-animal-identidad-y-trazabilidad/cuarentena/viajar-con-mascotas/",
         "checklist": [
-          "Bring an International Veterinary Certificate (CVI) and present it to the SENACSA veterinary inspector at entry for the document and animal checks."
+          "Bring an International Veterinary Certificate (CVI) and present it to the SENACSA veterinary inspector at entry for the document and animal checks.",
+          "Entry rules follow MERCOSUR Resolution No. 20/2024 for domestic dogs and cats. Up to 5 dogs or cats count as pets; 6 or more are treated as a commercial import."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel-us-paraguay"
+        "us_source": "https://www.aphis.usda.gov/pet-travel-us-paraguay",
+        "reviewed_on": "2026-12-13"
       }
     },
     {
@@ -6269,7 +6328,7 @@
       "region": "Caribbean",
       "pet_entry": {
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-grenada",
-        "source": "https://www.gov.gd/agriculture/forms",
+        "source": "https://gndembassyprc.mofa.gov.gd/wp-content/uploads/2024/08/Instructions-for-Pet-Permit.pdf",
         "checklist": [
           "Obtain an import permit from the Veterinary Officer of the Ministry of Agriculture and present it on arrival. Notify the Government Veterinary Officer before you arrive.",
           "Rabies vaccination must have been given within the 12 months before arrival."
@@ -6298,11 +6357,20 @@
       "name": "Jamaica",
       "region": "Caribbean",
       "pet_entry": {
-        "source": "https://www.moa.gov.jm/sites/default/files/DECEMBER%202%202025%20update%20DOMESTIC%20IMPORT%20OF%20ANIMAL%20and%20animal%20products%20document%20for%20NMIA%20and%20MBJ.pdf",
+        "source": "https://moa.gov.jm/node/1232",
         "checklist": [
-          "Obtain a Veterinary Services Division import permit. Check origin eligibility and the health certificate conditions before booking."
+          "Obtain a Veterinary Import Permit from the Veterinary Services Division (preliminary application, then online via MOATRADE) before travel; pets arriving without one are refused entry. Pet passports are not recognised.",
+          "Direct import only from Category 1 countries (including the US, UK, Canada and Trinidad and Tobago); pets from other countries need at least 6 months' continuous residence in a Category 1 country first.",
+          "Microchip (ISO 11784/11785) before rabies vaccination, then a FAVN rabies antibody test 30 days after vaccination. A first-vaccinated puppy or kitten under 12 months does not qualify until 180 days after the primary vaccination; an adult (12 months or older) 3 months after.",
+          "Carry the original official veterinary export health certificate. The pet must arrive in Kingston unless the Director of Veterinary Services authorises otherwise; an inspector may order at least 14 days of quarantine.",
+          "Pets may travel in the cabin, as checked baggage or as manifested cargo (IATA-standard crate), subject to airline rules. Dogo Argentino, Fila Brasileiro, Japanese Tosa, Pit Bull Terrier and hybrids are prohibited."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-jamaica"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-jamaica",
+        "extra_sources": [
+          "https://www.moa.gov.jm/sites/default/files/Test_Vaccination_and_Treatment_Entry_Requirements.pdf",
+          "https://www.moa.gov.jm/sites/default/files/DECEMBER%202%202025%20update%20DOMESTIC%20IMPORT%20OF%20ANIMAL%20and%20animal%20products%20document%20for%20NMIA%20and%20MBJ.pdf"
+        ],
+        "reviewed_on": "2026-12-16"
       }
     },
     {
@@ -6424,9 +6492,10 @@
       "pet_entry": {
         "source": "https://agriculture.gov.tt/media-releases/pet-travel-into-trinidad-and-tobago/",
         "checklist": [
-          "Obtain an import permit and follow its veterinary conditions. The government permits pets to arrive in the cabin, as checked baggage or as cargo, subject to airline acceptance."
+          "Obtain an import permit from the Office of the Chief Veterinary Officer, applying at least 1.5 months before travel, and follow its veterinary conditions. Since 17 August 2022 pets may arrive in the cabin, as checked baggage or as cargo, subject to airline acceptance."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-trinidad-tobago"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-trinidad-tobago",
+        "reviewed_on": "2026-12-16"
       }
     },
     {
@@ -6661,13 +6730,14 @@
       "pet_entry": {
         "source": "https://www.moccae.gov.ae/en/services/export-import-services/import-permit-pets.aspx",
         "extra_sources": [
-          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates",
+          "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
         ],
         "checklist": [
           "Obtain a MOCCAE import permit before travel; it is valid for 30 days.",
           "Each person may import at most 2 cats, 2 dogs, or 1 cat and 1 dog per year; pets must be microchipped and at least 15 weeks old.",
           "Pets from countries the UAE classes as high-risk for rabies need a rabies antibody titre of at least 0.5 IU/ml.",
-          "USDA guidance states that pets must enter the UAE as manifested cargo, not in the cabin or as checked baggage. Confirm with your airline."
+          "How a pet may arrive depends on the airline: Etihad carries small dogs and cats (up to 8 kg with carrier) in the cabin into Abu Dhabi, with a MOCCAE import permit naming Zayed International Airport as port of entry and a health certificate signed within 5 days of travel; Emirates and flydubai carry pets into Dubai as cargo only. Confirm with your airline."
         ],
         "reviewed_on": "2026-12-06"
       }
@@ -6691,13 +6761,13 @@
       "name": "Saudi Arabia",
       "region": "Middle East",
       "pet_entry": {
-        "source": "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf",
+        "source": "https://www.mewa.gov.sa/shareddata/Naama/Documents/%D8%A5%D8%B0%D9%86%20%D8%AF%D8%AE%D9%88%D9%84%20%D9%88%20%D8%AE%D8%B1%D9%88%D8%AC%20%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9%20%282%29%20%281%29.pdf",
         "checklist": [
           "Register on MEWA's Anaam platform and obtain an import permit; it is valid for 30 days from issue.",
           "Dogs and cats must be identified with an electronic chip, and at least 6 months of rabies-vaccine validity must remain.",
           "Only permitted dog breeds may be imported; several breeds and their crosses are prohibited."
         ],
-        "reviewed_on": "2026-12-12"
+        "reviewed_on": "2026-12-06"
       }
     },
     {
@@ -7116,7 +7186,7 @@
           "Dogs and cats not vaccinated in the last 6 months must be vaccinated at least 14 days before dispatch: against rabies (dogs also against distemper, hepatitis, parvovirus, adenovirus and leptospirosis; cats also against panleukopenia).",
           "The same requirements set 21 days of pre-export quarantine under official supervision, tests (toxoplasmosis for dogs, dermatophytosis for cats) and 30 days of quarantine after arrival. They are written for animal consignments; confirm with AFSA whether they apply to a personal pet before booking."
         ],
-        "reviewed_on": "2026-12-10"
+        "reviewed_on": "2026-12-16"
       }
     },
     {
@@ -7888,14 +7958,14 @@
   },
   "catalog_info": {
     "total": 165,
-    "reviewed": 161,
-    "unverified": 3,
+    "reviewed": 163,
+    "unverified": 1,
     "scope": "Major and regionally relevant passenger airlines; not an exhaustive list of all licensed airlines worldwide.",
-    "updated_on": "2026-12-09",
+    "updated_on": "2026-12-16",
     "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default.",
     "ceased": 1
   },
-  "updated_on": "2026-12-06",
+  "updated_on": "2026-12-16",
   "gb_requirements": {
     "source": "https://www.gov.uk/bring-pet-to-great-britain/which-pet-travel-document",
     "blood_test_source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",

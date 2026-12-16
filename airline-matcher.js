@@ -61,7 +61,9 @@
     if (p.snub && (airline.cabin_snub_restricted===true || shortNosedPolicy(airline,"cabin",p.species,p.breed).status==="blocked")) return reject("The published cabin policy excludes short-nosed breeds.");
     if (cabinRouteBlocked(airline,p)) return reject("The published cabin policy excludes this country pair; check the airline's route restrictions.");
     if (airline.cabin_allowed !== true) return {kind:"review",reasons:["Cabin pet acceptance has not been confirmed in PawVago."],max,method:"cabin"};
-    if (max !== null && p.cabinTotal > max+0.000001)
+    if (p.autoCarrier && max !== null && p.petKg > max+0.000001)
+      return reject("Your pet alone weighs more than the " + readable(max) + " cabin limit, which also includes the carrier.");
+    if (!p.autoCarrier && max !== null && p.cabinTotal > max+0.000001)
       return reject("Pet and cabin bag total " + readable(p.cabinTotal) + " is above the " + readable(max) + " cabin maximum.");
     if (hasNumber(airline.cabin_pet_max_kg) && p.petKg>Number(airline.cabin_pet_max_kg))
       return reject("The pet alone exceeds the airline's published animal-only cabin weight limit.");
@@ -73,14 +75,17 @@
     if(p.cabinDims && hasNumber(airline.cabin_max_linear_cm) && p.cabinDims.reduce((a,b)=>a+b,0)>Number(airline.cabin_max_linear_cm))
       return reject("Your cabin bag exceeds the published combined length, width and height limit.");
     if (max === null) reasons.push("One universal cabin weight limit has not been confirmed.");
-    if (!p.cabinDims) reasons.push("Enter all three cabin bag dimensions to check the published size limit.");
+    if (p.autoCarrier) {
+      if (max !== null && max - p.petKg < MIN_CARRIER_KG) reasons.push("Your pet leaves less than " + readable(MIN_CARRIER_KG) + " for the carrier under the " + readable(max) + " limit.");
+      if (!airline.dimensions_cm && !variants.length && !hasNumber(airline.cabin_max_linear_cm)) reasons.push("The airline publishes no carrier size; confirm it before booking.");
+    } else if (!p.cabinDims) reasons.push("Enter all three cabin bag dimensions to check the published size limit.");
     if (p.cabinDims && !airline.dimensions_cm) reasons.push(variants.length||airline.cabin_max_linear_cm ? "Published carrier limits are listed by aircraft or total dimensions in the policy details." : "The cabin bag size limit requires direct airline verification.");
     if (p.cabinDimensionsPartial) reasons.push("Complete all three cabin bag dimensions.");
     if (!p.breedKnown) reasons.push("Add the breed to screen short-nosed travel restrictions.");
     if (p.snub) reasons.push("Flat-faced breed: check individual breed, respiratory and temperature restrictions with the airline.");
     if (airline.route_rule && airline.route_rule !== "hold_domestic_tr_only" && airline.route_rule !== "emirates_hold_dubai_departure_only")
       reasons.push("Flight/route-specific conditions apply to this carrier.");
-    if (!reasons.length) reasons.push("Published cabin weight and measured bag dimensions pass this first screen; breed and flight acceptance are not guaranteed.");
+    if (!reasons.length) reasons.push(p.autoCarrier ? "Published cabin limits fit your pet: use a carrier within the size and weight shown; breed and flight acceptance are not guaranteed." : "Published cabin weight and measured bag dimensions pass this first screen; breed and flight acceptance are not guaranteed.");
     return {kind:reasons.length === 1 && reasons[0].startsWith("Published cabin") ? "potential" : "review",reasons,max,method:"cabin"};
   }
 
@@ -128,8 +133,12 @@
     if (max===null) reasons.push(hold.weight_policy==='not_published'||hold.weight_policy==='no_fixed_limit' ? "The published hold policy sets no single weight cap; rigid crate and aircraft conditions apply." : "No universal hold weight maximum verified; confirm directly with the airline.");
     if(hold.weight_policy==='route_limits')reasons.push("The published weight limit depends on origin, destination and transit countries; transit is not entered in this checker.");
     if(hold.weight_policy==='aircraft_dependent'||hold.weight_policy==='airport_dependent')reasons.push("Published hold limits vary by operating aircraft or airport; see the listed policy conditions.");
-    if (p.crateKg===null) reasons.push("Add the hard crate weight; cabin bag weight cannot be used for the hold.");
-    if (!p.crateDims) reasons.push("Add three rigid crate dimensions and confirm IATA live-animal requirements.");
+    if (p.autoCarrier) {
+      if (max!==null && max - p.petKg < MIN_CRATE_KG) reasons.push("Your pet leaves less than " + readable(MIN_CRATE_KG) + " for the rigid crate under the " + readable(max) + " hold limit.");
+    } else {
+      if (p.crateKg===null) reasons.push("Add the hard crate weight; cabin bag weight cannot be used for the hold.");
+      if (!p.crateDims) reasons.push("Add three rigid crate dimensions and confirm IATA live-animal requirements.");
+    }
     if (p.crateDimensionsPartial) reasons.push("Complete all three rigid crate dimensions.");
     if (p.crateDims && !hold.dimensions_cm) reasons.push(hold.dimension_variants?.length ? "Published crate size limits vary by aircraft and are listed in the policy details." : hold.max_linear_cm ? "Check the published total size and individual side limits in the airline policy." : "No universal rigid crate dimension cap verified; ask the airline.");
     if (!p.breedKnown) reasons.push("Add the breed for short-nosed hold restrictions.");
@@ -149,10 +158,14 @@
     return result;
   }
 
+  // Lightest realistic soft carrier / rigid crate, used only when the traveller enters no carrier.
+  const MIN_CARRIER_KG=1, MIN_CRATE_KG=2;
+
   function evaluate(airlines,options) {
     const p={...options};
     p.petKg=Number(p.petKg);
-    p.cabinKg=Number(p.cabinKg);
+    p.autoCarrier=Boolean(p.autoCarrier);
+    p.cabinKg=p.autoCarrier?0:Number(p.cabinKg);
     p.cabinTotal=p.petKg+p.cabinKg;
     p.crateKg=valueKg(p.crateKg);
     p.breedKnown=Boolean(String(p.breed||"").trim());
