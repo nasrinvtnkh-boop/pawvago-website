@@ -117,6 +117,47 @@ html[dir="rtl"]:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv
   html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-actions { gap: 10px !important; }
 }
 
+
+/* ---------- Hero trip card: what PawVago does, shown once on load ---------- */
+html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-trip {
+  position: absolute; z-index: 2; inset-inline-start: -28px; bottom: 36px; width: min(290px, 64%);
+  background: #fff; border: 1px solid var(--pv-sand-line); border-radius: 20px; padding: 14px 16px 12px;
+  box-shadow: 0 18px 40px rgba(20,38,61,.16); color: var(--pv-navy-ink); text-align: start;
+}
+html:root body .pv-hero-trip-title { margin: 0 0 8px !important; font-size: 13px !important; font-weight: 700 !important; color: var(--pv-teal-ink) !important; }
+html:root body .pv-hero-trip ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+html:root body .pv-hero-trip li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; line-height: 1.3; }
+html:root body .pv-hero-trip li + li { border-top: 1px solid var(--pv-sand-2); padding-top: 8px; }
+html:root body .pv-trip-ic { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--pv-sand-2); color: var(--pv-navy-ink); }
+html:root body .pv-trip-ic svg { width: 17px; height: 17px; fill: currentColor; }
+html:root body .pv-trip-done .pv-trip-ic { background: var(--pv-teal); color: #fff; }
+html:root body .pv-trip-done .pv-trip-ic svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+html[dir="rtl"]:root body .pv-hero-trip li:nth-child(2) bdi { display: inline-block; transform: scaleX(-1); }
+@media (max-width: 600px) {
+  /* Phones: the card sits under the photo, overlapping only its lower edge, so Titi stays visible. */
+  html:root body :is(#homeView,#pvMemberJourney,#pvTripBuilderSlot) .pv-hero-trip { position: relative; inset: auto; width: auto; margin: -34px 14px 0; padding: 12px 14px 10px; }
+  html:root body .pv-hero-trip li { font-size: 14px; }
+}
+/* The one animated moment: the card arrives, then each step ticks in. Plays once; off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html:root body .pv-hero-trip { animation: pvTripIn .6s cubic-bezier(.2,.8,.2,1) .5s both; }
+  html:root body .pv-hero-trip li { animation: pvStepIn .45s cubic-bezier(.2,.8,.2,1) both; }
+  html:root body .pv-hero-trip li:nth-child(1) { animation-delay: 1s; }
+  html:root body .pv-hero-trip li:nth-child(2) { animation-delay: 1.5s; }
+  html:root body .pv-hero-trip li:nth-child(3) { animation-delay: 2.2s; }
+  html:root body .pv-hero-trip li:nth-child(4) { animation-delay: 2.9s; }
+  html:root body .pv-trip-done .pv-trip-ic { animation: pvTickBg .35s ease both; }
+  html:root body .pv-hero-trip li:nth-child(3) .pv-trip-ic { animation-delay: 2.4s; }
+  html:root body .pv-hero-trip li:nth-child(4) .pv-trip-ic { animation-delay: 3.1s; }
+  html:root body .pv-tick { stroke-dasharray: 22; stroke-dashoffset: 22; animation: pvTick .4s ease forwards; }
+  html:root body .pv-hero-trip li:nth-child(3) .pv-tick { animation-delay: 2.55s; }
+  html:root body .pv-hero-trip li:nth-child(4) .pv-tick { animation-delay: 3.25s; }
+  @keyframes pvTripIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes pvStepIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pvTickBg { from { background: var(--pv-sand-2); } to { background: var(--pv-teal); } }
+  @keyframes pvTick { to { stroke-dashoffset: 0; } }
+}
+
 /* ---------- Account dialog ---------- */
 html:root body #authModal { z-index: 2147483000 !important; }
 html:root body #authModal .modal-box { border-radius: 24px; }
