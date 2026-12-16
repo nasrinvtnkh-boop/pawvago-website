@@ -2,7 +2,8 @@
    Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, BREVO_API_KEY, DRY_RUN=1.
    outreach_settings: sending_enabled, cities (French cities first, in this order, then the rest), daily_limit (cap for all cities together), ramp_start.
    The daily total warms up from ramp_start (20, 40, 80, then daily_limit) so pawvago.com does not land in spam.
-   Replies go to r-<token>@reply.pawvago.com and are handled by api/outreach-inbound.js. */
+   Replies go straight to contact@pawvago.com (Nasrin's inbox). The one-click unsubscribe mailto still uses
+   r-<token>@reply.pawvago.com, handled by api/outreach-inbound.js. */
 import { readFileSync } from 'node:fs';
 import { buildEmail, replyAddress, SENDER } from './outreach-templates.mjs';
 import { dailyBudget, nextSendDay, remainingToday, spreadTimes } from './outreach-ramp.mjs';
@@ -82,7 +83,7 @@ for (const [i, CITY] of ORDERED.entries()) {
       const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', signal: AbortSignal.timeout(20000),
         headers: { 'api-key': BREVO, 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          sender: SENDER, to: [{ email: o.email, name: p.name }], replyTo: { email: replyAddress(o.unsubscribe_token), name: 'PawVago' },
+          sender: SENDER, to: [{ email: o.email, name: p.name }], replyTo: { email: SENDER.email, name: SENDER.name }, // replies go straight to the contact@pawvago.com inbox
           subject: mail.subject, htmlContent: mail.html, textContent: mail.text, tags: ['partner-outreach', p.category, kind],
           scheduledAt: at.toISOString(),
           headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>, <mailto:${replyAddress(o.unsubscribe_token)}?subject=STOP>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
