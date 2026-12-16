@@ -2,7 +2,7 @@
 // Home, the airline guides (reviewed only), destination guides, the places index, each city, its category pages and each
 // place that passes placeIndexable (the same rule the page uses for its robots tag). No ?hl= variants, no .html paths.
 
-import { CITIES, placeIndexable } from './places-page.js';
+import { CITIES, placeIndexable, twinOf } from './places-page.js';
 import { loadSnapshot, airlineSlug, indexable, BASE, CARRIER_BASE, PET_BASE, TOOL_BASE } from './airline-page.js';
 import { loadGuides, GUIDE_BASE } from './guide-page.js';
 
@@ -25,7 +25,7 @@ function alternates(paths) {
 async function allPlaces() {
   const out = [];
   for (let from = 0; from < 100000; from += 1000) {
-    const r = await fetch(`${SB}/rest/v1/service_providers?select=category,slug,city_name,updated_at,name,address,website_url,phone,opening_hours,is_claimed,verified_at&is_active=eq.true&order=id.asc`,
+    const r = await fetch(`${SB}/rest/v1/service_providers?select=id,latitude,longitude,category,slug,city_name,updated_at,name,address,website_url,phone,opening_hours,is_claimed,verified_at&is_active=eq.true&order=id.asc`,
       { headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, Range: `${from}-${from + 999}` }, signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error('supabase ' + r.status);
     const rows = await r.json();
@@ -51,14 +51,18 @@ export function buildSitemap(places, snap, guides = null) {
   }
   urls.push({ loc: '/places', priority: '0.8', changefreq: 'weekly' });
   const idByName = Object.fromEntries(Object.entries(CITIES).map(([id, c]) => [c.name, id]));
-  const cityLast = {}, cats = new Map();
+  const cityLast = {}, cats = new Map(), seen = {};
   for (const p of places) {
     const id = idByName[p.city_name];
     if (!id || !p.slug) continue;
     cityLast[id] = cityLast[id] > p.updated_at ? cityLast[id] : p.updated_at;
     const category = `${id}/${p.category}`;
     if (!cats.has(category) || Date.parse(p.updated_at) > (Date.parse(cats.get(category)) || 0)) cats.set(category, p.updated_at);
-    if (placeIndexable(p)) urls.push({ loc: `/places/${id}/${p.category}/${encodeURIComponent(p.slug)}`, lastmod: p.updated_at, priority: '0.5' });
+    // A duplicate import of the same place points to the first copy; only that one is listed.
+    const key = `${p.city_name}|${p.category}|${String(p.name || '').trim().toLowerCase()}`;
+    const twin = twinOf(p, seen[key] || []);
+    (seen[key] ||= []).push(p);
+    if (!twin && placeIndexable(p)) urls.push({ loc: `/places/${id}/${p.category}/${encodeURIComponent(p.slug)}`, lastmod: p.updated_at, priority: '0.5' });
   }
   for (const id of Object.keys(cityLast)) urls.push({ loc: `/places/${id}`, lastmod: cityLast[id], priority: '0.7', changefreq: 'weekly' });
   for (const [c, lastmod] of cats) urls.push({ loc: `/places/${c}`, lastmod, priority: '0.6', changefreq: 'weekly' });

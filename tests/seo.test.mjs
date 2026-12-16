@@ -100,7 +100,8 @@ test('destination guides: every rule has an official source, EN + FR with hrefla
       assert.match(html, new RegExp(`<html lang="${lang}"`));
       assert.match(html, /hreflang="fr"/); assert.match(html, /hreflang="en"/);
       const boxes = (html.match(/<section class="pva-box">[\s\S]*?<\/section>/g) || []);
-      assert.ok(boxes.length >= 4, `${c.code} ${lang} has rules`);
+      const own = c.system === 'EU' ? 4 : (c.rules || []).length + (c.extra || []).length;
+      assert.ok(boxes.length >= Math.max(2, Math.min(4, own)), `${c.code} ${lang} has rules`);
       for (const b of boxes) assert.match(b, /href="https:\/\//, `${c.code} ${lang}: rule without source`);
     }
     for (const r of [...(c.rules || []), ...(c.extra || [])]) assert.ok(r.en && r.fr && r.source, c.code);
@@ -140,6 +141,35 @@ test('pet-friendly airlines and checker pages: canonical, hreflang, FAQ JSON-LD,
   const { buildSitemap } = await load('sitemap.js');
   const xml = buildSitemap([], snap, null);
   for (const p of [...Object.values(PET_BASE), ...Object.values(TOOL_BASE)]) assert.ok(xml.includes(`https://www.pawvago.com${p}<`), p);
+});
+
+test('places: duplicate imports point to one page, branches stay separate with distinct titles', async () => {
+  const { twinOf, placeArea, badgeCode } = await import('../api/places-page.js');
+  const a = { id: '0a', name: 'The Cat Clinic', category: 'vet', slug: 'the-cat-clinic-1', latitude: -27.5355, longitude: 153.0895 };
+  const copy = { ...a, id: '0b', slug: 'the-cat-clinic-2', latitude: -27.5357 };
+  const branch = { ...a, id: '0c', slug: 'the-cat-clinic-3', latitude: -27.4593, longitude: 153.0054 };
+  assert.equal(twinOf(copy, [a, copy, branch])?.slug, 'the-cat-clinic-1');
+  assert.equal(twinOf(a, [a, copy, branch]), null);
+  assert.equal(twinOf(branch, [a, copy, branch]), null);
+  assert.equal(placeArea({ district: 'Highett', address: '248 Wickham Road, Melbourne' }, 'Melbourne'), 'Highett');
+  assert.equal(placeArea({ address: '248 Wickham Road, Melbourne' }, 'Melbourne'), '248 Wickham Road');
+  assert.equal(placeArea({ address: 'Brisbane' }, 'Brisbane'), '');
+  assert.match(badgeCode('https://www.pawvago.com/places/paris/vet/x'), /^<a href="https:\/\/www\.pawvago\.com\/places\/paris\/vet\/x"[^>]*><img src="https:\/\/www\.pawvago\.com\/assets\/featured-on-pawvago\.svg"/);
+});
+
+test('sitemap leaves out the duplicate copy of a place', async () => {
+  const { buildSitemap } = await import('../api/sitemap.js');
+  const base = { city_name: 'Paris', category: 'vet', name: 'Clinique A', phone: '+33 1', address: '12 rue de Rivoli, 75004 Paris', updated_at: '2026-12-01' };
+  const xml = buildSitemap([{ ...base, id: '1', slug: 'clinique-a-1', latitude: 48.85, longitude: 2.35 }, { ...base, id: '2', slug: 'clinique-a-2', latitude: 48.8501, longitude: 2.3501 },
+    { ...base, id: '3', slug: 'clinique-a-3', latitude: 48.9, longitude: 2.3 }], null);
+  assert.match(xml, /clinique-a-1</); assert.doesNotMatch(xml, /clinique-a-2</); assert.match(xml, /clinique-a-3</);
+});
+
+test('conversions: signup and first trip save are recorded without personal data', async () => {
+  const src = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+  assert.match(src, /pvConversion\('signup_account'\)/);
+  assert.match(src, /if \(!editing\) pvConversion\('other_trip_created'\)/);
+  assert.match(src, /trackConversion\(\{label\}\)/);
 });
 
 test('sitemap language links are reciprocal and use translated destination slugs', async () => {

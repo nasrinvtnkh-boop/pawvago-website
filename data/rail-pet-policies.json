@@ -1361,6 +1361,105 @@
     "CR": {
       "status": "unverified",
       "note": "PawVago could not find a published pet policy for INCOFER (Costa Rica). Ask the operator."
+    },
+    "RU": {
+      "status": "unverified"
+    },
+    "BY": {
+      "status": "unverified"
+    },
+    "AL": {
+      "status": "unverified"
+    },
+    "MK": {
+      "status": "unverified"
+    },
+    "BA": {
+      "status": "unverified"
+    },
+    "ME": {
+      "status": "unverified"
+    },
+    "MD": {
+      "status": "unverified"
+    },
+    "AD": {
+      "status": "no_intercity_rail"
+    },
+    "MC": {
+      "status": "unverified"
+    },
+    "SM": {
+      "status": "no_intercity_rail"
+    },
+    "DZ": {
+      "status": "unverified"
+    },
+    "SN": {
+      "status": "unverified"
+    },
+    "CI": {
+      "status": "unverified"
+    },
+    "CM": {
+      "status": "unverified"
+    },
+    "MU": {
+      "status": "no_intercity_rail"
+    },
+    "SC": {
+      "status": "no_intercity_rail"
+    },
+    "GH": {
+      "status": "unverified"
+    },
+    "NG": {
+      "status": "unverified"
+    },
+    "TZ": {
+      "status": "unverified"
+    },
+    "ET": {
+      "status": "unverified"
+    },
+    "PK": {
+      "status": "unverified"
+    },
+    "LK": {
+      "status": "unverified"
+    },
+    "NP": {
+      "status": "unverified"
+    },
+    "KH": {
+      "status": "unverified"
+    },
+    "MV": {
+      "status": "no_intercity_rail"
+    },
+    "KZ": {
+      "status": "unverified"
+    },
+    "UZ": {
+      "status": "unverified"
+    },
+    "LB": {
+      "status": "unverified"
+    },
+    "IQ": {
+      "status": "unverified"
+    },
+    "MN": {
+      "status": "unverified"
+    },
+    "FJ": {
+      "status": "no_intercity_rail"
+    },
+    "PF": {
+      "status": "no_intercity_rail"
+    },
+    "NC": {
+      "status": "no_intercity_rail"
     }
   }
 }
