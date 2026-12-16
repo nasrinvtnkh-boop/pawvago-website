@@ -3,7 +3,7 @@ import { emailKind } from './places-core.mjs';
 
 const EMAIL = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi;
 const FREE = /^(gmail|googlemail|yahoo|hotmail|outlook|live|orange|wanadoo|free|sfr|laposte|icloud|me|aol|gmx|protonmail|neuf|bbox)\./i;
-const SKIP = /(example|sentry|wixpress|domain|email|yourdomain|votre|test)\.|\.(png|jpe?g|gif|svg|webp)$/i;
+const SKIP = /(example|sentry|wixpress|domain|email|yourdomain|votre|test|pawvago)\.|\.(png|jpe?g|gif|svg|webp)$/i;
 
 export function decode(html) {
   return String(html)

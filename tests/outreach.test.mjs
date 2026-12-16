@@ -102,3 +102,31 @@ test('emails go out only on Paris weekdays between 09:00 and 17:00, winter and s
   assert.equal(at('2026-06-15T07:00:00Z'), true);   // Mon 09:00 Paris (summer)
   assert.equal(at('2026-06-15T15:00:00Z'), false);  // Mon 17:00 Paris (summer)
 });
+
+test('a run at any hour plans the next Paris working day, within Brevo\'s 72-hour limit', async () => {
+  const { nextSendDay, spreadTimes } = await import('../scripts/outreach-ramp.mjs');
+  const plan = iso => { const now = new Date(iso), d = nextSendDay(now); const t = spreadTimes(150, d.from, d.until); return { now, d, t }; };
+  // Night run on a Wednesday: same day from 09:00 Paris.
+  let { d, t, now } = plan('2026-12-16T02:48:00Z');
+  assert.equal(d.from.toISOString(), '2026-12-16T08:00:00.000Z');
+  assert.ok(t.at(-1) <= new Date('2026-12-16T15:30:00Z'));
+  // Mid-morning run: starts 10 minutes from now.
+  ({ d } = plan('2026-12-16T10:05:00Z'));
+  assert.equal(d.from.toISOString(), '2026-12-16T10:15:00.000Z');
+  // Too late in the day: next working day.
+  ({ d } = plan('2026-12-16T15:45:00Z'));
+  assert.equal(d.from.toISOString(), '2026-12-17T08:00:00.000Z');
+  // Friday evening and Saturday: Monday, and every email inside 72 hours.
+  for (const iso of ['2026-12-18T15:45:00Z', '2026-12-19T03:00:00Z']) {
+    ({ d, t, now } = plan(iso));
+    assert.equal(d.from.toISOString(), '2026-12-21T08:00:00.000Z');
+    assert.ok(t.at(-1) - now < 72 * 36e5);
+  }
+  // Summer time starts on Sunday 28 March 2027: Monday 09:00 Paris is 07:00 UTC.
+  ({ d } = plan('2027-03-28T05:00:00Z'));
+  assert.equal(d.from.toISOString(), '2027-03-29T07:00:00.000Z');
+  // Delivery times stay inside 09:00-16:30 and never go backwards.
+  ({ t } = plan('2026-12-16T02:48:00Z'));
+  assert.equal(t.length, 150);
+  assert.ok(t.every((x, i) => i === 0 || x >= t[i - 1]));
+});
