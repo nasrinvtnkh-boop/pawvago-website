@@ -24,14 +24,29 @@ test('France to Spain needs the same documents whatever the transport', () => {
   assert.equal(ids('rail'), ids('ferry'));
 });
 
-test('required rabies antibody test: deadlines are worked back from the travel date', () => {
+test('EU titre planning uses 90 days before the earliest certificate issue date', () => {
   const r = run('IR', 'FR', 'dog', '2027-06-15');
   assert.equal(r.regime, 'eu-third-country');
-  assert.equal(item(r, 'rabies-titre').due.latest, '2027-03-15', 'sample at least 3 months before entry');
-  assert.equal(item(r, 'rabies').due.latest, '2027-02-13', 'vaccination at least 30 days before the sample');
-  assert.equal(item(r, 'microchip').due.latest, '2027-02-13', 'chip before vaccination');
+  assert.equal(item(r, 'rabies-titre').due.latest, '2027-03-07', '90 days before an assumed June 5 certificate');
+  assert.equal(item(r, 'rabies').due.latest, '2027-02-05', 'vaccination at least 30 days before the sample');
+  assert.equal(item(r, 'microchip').due.latest, '2027-02-05', 'chip before vaccination');
   assert.deepEqual(item(r, 'eu-health-certificate').due, {earliest: '2027-06-05', latest: '2027-06-15'});
+  assert.equal(item(r, 'rabies-titre').planningOnly, true);
+  assert.match(item(r, 'rabies-titre').detail.en, /90 days before the health certificate is issued/);
+  assert.equal((Date.parse(item(r, 'eu-health-certificate').due.earliest) - Date.parse(item(r, 'rabies-titre').due.latest)) / 86400000, 90);
   assert.ok(r.sources.some(s => s.includes('douane.gouv.fr')), 'French customs source for France');
+});
+
+test('qualifying EU passport return is explained without declaring a new titre or certificate mandatory', () => {
+  const r = run('IR', 'FR', 'dog', '2027-06-15');
+  const titre = item(r, 'rabies-titre');
+  const cert = item(r, 'eu-health-certificate');
+  assert.match(titre.detail.en, /90-day wait does not apply to a pet habitually resident in the EU returning with a favourable result recorded in its passport before leaving the EU/);
+  assert.match(titre.detail.en, /no new test is needed.*boosters stay valid without a gap/i);
+  assert.match(titre.detail.fa, /پیش از خروج در پاسپورت ثبت شده/);
+  assert.equal(titre.mandatory, false);
+  assert.match(cert.detail.en, /use its qualifying passport instead/);
+  assert.equal(cert.mandatory, false);
 });
 
 test('health certificates are not assumed to last 24 hours', () => {
