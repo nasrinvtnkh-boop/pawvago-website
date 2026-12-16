@@ -6767,7 +6767,10 @@
           "Dogs and cats must be identified with an electronic chip, and at least 6 months of rabies-vaccine validity must remain.",
           "Only permitted dog breeds may be imported; several breeds and their crosses are prohibited."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-12",
+        "extra_sources": [
+          "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf"
+        ]
       }
     },
     {
