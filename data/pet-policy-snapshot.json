@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "reviewed_on": "2026-12-12",
+  "reviewed_on": "2026-12-17",
   "quality": "Selected global airline directory, NOT a complete registry of every operating airline; reviewed pet rules are strictly separated from unreviewed carriers. No real-time flight inventory, seat or pet-space availability.",
   "source_scope": "Non-commercial personal dog/cat travel. Country entry coverage varies. Per-airline dates and official sources apply; null fields are unverified.",
   "airlines": [
@@ -3404,22 +3404,21 @@
       "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": "https://webtest.kuwaitairways.com/en/is/animals-on-board",
+      "source": "https://kuwaitairways.com/en/is/animals-on-board",
       "hold": {
         "allowed": true,
         "max_combined_kg": null,
         "dimensions_cm": null,
         "source": "https://kuwaitairways.com/en/is/animals-on-board",
         "requires_hard_crate": true,
-        "notes": "Pets only in a pet carrier in the hold as checked baggage. Since 1 September 2023 no live animals on itineraries transiting Kuwait; UK–Kuwait pets as cargo only."
+        "notes": "Pets only in a pet carrier in the hold, charged as excess baggage. Since 1 September 2023 no live animals on itineraries transiting Kuwait. London–Kuwait: checked baggage or cargo; Kuwait–London: freight with air waybill only (not on Kuwait–Manchester)."
       },
-      "notes": "No pets in the cabin. Pets travel only in a pet carrier in the hold as checked baggage. Since 1 September 2023 no live animals on journeys that transit Kuwait (cargo or baggage); from the UK pets go as cargo, to Kuwait only.",
-      "notes_fa": "کابین مجاز نیست. فقط به‌صورت بار همراه در بخش بار. از ۱ سپتامبر ۲۰۲۳ حمل حیوان در سفرهای ترانزیتی از کویت ممنوع است.",
+      "notes": "No pets in the cabin (service dogs only on US flights KU117/118). Pets travel in the hold as excess baggage, paid at check-in. Since 1 September 2023 no live animals on journeys that transit Kuwait (cargo or baggage). From London to Kuwait pets may go as checked baggage or cargo; Kuwait to London as freight only.",
+      "notes_fa": "کابین مجاز نیست (به‌جز سگ خدماتی در پروازهای آمریکا). حیوان به‌صورت بار اضافه در بخش بار حمل می‌شود. از ۱ سپتامبر ۲۰۲۳ حمل حیوان در سفرهای ترانزیتی از کویت ممنوع است. از لندن به کویت به‌صورت بار همراه یا کارگو؛ از کویت به لندن فقط کارگو.",
       "sources": [
-        "https://webtest.kuwaitairways.com/en/is/animals-on-board",
         "https://kuwaitairways.com/en/is/animals-on-board"
       ],
-      "reviewed_on": "2026-12-12"
+      "reviewed_on": "2026-12-17"
     },
     {
       "id": "LA",
@@ -5651,7 +5650,7 @@
         ]
       },
       "notes": "Cabin requires a soft carrier up to 41 × 25.4 × 21.5 cm. Checked pet + rigid kennel: 45 kg, up to 101 × 68 × 81 cm. Brachycephalic and strong breeds cannot use ordinary checked baggage. Destination, heat and holiday embargoes apply; no pets to/from UK, Ireland, Barbados or Jamaica, or Hawaii.",
-      "reviewed_on": "2026-12-06",
+      "reviewed_on": "2026-12-17",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
@@ -6106,7 +6105,7 @@
           "Entry rules follow MERCOSUR Resolution No. 20/2024 for domestic dogs and cats. Up to 5 dogs or cats count as pets; 6 or more are treated as a commercial import."
         ],
         "us_source": "https://www.aphis.usda.gov/pet-travel-us-paraguay",
-        "reviewed_on": "2026-12-13"
+        "reviewed_on": "2026-12-17"
       }
     },
     {
@@ -6536,9 +6535,14 @@
           "Animals arriving from outside the United States or Puerto Rico are subject to U.S. Virgin Islands rules and federal USDA import rules and inspection."
         ],
         "us_checklist": [
-          "From the U.S. mainland or Puerto Rico: get a health inspection and health certificate from an accredited veterinarian within 10 days of arrival."
+          "From the U.S. mainland or Puerto Rico: get a health inspection and health certificate from an accredited veterinarian within 10 days of arrival, and email it to the VIDA Division of Veterinary Services at least 1 business day before arrival. No import permit is needed (interstate travel).",
+          "Dogs and cats must be currently vaccinated against rabies (or have an adequate FAVN titre within 12 months of travel); after a first vaccination, 10 days must pass before arrival. Animals too young to be vaccinated are not allowed entry.",
+          "Pets coming from U.S. states with active New World screwworm infested zones must be current on an FDA-approved isoxazoline parasite treatment (e.g. Bravecto, Credelio, Simparica, NexGard); the product and date go on the health certificate."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-17",
+        "extra_sources": [
+          "https://doa.vi.gov/visit-the-usvi/"
+        ]
       },
       "us_territory": true
     },
@@ -6824,7 +6828,7 @@
           "From non-designated regions (all except Iceland, Australia, New Zealand, Fiji, Hawaii and Guam): microchip, at least two rabies vaccinations, a rabies antibody test of at least 0.5 IU/ml, then arrival at least 180 days after the blood sample; any shortfall is spent in quarantine.",
           "Notify the Animal Quarantine Service at the port of arrival at least 40 days before arrival."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-17"
       }
     },
     {
@@ -7964,11 +7968,11 @@
     "reviewed": 163,
     "unverified": 1,
     "scope": "Major and regionally relevant passenger airlines; not an exhaustive list of all licensed airlines worldwide.",
-    "updated_on": "2026-12-16",
+    "updated_on": "2026-12-17",
     "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default.",
     "ceased": 1
   },
-  "updated_on": "2026-12-16",
+  "updated_on": "2026-12-17",
   "gb_requirements": {
     "source": "https://www.gov.uk/bring-pet-to-great-britain/which-pet-travel-document",
     "blood_test_source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
