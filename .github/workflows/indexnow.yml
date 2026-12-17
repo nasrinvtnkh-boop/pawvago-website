@@ -1,0 +1,47 @@
+name: Notify Bing (IndexNow)
+
+# Bing powers much of ChatGPT search. IndexNow tells Bing (and Yandex, Seznam, Naver) which pages changed,
+# so they are crawled within hours instead of waiting for Bing to discover the site.
+on:
+  schedule:
+    - cron: '41 5 * * *'   # daily: pages whose sitemap <lastmod> changed in the last 2 days
+  push:
+    branches: [main]
+    paths: ['data/**', 'api/airline-page.js', 'api/places-page.js', 'api/guide-page.js', 'api/sitemap.js', '*.html', 'fr/**']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every URL in the sitemap'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Only list what would be submitted'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pawvago-indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Wait for the Vercel deployment after a push
+        if: github.event_name == 'push'
+        run: sleep 240
+      - name: Submit changed pages
+        run: >
+          node scripts/indexnow-submit.mjs
+          ${{ (github.event_name == 'workflow_dispatch' && inputs.all) && '--all' || '--days=2' }}
+          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
