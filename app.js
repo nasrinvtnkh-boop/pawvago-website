@@ -1868,6 +1868,12 @@ function render() {
   bindTripCard();
   mountChecklist();
   mountSmartReminders();
+  // The trip builder ("Plan a trip", with the route preview) also sits on the dashboard home, under the pet
+  // profile, once a pet is saved. Opened once, without scrolling; later redraws keep what the member typed.
+  if (pet && window.PawVagoMembers && !window.PawVagoMembers.isOpen?.()) {
+    tripEditingId = trip?.id || null;
+    window.PawVagoMembers.openBuilder(trip || null, {scroll: false});
+  }
   $('add')?.addEventListener('click', openPet);
   $('edit')?.addEventListener('click', openPet);
 }

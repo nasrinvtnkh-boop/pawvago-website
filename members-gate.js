@@ -79,12 +79,12 @@
     note.hidden = true;
   }
 
-  function openBuilder(savedTrip = null) {
+  function openBuilder(savedTrip = null, {scroll = true} = {}) {
     open = true;
     editing = savedTrip;
     sync();
     fill(savedTrip);
-    setTimeout(() => lab.scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
+    if (scroll) setTimeout(() => lab.scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
   }
   function closeBuilder() { open = false; editing = null; sync(); }
   // Invitation / menu links: go to the dashboard trip card (it opens the builder when no trip is saved yet).
@@ -193,7 +193,7 @@
     if (muts.every(m => lab.contains(m.target))) return;
     schedule();
   }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
-  window.PawVagoMembers = {sync, openBuilder, closeBuilder};
+  window.PawVagoMembers = {sync, openBuilder, closeBuilder, isOpen: () => open};
   sync();
   window.addEventListener('load', () => {
     sync();
