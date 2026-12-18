@@ -442,6 +442,8 @@
     if (token !== airToken || !box.isConnected) return;
     const distance = airportsList ? window.PawVagoEngine.flightDistance(airportsList, {fromCity: q.fromCity, from: q.fromCountry, toCity: q.toCity, to: q.toCountry}, route) : null;
     const distanceBlock = flightDistanceHtml(distance);
+    // Dashboard only (CSS hides it on the homepage): the panel keeps the distance, airline results are further down.
+    const seeBelow = '<p class="pvj-see-below"><a href="#pv-airline-results">' + safe(tFa("See the airlines for your pet below ↓", "ایرلاین‌های مناسب حیوان شما را پایین‌تر ببینید ↓")) + '</a></p>';
     const preferred = normalizeSearch(ui.airlineName?.value.trim() || "");
     const all = window.PawVagoEngine.operators("air", {from: p.from.code, to: p.to.code, includeCeased: true}, {policy, route}).items;
     const items = preferred ? all.filter(i => normalizeSearch([i.id, i.name, ...(i.policy?.search_aliases || [])].join(" ")).includes(preferred)) : all;
@@ -518,7 +520,7 @@
       '<p>' + safe(tFa("Not verified - contact the operator. PawVago has not reviewed this airline's pet rules.", "تأیید نشده - با شرکت هواپیمایی تماس بگیرید. پاواگو قوانین حیوان این ایرلاین را بررسی نکرده است.")) + '</p></article>';
     const {potential, review, blocked} = analysis.groups;
     const group = (title, list, html) => list.length ? '<div class="pvj-match-group-heading"><span>' + safe(title) + '</span><small>' + list.length + '</small></div><div class="pvj-match-list">' + html + '</div>' : '';
-    box.innerHTML = distanceBlock + '<div class="pvj-match-overview"><div><strong>' + items.length + '</strong><small>' + safe(tFa("Airlines flying this route", "ایرلاین‌های این مسیر")) + '</small></div>' +
+    box.innerHTML = distanceBlock + seeBelow + '<div class="pvj-match-overview"><div><strong>' + items.length + '</strong><small>' + safe(tFa("Airlines flying this route", "ایرلاین‌های این مسیر")) + '</small></div>' +
       '<div><strong>' + potential.length + '</strong><small>' + safe(tFa("Pet accepted (initial screen)", "پذیرش حیوان (بررسی اولیه)")) + '</small></div>' +
       '<div><strong>' + (review.length + noPolicy.length) + '</strong><small>' + safe(tFa("To confirm with the airline", "نیازمند تأیید ایرلاین")) + '</small></div>' +
       '<div><strong>' + blocked.length + '</strong><small>' + safe(tFa("Pet not accepted", "عدم پذیرش حیوان")) + '</small></div></div>' + sourceNote +
