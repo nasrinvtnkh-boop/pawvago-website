@@ -1779,20 +1779,6 @@ function render() {
 
   content.innerHTML = `
 
-    <div class="dash-card">
-
-      <h2>
-        Welcome to PawVago
-      </h2>
-
-      <p>
-        ${escapeHtml(
-          user.email || ''
-        )}
-      </p>
-
-    </div>
-
 
     <div class="dash-card">
 
