@@ -11,6 +11,20 @@
   const failed=/error_code=|error=access_denied/.test(location.hash+location.search);
   if(failed&&!initial)note.textContent="This reset link has expired or was already used. Enter your email to get a new one.";
   client.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session)recovery()});
+  // Show / hide each password field, and say live whether the two match.
+  document.querySelectorAll("[data-eye]").forEach(b=>b.addEventListener("click",()=>{
+    const input=document.getElementById(b.dataset.eye),show=input.type==="password";
+    input.type=show?"text":"password";b.textContent=show?"Hide":"Show";
+    b.setAttribute("aria-pressed",String(show));b.setAttribute("aria-label",show?"Hide password":"Show password");
+  }));
+  const first=document.querySelector("#newpass"),second=document.querySelector("#confirm"),match=document.querySelector("#matchNote");
+  const checkMatch=()=>{
+    if(!second.value){match.textContent="";match.className="help";return}
+    const same=first.value===second.value;
+    match.textContent=same?"✓ The passwords match.":"✗ The passwords do not match yet.";
+    match.className="help "+(same?"ok":"bad");
+  };
+  first.addEventListener("input",checkMatch);second.addEventListener("input",checkMatch);
   email.addEventListener("submit",async(event)=>{event.preventDefault();
     const button=email.querySelector("button");button.disabled=true;note.textContent="Sending…";
     try{const{error}=await client.auth.resetPasswordForEmail(document.querySelector("#email").value.trim(),
@@ -24,8 +38,8 @@
     if(a.length<8){note.textContent="Use at least eight characters.";return}
     const button=password.querySelector("button");button.disabled=true;note.textContent="Updating…";
     try{const{error}=await client.auth.updateUser({password:a});if(error)throw error;
-      note.textContent="Your password was updated. You can now sign in on the PawVago website and app.";
-      password.hidden=true;await client.auth.signOut();
+      note.textContent="Your password was updated. You can now log in on the PawVago website and app.";
+      password.hidden=true;const go=document.querySelector("#loginLink");go.hidden=false;go.focus();await client.auth.signOut();
     }catch{note.textContent="Reset session expired or invalid. Request a fresh reset email.";button.disabled=false}
   });
 })();

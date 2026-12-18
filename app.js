@@ -2396,3 +2396,12 @@ function pvConversion(label) {
   try { if (window.rampify && typeof window.rampify.trackConversion === 'function') window.rampify.trackConversion({label}); }
   catch (e) { /* analytics must never break the app */ }
 }
+
+
+/* /#login (used after a password reset) opens the login dialog for signed-out visitors. */
+if (typeof location !== 'undefined' && location.hash === '#login') {
+  setTimeout(() => {
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!user) auth('login');
+  }, 700);
+}

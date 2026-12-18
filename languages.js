@@ -714,7 +714,7 @@
   const loadPack=lang=>new Promise(resolve=>{
     if(packs[lang])return resolve(packs[lang]);
     const script=document.createElement('script');
-    script.src='/i18n/'+lang+'.js?v=9';
+    script.src='/i18n/'+lang+'.js?v=10';
     script.onload=()=>resolve(packs[lang]||null);
     script.onerror=()=>resolve(null);
     document.head.append(script);
