@@ -110,8 +110,8 @@
     const docs = '<div class="pv-mode-docs"><h4>Documents</h4><p>Entry documents for your destination are the same for every transport option.</p>' +
       '<button type="button" class="pv-mode-link" data-pv-scroll="pvTimelineCard">See the document timeline ↓</button></div>';
     let live = '';
-    if (mode === 'air') live = '<div class="pv-mode-live"><h4>Airline matches</h4><p>Airlines for your route are compared below, with cabin and hold rules from official airline sources.</p>' +
-      '<button type="button" class="pv-mode-link" data-pv-scroll="pvAirStart">See airline matches ↓</button></div>';
+    // Air: no extra 'Airline matches' box; the journey preview has its own link to the airline cards.
+    if (mode === 'air') live = '';
     else live = '<div class="pv-mode-live pvj-ground" id="pvModeGround" aria-live="polite"><p class="pvj-ground-loading">' +
       (mode === 'rail' ? 'Loading train operator rules…' : 'Calculating the road route…') + '</p></div>';
     // pvModeDocsSlot: the trip builder's document checklist and 'Before you book' notes move here (dashboard-docs.js).
