@@ -6732,18 +6732,19 @@
       "name": "United Arab Emirates",
       "region": "Middle East",
       "pet_entry": {
-        "source": "https://www.moccae.gov.ae/en/services/export-import-services/import-permit-pets.aspx",
+        "source": "https://www.moccae.gov.ae/en/services/import-permit-pets",
         "extra_sources": [
           "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates",
           "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
         ],
         "checklist": [
-          "Obtain a MOCCAE import permit before travel; it is valid for 30 days.",
-          "Each person may import at most 2 cats, 2 dogs, or 1 cat and 1 dog per year; pets must be microchipped and at least 15 weeks old.",
-          "Pets from countries the UAE classes as high-risk for rabies need a rabies antibody titre of at least 0.5 IU/ml.",
+          "Obtain a MOCCAE import permit through the MOCCAE website before travel; it is valid for 90 days from issue, and pets cannot be imported on an expired permit.",
+          "Each person may import at most 2 cats, 2 dogs, or 1 cat and 1 dog per year (returning resident pets excepted). Pets must have a permanent microchip and be at least 12 weeks old from low-risk countries, or at least 15 weeks old from high-risk countries.",
+          "Pets from countries the UAE classes as high-risk for rabies need a rabies antibody titre of at least 0.5 IU/ml from an approved laboratory, taken at least 21 days after a first rabies vaccination; the test result is valid for 365 days if the vaccination stays valid. Rabies vaccination must be given at 12 weeks or older.",
+          "Internal and external parasite treatment must be given within 14 days before shipment and recorded on the health certificate or passport. Several dog breeds are banned (including Pit Bull and Staffordshire types, American Bully, Fila Brasileiro, Dogo Argentino, Tibetan, Neapolitan and French Mastiffs, Boerboel, Bullmastiff, Cane Corso, Bully Kutta, Presa Canario and Tosa); Bengal and Serval cats need a fifth-generation pedigree certificate.",
           "How a pet may arrive depends on the airline: Etihad carries small dogs and cats (up to 8 kg with carrier) in the cabin into Abu Dhabi, with a MOCCAE import permit naming Zayed International Airport as port of entry and a health certificate signed within 5 days of travel; Emirates and flydubai carry pets into Dubai as cargo only. Confirm with your airline."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-18"
       }
     },
     {
