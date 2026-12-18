@@ -429,3 +429,4 @@
 .pv-mode-docs-slot a.pvj-source-link:hover { color: #14263D; }
 .pv-mode-docs-slot .pvj-docs-footnote { color: #4F5F70; font-size: 12px; }
 #pvTimelineCard { scroll-margin-top: 110px; }
+.pv-smart-notice { color: #1B6B3A; font-weight: 600; margin: 8px 0 12px; }

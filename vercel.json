@@ -96,6 +96,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/reminder-confirm",
+      "destination": "/api/route?action=reminder-confirm"
+    },
+    {
       "source": "/api/place-event",
       "destination": "/api/pet-places?action=event"
     },

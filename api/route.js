@@ -1,9 +1,12 @@
 import { allow } from '../lib/rate-limit.js';
 import { flightRoutesHandler } from '../lib/flight-routes.js';
 import { summarizeTransit, rankStations } from '../lib/rail-route.js';
+import { reminderConfirmHandler } from '../lib/reminder-confirm.js';
 export default async function handler(req, res) {
   // /api/flight-routes is rewritten here (Hobby plan: max 12 functions). Air route verification.
   if (req.query?.action === 'flights') return flightRoutesHandler(req, res);
+  // /api/reminder-confirm: Smart Timeline confirmation email (lib/reminder-confirm.js).
+  if (req.query?.action === 'reminder-confirm') return reminderConfirmHandler(req, res);
   // GET ?start=lon,lat&end=lon,lat is accepted for simple checks; the site uses POST.
   if (req.method === 'GET' && req.query?.start && req.query?.end) {
     req.body = { start: String(req.query.start).split(',').map(Number), end: String(req.query.end).split(',').map(Number),

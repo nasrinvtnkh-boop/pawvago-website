@@ -103,15 +103,18 @@
     en: {offTitle: 'Get reminders before your trip', offText: 'PawVago emails you on the right days: vaccines, the vet’s health letter and the packing box the day before.',
       on: 'Activate Smart Timeline', onTitle: 'Smart Timeline is on', onText: email => `Reminders are sent to ${email}.`, off: 'Turn off reminders',
       sent: 'sent', next: 'Reminder', none: 'No more reminders for this trip.', busy: 'Saving…', error: 'Could not save. Please try again.',
-      needDate: 'Add a travel date to your trip to get reminders.'},
+      needDate: 'Add a travel date to your trip to get reminders.',
+      confirm: email => `A confirmation email is on its way to ${email}. Check your spam folder if you do not see it.`, confirmFail: 'Reminders are on, but the confirmation email could not be sent.',},
     fr: {offTitle: 'Recevez des rappels avant votre voyage', offText: 'PawVago vous écrit au bon moment : vaccins, certificat de bonne santé du vétérinaire et sac de voyage la veille.',
       on: 'Activer la Smart Timeline', onTitle: 'La Smart Timeline est activée', onText: email => `Les rappels sont envoyés à ${email}.`, off: 'Désactiver les rappels',
       sent: 'envoyé', next: 'Rappel', none: 'Plus de rappel pour ce voyage.', busy: 'Enregistrement…', error: 'Enregistrement impossible. Réessayez.',
-      needDate: 'Ajoutez une date de voyage pour recevoir des rappels.'},
+      needDate: 'Ajoutez une date de voyage pour recevoir des rappels.',
+      confirm: email => `Un e-mail de confirmation part vers ${email}. Vérifiez vos spams si vous ne le voyez pas.`, confirmFail: 'Les rappels sont activés, mais l’e-mail de confirmation n’a pas pu partir.',},
     fa: {offTitle: 'پیش از سفر یادآوری بگیرید', offText: 'پاواگو در روزهای درست به شما ایمیل می‌زند: واکسن‌ها، نامهٔ سلامت دامپزشک و باکس وسایل یک روز قبل از سفر.',
       on: 'فعال کردن تایم‌لاین هوشمند', onTitle: 'تایم‌لاین هوشمند فعال است', onText: email => `یادآوری‌ها به ${email} فرستاده می‌شوند.`, off: 'خاموش کردن یادآوری‌ها',
       sent: 'فرستاده شد', next: 'یادآوری', none: 'یادآوری دیگری برای این سفر نمانده.', busy: 'در حال ذخیره…', error: 'ذخیره نشد. دوباره امتحان کنید.',
-      needDate: 'برای گرفتن یادآوری، تاریخ سفر را وارد کنید.'}
+      needDate: 'برای گرفتن یادآوری، تاریخ سفر را وارد کنید.',
+      confirm: email => `یک ایمیل تأیید به ${email} فرستاده شد. اگر آن را نمی‌بینید، پوشه‌ی اسپم را هم نگاه کنید.`, confirmFail: 'یادآوری‌ها فعال شد، اما ایمیل تأیید فرستاده نشد.',}
   };
   const langOf = () => { const l = (root.document?.documentElement.lang || 'en').slice(0, 2); return UI[l] ? l : 'en'; };
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -140,11 +143,21 @@
     }
   }
 
+  // One confirmation email when reminders are turned on (api/unsubscribe.js, action reminder-confirm).
+  async function confirmEmail(client, tripId) {
+    try {
+      const token = (await client.auth.getSession())?.data?.session?.access_token;
+      if (!token || typeof fetch !== 'function') return false;
+      const r = await fetch('/api/reminder-confirm', {method: 'POST', headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json'},
+        body: JSON.stringify({tripId})});
+      return r.ok;
+    } catch (_) { return false; }
+  }
   async function mount(box, ctx) {
     const {client, userId, email, trip} = ctx;
     if (!box || !client || !userId || !trip?.id) return;
     const T = UI[langOf()];
-    const state = {rows: [], busy: false, error: ''};
+    const state = {rows: [], busy: false, error: '', notice: ''};
     const render = () => {
       const date = trip.travel_date || trip.date;
       if (!date) { box.innerHTML = `<p class="pv-muted">${esc(T.needDate)}</p>`; return; }
@@ -159,6 +172,7 @@
         <strong>${esc(r.title?.[l] || r.title?.en)}</strong></li>`).join('');
       box.innerHTML = `<div class="pv-smart-on"><strong>✓ ${esc(T.onTitle)}</strong><p class="pv-muted">${esc(T.onText(email || ''))}</p>
         ${list ? `<ol class="pv-smart-list">${list}</ol>` : `<p class="pv-muted">${esc(T.none)}</p>`}
+        ${state.notice ? `<p class="pv-smart-notice" role="status">${esc(state.notice)}</p>` : ''}
         <button type="button" class="btn ghost pv-smart-toggle" data-smart="off"${state.busy ? ' disabled' : ''}>${esc(state.busy ? T.busy : T.off)}</button>
         ${state.error ? `<p class="pv-smart-error" role="alert">${esc(T.error)}</p>` : ''}</div>`;
     };
@@ -172,9 +186,12 @@
       const button = event.target.closest('[data-smart]');
       if (!button || state.busy) return;
       state.busy = true; state.error = ''; render();
-      try { await setEnabled(client, ctx, button.dataset.smart === 'on'); await load(); }
+      const turningOn = button.dataset.smart === 'on';
+      state.notice = '';
+      try { await setEnabled(client, ctx, turningOn); await load(); }
       catch (e) { console.error('Smart Timeline:', e?.message || e); state.error = 'save'; }
       state.busy = false; render();
+      if (turningOn && !state.error) { state.notice = await confirmEmail(client, trip.id) ? T.confirm(email || '') : T.confirmFail; render(); }
     });
   }
 
