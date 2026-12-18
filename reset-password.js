@@ -7,6 +7,9 @@
   const initial=location.hash.includes("type=recovery")||location.search.includes("type=recovery");
   const recovery=()=>{email.hidden=true;password.hidden=false;note.textContent="Choose a new password for your PawVago account."};
   if(initial)recovery();
+  // An expired or already-used email link comes back with an error in the address instead of a session.
+  const failed=/error_code=|error=access_denied/.test(location.hash+location.search);
+  if(failed&&!initial)note.textContent="This reset link has expired or was already used. Enter your email to get a new one.";
   client.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session)recovery()});
   email.addEventListener("submit",async(event)=>{event.preventDefault();
     const button=email.querySelector("button");button.disabled=true;note.textContent="Sending…";
