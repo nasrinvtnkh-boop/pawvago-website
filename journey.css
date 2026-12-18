@@ -393,3 +393,8 @@
 /* Fields the trip checker no longer asks for stay hidden even where a label/details rule sets display. */
 .pvj-form [hidden]{display:none !important}
 .pvj-form .pvj-fields-two:has(> label[hidden]){grid-template-columns:1fr}
+
+/* Dashboard: the journey preview panel already shows the flight distance and verified routes,
+   so the "Airlines matching your pet" card below does not repeat them. Browsers without :has()
+   keep the old behaviour (shown twice) rather than losing the information. */
+#dashboardView:has(#pvj-air-box .pvj-distance) .pv-air-only > .pvj-distance { display: none !important; }
