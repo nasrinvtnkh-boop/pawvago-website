@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "reviewed_on": "2026-12-17",
+  "reviewed_on": "2026-12-18",
   "quality": "Selected global airline directory, NOT a complete registry of every operating airline; reviewed pet rules are strictly separated from unreviewed carriers. No real-time flight inventory, seat or pet-space availability.",
   "source_scope": "Non-commercial personal dog/cat travel. Country entry coverage varies. Per-airline dates and official sources apply; null fields are unverified.",
   "airlines": [
@@ -6871,10 +6871,10 @@
         "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
         "checklist": [
           "Obtain an AFCD Special Permit in advance for every dog or cat entering or transiting Hong Kong.",
-          "Quarantine depends on the origin group: usually none for Group I/II if all permit terms are met, at least 30 days for Group IIIA, and at least 4 months for all other countries (Group IIIB). Book quarantine space early.",
+          "Quarantine depends on the origin group: usually none for Group I/II if all permit terms are met, at least 30 days for Group IIIA, and at least 120 days for all other countries (Group IIIB). Book quarantine space early.",
           "Dogs 5 months or older must get a Hong Kong dog licence on arrival."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-18"
       }
     },
     {
@@ -6955,13 +6955,15 @@
         "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz",
         "extra_sources": [
           "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz/bringing-cats-and-dogs-to-nz-using-the-2026-import-health-standard/step-by-step-guide-to-bringing-cats-and-dogs-to-nz-2026",
-          "https://www.mpi.govt.nz/dmsdocument/1575/direct"
+          "https://www.mpi.govt.nz/dmsdocument/1575/direct",
+          "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz/bringing-cats-and-dogs-to-nz-using-the-2026-import-health-standard"
         ],
         "checklist": [
           "Cats and dogs may only come from MPI-approved countries; all except those from Australia need an MPI import permit.",
           "Pets from countries other than Australia go straight to an MPI-approved quarantine facility for at least 10 days.",
           "Some cat and dog types and breeds are banned.",
-          "MPI's new Cats and Dogs Import Health Standard (2026) applies from 1 July 2026; the 2021 standard is still accepted during a 9-month transition, and from 1 April 2027 all cats and dogs must meet the 2026 requirements. Check which standard applies with MPI or your pet transporter."
+          "MPI's new Cats and Dogs Import Health Standard (2026) applies from 1 July 2026; the 2021 standard is still accepted during a 9-month transition, and from 1 April 2027 all cats and dogs must meet the 2026 requirements. Check which standard applies with MPI or your pet transporter.",
+          "From 1 April 2027, cats and dogs exported from a category 2 or 3 country need an official identification (ID) check at least 6 months before export; MPI says these pre-export ID checks needed to start from 1 October 2026."
         ],
         "reviewed_on": "2026-12-06"
       }
@@ -6977,6 +6979,7 @@
         ],
         "checklist": [
           "Apply for a veterinary import permit from the Director: Animal Health before travel; present the original permit and veterinary health certificate at the port of entry.",
+          "The veterinary health certificate must be completed in English by an authorised veterinarian within 10 days of departure; the permit usually takes 3–5 working days to issue after approval.",
           "All dogs and cats must be permanently identified with a microchip."
         ],
         "reviewed_on": "2026-12-06"
@@ -7139,15 +7142,17 @@
       "name": "Taiwan",
       "region": "Asia",
       "pet_entry": {
-        "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-taiwan",
+        "source": "https://law.moa.gov.tw/EngLawContent.aspx?id=526",
         "extra_sources": [
-          "https://www.taiwanembassy.org/uploads/sites/116/2026/03/Quarantine-Requirements-for-the-Importation-of-Dogs-and-Cats.pdf"
+          "https://www.taiwanembassy.org/uploads/sites/116/2026/03/Quarantine-Requirements-for-the-Importation-of-Dogs-and-Cats.pdf",
+          "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-taiwan"
         ],
         "checklist": [
           "Apply to APHIA for an import quarantine permit before arrival; rules differ for rabies-free and rabies-infected origins.",
-          "From rabies-infected countries: microchip, inactivated rabies vaccine, and a rabies antibody titre of at least 0.5 IU/ml from a WOAH or APHIA-designated laboratory. Quarantine applies unless the exemption conditions are met."
+          "From rabies-infected countries: microchip, inactivated rabies vaccine, and a rabies antibody titre of at least 0.5 IU/ml from a WOAH or APHIA-designated laboratory. Quarantine applies unless the exemption conditions are met.",
+          "Under the Ministry of Agriculture's dog and cat import requirements (Attachment 6), a compliant dog or cat from a country not recognised as rabies-free is held 7 days in a post-entry quarantine facility; from rabies-free countries, apply for the permit at least 20 days before entry."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-18"
       }
     },
     {
@@ -7968,11 +7973,11 @@
     "reviewed": 163,
     "unverified": 1,
     "scope": "Major and regionally relevant passenger airlines; not an exhaustive list of all licensed airlines worldwide.",
-    "updated_on": "2026-12-17",
+    "updated_on": "2026-12-18",
     "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default.",
     "ceased": 1
   },
-  "updated_on": "2026-12-17",
+  "updated_on": "2026-12-18",
   "gb_requirements": {
     "source": "https://www.gov.uk/bring-pet-to-great-britain/which-pet-travel-document",
     "blood_test_source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
