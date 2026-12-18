@@ -6884,11 +6884,11 @@
       "pet_entry": {
         "source": "https://avs.nparks.gov.sg/pets/importing-exporting-a-pet/import/dogs-and-cats/",
         "checklist": [
-          "Apply for a cat/dog licence and then an NParks/AVS import licence before arrival; the pet must be at least 12 weeks old at export.",
-          "Rules follow the exporting country's rabies-risk schedule (I, II or III): Schedule II/III need rabies vaccination and a serology test, and quarantine may apply.",
+          "Apply for a cat/dog licence and then an NParks/AVS import licence before arrival (the import licence is valid for 90 days); the pet must be at least 12 weeks old at export.",
+          "Rules follow the exporting country's rabies-risk schedule (I, II or III): Schedule II/III need rabies vaccination and a serology test (at least 0.5 IU/ml). From Schedule II countries a home or AQC quarantine of at least 10 days may apply; from Schedule III countries at least 30 days in the Animal Quarantine Centre is mandatory.",
           "Some dog and cat breeds are not allowed in Singapore."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-18"
       }
     },
     {
