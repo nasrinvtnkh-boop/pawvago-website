@@ -228,4 +228,13 @@
     schedule();
   }).observe(document.documentElement, {childList: true, subtree: true});
   window.addEventListener('load', schedule);
+
+  // Dashboard: choosing Air / Rail / Road in the trip builder ("How are you travelling?") also selects
+  // Air / Train / Car in "Travel options" below. Same keys on both sides (air, rail, road).
+  document.addEventListener('change', event => {
+    const input = event.target;
+    if (!input?.matches?.('#pvTripBuilderSlot input[name="pvj-mode"]') || !input.checked) return;
+    const button = document.querySelector('#pvTripPremium [data-pv-mode="' + input.value + '"]');
+    if (button && button.getAttribute('aria-pressed') !== 'true') button.click();
+  });
 })();
