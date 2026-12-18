@@ -74,6 +74,11 @@
       "permanent": true
     },
     {
+      "source": "/verified-trip-file.html",
+      "destination": "/verified-trip-file",
+      "permanent": true
+    },
+    {
       "source": "/privacy.html",
       "destination": "/privacy",
       "permanent": true
@@ -146,6 +151,10 @@
     {
       "source": "/about",
       "destination": "/about.html"
+    },
+    {
+      "source": "/verified-trip-file",
+      "destination": "/verified-trip-file.html"
     },
     {
       "source": "/privacy",
