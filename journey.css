@@ -399,12 +399,13 @@
    keep the old behaviour (shown twice) rather than losing the information. */
 #dashboardView:has(#pvj-air-box .pvj-distance) .pv-air-only > .pvj-distance { display: none !important; }
 
-/* Dashboard (signed-in trip builder): the journey preview panel shows only the flight distance.
-   Airline counts, cards, documents and sources are in the dashboard sections further down.
+/* Dashboard (signed-in trip builder): the journey preview panel keeps the route preview, flight distance,
+   airline counts and route source. Airline cards are in the dashboard sections further down; the documents
+   block moves to the trip panel's Documents section (dashboard-docs.js).
    On the homepage (visitors) the panel keeps everything. */
 .pvj-see-below { display: none; }
-#pvTripBuilderSlot #pvj-results:has(> #pvj-air-box) > :not(#pvj-air-box) { display: none !important; }
-#pvTripBuilderSlot #pvj-air-box > :not(.pvj-distance, .pvj-ground-loading, .pvj-see-below) { display: none !important; }
+#pvTripBuilderSlot #pvj-results:has(> #pvj-air-box) > :not(#pvj-air-box, .pvj-results-head) { display: none !important; }
+#pvTripBuilderSlot #pvj-air-box > :is(.pvj-match-group-heading, .pvj-match-list, .pvj-match-blocked-list) { display: none !important; }
 #pvTripBuilderSlot .pvj-see-below { display: block; margin: 16px 0 0; }
 #pvTripBuilderSlot .pvj-see-below a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
@@ -413,3 +414,18 @@
 #pvTripBuilderSlot .pvj-see-below a:hover { background: var(--pv-teal, #1F6F78); color: #fff; }
 #pvTripBuilderSlot .pvj-see-below a:focus-visible { outline: 3px solid var(--pv-gold-tag, #E3B35C); outline-offset: 3px; }
 #pv-airline-results { display: block; scroll-margin-top: 110px; }
+
+/* Dashboard: the documents block moved into the trip panel (white background). */
+.pv-mode-docs-slot:empty { display: none; }
+.pv-mode-docs-slot { margin-top: 14px; }
+.pv-mode-docs-slot .pvj-docs { margin-top: 0; border: 1px solid #E9E0D3; }
+.pv-mode-docs-slot .pvj-docs h4 { font-size: 16px; color: #14263D; }
+.pv-mode-docs-slot .pvj-docs > p, .pv-mode-docs-slot .pvj-docs label { font-size: 13px; }
+.pv-mode-docs-slot .pvj-docs > p { color: #4F5F70; }
+.pv-mode-docs-slot .pvj-diagnostic { background: #FBF0DA; border: 1px solid #E3B35C; color: #14263D; margin: 14px 0; }
+.pv-mode-docs-slot .pvj-diagnostic strong { color: #14263D; font-size: 15px; }
+.pv-mode-docs-slot .pvj-diagnostic p { color: #3D4B5A; font-size: 13px; }
+.pv-mode-docs-slot a.pvj-source-link { color: #17565E; font-size: 13px; margin: 4px 16px 0 0; }
+.pv-mode-docs-slot a.pvj-source-link:hover { color: #14263D; }
+.pv-mode-docs-slot .pvj-docs-footnote { color: #4F5F70; font-size: 12px; }
+#pvTimelineCard { scroll-margin-top: 110px; }

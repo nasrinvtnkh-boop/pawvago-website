@@ -1579,7 +1579,7 @@ function renderEngine() {
       <div class="pv-card pv-checklist-card"><div id="pvChecklist" aria-live="polite"></div></div>
 
 
-      <div class="pv-card">
+      <div class="pv-card" id="pvTimelineCard">
 
         <h3>
           Smart timeline

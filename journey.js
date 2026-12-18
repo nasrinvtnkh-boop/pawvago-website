@@ -758,6 +758,9 @@
       pieces.push('<div class="pvj-ground"><div id="pvj-road-box" aria-live="polite"></div>' + (window.PawVagoGround ? window.PawVagoGround.roadTips({snub}) : "") + '</div>');
     }
 
+    // Everything about documents (checklist, 'Before you book', official sources) in one block, so the
+    // dashboard can show it in its documents section (dashboard-docs.js). Visitors see it here unchanged.
+    const docStart = pieces.length;
     if (docItems.length) pieces.push('<div class="pvj-docs"><h4>Document preparation checklist</h4><p>Tick items as you verify them; this checklist is saved only on this screen.</p>' +
       docItems.map((item, i) => '<label><input type="checkbox" data-pvj-doc="' + i + '"><span>' + safe(item) + '</span></label>').join("") +
       '<progress id="pvj-doc-meter" value="0" max="' + docItems.length + '" aria-label="Checklist progress"></progress>' +
@@ -788,6 +791,7 @@
       .forEach(url => pieces.push(sourceLink(url, to.name + " supporting official source ↗")));
     if (to.region === "GB") pieces.push(sourceLink(policy.official_sources.gb_routes, "Approved routes into Great Britain ↗"));
     pieces.push('<p class="pvj-docs-footnote">Reference data last manually reviewed ' + safe(policy.reviewed_on) + '. Official sources may change without notice. No live inventory, veterinarian assessment, border clearance or booking is provided.</p>');
+    pieces.push('<div class="pvj-doc-pack">' + pieces.splice(docStart).join("") + '</div>');
     ui.results.innerHTML = pieces.join("");
     if (airJob) airJob();
     const ground = window.PawVagoGround;
