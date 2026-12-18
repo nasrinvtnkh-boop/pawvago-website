@@ -1,4 +1,4 @@
--- Pre-sale interest list for the €15 Verified Trip File (/verified-trip-file).
+-- Pre-sale interest list for the €7 Verified Trip File (/verified-trip-file).
 -- Insert-only for the public: nobody but the service role can read the list.
 create table if not exists public.trip_pack_interest (
   id bigint generated always as identity primary key,
