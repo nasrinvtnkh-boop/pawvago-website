@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method:'POST',
       headers:{'Authorization':'Bearer ' + key,'Content-Type':'application/json'},
-      signal:AbortSignal.timeout(25000), body:JSON.stringify({ model:process.env.OPENAI_MODEL || 'gpt-4o-mini', temperature:0.3, max_tokens:650,
+      signal:AbortSignal.timeout(25000), body:JSON.stringify({ model:process.env.OPENAI_MODEL || 'gpt-6-luna', reasoning_effort:'none', temperature:0.3, max_completion_tokens:650,
         messages:[{role:'system',content:'You are PawVago, a pet travel planning assistant. Help users with travel routes, airline pet policies, pet size and breed restrictions, documents, vaccinations and deadlines. Ask for origin, destination, travel date, transit points, airline, pet species, breed, weight and carrier dimensions as needed. Do not pretend to have real-time airline, border, or veterinary regulation data. Explicitly mark rules as unverified and tell users to confirm with the airline, official government/veterinary authority and veterinarian before booking. Never fabricate citations or guarantees. Respond in the user language. Avoid collecting sensitive personal information.'},...safeHistory,{role:'user',content:message}] })
     });
     if (!response.ok) return res.status(502).json({error:'The assistant is temporarily unavailable.'});
