@@ -291,12 +291,12 @@
         "snub_nosed_restricted": null,
         "max_linear_cm": 292
       },
-      "notes": "Soft, flexible cabin carriers only. Size depends on aircraft/class: many mainline Economy aircraft use 43 × 40 × 20 cm; regional aircraft and Business have different limits. Premium Economy and codeshares have restrictions. Checked pet + kennel: up to 45 kg and 292 cm total length + width + height; breed, weather and destination restrictions apply.",
-      "reviewed_on": "2026-12-06",
+      "notes": "Soft, flexible cabin carriers only. Size depends on aircraft/class: many mainline Economy aircraft use 43 × 40 × 20 cm; regional aircraft and Business have different limits. Premium Economy and codeshares have restrictions. Checked pet + kennel: up to 45 kg and 292 cm total length + width + height; breed, weather and destination restrictions apply. No pets as checked baggage or cargo from 18 December to 4 January; from 14 September to 14 January, Mexico City flights to/from Toronto and Montreal have extra checked-pet limits. From 1 November to 31 March, cats and dogs under 4.5 kg are not accepted in the hold.",
+      "reviewed_on": "2026-12-19",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "در کابین فقط کیف نرم و انعطاف‌پذیر. ابعاد به هواپیما و کلاس بستگی دارد؛ در اکونومی بسیاری از هواپیماها ۴۳ × ۴۰ × ۲۰ سانتی‌متر و در هواپیماهای منطقه‌ای و بیزنس متفاوت است. پریمیوم اکونومی و پروازهای اشتراکی محدودیت دارند. مجموع وزن حیوان و باکس بار حداکثر ۴۵ کیلوگرم و مجموع طول، عرض و ارتفاع ۲۹۲ سانتی‌متر است؛ نژاد، دما و مقصد باید تأیید شوند.",
+      "notes_fa": "در کابین فقط کیف نرم و انعطاف‌پذیر. ابعاد به هواپیما و کلاس بستگی دارد؛ در اکونومی بسیاری از هواپیماها ۴۳ × ۴۰ × ۲۰ سانتی‌متر و در هواپیماهای منطقه‌ای و بیزنس متفاوت است. پریمیوم اکونومی و پروازهای اشتراکی محدودیت دارند. مجموع وزن حیوان و باکس بار حداکثر ۴۵ کیلوگرم و مجموع طول، عرض و ارتفاع ۲۹۲ سانتی‌متر است؛ نژاد، دما و مقصد باید تأیید شوند. از ۱۸ دسامبر تا ۴ ژانویه هیچ حیوانی به‌صورت بار یا کارگو پذیرفته نمی‌شود؛ از ۱۴ سپتامبر تا ۱۴ ژانویه پروازهای مکزیکوسیتی به/از تورنتو و مونترال محدودیت بیشتری دارند. از ۱ نوامبر تا ۳۱ مارس گربه و سگ زیر ۴٫۵ کیلوگرم در بار پذیرفته نمی‌شوند.",
       "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
       "sources": [
         "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html",
@@ -6828,9 +6828,10 @@
         ],
         "checklist": [
           "From non-designated regions (all except Iceland, Australia, New Zealand, Fiji, Hawaii and Guam): microchip, at least two rabies vaccinations, a rabies antibody test of at least 0.5 IU/ml, then arrival at least 180 days after the blood sample; any shortfall is spent in quarantine.",
-          "Notify the Animal Quarantine Service at the port of arrival at least 40 days before arrival."
+          "Notify the Animal Quarantine Service at the port of arrival at least 40 days before arrival.",
+          "The first rabies vaccination must be given at 91 days of age or older (RNA and live-virus vaccines are not accepted), with the second dose at least 30 days later; a clinical inspection is required within 10 days before departure, and dogs and cats may arrive only through designated airports and seaports."
         ],
-        "reviewed_on": "2026-12-17"
+        "reviewed_on": "2026-12-19"
       }
     },
     {
