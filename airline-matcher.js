@@ -210,5 +210,7 @@
     };
   }
   root.PawVagoAirMatcher=Object.freeze({evaluate,shortNosedPolicy});
-})(window);
+  // Same screen on the server (the AI travel agent in lib/agent-tools.js); no effect in the browser.
+  if (typeof module !== "undefined" && module.exports) module.exports = root.PawVagoAirMatcher;
+})(typeof window !== "undefined" ? window : globalThis);
 

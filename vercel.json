@@ -221,6 +221,10 @@
     "api/route.js": {
       "maxDuration": 30,
       "includeFiles": "{data/airports.json,data/pet-policy-snapshot.json,travel-engine.js}"
+    },
+    "api/travel-assistant.js": {
+      "maxDuration": 60,
+      "includeFiles": "{data/pet-policy-snapshot.json,data/rail-pet-policies.json,data/destination-guides.json,data/places-cities.json,airline-matcher.js,breed-profile.js,compliance-engine.js,travel-engine.js}"
     }
   }
 }
