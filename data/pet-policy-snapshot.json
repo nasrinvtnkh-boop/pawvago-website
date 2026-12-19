@@ -6798,9 +6798,10 @@
       "pet_entry": {
         "source": "https://micor.agriculture.gov.au/live-animals/jordan/dogs",
         "checklist": [
-          "Jordan's Ministry of Agriculture told Australia on 27 November 2025 that it no longer issues import permits for pet cats and dogs. Confirm current rules with the Ministry before booking."
+          "Jordan's Ministry of Agriculture told Australia on 27 November 2025 that it no longer issues import permits for pet cats and dogs. Confirm current rules with the Ministry before booking.",
+          "Carry a veterinary health certificate stating the pet is free of rabies and has received rabies vaccination; only two pets of each species (cats and dogs) are permitted per traveller (MICoR, Jordanian Ministry of Agriculture advice)."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-19"
       }
     },
     {
@@ -7030,9 +7031,10 @@
           "https://www.mpi.govt.nz/dmsdocument/26545/direct"
         ],
         "checklist": [
-          "Carry an official health certificate and a valid rabies vaccination certificate; the vaccine must be given after microchipping and at least 21 days before travel. No import permit is required."
+          "Carry an official health certificate and a valid rabies vaccination certificate; the vaccine must be given after microchipping and at least 21 days before travel. No import permit is required.",
+          "The pet must have an ISO-compliant microchip, and the microchip number must appear on all documents."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-19"
       }
     },
     {
@@ -7978,7 +7980,7 @@
     "filtering": "Client-side query by airline name, IATA code and region. Unsupported airlines explicitly show Policy not verified, never Not allowed by default.",
     "ceased": 1
   },
-  "updated_on": "2026-12-18",
+  "updated_on": "2026-12-19",
   "gb_requirements": {
     "source": "https://www.gov.uk/bring-pet-to-great-britain/which-pet-travel-document",
     "blood_test_source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
