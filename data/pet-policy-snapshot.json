@@ -6394,9 +6394,15 @@
       "pet_entry": {
         "source": "https://doa.gov.ky/wp-content/uploads/2026/09/Cayman-Islands-Importation-Conditions-DOGS-AND-CATS-2026-Final.pdf",
         "checklist": [
-          "Obtain an import permit from the Department of Agriculture. Follow the applicable origin-specific microchip, vaccination, testing and certification conditions in the official guide."
+          "Obtain an Import Permit from the Department of Agriculture before travel (applications can be made up to six months in advance). Follow the origin-specific conditions in the official guide.",
+          "The pet needs an ISO-compliant microchip with proof of the implant date, up-to-date routine and rabies vaccinations, a rabies titre (blood) test, and tick and tapeworm treatments (Cayman Islands Customs & Border Control).",
+          "An Official Veterinary Health Certificate must be obtained within 14 days of travel."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-cayman-islands"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-cayman-islands",
+        "extra_sources": [
+          "https://gov.ky/web/cbc/trade/agricultural-requirements/dogs-cats"
+        ],
+        "reviewed_on": "2026-12-21"
       }
     },
     {
@@ -6479,9 +6485,13 @@
       "pet_entry": {
         "source": "https://borderforce.gov.tc/pets-food-plants",
         "checklist": [
-          "Obtain an animal import permit from the Department of Agriculture. A first-time arrival requires a single-entry permit. Prepare the other documents specified by Border Force."
+          "Obtain an animal import permit from the Department of Agriculture (agriculture@gov.tc). A first-time arrival requires a single-entry permit.",
+          "Carry an International Health Certificate endorsed by the exporting country's competent authority, plus vaccination and microchip records, the rabies titre test and blood results, and a spay/neuter certificate, as specified by Border Force.",
+          "Notify the Department of Agriculture at least 48 hours before arrival; all animals are inspected at the port of entry.",
+          "Prohibited dog breeds (including crosses): Dogo Argentino, American Pit Bull Terrier, American Staffordshire Terrier, American Bulldog, Japanese Tosa, Perro de Presa Canario and Fila Brasileiro. Other large breeds (e.g. Rottweiler, Boerboel) are restricted: contact the Department of Agriculture."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-turks-caico-islands"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-turks-caico-islands",
+        "reviewed_on": "2026-12-21"
       }
     },
     {
