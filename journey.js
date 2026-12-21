@@ -910,8 +910,17 @@
     $("pvj-length"),$("pvj-width"),$("pvj-height"),
     $("pvj-crate-length"),$("pvj-crate-width"),$("pvj-crate-height")
   ].forEach(el => {
-    el.addEventListener("change",rerender);
-    if (el.matches && el.matches('input:not([type="checkbox"])')) el.addEventListener("input",rerender);
+    // Blur fires change between pointerdown and click. Replacing the result card
+    // again for the same value would discard the first tap on its sign-up button.
+    let renderedValue;
+    if (el.matches('input:not([type="checkbox"])')) {
+      el.addEventListener("input", () => { renderedValue = el.value; rerender(); });
+    }
+    el.addEventListener("change", () => {
+      const duplicate = renderedValue === el.value;
+      renderedValue = undefined;
+      if (!duplicate) rerender();
+    });
   });
   form.querySelectorAll('input[name="pvj-mode"],input[name="pvj-placement"]').forEach(el =>
     el.addEventListener("change",rerender));

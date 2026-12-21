@@ -365,6 +365,7 @@ test('places link and exact city input work on mobile, and a pending signup keep
     sb.auth.signUp = async () => ({data:{user:{id:'fixture'},session:null}});
   });
   await card.locator('[data-pv-auth="signup"]').click();
+  await expect(page.locator('#authModal')).toBeVisible();
   await page.locator('#email').fill('test@example.invalid');
   await page.locator('#password').fill('testing123');
   await page.locator('#authSubmit').click();
@@ -375,4 +376,35 @@ test('places link and exact city input work on mobile, and a pending signup keep
   await expect(destination).toHaveValue('Yerevan, Armenia');
   await expect(page.locator('#pvj-date')).toHaveValue('2027-03-16');
   expect(await page.evaluate(() => Boolean(user))).toBe(false);
+
+  // Simulate returning from the email link. No account, email, pet or trip reaches a live service.
+  await page.evaluate(async () => {
+    const rows = {};
+    window.fixtureRows = rows;
+    sb.auth.getSession = async () => ({data:{session:{user:{id:'fixture',email_confirmed_at:'confirmed'}}}});
+    sb.from = table => ({
+      select(){return this;}, eq(){return this;}, order(){return this;}, limit(){return this;},
+      maybeSingle:async () => ({data:rows[table] || null}),
+      insert(data){rows[table]={...data,id:'fixture-'+table};return this;},
+      single:async () => ({data:rows[table]})
+    });
+    loadTravelData = async () => {};
+    await refresh();
+  });
+  await expect(page.locator('#petModal')).toBeVisible();
+  await expect(page.locator('#species')).toHaveValue('Dog');
+  await expect(page.locator('#weight')).toHaveValue('6');
+  await expect(page.locator('#breed')).toHaveValue('Shih Tzu');
+  await page.locator('#petName').fill('Sample');
+  await page.locator('#petForm button[type="submit"]').click();
+  await expect(page.locator('#pvTripBuilderSlot #pvj-origin-city')).toHaveValue('Paris, France');
+  await expect(destination).toHaveValue('Yerevan, Armenia');
+  await expect(page.locator('#pvj-date')).toHaveValue('2027-03-16');
+  await expect(page.locator('#pvj-from')).toHaveValue('FR');
+  await expect(page.locator('#pvj-to')).toHaveValue('AM');
+  await expect(card).toHaveCount(0);
+  expect(await page.evaluate(() => Object.keys(window.fixtureRows))).toEqual(['pets']);
+  await page.locator('#pvj-form .pvj-submit').click();
+  await expect.poll(() => page.evaluate(() => window.fixtureRows.trips?.destination_country)).toBe('Armenia');
+  expect(await page.evaluate(() => localStorage.getItem('pawvago:pending-journey:v1'))).toBeNull();
 });
