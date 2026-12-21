@@ -187,7 +187,7 @@
       return out;
     }
 
-    const entry = to.pet_entry;
+    const entry = to.pet_entry?.source_origins && !to.pet_entry.source_origins.includes(from.code) ? null : to.pet_entry;
     const list = (from.code === 'US' && entry?.us_checklist) || entry?.checklist || [];
     const source = (from.code === 'US' && entry?.us_source) || entry?.source || null;
     if (list.length && source) {

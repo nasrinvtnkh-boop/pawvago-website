@@ -18,7 +18,7 @@
     GR:'Athens|آتن;Thessaloniki;Heraklion', FI:'Helsinki|هلسینکی;Tampere;Turku',
     IE:'Dublin|دوبلین;Cork;Galway', MT:'Valletta|والتا;Sliema', NO:'Oslo|اسلو;Bergen;Tromsø|ترومسو;Stavanger',
     CH:'Geneva|Genève|ژنو;Zurich|Zürich|زوریخ;Basel|Bâle;Bern;Lausanne',
-    AM:'Yerevan|ایروان;Gyumri', IR:'Tehran|تهران;Tabriz|تبریز;Shiraz|شیراز;Isfahan|اصفهان;Mashhad|مشهد'
+    AM:'Yerevan|Erevan|Ereván|ایروان;Gyumri', IR:'Tehran|تهران;Tabriz|تبریز;Shiraz|شیراز;Isfahan|اصفهان;Mashhad|مشهد'
   };
   const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').replace(/ي/g,'ی').replace(/ك/g,'ک').toLowerCase().trim();
   const localCities = Object.entries(cities).flatMap(([code, names]) =>
@@ -63,7 +63,21 @@
       }
       input.dispatchEvent(new Event('change', {bubbles:true}));
     }
+    // A tab or Enter can commit an exact, unambiguous city. Never accept a prefix.
+    function exactCity() {
+      if (!input.dataset.combined || country?.value || list.hidden) return null;
+      const parts = input.value.split(',').map(normalize);
+      if (parts.length > 2 || !parts[0]) return null;
+      const names = new Intl.DisplayNames([document.documentElement.lang || 'en'], {type:'region'});
+      const english = new Intl.DisplayNames(['en'], {type:'region'});
+      const matches = candidates.filter(city =>
+        [city.name, ...(city.aliases || [])].some(name => normalize(name) === parts[0]) &&
+        (parts.length === 1 || [city.code, names.of(city.code), english.of(city.code)].map(normalize).includes(parts[1])));
+      return matches.length === 1 ? matches[0] : null;
+    }
+    let candidates = [];
     function draw(results) {
+      candidates = results;
       const locale = document.documentElement.lang || 'en';
       const names = new Intl.DisplayNames([locale], {type:'region'});
       items = results.slice(0, 7);
@@ -83,13 +97,14 @@
       list.hidden = !items.length;
       input.setAttribute('aria-expanded', String(items.length > 0));
     }
-    input.addEventListener('input', () => {
+    function search() {
       picked.delete(input);
       close();
       const query = input.value.trim();
       const code = country?.value || '';
       if (query.length < 2 || query.length > 65) return;
-      const term = normalize(query);
+      const term = normalize(query.split(',')[0]);
+      if (term.length < 2) return;
       const local = localCities.filter(city => allowed(city.code) && (!code || city.code === code) &&
         [city.name, ...city.aliases].some(name => normalize(name).startsWith(term)));
       draw(local);
@@ -98,7 +113,7 @@
           !local.some(entry => entry.code === city.code && normalize(entry.name) === normalize(city.name)));
         draw([...local, ...extended]);
       }
-      const cacheKey = code + ':' + term;
+      const cacheKey = code + ':' + normalize(query);
       if (cache.has(cacheKey)) { merge(cache.get(cacheKey)); return; }
       timer = setTimeout(async () => {
         const current = new AbortController();
@@ -115,13 +130,23 @@
         } catch (_) { /* Local suggestions remain available. */ }
         finally { if (request === current) request = null; }
       }, 300);
-    });
+    }
+    input.addEventListener('input', search);
+    input.addEventListener('focus', () => { if (input.dataset.combined && !country?.value && input.value) search(); });
     country?.addEventListener('change', close);
-    input.addEventListener('blur', close);
+    input.addEventListener('blur', () => {
+      const match = exactCity();
+      if (match) select(match);
+      else close();
+    });
     input.addEventListener('keydown', event => {
       if (list.hidden || event.isComposing) return;
       if (event.key === 'Escape') { event.preventDefault(); close(); return; }
-      if (event.key === 'Enter' && active >= 0) { event.preventDefault(); select(items[active]); return; }
+      if (event.key === 'Enter') {
+        const match = active >= 0 ? items[active] : exactCity();
+        if (match) { event.preventDefault(); select(match); }
+        return;
+      }
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       event.preventDefault();
       const step = event.key === 'ArrowDown' ? 1 : -1;

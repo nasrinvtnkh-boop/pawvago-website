@@ -2,7 +2,9 @@ import { allow } from '../lib/rate-limit.js';
 import { flightRoutesHandler } from '../lib/flight-routes.js';
 import { summarizeTransit, rankStations } from '../lib/rail-route.js';
 import { reminderConfirmHandler } from '../lib/reminder-confirm.js';
+import { journeyStepHandler } from '../lib/journey-step.js';
 export default async function handler(req, res) {
+  if (req.query?.action === 'journey-step') return journeyStepHandler(req, res);
   // /api/flight-routes is rewritten here (Hobby plan: max 12 functions). Air route verification.
   if (req.query?.action === 'flights') return flightRoutesHandler(req, res);
   // /api/reminder-confirm: Smart Timeline confirmation email (lib/reminder-confirm.js).

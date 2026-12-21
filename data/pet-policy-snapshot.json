@@ -7175,6 +7175,7 @@
       "region": "Asia",
       "pet_entry": {
         "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-armenia",
+        "source_origins": ["US"],
         "checklist": [
           "Travellers may bring at most 5 dogs and/or cats without special permission or import quarantine.",
           "From the U.S., the health certificate must be issued and USDA-endorsed within 5 days of travel."
