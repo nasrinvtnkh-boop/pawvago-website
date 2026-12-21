@@ -87,3 +87,17 @@ test('index page lists every city by country, and Tehran opens in Persian', asyn
   const t = await run({ city: 'tehran' });
   assert.match(t.r.body, /lang="fa" dir="rtl"/);
 });
+
+test('directory, city, category and detail pages link to the localized journey planner', async () => {
+  for (const hl of ['en','fr','fa','es']) {
+    for (const path of [{},{city:'paris'},{city:'paris',category:'vet'},{city:'paris',category:'vet',slug:'clinique-75011'}]) {
+      const language = hl === (path.city ? 'fr' : 'en') ? {} : {hl};
+      const {r} = await run({...path,...language}, [rows[0]]);
+      assert.equal(r.code,200);
+      const home = hl === 'fr' ? '/fr/' : '/';
+      const href = home + '?hl=' + hl + '&amp;place=' + (path.city || 'directory') + '#journey-lab';
+      assert.ok(r.body.includes('href="' + href + '"'),href);
+      assert.equal((r.body.match(/#journey-lab/g)||[]).length,1);
+    }
+  }
+});

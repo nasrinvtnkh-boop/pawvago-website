@@ -393,9 +393,130 @@ function ensureStyles() {
    AUTH
 ========================================================= */
 
+// Temporary hand-off from the visitor's form to a verified session in this browser.
+// Keep only planner fields and the expected account id. Never cache email or credentials.
+const resumeKey = 'pawvago:pending-journey:v1';
+let memoryResume = null, resumedFor = null, authBusy = false;
+function storeResume(record) {
+  memoryResume = record;
+  try {
+    if (record) window.localStorage.setItem(resumeKey, JSON.stringify(record));
+    else window.localStorage.removeItem(resumeKey);
+  } catch (_) { /* A same-tab hand-off still works when storage is disabled. */ }
+}
+function readResume() {
+  let record = memoryResume;
+  try { record = JSON.parse(window.localStorage.getItem(resumeKey) || 'null'); } catch (_) {}
+  if (!record) return null;
+  if (!record.owner || !Number.isFinite(record.expires) || record.expires <= Date.now()) {
+    storeResume(null);
+    return null;
+  }
+  return record;
+}
+function journeyDraft() {
+  const record = readResume();
+  return user?.id && record?.owner === user.id ? record.draft : null;
+}
+function rememberJourney(owner, draft, signup) {
+  if (!owner) return;
+  const previous = readResume();
+  const same = previous?.owner === owner ? previous : null;
+  if (!draft && !signup) return;
+  storeResume({owner, expires: Date.now() + 2 * 60 * 60 * 1000,
+    draft: draft || same?.draft || null, signup: signup || !!same?.signup});
+}
+function resumeSession() {
+  const record = readResume();
+  if (!record || !user?.id) return false;
+  if (record.owner !== user.id) { storeResume(null); return false; }
+  if (record.signup && user.email_confirmed_at) {
+    storeResume(record.draft ? {...record, signup:false} : null);
+    pvConversion('signup_account');
+  }
+  if (!record.draft || resumedFor === user.id) return false;
+  resumedFor = user.id;
+  return true;
+}
+function clearJourney() {
+  storeResume(null);
+  resumedFor = null;
+  window.PawVagoMembers?.reset?.();
+}
+readResume(); // prune expired data when the browser next opens PawVago
+
+// One anonymous step per open page, even when the planner renders multiple times.
+const journeySteps = new Set();
+function journeyStep(step) {
+  if (journeySteps.has(step) || typeof window.fetch !== 'function') return;
+  journeySteps.add(step);
+  try {
+    window.fetch('/api/route?action=journey-step', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({step}),
+      credentials:'omit', referrerPolicy:'no-referrer', keepalive:true
+    }).catch(() => {});
+  } catch (_) { /* Statistics never interrupt the planner. */ }
+}
+
+const confirmationCopy = {
+  en: ['Check your inbox and spam folder. Confirm your email, then log in to continue.', 'Resend confirmation email', 'If confirmation is pending, check your inbox and spam folder.', 'Please wait a minute and try again.', 'Your trip is kept in this browser for 2 hours.'],
+  fr: ['Vérifiez votre boîte de réception et vos spams. Confirmez votre adresse, puis connectez-vous.', 'Renvoyer le lien de confirmation', 'Si la confirmation est en attente, vérifiez vos e-mails et vos spams.', 'Patientez une minute et réessayez.', 'Votre voyage est conservé dans ce navigateur pendant 2 heures.'],
+  fa: ['صندوق ورودی و پوشهٔ هرزنامه را بررسی کنید. ایمیل را تأیید کنید و سپس وارد شوید.', 'ارسال دوبارهٔ ایمیل تأیید', 'اگر ایمیل هنوز تأیید نشده، صندوق ورودی و پوشهٔ هرزنامه را بررسی کنید.', 'یک دقیقه صبر کنید و دوباره تلاش کنید.', 'اطلاعات سفر تا ۲ ساعت در همین مرورگر می‌ماند.'],
+  es: ['Revisa tu correo y la carpeta de spam. Confirma tu correo e inicia sesión.', 'Reenviar correo de confirmación', 'Si la confirmación está pendiente, revisa tu correo y la carpeta de spam.', 'Espera un minuto y vuelve a intentarlo.', 'Tu viaje se conserva en este navegador durante 2 horas.']
+};
+const confirmText = index => (confirmationCopy[document.documentElement.lang] || confirmationCopy.en)[index];
+let resendTimer, resendAfter = 0, resendButton;
+function hideResend() {
+  if (resendTimer) clearTimeout(resendTimer);
+  if (resendButton) { resendButton.hidden = true; resendButton.onclick = null; }
+}
+function offerResend(email, sent) {
+  hideResend();
+  if (!resendButton) {
+    resendButton = document.createElement('button');
+    resendButton.id = 'resendConfirmation';
+    resendButton.type = 'button';
+    resendButton.className = 'switch-btn';
+    $('authNotice').after?.(resendButton);
+  }
+  const button = resendButton;
+  const notice = $('authNotice');
+  const message = i => { notice.textContent = confirmText(i) + (readResume()?.draft ? ' ' + confirmText(4) : ''); };
+  message(0);
+  if (sent) resendAfter = Date.now() + 60000;
+  button.hidden = false;
+  function tick() {
+    const seconds = Math.max(0, Math.ceil((resendAfter - Date.now()) / 1000));
+    button.disabled = seconds > 0;
+    button.textContent = confirmText(1) + (seconds ? ' (' + seconds + ')' : '');
+    if (seconds) resendTimer = setTimeout(tick, 1000);
+  }
+  button.onclick = async function resend() {
+    if (button.disabled || authBusy || $('email').value.trim() !== email) return;
+    button.disabled = true;
+    resendAfter = Date.now() + 60000;
+    let ok = false;
+    try {
+      const result = await sb.auth.resend({type:'signup', email});
+      ok = !result.error;
+    } catch (_) {}
+    if (button.onclick !== resend) return;
+    message(ok ? 2 : 3);
+    tick();
+  };
+  tick();
+}
+$('email')?.addEventListener('input', () => {
+  if (resendButton && !resendButton.hidden) { hideResend(); $('authNotice').textContent = ''; }
+});
+
 function auth(newMode) {
 
+  if (authBusy) return;
+  hideResend();
   mode = newMode;
+  if (mode === 'signup') journeyStep('signup_open');
+  $('authNotice').setAttribute('role','status');
 
   $('authTitle').textContent =
     mode === 'signup'
@@ -434,6 +555,8 @@ function auth(newMode) {
 
 
 function closeAuth() {
+  hideResend();
+  if ($('password')) $('password').value = '';
   $('authModal')?.classList.add('hidden');
 }
 
@@ -468,9 +591,10 @@ function openPet() {
   } else {
 
     $('petName').value = '';
-    $('species').value = 'Dog';
-    $('weight').value = '';
-    $('breed').value = '';
+    const draft = journeyDraft();
+    $('species').value = draft?.species === 'cat' ? 'Cat' : 'Dog';
+    $('weight').value = draft?.weight || '';
+    $('breed').value = draft?.breed || '';
 
   }
 
@@ -602,9 +726,9 @@ function openTrip() {
   if (!pet) { openPet(); return; }
   pendingTrip = false;
   // One saved trip per member here: submitting the builder updates it, or adds it when there is none.
-  tripEditingId = trip?.id || null;
+  tripEditingId = journeyDraft() ? null : trip?.id || null;
   if (dashboardSection !== 'trip') { dashboardAction('trip'); return; }
-  window.PawVagoMembers?.openBuilder(trip || null);
+  window.PawVagoMembers?.openBuilder(tripEditingId ? trip : null);
 }
 
 function closeTrip() {
@@ -637,6 +761,7 @@ async function saveTripFromBuilder({from, to, date, fromCode, toCode, mode}) {
     : await sb.from('trips').insert(data).select().single();
   if (result.error) { console.error('Trip save error:', result.error); return result.error.message || 'Trip could not be saved.'; }
   if (!editing) pvConversion('other_trip_created');
+  if (journeyDraft()) storeResume(null);
   trip = {...result.data, from, to, date};
   tripEditingId = trip.id;
   await loadTravelData();
@@ -1871,8 +1996,8 @@ function render() {
   // The trip builder ("Plan a trip", with the route preview) also sits on the dashboard home, under the pet
   // profile, once a pet is saved. Opened once, without scrolling; later redraws keep what the member typed.
   if (pet && window.PawVagoMembers && !window.PawVagoMembers.isOpen?.()) {
-    tripEditingId = trip?.id || null;
-    window.PawVagoMembers.openBuilder(trip || null, {scroll: false});
+    tripEditingId = journeyDraft() ? null : trip?.id || null;
+    window.PawVagoMembers.openBuilder(tripEditingId ? trip : null, {scroll: false});
   }
   $('add')?.addEventListener('click', openPet);
   $('edit')?.addEventListener('click', openPet);
@@ -1906,98 +2031,57 @@ document.addEventListener?.('pawvago:trip-mode', async () => {
 ========================================================= */
 
 async function submitAuth(event) {
-
   event.preventDefault();
-
-  if (!sb) {
-
-    $('authNotice').textContent =
-      'Supabase is not configured.';
-
-    $('authNotice').className =
-      'notice error';
-
-    return;
+  if (authBusy) return;
+  const notice = $('authNotice');
+  const error = message => { notice.textContent = message; notice.className = 'notice error'; };
+  if (!sb) return error('Supabase is not configured.');
+  const email = $('email').value.trim();
+  const password = $('password').value;
+  const signup = mode === 'signup';
+  const draft = window.PawVagoMembers?.capture?.();
+  authBusy = true;
+  $('authSubmit').disabled = true;
+  if ($('switchAuth')) $('switchAuth').disabled = true;
+  notice.className = 'notice';
+  notice.textContent = '';
+  hideResend();
+  try {
+    const result = signup
+      ? await sb.auth.signUp({email, password})
+      : await sb.auth.signInWithPassword({email, password});
+    if (result.error) {
+      if (result.error.code === 'email_not_confirmed') return offerResend(email, false);
+      return error(result.error.message || confirmText(3));
+    }
+    const sessionUser = result.data.session?.user;
+    // A signup response without a session is not an authenticated user.
+    if (signup) journeyStep('signup_requested');
+    rememberJourney(sessionUser?.id || result.data.user?.id, draft, signup);
+    if (!sessionUser) {
+      $('password').value = '';
+      if (signup) {
+        mode = 'login';
+        $('authTitle').textContent = 'Welcome back';
+        $('authSubmit').textContent = 'Log in';
+        $('password').autocomplete = 'current-password';
+        if ($('authBenefits')) $('authBenefits').hidden = true;
+        if ($('switchAuth')) $('switchAuth').textContent = "Don't have an account? Create account";
+        $('authSubtitle').textContent = 'Log in to continue your PawVago journey.';
+        return offerResend(email, true);
+      }
+      return error(confirmText(3));
+    }
+    closeAuth();
+    await refresh();
+    if (user && resumedFor !== user.id) show('dashboard');
+  } catch (_) {
+    error(confirmText(3));
+  } finally {
+    authBusy = false;
+    $('authSubmit').disabled = false;
+    if ($('switchAuth')) $('switchAuth').disabled = false;
   }
-
-  const email =
-    $('email').value.trim();
-
-  const password =
-    $('password').value;
-
-
-  let result;
-
-
-  if (mode === 'signup') {
-
-    result =
-      await sb.auth.signUp({
-        email,
-        password
-      });
-
-  } else {
-
-    result =
-      await sb.auth.signInWithPassword({
-        email,
-        password
-      });
-
-  }
-
-
-  if (result.error) {
-
-    console.error(
-      'Authentication error:',
-      result.error
-    );
-
-    $('authNotice').textContent =
-      result.error.message;
-
-    $('authNotice').className =
-      'notice error';
-
-    return;
-  }
-
-
-  user =
-    result.data.user ||
-    result.data.session?.user ||
-    null;
-
-  if (mode === 'signup') pvConversion('signup_account');
-
-
-  if (
-    mode === 'signup' &&
-    !result.data.session
-  ) {
-
-    $('authNotice').textContent =
-      'Account created. Please check your email to confirm your account, then log in.';
-
-    $('authNotice').className =
-      'notice';
-
-    return;
-  }
-
-
-  await loadUserData();
-
-  await loadTravelData();
-
-  closeAuth();
-
-  await refresh();
-
-  show('dashboard');
 }
 
 
@@ -2020,13 +2104,17 @@ async function refresh() {
 
 
   if (user) {
-
+    const owner = user.id;
     await loadUserData();
-
     await loadTravelData();
-
+    if (user?.id !== owner) return;
+    if (resumeSession()) {
+      closeAuth();
+      dashboardSection = 'dashboard';
+      show('dashboard');
+      if (!pet) { pendingTrip = true; openPet(); }
+    }
   }
-
 
   const actions =
     $('authActions');
@@ -2312,6 +2400,7 @@ function bindStaticEvents() {
       }
 
       user = null;
+      clearJourney();
       pet = null;
       trip = null;
 
@@ -2356,13 +2445,14 @@ function bindStaticEvents() {
     sb.auth.onAuthStateChange((_event, session) => {
       const nextUser = session?.user || null;
       const changed = user?.id !== nextUser?.id;
+      if (_event === 'SIGNED_OUT' || (changed && user?.id)) clearJourney();
       user = nextUser;
       if (!user) {
         pet = null;
         trip = null;
         pendingTrip = false;
       }
-      if (changed || _event === 'INITIAL_SESSION' || _event === 'SIGNED_OUT') {
+      if ((changed && !authBusy) || _event === 'INITIAL_SESSION' || _event === 'SIGNED_OUT') {
         setTimeout(() => refresh().catch(console.error), 0);
       }
     });

@@ -335,3 +335,44 @@ test('switching to Persian turns the page right-to-left and back', async ({ page
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   await expect(page.locator('.hero h1')).toContainText('with your best friend.');
 });
+
+test('places link and exact city input work on mobile, and a pending signup keeps the French route', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.route('**/api/**', route => route.fulfill({json:{results:[]}}));
+  await page.route('**/*.supabase.co/**', route => route.abort());
+  await page.goto('/fr/?hl=fr&place=bordeaux#journey-lab');
+  await expect(page.locator('#pvj-dest-city')).toHaveValue('Bordeaux, France');
+  await expect(page.locator('#pvj-to')).toHaveValue('FR');
+  const origin=page.locator('#pvj-origin-city'), destination=page.locator('#pvj-dest-city');
+  await origin.fill('Par');
+  await origin.press('Tab');
+  await expect(page.locator('#pvj-from')).toHaveValue('');
+  expect(await origin.evaluate(input => input.validationMessage)).toContain('Sélectionnez');
+  await origin.fill('Paris');
+  await origin.press('Tab');
+  await expect(page.locator('#pvj-from')).toHaveValue('FR');
+  await destination.fill('Erevan');
+  await destination.press('Enter');
+  await expect(page.locator('#pvj-to')).toHaveValue('AM');
+  await page.locator('#pvj-species').selectOption('dog');
+  await page.locator('#pvj-date').fill('2027-03-16');
+  await page.locator('#pvj-weight').fill('6');
+  await page.locator('#pvj-breed').fill('Shih Tzu');
+  const card = page.locator('#pvj-results .pvj-results-head + .pv-save-trip');
+  await expect(card).toHaveCount(1);
+  await expect(page.locator('#pvj-results')).not.toContainText('USDA-endorsed');
+  await page.evaluate(() => {
+    sb.auth.signUp = async () => ({data:{user:{id:'fixture'},session:null}});
+  });
+  await card.locator('[data-pv-auth="signup"]').click();
+  await page.locator('#email').fill('test@example.invalid');
+  await page.locator('#password').fill('testing123');
+  await page.locator('#authSubmit').click();
+  await expect(page.locator('#authNotice')).toContainText('spams');
+  await expect(page.locator('#resendConfirmation')).toBeDisabled();
+  await page.locator('#closeModal').click();
+  await expect(page.locator('#journey-lab')).toBeVisible();
+  await expect(destination).toHaveValue('Yerevan, Armenia');
+  await expect(page.locator('#pvj-date')).toHaveValue('2027-03-16');
+  expect(await page.evaluate(() => Boolean(user))).toBe(false);
+});

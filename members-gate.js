@@ -41,42 +41,80 @@
   note.hidden = true;
   lab.querySelector('.pvj-submit')?.after(note);
 
-  function setPlace(cityId, selectId, city, code) {
-    const select = field(selectId), input = field(cityId);
-    if (!select || !input) return;
-    if (code && Array.from(select.options).some(o => o.value === code)) {
-      select.value = code;
-      select.dispatchEvent(new Event('change', {bubbles: true}));
+  const draftFields = ['origin-city','dest-city','from','to','date','species','weight','breed',
+    'from-state','to-state','airline-name','bag','length','width','height',
+    'crate-weight','crate-length','crate-width','crate-height'];
+  const form = $('pvj-form');
+  const routeField = key => field('pvj-' + key);
+  const radio = key => form?.querySelector('input[name="pvj-' + key + '"]:checked')?.value;
+  function capture() {
+    if (signedIn()) return null;
+    const values = {};
+    for (const key of draftFields) values[key] = String(routeField(key)?.value || '').slice(0, 100);
+    if (!values['origin-city'] && !values['dest-city'] && !values.date && !values.breed && !values.weight) return null;
+    return {...values, snub: !!field('pvj-snub')?.checked, mode:radio('mode'), placement:radio('placement')};
+  }
+  function choose(key, value) {
+    for (const input of form?.querySelectorAll('input[name="pvj-' + key + '"]') || []) {
+      if (input.value === value) input.checked = true;
     }
-    input.value = city || '';
-    input.dispatchEvent(new Event('change', {bubbles: true}));
   }
   const codeOf = (city, country) => {
     try { return typeof tripCountryForDocuments === 'function' ? (tripCountryForDocuments(city, country) || '').slice(0, 2) : ''; } catch (_) { return ''; }
   };
+  let awaitingCountries = false;
   function fill(savedTrip) {
-    const form = $('pvj-form');
-    if (!savedTrip) form?.reset();
+    const draft = !savedTrip && typeof journeyDraft === 'function' ? journeyDraft() : null;
+    const value = key => typeof draft?.[key] === 'string' ? draft[key].slice(0, 100) : '';
+    awaitingCountries = !field('pvj-from')?.options?.length;
+    form?.reset();
+    if (draft) {
+      for (const key of draftFields) {
+        const input = routeField(key);
+        if (input) input.value = value(key);
+      }
+      field('pvj-snub').checked = draft.snub === true;
+      choose('mode', draft.mode);
+      choose('placement', draft.placement);
+    }
     let p = null; try { p = typeof pet !== 'undefined' ? pet : null; } catch (_) {}
     if (p) {
       const species = String(p.species || '').toLowerCase();
-      if (field('pvj-species') && ['dog', 'cat'].includes(species)) field('pvj-species').value = species;
+      if (['dog', 'cat'].includes(species)) field('pvj-species').value = species;
       const kg = p.weight_kg ?? p.weight;
-      if (field('pvj-weight') && kg != null && !field('pvj-weight').value) field('pvj-weight').value = kg;
-      if (field('pvj-breed') && p.breed && !field('pvj-breed').value) field('pvj-breed').value = p.breed;
+      if (kg != null) field('pvj-weight').value = kg;
+      if (p.breed) field('pvj-breed').value = p.breed;
     }
     if (savedTrip) {
-      setPlace('pvj-origin-city', 'pvj-from', savedTrip.from, codeOf(savedTrip.from, savedTrip.origin_country));
-      setPlace('pvj-dest-city', 'pvj-to', savedTrip.to, codeOf(savedTrip.to, savedTrip.destination_country));
-      if (field('pvj-date')) field('pvj-date').value = savedTrip.date || savedTrip.travel_date || '';
-      const mode = form?.querySelector('input[name="pvj-mode"][value="' + (savedTrip.transport_mode || '') + '"]');
-      if (mode) mode.checked = true;
-    } else {
-      setPlace('pvj-origin-city', 'pvj-from', '', '');
-      setPlace('pvj-dest-city', 'pvj-to', '', '');
+      field('pvj-from').value = codeOf(savedTrip.from, savedTrip.origin_country);
+      field('pvj-to').value = codeOf(savedTrip.to, savedTrip.destination_country);
+      field('pvj-origin-city').value = savedTrip.from || '';
+      field('pvj-dest-city').value = savedTrip.to || '';
+      field('pvj-date').value = savedTrip.date || savedTrip.travel_date || '';
+      choose('mode', savedTrip.transport_mode);
     }
-    form?.querySelectorAll('input,select').forEach(el => el.dispatchEvent(new Event('change', {bubbles: true})));
+    // Refresh city validity and dependent controls together, with one route lookup.
+    form?.dispatchEvent(new Event('pawvago:restore'));
+    note.hidden = !draft;
+    if (draft) {
+      note.className = 'pv-builder-save-note';
+      note.textContent = ({fr:'Voyage récupéré. Vérifiez les détails, puis enregistrez ce nouveau voyage.',
+        fa:'سفر بازیابی شد. جزئیات را بررسی کنید و سفر جدید را ذخیره کنید.',
+        es:'Viaje recuperado. Revisa los datos y guarda este nuevo viaje.'})[document.documentElement.lang] ||
+        'Trip restored. Review the details, then save this new trip.';
+    }
+  }
+  function ready() {
+    if (awaitingCountries && open && signedIn()) fill(editing);
+  }
+  function reset() {
+    open = false;
+    editing = null;
+    awaitingCountries = false;
+    form?.reset();
+    form?.dispatchEvent(new Event('pawvago:restore'));
     note.hidden = true;
+    sync();
   }
 
   function openBuilder(savedTrip = null, {scroll = true} = {}) {
@@ -94,20 +132,26 @@
   }
 
   // The builder's own submit shows its results; for members it also saves the route as their trip.
-  $('pvj-form')?.addEventListener('submit', async () => {
+  form?.addEventListener('input', () => {
+    if (!signedIn() && typeof journeyStep === 'function') journeyStep('planner_start');
+  }, {once:true});
+  form?.addEventListener('submit', async () => {
     if (!signedIn() || !open || saving || typeof window.saveTripFromBuilder !== 'function') return;
-    const form = $('pvj-form');
     if (!form.checkValidity()) return;
-    const mode = form.querySelector('input[name="pvj-mode"]:checked')?.value;
     saving = true;
-    const error = await window.saveTripFromBuilder({
-      from: field('pvj-origin-city').value, to: field('pvj-dest-city').value, date: field('pvj-date').value,
-      fromCode: field('pvj-from').value, toCode: field('pvj-to').value, mode
-    });
-    saving = false;
+    let error;
+    try {
+      error = await window.saveTripFromBuilder({
+        from: field('pvj-origin-city').value, to: field('pvj-dest-city').value, date: field('pvj-date').value,
+        fromCode: field('pvj-from').value, toCode: field('pvj-to').value, mode:radio('mode')
+      });
+    } catch (_) {
+      error = 'Trip could not be saved. Please try again.';
+    } finally { saving = false; }
     note.hidden = false;
     note.className = 'pv-builder-save-note' + (error ? ' error' : '');
-    note.textContent = error || (fa() ? 'سفر در حساب شما ذخیره شد.' : 'Trip saved to your account.');
+    note.textContent = error || ({fr:'Voyage enregistré dans votre compte.', fa:'سفر در حساب شما ذخیره شد.',
+      es:'Viaje guardado en tu cuenta.'})[document.documentElement.lang] || 'Trip saved to your account.';
   });
 
   // Slot rendered by app.js in the dashboard "Plan a trip" section.
@@ -138,6 +182,7 @@
   const SAVE = {
     en: {title: 'Save this trip and get your full checklist', body: n => n > 0 ? `Create a free account to see all ${n} documents for this route, tick them off and keep this trip.` : 'Create a free account to keep this trip and its checklist.', signup: 'Create free account', login: 'Log in'},
     fr: {title: 'Enregistrez ce voyage et obtenez la liste complète', body: n => n > 0 ? `Créez un compte gratuit pour voir les ${n} documents de ce trajet, les cocher et garder ce voyage.` : 'Créez un compte gratuit pour garder ce voyage et sa liste de documents.', signup: 'Créer un compte gratuit', login: 'Connexion'},
+    es: {title: 'Guarda el viaje y accede a la lista completa', body: n => n > 0 ? 'Crea una cuenta gratuita para ver los ' + n + ' documentos de esta ruta y guardar el viaje.' : 'Crea una cuenta gratuita para guardar el viaje y la lista de documentos.', signup: 'Crear cuenta gratuita', login: 'Iniciar sesión'},
     fa: {title: 'این سفر را ذخیره کنید و فهرست کامل مدارک را بگیرید', body: n => n > 0 ? `با ساخت حساب رایگان، هر ${n} مدرک این مسیر را ببینید، تیک بزنید و سفر را نگه دارید.` : 'با ساخت حساب رایگان این سفر و فهرست مدارکش را نگه دارید.', signup: 'ساخت حساب رایگان', login: 'ورود'}
   };
   const FREE_DOCS = 2;
@@ -161,7 +206,10 @@
     box.querySelector('.pv-invite-primary').textContent = L.signup;
     box.querySelector('.pv-invite-secondary').textContent = L.login;
     box.addEventListener('click', e => { const b = e.target.closest('[data-pv-auth]'); if (b && typeof auth === 'function') auth(b.dataset.pvAuth); });
-    (docs || results.lastElementChild || results).after(box);
+    const heading = results.querySelector('.pvj-results-head');
+    if (heading) heading.after(box);
+    else results.prepend(box);
+    if (typeof journeyStep === 'function') journeyStep('results_shown');
   }
   function unlockResults() {
     const results = $('pvj-results');
@@ -193,7 +241,7 @@
     if (muts.every(m => lab.contains(m.target))) return;
     schedule();
   }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
-  window.PawVagoMembers = {sync, openBuilder, closeBuilder, isOpen: () => open};
+  window.PawVagoMembers = {sync, openBuilder, closeBuilder, capture, ready, reset, isOpen: () => open};
   sync();
   window.addEventListener('load', () => {
     sync();

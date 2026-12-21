@@ -106,3 +106,11 @@ test('the dashboard no longer keeps its own document rules', () => {
     assert.ok(!app.includes(gone), gone);
   assert.match(app, /PawVagoCompliance\.requirements\(ctx, policySnapshot/);
 });
+
+test('Armenia USDA checklist applies to departures from the US only', () => {
+  const fr = run('FR','AM','dog','2027-03-16');
+  const us = run('US','AM','dog','2027-03-16');
+  assert.equal(fr.regime,'unverified');
+  assert.doesNotMatch(JSON.stringify(fr),/USDA-endorsed|us-armenia/);
+  assert.match(JSON.stringify(us),/USDA-endorsed/);
+});

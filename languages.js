@@ -714,7 +714,7 @@
   const loadPack=lang=>new Promise(resolve=>{
     if(packs[lang])return resolve(packs[lang]);
     const script=document.createElement('script');
-    script.src='/i18n/'+lang+'.js?v=10';
+    script.src='/i18n/'+lang+'.js?v=11';
     script.onload=()=>resolve(packs[lang]||null);
     script.onerror=()=>resolve(null);
     document.head.append(script);
@@ -852,7 +852,9 @@
   // On /fr/ the page is French. On / a visitor who chose French before is sent to /fr/.
   // No choice saved yet: a browser set to French opens the French homepage.
   const browserFr=/^fr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');
-  const initial=pageLang==='fr'?'fr':safeLang(saved||(browserFr?'fr':'en'));
+  const query = new URLSearchParams(location.search);
+  const fromDirectory = query.has('place') && ['en','es','fa'].includes(query.get('hl')) ? query.get('hl') : null;
+  const initial=pageLang==='fr'?'fr':safeLang(fromDirectory||saved||(browserFr?'fr':'en'));
   if(initial==='fr'&&pageLang!=='fr')goTo('fr');
   apply(initial==='fr'&&pageLang!=='fr'?'en':initial);
   if(picker){

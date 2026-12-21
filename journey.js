@@ -257,7 +257,10 @@
     city.dataset.combined = "1";
     city.placeholder = "City, country (e.g. Paris)";
     const check = () => city.setCustomValidity(city.value.trim() && !select.value ?
-      (document.documentElement.lang === "fa" ? "شهر را از فهرست پیشنهادها انتخاب کنید." : "Choose a city from the suggestions.") : "");
+      ({fr:"Sélectionnez une ville dans les suggestions.", es:"Elige una ciudad de la lista de sugerencias.",
+        fa:"شهر را از فهرست پیشنهادها انتخاب کنید."}[document.documentElement.lang] || "Choose a city from the suggestions.") : "");
+    form.addEventListener("pawvago:restore", check);
+    new MutationObserver(check).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
     // Runs before the city search: a new search must not stay limited to the previously chosen country.
     form.addEventListener("input", event => {
       if (event.target !== city || !select.value) return;
@@ -399,7 +402,9 @@
     if (airlineBox) { airlineBox.hidden = !isAir; airlineBox.style.display = isAir ? "" : "none"; }
     const mode = getMode();
     const submit = form.querySelector(".pvj-submit");
-    if (submit) submit.innerHTML = safe(({air:"Compare airlines for my pet",rail:"Check train rules for my pet",road:"Plan my road trip"})[mode]) + ' <span aria-hidden="true">↗</span>';
+    const member = typeof user !== "undefined" && !!user;
+    const saveLabel = ({fr:"Enregistrer ce voyage", es:"Guardar este viaje", fa:"ذخیرهٔ این سفر"})[document.documentElement.lang] || "Save this trip";
+    if (submit) submit.innerHTML = safe(member ? saveLabel : ({air:"Compare airlines for my pet",rail:"Check train rules for my pet",road:"Plan my road trip"})[mode]) + ' <span aria-hidden="true">↗</span>';
     const dimsSummary = $("pvj-dims-summary");
     if (dimsSummary) dimsSummary.firstChild.textContent = mode === "air" ? "Cabin bag dimensions " : "Pet carrier dimensions ";
     ui.carrierLabel.textContent = mode === "air" ? "Cabin bag weight (kg)" : "Carrier weight (kg)";
@@ -587,7 +592,7 @@
     const regionalEntry = (['Caribbean','South America','Central America','Middle East','Asia','Oceania','Africa','Europe (non-EU)'].includes(to.region) ||
       to.code === "TR") && !to.eu_territory;
     const internationalRegionalEntry = regionalEntry && from.code !== to.code;
-    const entry = to.pet_entry;
+    const entry = to.pet_entry?.source_origins && !to.pet_entry.source_origins.includes(from.code) ? null : to.pet_entry;
     const regionalItems = internationalRegionalEntry
       ? (from.code === "US" && entry?.us_checklist) || entry?.checklist || []
       : [];
@@ -827,6 +832,23 @@
     }));
   };
 
+  async function fromDirectory() {
+    const slug = new URLSearchParams(location.search).get("place");
+    if (location.hash !== "#journey-lab" || !slug || !/^[a-z0-9-]{1,60}$/.test(slug)) return;
+    if (typeof journeyStep === "function") journeyStep("places_to_planner");
+    if (slug === "directory") return;
+    try {
+      const response = await fetch("/data/places-cities.json");
+      if (!response.ok) return;
+      const cities = await response.json();
+      const city = Object.hasOwn(cities, slug) && cities[slug];
+      if (!city || ui.destCity.value || ui.to.value || !policy.countries.some(c => c.code === city.country_code)) return;
+      ui.to.value = city.country_code;
+      ui.destCity.value = city.name + ", " + city.country_name;
+      ui.to.dispatchEvent(new Event("change", {bubbles:true}));
+    } catch (_) { /* The empty destination remains editable offline. */ }
+  }
+
   async function init() {
     try {
       // Relative URL works both at a domain root and under a Vercel preview path.
@@ -858,6 +880,8 @@
       renderLibrary();
       updatePreview();
       ui.results.textContent = "Complete your journey details to see personalized travel guidance.";
+      window.PawVagoMembers?.ready?.();
+      fromDirectory();
     } catch (error) {
       console.error("PawVago source-verified policy data:", error);
       ui.ruleCards.textContent = "Official-source reference data could not be loaded. Please use official airline websites before booking.";
@@ -869,12 +893,18 @@
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    if (form.reportValidity()) render();
+    if (form.reportValidity()) {
+      render();
+      if (!(typeof user !== "undefined" && user)) {
+        requestAnimationFrame(() => ui.results.scrollIntoView({block:"start", behavior:"smooth"}));
+      }
+    }
   });
   // The directory no longer narrows itself to the route's continents (that looked like a route search).
   const syncRouteRegions = () => { if (policy) renderLibrary(); };
 
   const rerender = () => {syncRouteRegions();updatePreview();if(policy && form.checkValidity())render();else if(policy) ui.results.textContent = document.documentElement.lang==='fa' ? 'مشخصات سفر را کامل کنید تا نتیجهٔ متناسب با مبدأ و مقصد جدید نمایش داده شود.' : 'Complete the journey details to see results for the selected departure and destination.';};
+  form.addEventListener("pawvago:restore", rerender);
   [ui.from,ui.to,ui.fromState,ui.toState,ui.originCity,ui.destCity,ui.date,ui.species,ui.weight,
     ui.bag,ui.crateWeight,ui.breed,ui.snub,ui.airlineName,
     $("pvj-length"),$("pvj-width"),$("pvj-height"),

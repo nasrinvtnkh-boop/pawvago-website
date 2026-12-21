@@ -252,6 +252,19 @@ const path = (city, cat, slug) => `/places/${city}${cat ? '/' + cat : ''}${slug 
 const withHl = (p, hl, def) => hl === def ? p : `${p}?hl=${hl}`;
 export const cityLang = c => LANGS.includes(c?.language) ? c.language : 'en';
 
+function plannerLink(hl, cityId) {
+  const name = cityId && CITIES[cityId]?.name;
+  const text = {
+    fr: name ? 'Préparer un voyage à ' + name + ' avec mon animal' : 'Préparer un voyage avec mon animal',
+    es: name ? 'Planear un viaje a ' + name + ' con mi mascota' : 'Planear un viaje con mi mascota',
+    fa: name ? 'برنامه‌ریزی سفر به ' + name + ' با حیوان خانگی' : 'برنامه‌ریزی سفر با حیوان خانگی',
+    en: name ? 'Plan a trip to ' + name + ' with my pet' : 'Plan a trip with my pet'
+  };
+  const query = new URLSearchParams({hl, place:cityId || 'directory'});
+  const url = (hl === 'fr' ? '/fr/' : '/') + '?' + query + '#journey-lab';
+  return '<p class="pvp-plan"><a class="pvp-btn" href="' + esc(url) + '">' + esc(text[hl] || text.en) + '</a></p>';
+}
+
 function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robots = 'index,follow', hreflang = true, canonicalLang = hl }) {
   const L = T[hl];
   // x-default is the English version, as on the home page. No hreflang on noindex pages or single-language pages.
@@ -312,7 +325,7 @@ ${form('suggest', L, `<label>${esc(L.name)}<input name="name" required maxlength
 <label>${esc(L.address)}<input name="address" maxlength="300"></label>
 <fieldset><legend>${esc(L.accepts)}</legend>${SPECIES.map(s => `<label class="pvp-check"><input type="checkbox" name="species" value="${s}">${esc(L.sp[s])}</label>`).join('')}</fieldset>`)}</section>`;
   const body = `<nav class="pvp-crumbs"><a href="/">${esc(L.home)}</a> / ${cat ? `<a href="${esc(withHl(path(cityId), hl, def))}">${esc(city.name)}</a> / ${esc(L.cat[cat])}` : esc(city.name)}</nav>
-<h1>${esc(title)}</h1><p class="pvp-lead">${esc(desc)}</p>${tabs}${chips(L, counts)}
+<h1>${esc(title)}</h1><p class="pvp-lead">${esc(desc)}</p>${plannerLink(hl, cityId)}${tabs}${chips(L, counts)}
 <div class="pvp-view" role="group" aria-label="${esc(L.map)} / ${esc(L.list)}"><button type="button" data-view="map" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>${esc(L.map)}</button><button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>${esc(L.list)}</button></div><div class="pvp-split" data-view="map"><div id="pvp-map" class="pvp-map" role="region" aria-label="${esc(L.map)}"></div>
 <ul class="pvp-list" aria-label="${esc(L.list)}">${shown.map(p => card(p, L, cityId, hl, def)).join('') || `<li class="pvp-empty">${esc(L.none)}</li>`}</ul></div>${suggest}`;
   const points = shown.map(p => [p.id, p.latitude, p.longitude, p.category, p.name, withHl(path(cityId, p.category, p.slug), hl, def), (p.species || []).join(' ')]);
@@ -333,7 +346,7 @@ function indexPage(hl) {
   const L = INDEX_T[hl];
   const byCountry = {};
   for (const [id, c] of Object.entries(CITIES)) (byCountry[c.country_name] ||= []).push([id, c]);
-  const body = `<h1>${esc(L.title)}</h1><p class="pvp-lead">${esc(L.lead)}</p>` + Object.entries(byCountry).map(([country, list]) =>
+  const body = `<h1>${esc(L.title)}</h1><p class="pvp-lead">${esc(L.lead)}</p>${plannerLink(hl)}` + Object.entries(byCountry).map(([country, list]) =>
     `<h2>${esc(country)}</h2><nav class="pvp-cats">${list.map(([id, c]) => `<a href="${esc(withHl(path(id), hl, cityLang(c)))}">${esc(c.name)}</a>`).join('')}</nav>`).join('');
   return layout({ hl, def: 'en', title: L.title, desc: L.lead, canonicalPath: '/places', body, data: { mode: 'index', center: [0, 0], zoom: 2, points: [] },
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.title, inLanguage: hl, url: SITE + withHl('/places', hl, 'en') } });
@@ -359,6 +372,7 @@ ${p.description ? `<p class="pvp-lead">${esc(p.description)}</p>` : ''}
 <div class="pvp-actions">${p.phone ? `<a class="pvp-btn" data-track="phone" href="tel:${esc(p.phone)}">${esc(L.call)}</a>` : ''}
 ${p.website_url ? `<a class="pvp-btn pvp-ghost" data-track="website" href="${esc(p.website_url)}" rel="nofollow noopener" target="_blank">${esc(L.site)}</a>` : ''}
 <a class="pvp-btn pvp-ghost" data-track="directions" href="${esc(dir)}" rel="noopener" target="_blank">${esc(L.directions)}</a></div>
+${plannerLink(hl, cityId)}
 <dl class="pvp-facts">${p.category === 'hotel' ? `<dt>🐾</dt><dd>${esc(L.policy[p.pet_policy] || L.policy.unknown)}</dd>` : ''}
 <dt>${esc(L.accepts)}</dt><dd>${sp ? `<ul class="pvp-tags">${sp}</ul>` : esc(L.notStated)}</dd>
 ${p.address ? `<dt>${esc(L.address)}</dt><dd>${esc(p.address)}</dd>` : ''}

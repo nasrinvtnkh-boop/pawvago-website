@@ -226,3 +226,19 @@ html:root body #mobile-app .mp-tabs .mp-tab-active { color: var(--pv-teal) !impo
 
 /* ---------- Focus ---------- */
 html:root body :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--pv-teal) !important; outline-offset: 2px; }
+
+/* Keep the guest action within the first screen of journey results. */
+#pvj-results { scroll-margin-top: 6rem; }
+#pvj-results .pv-save-trip {
+  grid-template-columns: minmax(0,1fr); gap: 12px; margin: 8px 0 16px;
+  padding: 16px; border-radius: 18px; box-shadow: none;
+}
+#pvj-results .pv-save-trip h3 { margin: 0 0 4px; font-size: 1.04rem; line-height: 1.3; }
+#pvj-results .pv-save-trip p { margin: 0; font-size: .9rem; line-height: 1.45; }
+#pvj-results .pv-save-trip .pv-invite-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#pvj-results .pv-save-trip button { min-height: 44px; padding: 8px 15px; flex: 1 0 auto; font-size: .9rem; white-space: normal; max-width: 100%; }
+#pvj-results .pv-save-trip .pv-invite-primary { background: #075e54 !important; color: white !important; box-shadow: none; }
+#pvj-results .pv-save-trip .pv-invite-secondary { background: white !important; color: #075e54 !important; border: 1px solid #075e54 !important; }
+#resendConfirmation { margin-block: 8px; min-height: 44px; }
+#resendConfirmation:disabled { opacity: .7; cursor: wait; }
+#resendConfirmation[hidden] { display: none !important; }
