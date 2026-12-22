@@ -93,6 +93,8 @@ for a in soup.find_all('a', href=True):
         a['href'] = '/fr/compagnies-aeriennes-animaux'
     elif a['href'] == '/which-airlines-take-my-pet':
         a['href'] = '/fr/quelle-compagnie-accepte-mon-animal'
+    elif a['href'] == '/airline-pet-carrier-size':
+        a['href'] = '/fr/taille-sac-animal-avion'
     elif a['href'] == '/guides':
         a['href'] = '/fr/guides'
     elif a['href'] == '/privacy':

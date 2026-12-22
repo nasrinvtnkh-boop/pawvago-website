@@ -114,10 +114,10 @@ function rulesOf(c, lang, data) {
 }
 
 const host = u => new URL(u).hostname.replace(/^www\./, '');
-const ruleHtml = (r, L) => `<section class="pva-box"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p><p class="pva-note">${esc(L.source)}${L.colon} <a href="${esc(r.source)}" rel="noopener" target="_blank">${esc(host(r.source))}</a>${r.source2 ? ` · <a href="${esc(r.source2)}" rel="noopener" target="_blank">${esc(host(r.source2))}</a>` : ''}</p></section>`;
+const ruleHtml = (r, L) => `<section class="pva-box"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p><p class="pva-note" data-pv-skip>${esc(L.source)}${L.colon} <a href="${esc(r.source)}" rel="noopener" target="_blank">${esc(host(r.source))}</a>${r.source2 ? ` · <a href="${esc(r.source2)}" rel="noopener" target="_blank">${esc(host(r.source2))}</a>` : ''}</p></section>`;
 const slugOf = (c, lang) => lang === 'fr' ? c.slug_fr : c.slug;
 
-function layout({ lang, title, desc, path, body, jsonld }) {
+function layout({ lang, title, desc, path, body, jsonld, brief = false }) {
   const self = path(lang);
   const alt = ['en', 'fr'].map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${esc(path(l))}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${esc(path('en'))}">`;
   const sw = ['en', 'fr'].map(l => `<a href="${esc(path(l))}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
@@ -138,6 +138,7 @@ function layout({ lang, title, desc, path, body, jsonld }) {
 <header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/fr/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${sw}</nav></header>
 <main class="pvp-main">${body}</main>
 <footer class="pvp-foot"><p><a href="/about">PawVago</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité / Privacy</a> · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>
+${brief ? '<script defer src="/source-brief.js?v=1"></script>' : ''}
 </body></html>`;
 }
 
@@ -172,16 +173,19 @@ export function guidePage(c, data, lang = 'en') {
   const name = lang === 'fr' ? c.name_fr : bare(c.name_en);
   const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › <a href="${GUIDE_BASE[lang]}">${esc(L.home)}</a> › ${esc(cap(name))}</nav>
 <h1>${esc(L.h1(c))}</h1>
+<div data-pv-evidence>
 <p class="pva-box pva-answer">${esc(L.answer(c))}</p>
 <h2>${esc(L.rules)}</h2>
 ${rules.map(r => ruleHtml(r, L)).join('')}
 ${extras.length ? `<h2>${esc(L.extras(c))}</h2>${extras.map(r => ruleHtml(r, L)).join('')}` : ''}
 <h2>${esc(L.checklist)}</h2><ul>${(c.system === 'OTHER' ? L.checkOther : L.check).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+</div>
 <h2>${esc(L.airlines)}</h2><p>${esc(L.airlinesP)} <a href="${L.airlinesHref}">${esc(L.airlinesLink)}</a></p>
 ${relatedAirline(c.code, lang)}
 ${cities ? `<h2>${esc(L.arrive(c))}</h2><p>${esc(L.arriveP)}</p><ul class="pva-list">${cities}</ul>` : ''}
 <p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.reviewed(reviewed))} ${esc(L.confirm)}</p>
+<div data-pv-brief="country" data-review="${esc(rev)}"></div>
 ${relatedLinks(lang)}
 <h2>${lang === 'fr' ? 'Autres destinations' : 'Other destinations'}</h2><ul class="pva-list">${others}</ul>`;
   const path = l => `${GUIDE_BASE[l]}/${slugOf(c, l)}`;
@@ -192,7 +196,7 @@ ${relatedLinks(lang)}
     { '@type': 'ListItem', position: 1, name: 'PawVago', item: SITE + (lang === 'fr' ? '/fr/' : '/') },
     { '@type': 'ListItem', position: 2, name: L.home, item: SITE + GUIDE_BASE[lang] },
     { '@type': 'ListItem', position: 3, name: cap(name), item: SITE + path(lang) }] }];
-  return layout({ lang, title: L.title(c), desc: L.desc(c), path, body, jsonld: ld });
+  return layout({ lang, title: L.title(c), desc: L.desc(c), path, body, jsonld: ld, brief: true });
 }
 
 export function guidesIndex(data, lang = 'en') {

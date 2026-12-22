@@ -270,16 +270,19 @@ export function airlinePage(a, snap, lang = 'en') {
 <h1>${esc(heading)}</h1>
 ${ceased ? `<p class="pva-box"><strong>${esc(L.ceased(a.name, fmtDate(a.ceased_on, L)))}</strong> ${esc(L.seeOthers)}</p>` : ''}
 ${!verified && !ceased ? `<p class="pva-box">${L.unverified}</p>` : ''}
+<div data-pv-evidence>
 <p class="pvp-lead">${esc(guide?.lead || L.lead(a.name, review))}</p>
 ${requestPanel(guide, lang)}
 ${guide ? `<p class="pva-note">${lang === 'fr' ? 'Vérifié le' : 'Reviewed'} <time datetime="${esc(a.reviewed_on)}">${esc(review)}</time></p>` : ''}
 <dl class="pva-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 ${notes}
 <section>${questions.map(([question, answer]) => `<h2>${esc(question)}</h2><p>${esc(answer)}</p>`).join('')}</section>
+</div>
 ${!guide && sources.length ? `<section><h2>${esc(L.sources)}</h2><ul>${sources.map(s => `<li><a href="${esc(s)}" rel="noopener" target="_blank">${esc(new URL(s).hostname.replace(/^www\./, ''))}</a></li>`).join('')}</ul></section>` : ''}
 ${guide ? `<p><a href="${esc(guide.destination[0])}">${esc(guide.destination[1])}</a></p>` : ''}
 <p><a class="pva-cta" href="${home}#journey-lab">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.confirm(a.name))}</p>
+${verified ? `<div data-pv-brief="airline" data-review="${esc(a.reviewed_on)}"></div>` : ''}
 ${hubLinks(lang)}
 ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul class="pva-list">${others.map(x => `<li><a href="${BASE[lang]}/${airlineSlug(x.name)}">${esc(x.name)}</a></li>`).join('')}</ul></section>` : ''}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -298,6 +301,7 @@ ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul cla
   const cabinD = a.cabin_allowed === true ? L.dCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.dNoCabin : L.dCabinNp;
   const holdD = h.allowed === true ? L.dHoldYes : h.allowed === false ? L.dHoldNo : L.dHoldNp;
   return layout({ lang, title: guide?.title || L.title(a.name), desc: guide?.desc || L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, body, jsonld: ld,
+    scripts: verified ? '<script src="/source-brief.js?v=1" defer></script>' : '',
     robots: verified ? 'index,follow' : 'noindex,follow' });
 }
 
@@ -308,13 +312,21 @@ const PVC_CSS = '.pvc-wrap{overflow-x:auto;margin:1rem 0}.pvc-table{border-colla
 
 const C = {
   en: {
-    title: 'Airline pet carrier size: cabin limits by airline', h1: 'Airline pet carrier size guide',
-    desc: (n, d) => `Maximum in-cabin pet carrier size and weight for ${n} airlines, in cm and inches, each linked to the airline's official page. Reviewed ${d}.`,
-    lead: (n, l, w, h, k) => `Among the ${n} airlines in PawVago's directory that publish a cabin carrier size, the typical maximum is ${l} cm long, ${w} cm wide and ${h} cm high${k ? `, and most cap the pet and carrier together at ${k} kg` : ''}. Check your airline below: limits can change with the aircraft.`,
-    reviewed: d => `Data reviewed against official airline pages. Last review: ${d}.`,
+    title: 'Pet carrier size comparison by airline for dogs and cats', h1: 'Compare pet carrier sizes for cabin travel',
+    desc: n => `Check your dog or cat carrier against ${n} airlines. Compare length, width and height in cm or inches, combined weight limits and aircraft exceptions.`,
+    lead: (n, l, w, h) => `PawVago compared ${n} airlines with published cabin carrier dimensions. The middle 50% of limits for each side span ${l} cm in length, ${w} cm in width and ${h} cm in height. These ranges do not describe a single approved bag.`,
+    reviewed: (start, end) => `PawVago compared official airline policies reviewed from ${start} to ${end}. The table links to each source and shows its review date.`,
+    examples: 'How many airlines meet these carrier dimensions?',
+    example: (d, n, total) => `${d} cm — fits at least one size option at ${n} of ${total} airlines.`,
+    method: 'How PawVago compares sizes',
+    methodText: 'We compare the outside length, width and height in that order, without rotating or squeezing the bag. All three sides must fit the same listed option and any recorded total size cap. We count each airline once. For the ranges above, we use the first listed option per airline and the 25th and 75th percentiles for each side separately.',
+    limits: 'Size alone does not confirm travel. A match may require a particular aircraft, cabin, carrier type or extra seat. Check the combined weight, your pet’s comfort, breed and route with the airline.',
+    checker: 'Check your own bag', length: 'Length', width: 'Width', height: 'Height', units: 'Unit',
+    compare: 'Compare sizes', reset: 'Show all', total: 'Total limit',
+    skip: 'See the airline table', routeLink: 'Check your route, pet weight and breed',
     tableH: 'Cabin carrier limits by airline', colAirline: 'Airline', colCm: 'Max carrier size (cm)', colIn: 'Inches', colKg: 'Max weight (pet + carrier)',
     colSoft: 'Soft carrier', colRev: 'Reviewed', yes: 'Yes', no: 'No', np: 'Not published',
-    noSize: 'These airlines accept pets in the cabin but do not publish a carrier size. Ask the airline before you buy a carrier:',
+    noSize: 'We have no complete set of dimensions for these airlines. Ask the airline before buying a carrier.',
     noCabinH: 'Airlines that do not accept pets in the cabin', noCabin: n => `${n} airlines in our directory do not carry pets in the cabin:`,
     softH: 'Soft or hard carrier?',
     soft: (s, n) => `${s} of the ${n} airlines that accept pets in the cabin say a soft-sided carrier is accepted. A soft carrier can compress slightly to fit under the seat, and it must stay closed for the whole flight. Whatever the carrier, your pet should be able to stand, turn around and lie down inside it.`,
@@ -334,13 +346,21 @@ const C = {
     crumbs: 'Carrier size', linkFromIndex: 'Pet carrier size by airline (cm and inches)', kg: k => `${k} kg`
   },
   fr: {
-    title: 'Taille du sac de transport pour animal en cabine, par compagnie', h1: 'Taille du sac pour animal en avion : guide par compagnie',
-    desc: (n, d) => `Dimensions et poids maximum du sac de transport en cabine pour ${n} compagnies aériennes, en cm et en pouces, avec le lien vers la page officielle. Vérifié le ${d}.`,
-    lead: (n, l, w, h, k) => `Parmi les ${n} compagnies de l’annuaire PawVago qui publient une taille de sac en cabine, le maximum habituel est de ${l} cm de long, ${w} cm de large et ${h} cm de haut${k ? `, et la plupart limitent l’animal et le sac à ${k} kg au total` : ''}. Vérifiez votre compagnie ci-dessous : la limite peut changer selon l’avion.`,
-    reviewed: d => `Données vérifiées sur les pages officielles des compagnies. Dernière vérification : ${d}.`,
+    title: 'Dimensions du sac en cabine par compagnie pour chien ou chat', h1: 'Comparateur de sacs de transport en cabine pour chien et chat',
+    desc: n => `Comparez les dimensions de votre sac de transport avec les limites de ${n} compagnies aériennes. Taille en cm, poids avec l’animal et conditions selon l’avion.`,
+    lead: (n, l, w, h) => `PawVago a comparé les dimensions publiées par ${n} compagnies. Pour la moitié centrale des valeurs publiées, les limites sont de ${l} cm en longueur, ${w} cm en largeur et ${h} cm en hauteur. Ces fourchettes ne correspondent pas à un seul sac homologué.`,
+    reviewed: (start, end) => `PawVago a vérifié les règles officielles entre le ${start} et le ${end}. Chaque ligne du tableau indique la date de vérification et renvoie à la compagnie.`,
+    examples: 'Quelles dimensions passent chez le plus de compagnies ?',
+    example: (d, n, total) => `${d} cm — ${n} compagnies sur ${total} proposent au moins une option dont les limites couvrent ces dimensions.`,
+    method: 'Comment PawVago compare les dimensions',
+    methodText: 'Nous comparons la longueur, la largeur et la hauteur extérieures dans cet ordre, sans tourner ni comprimer le sac. Les trois côtés doivent respecter les limites d’une même option et le plafond cumulé éventuel. Chaque compagnie compte une fois. Les fourchettes correspondent aux 25ᵉ et 75ᵉ centiles de chaque côté, pour la première option de chaque compagnie.',
+    limits: 'Les dimensions seules ne garantissent pas le transport. Le résultat peut dépendre de l’avion, de la cabine, du type de sac ou de l’achat d’un siège. Vérifiez le poids total, le confort de l’animal, sa race et le trajet auprès de la compagnie.',
+    checker: 'Vérifier mon sac', length: 'Longueur', width: 'Largeur', height: 'Hauteur', units: 'Unité',
+    compare: 'Comparer les dimensions', reset: 'Tout afficher', total: 'Somme maximale',
+    skip: 'Voir le tableau des compagnies', routeLink: 'Vérifier le trajet, le poids et la race de mon animal',
     tableH: 'Limites du sac en cabine par compagnie', colAirline: 'Compagnie', colCm: 'Taille max. du sac (cm)', colIn: 'Pouces', colKg: 'Poids max. (animal + sac)',
     colSoft: 'Sac souple', colRev: 'Vérifié', yes: 'Oui', no: 'Non', np: 'Non publié',
-    noSize: 'Ces compagnies acceptent les animaux en cabine mais ne publient pas de taille de sac. Demandez à la compagnie avant d’acheter un sac :',
+    noSize: 'Les dimensions de ces compagnies sont incomplètes dans notre base. Vérifiez-les avant d’acheter un sac.',
     noCabinH: 'Compagnies qui n’acceptent pas les animaux en cabine', noCabin: n => `${n} compagnies de notre annuaire ne transportent pas d’animaux en cabine :`,
     softH: 'Sac souple ou caisse rigide ?',
     soft: (s, n) => `${s} des ${n} compagnies qui acceptent les animaux en cabine indiquent qu’un sac souple est accepté. Un sac souple peut se tasser un peu pour passer sous le siège, et il doit rester fermé pendant tout le vol. Quel que soit le sac, votre animal doit pouvoir s’y tenir debout, se retourner et se coucher.`,
@@ -391,22 +411,60 @@ export function carrierData(snap) {
     kgRange: kgs.length ? range(kgs) : null, biggest, heaviest };
 }
 
+
+// Illustrative outside measurements. The counts come from the same rows as the visible table.
+const bagExamples = [[46, 28, 24], [45, 39, 21], [40, 30, 20]];
+const linearLimit = a => a.cabin_max_linear_cm || a.max_linear_cm || null;
+export function fitsListedSize({ a, variants }, bag) {
+  const max = linearLimit(a);
+  return (!max || bag.reduce((sum, n) => sum + n, 0) <= max + 1e-8) &&
+    variants.some(v => bag.every((n, i) => n <= v.d[i] + 1e-8));
+}
+
+function comparisonIntro(D, K, lang, lead, start, end) {
+  const samples = bagExamples.map(d => {
+    const count = D.sized.filter(row => fitsListedSize(row, d)).length;
+    return `<li>${esc(K.example(d.join(' × '), count, D.sized.length))}</li>`;
+  }).join('');
+  const fields = [K.length, K.width, K.height].map(label =>
+    `<label>${esc(label)}<input type="text" inputmode="decimal" maxlength="7" required autocomplete="off"></label>`).join('');
+  return `<div data-pv-evidence>
+<p class="pvp-lead">${esc(lead)}</p>
+<p class="pva-note">${esc(K.reviewed(start, end))}</p>
+<section class="pvc-samples" id="size-examples"><h2>${esc(K.examples)}</h2><ul>${samples}</ul>
+<p>${esc(K.limits)}</p>
+<details><summary>${esc(K.method)}</summary><p>${esc(K.methodText)}</p></details></section>
+</div>
+<form id="pvc-check" class="pvc-check" hidden>
+<h2>${esc(K.checker)}</h2>
+<div class="pvc-fields">${fields}<label>${esc(K.units)}<select><option value="cm">cm</option><option value="in">${lang === 'fr' ? 'pouces' : 'inches'}</option></select></label></div>
+<div class="pvc-controls"><button class="pvp-btn" type="submit">${esc(K.compare)}</button><button type="reset" class="pvp-btn pvp-ghost">${esc(K.reset)}</button></div>
+<p role="status" id="pvc-status" aria-live="polite"></p>
+</form>
+<p class="pvc-jumps"><a href="#carrier-table">${esc(K.skip)}</a> <a href="${TOOL_BASE[lang]}">${esc(K.routeLink)}</a></p>
+<div data-pv-brief="carrier"></div>`;
+}
+
 export function carrierPage(snap, lang = 'en') {
   const L = T[lang], K = C[lang], D = carrierData(snap);
-  const date = fmtDate(snap.reviewed_on, L);
+  const dates = D.sized.map(r => r.a.reviewed_on).filter(Boolean).sort();
+  const date = fmtDate(dates.at(-1) || snap.reviewed_on, L);
+  const start = fmtDate(dates[0] || snap.reviewed_on, L);
   const link = a => `<a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}</a>`;
   const cm = d => `${d.join(' × ')}`;
-  const answer1 = D.typical ? K.lead(D.sized.length, D.typical.l, D.typical.w, D.typical.h, D.kgRange) : '';
+  const answer1 = D.typical ? K.lead(D.sized.length, D.typical.l, D.typical.w, D.typical.h) : '';
   const big = D.biggest.map(x => `${x.a.name} (${cm(x.d)} cm${x.label ? `, ${x.label}` : ''})`);
   const heavy = D.heaviest.map(a => `${a.name} (${a.cabin_max_kg} kg)`);
   const rows = [...D.sized].sort((x, y) => x.a.name.localeCompare(y.a.name)).map(({ a, variants }) => {
     const many = variants.length > 1;
-    const cmCell = variants.map(v => `${many && v.label ? `${esc(v.label)}: ` : ''}${cm(v.d)}`).join('<br>');
-    const inCell = variants.map(v => `${many && v.label ? `${esc(v.label)}: ` : ''}${v.d.map(inch).join(' × ')}`).join('<br>');
+    const linear = linearLimit(a);
+    const cmCell = variants.map(v => `<span data-pvc-size="${esc(v.d.join(','))}">${many && v.label ? `${esc(v.label)} · ` : ''}${esc(cm(v.d))}</span>`).join('<br>') +
+      (linear ? `<br><small>${esc(K.total)} · ${esc(linear)} cm</small>` : '');
+    const inCell = variants.map(v => `${many && v.label ? `${esc(v.label)} · ` : ''}${v.d.map(inch).join(' × ')}`).join('<br>');
     const src = a.source || (a.sources || [])[0];
-    return `<tr><th scope="row">${link(a)}</th><td>${cmCell}</td><td>${inCell}</td><td>${a.cabin_max_kg ? esc(K.kg(a.cabin_max_kg)) : esc(K.np)}</td>` +
-      `<td>${a.soft_carrier === true ? K.yes : a.soft_carrier === false ? K.no : esc(K.np)}</td>` +
-      `<td>${src ? `<a href="${esc(src)}" rel="noopener" target="_blank">${esc(fmtDate(a.reviewed_on, L) || date)}</a>` : esc(fmtDate(a.reviewed_on, L))}</td></tr>`;
+    return `<tr><th scope="row">${link(a)}</th><td data-label="${esc(K.colCm)}" data-pvc-max="${esc(linear || '')}">${cmCell}</td><td data-label="${esc(K.colIn)}">${inCell}</td><td data-label="${esc(K.colKg)}">${a.cabin_max_kg ? esc(K.kg(a.cabin_max_kg)) : esc(K.np)}</td>` +
+      `<td data-label="${esc(K.colSoft)}">${a.soft_carrier === true ? K.yes : a.soft_carrier === false ? K.no : esc(K.np)}</td>` +
+      `<td data-label="${esc(K.colRev)}">${src ? `<a href="${esc(src)}" rel="noopener" target="_blank">${esc(fmtDate(a.reviewed_on, L) || date)}</a>` : esc(fmtDate(a.reviewed_on, L))}</td></tr>`;
   }).join('');
   const sortByName = arr => [...arr].sort((x, y) => x.name.localeCompare(y.name));
   const faq = [
@@ -417,10 +475,8 @@ export function carrierPage(snap, lang = 'en') {
   ].filter(Boolean);
   const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(K.crumbs)}</nav>
 <h1>${esc(K.h1)}</h1>
-<p class="pvp-lead">${esc(answer1)}</p>
-<p class="pva-note">${esc(K.reviewed(date))}</p>
-<p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(K.cta)}</a></p>
-<section><h2>${esc(K.tableH)}</h2><div class="pvc-wrap"><table class="pvc-table"><thead><tr><th scope="col">${esc(K.colAirline)}</th><th scope="col">${esc(K.colCm)}</th><th scope="col">${esc(K.colIn)}</th><th scope="col">${esc(K.colKg)}</th><th scope="col">${esc(K.colSoft)}</th><th scope="col">${esc(K.colRev)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+${comparisonIntro(D, K, lang, answer1, start, date)}
+<section id="carrier-table"><h2>${esc(K.tableH)}</h2><div class="pvc-wrap"><table class="pvc-table" aria-label="${esc(K.tableH)}"><thead><tr><th scope="col">${esc(K.colAirline)}</th><th scope="col">${esc(K.colCm)}</th><th scope="col">${esc(K.colIn)}</th><th scope="col">${esc(K.colKg)}</th><th scope="col">${esc(K.colSoft)}</th><th scope="col">${esc(K.colRev)}</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${D.unsized.length ? `<p>${esc(K.noSize)}</p><ul class="pva-list">${sortByName(D.unsized).map(a => `<li>${link(a)}${a.cabin_max_kg ? ` · ${esc(K.kg(a.cabin_max_kg))}` : ''}</li>`).join('')}</ul>` : ''}</section>
 <section><h2>${esc(K.softH)}</h2><p>${esc(K.soft(D.softYes.length, D.cabin.length))}</p></section>
 <section><h2>${esc(K.holdH)}</h2><p>${esc(K.hold(D.holdYes.length, D.hardCrate.length))}</p><p><a href="https://www.iata.org/en/programs/cargo/live-animals/pets/" rel="noopener" target="_blank">${esc(K.iata)}</a></p></section>
@@ -430,11 +486,15 @@ ${D.noCabin.length ? `<section><h2>${esc(K.noCabinH)}</h2><p>${esc(K.noCabin(D.n
 <p class="pva-note">${esc(K.confirm)}</p>`;
   const url = `${SITE}${CARRIER_BASE[lang]}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'PawVago', item: SITE + '/' },
+      { '@type': 'ListItem', position: 1, name: 'PawVago', item: SITE + (lang === 'fr' ? '/fr/' : '/') },
       { '@type': 'ListItem', position: 2, name: L.airlines, item: SITE + BASE[lang] },
       { '@type': 'ListItem', position: 3, name: K.crumbs, item: url }] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map(([qq, aa]) => ({ '@type': 'Question', name: qq, acceptedAnswer: { '@type': 'Answer', text: aa } })) }];
-  return layout({ lang, title: K.title, desc: K.desc(D.sized.length, date), path: l => CARRIER_BASE[l], body, jsonld: ld, css: PVC_CSS });
+  ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: K.h1, inLanguage: lang,
+    author: { '@type': 'Organization', name: 'PawVago', url: SITE + '/' },
+    mainEntityOfPage: url, dateModified: dates.at(-1) || snap.reviewed_on });
+  return layout({ lang, title: K.title, desc: K.desc(D.sized.length), path: l => CARRIER_BASE[l], body, jsonld: ld, css: PVC_CSS,
+    scripts: '<script src="/carrier-compare.js?v=1" defer></script><script src="/source-brief.js?v=1" defer></script>' });
 }
 
 // ---------- Pet-friendly airlines (/pet-friendly-airlines) and the checker tool (/which-airlines-take-my-pet) ----------

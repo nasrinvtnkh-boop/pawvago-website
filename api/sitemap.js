@@ -44,7 +44,11 @@ export function buildSitemap(places, snap, guides = null) {
       for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, paths: { en: `${BASE.en}/${airlineSlug(a.name)}`, fr: `${BASE.fr}/${airlineSlug(a.name)}` }, lastmod: a.reviewed_on || snap.reviewed_on, priority: '0.8' });
     }
   }
-  if (snap) for (const paths of [PET_BASE, TOOL_BASE, CARRIER_BASE]) for (const loc of Object.values(paths)) urls.push({ loc, paths, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
+  if (snap) {
+    // All three comparisons use the set of reviewed airlines, including individual policy updates.
+    const lastmod = [snap.reviewed_on, ...snap.airlines.filter(indexable).map(a => a.reviewed_on)].filter(Boolean).sort().at(-1);
+    for (const paths of [PET_BASE, TOOL_BASE, CARRIER_BASE]) for (const loc of Object.values(paths)) urls.push({ loc, paths, lastmod, priority: '0.9', changefreq: 'weekly' });
+  }
   if (guides) for (const lang of ['en', 'fr']) {
     urls.push({ loc: GUIDE_BASE[lang], paths: GUIDE_BASE, lastmod: guides.reviewed_on, priority: '0.9', changefreq: 'weekly' });
     for (const c of guides.countries) urls.push({ loc: `${GUIDE_BASE[lang]}/${lang === 'fr' ? c.slug_fr : c.slug}`, paths: { en: `${GUIDE_BASE.en}/${c.slug}`, fr: `${GUIDE_BASE.fr}/${c.slug_fr}` }, lastmod: guides.reviewed_on, priority: '0.9' });

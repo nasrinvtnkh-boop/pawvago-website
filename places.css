@@ -86,6 +86,38 @@ html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system
 .pvp-lang a { color: var(--muted) !important; }
 .pvp-lang a[aria-current] { background: var(--teal-soft); color: var(--teal-ink) !important; }
 .pvp-main a:not(.pvp-btn):not(.pvp-ghost):not(.pva-cta) { color: var(--teal-ink); }
+.pvc-samples, .pvc-check { margin-block: 1.15rem; max-width: 76ch; border-radius: 1rem; padding: clamp(.85rem, 3vw, 1.35rem); }
+.pvc-samples { background: var(--sand); border: 1px solid var(--line); }
+.pvc-samples ul { padding-inline-start: 1.15rem; }
+.pvc-samples li { margin-block: .5rem; font-variant-numeric: tabular-nums; }
+.pvc-samples li::marker { color: var(--gold-ink); }
+.pvc-samples summary { color: var(--teal-ink); font-weight: 700; cursor: pointer; }
+.pvc-check { background: var(--teal-soft); }
+.pvc-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.pvc-fields label { font-size: .9rem; font-weight: 700; }
+.pvc-fields input, .pvc-fields select { width: 100%; min-width: 0; height: 46px; border: 1px solid #728787; color: var(--ink); background: white; border-radius: .55rem; padding-inline: .5rem; font-weight: 400; font-family: inherit; font-size: 1rem; display: block; margin-top: .25rem; }
+.pvc-controls, .pvc-jumps { display: flex; flex-wrap: wrap; gap: .55rem 1rem; align-items: center; margin-top: 1rem; }
+.pvc-controls button { font: inherit; font-weight: 700; cursor: pointer; max-width: 100%; white-space: normal; }
+#pvc-status { font-weight: 700; margin-bottom: 0; }
+#pvc-status:empty { margin: 0; }
+#carrier-table, #size-examples { scroll-margin-block-start: 5rem; }
+#carrier-table .pvc-fit { font-weight: 700; background: var(--teal-soft); color: var(--teal-ink); }
+#carrier-table td[data-pvc-max] { font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .pvc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #carrier-table .pvc-table, #carrier-table tbody, #carrier-table tr, #carrier-table th, #carrier-table td { display: block; min-width: 0; overflow-wrap: anywhere; }
+  #carrier-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #carrier-table tr { margin-bottom: 1rem; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+  #carrier-table th { background: var(--sand); border: 0; }
+  #carrier-table td { border: 0; border-top: 1px solid var(--line); }
+  #carrier-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .82rem; font-weight: 600; }
+}
+.pvb { border-block: 1px solid var(--line); margin-block: 1.25rem; max-width: 76ch; }
+.pvb summary { padding: .8rem 0; color: var(--teal-ink); cursor: pointer; font-weight: 700; }
+.pvb p { margin: 0 0 .7rem; font-size: .94rem; color: var(--muted); }
+.pvb textarea { padding: .8rem; line-height: 1.45; color: var(--ink); background: var(--sand); font: inherit; width: 100%; border: 1px solid var(--line); border-radius: .65rem; resize: vertical; }
+.pvb button { margin: .6rem 0; white-space: normal; }
+.pvb :focus-visible, .pvc-check :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .pvp-plan { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.25rem; }
 .pvp-entry { padding-block: .4rem; text-underline-offset: .18em; }
 .pvp .pvp-main a.pva-cta { color: #fff; background: var(--teal); max-width: 100%; text-align: center; }
