@@ -6909,9 +6909,9 @@
       "name": "Thailand",
       "region": "Asia",
       "pet_entry": {
-        "source": "https://www.opsmoac.go.th/dc-news-files-431091791299",
+        "source": "https://image.mfa.go.th/mfa/0/i5u3xdVC4S/Visa/import-animal.pdf",
         "extra_sources": [
-          "https://image.mfa.go.th/mfa/0/i5u3xdVC4S/Visa/import-animal.pdf"
+          "https://opsmoac.go.th/dc-regulation-files-471891791806"
         ],
         "checklist": [
           "Apply for a Department of Livestock Development import permit (form R.1/1) between 60 and 7 days before departure.",
@@ -6922,7 +6922,7 @@
           "Vaccinate at least 21 days before departure: dogs against rabies, distemper, hepatitis, parvovirus and leptospirosis; cats against rabies and feline panleukopenia.",
           "From the U.S.: pets must be at least 4 months old, and the USDA-endorsed health certificate is valid for 10 days after endorsement."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-22"
       }
     },
     {
@@ -7175,7 +7175,9 @@
       "region": "Asia",
       "pet_entry": {
         "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-armenia",
-        "source_origins": ["US"],
+        "source_origins": [
+          "US"
+        ],
         "checklist": [
           "Travellers may bring at most 5 dogs and/or cats without special permission or import quarantine.",
           "From the U.S., the health certificate must be issued and USDA-endorsed within 5 days of travel."
