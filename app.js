@@ -918,6 +918,7 @@ async function loadTravelData() {
       reviewed_on: a.reviewed_on,
       policy_status: a.policy_status,
       route_rule: a.route_rule,
+      nonstop_only: a.nonstop_only,
       cabin_blocked_countries: a.cabin_blocked_countries,
       cabin_blocked_origins: a.cabin_blocked_origins,
       cabin_blocked_destinations: a.cabin_blocked_destinations,
@@ -1192,6 +1193,7 @@ function airlineResult(airline, rule) {
   if (!limits.every(n=>Number(n)>0) && !(linear > 0)) return wait('The official carrier dimensions have not been verified.', 'سایز مجاز کیف در منبع رسمی هنوز تأیید نشده است.');
   if (!(max > 0) && !rule.no_numeric_weight_limit) return wait('A current numeric weight limit has not been verified.', 'سقف وزن معتبر برای این ایرلاین هنوز تأیید نشده است.');
   if (!cabinCarrier.comfortable) return wait('Confirm that your pet can move naturally inside the closed carrier.', 'توانایی ایستادن، چرخیدن و درازکشیدن طبیعی حیوان داخل کیف بسته را بررسی و تأیید کنید.');
+  if (airline.nonstop_only) return wait('Only non-stop flights qualify. Confirm your flight with the airline.', 'فقط پروازهای بدون توقف مجازند. شرایط پرواز را از ایرلاین بپرسید.');
   return result('Compatible', 'pv-ok', cabinText('Weight and carrier size meet the listed limits. Flight/route approval and pet-space reservation are separate.', 'وزن و سایز کیف با حد مجاز درج‌شده تطابق دارد. پذیرش مسیر و رزرو جای حیوان جداگانه است.'));
 }
 
@@ -1523,6 +1525,8 @@ function renderEngine() {
     const blockedCountries = h?.blocked_countries || [];
     const routeBlocked = blockedCountries.includes(holdFrom) || blockedCountries.includes(holdTo) ||
       (h?.blocked_destinations || []).includes(holdTo) ||
+      (h?.blocked_origins || []).includes(holdFrom) ||
+      (Array.isArray(h?.country_allowlist) && (!h.country_allowlist.includes(holdFrom) || !h.country_allowlist.includes(holdTo))) ||
       (a.route_rule === 'hold_domestic_tr_only' && holdFrom && holdTo && (holdFrom !== 'TR' || holdTo !== 'TR'));
     const breedBlocked = snub && (h?.snub_nosed_restricted === true ||
       (h?.snub_nosed_dogs_restricted === true && String(pet?.species || '').toLowerCase() === 'dog'));
@@ -1533,6 +1537,8 @@ function renderEngine() {
       : h?.allowed !== true ? 'Hold eligibility requires individual confirmation'
       : routeBlocked ? cabinText('Checked hold is excluded or unverified for this route', 'بار تحویلی برای این مسیر مستثنا یا تأییدنشده است')
       : breedBlocked ? 'This short-nosed breed is not accepted in the hold'
+      : h?.aircraft_only ? `${h.aircraft_only} aircraft only — confirm the aircraft and crate with the airline`
+      : a.nonstop_only ? 'Non-stop flights only — confirm with the airline'
       : 'Hold option listed — airline and crate verification required';
     const source = /^https:\/\/[^\s]+$/i.test(h?.source || '') ? h.source : '';
     return `<div class="pv-airline" style="min-width:0">
@@ -1540,6 +1546,7 @@ function renderEngine() {
       <p><span class="pv-pill ${rejected ? 'pv-bad' : 'pv-warn'}">${escapeHtml(label)}</span></p>
       <div class="pv-muted">Pet: ${escapeHtml(String(pet?.name || 'your pet'))}, ${escapeHtml(String(petWeight() || '?'))} kg;
       combined weight with rigid crate is not known.</div>
+      ${h?.min_combined_kg_exclusive ? `<div class="pv-muted">Pet and crate must weigh more than ${escapeHtml(h.min_combined_kg_exclusive)} kg for the hold.</div>` : ''}
       <div class="pv-muted">Hold published maximum: ${h?.max_combined_kg ? escapeHtml(h.max_combined_kg) + ' kg including crate' : h?.allowed ? 'confirm with airline' : 'n/a'}</div>
       ${h?.max_linear_cm ? `<div class="pv-muted">${cabinText('Combined crate dimensions', 'مجموع طول، عرض و ارتفاع باکس')}: ${escapeHtml(h.max_linear_cm)} cm</div>` : ''}
       <div class="pv-muted">IATA-style rigid transport crate and breed / route acceptance must be confirmed.</div>

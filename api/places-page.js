@@ -252,6 +252,55 @@ const path = (city, cat, slug) => `/places/${city}${cat ? '/' + cat : ''}${slug 
 const withHl = (p, hl, def) => hl === def ? p : `${p}?hl=${hl}`;
 export const cityLang = c => LANGS.includes(c?.language) ? c.language : 'en';
 
+// Small inlined subset of data/destination-guides.json, checked in tests/seo-journey.test.mjs.
+// No new upstream fetch on directory requests. Only use guides covering the actual destination.
+const ENTRY_GUIDES = {
+  AE: ["united-arab-emirates", "emirats-arabes-unis", "the United Arab Emirates", "aux Émirats arabes unis"],
+  AR: ["argentina", "argentine", "Argentina", "en Argentine"],
+  AT: ["austria", "autriche", "Austria", "en Autriche"],
+  AU: ["australia", "australie", "Australia", "en Australie"],
+  BE: ["belgium", "belgique", "Belgium", "en Belgique"],
+  BR: ["brazil", "bresil", "Brazil", "au Brésil"],
+  CH: ["switzerland", "suisse", "Switzerland", "en Suisse"],
+  CN: ["china", "chine", "China", "en Chine"],
+  CO: ["colombia", "colombie", "Colombia", "en Colombie"],
+  CZ: ["czechia", "tchequie", "Czechia", "en Tchéquie"],
+  DE: ["germany", "allemagne", "Germany", "en Allemagne"],
+  DK: ["denmark", "danemark", "Denmark", "au Danemark"],
+  ES: ["spain", "espagne", "Spain", "en Espagne"],
+  FR: ["france", "france", "France", "en France"],
+  GB: ["great-britain", "grande-bretagne", "Great Britain", "en Grande-Bretagne"],
+  GR: ["greece", "grece", "Greece", "en Grèce"],
+  HK: ["hong-kong", "hong-kong", "Hong Kong", "à Hong Kong"],
+  IE: ["ireland", "irlande", "Ireland", "en Irlande"],
+  IR: ["iran", "iran", "Iran", "en Iran"],
+  IT: ["italy", "italie", "Italy", "en Italie"],
+  JP: ["japan", "japon", "Japan", "au Japon"],
+  KW: ["kuwait", "koweit", "Kuwait", "au Koweït"],
+  MX: ["mexico", "mexique", "Mexico", "au Mexique"],
+  NL: ["netherlands", "pays-bas", "the Netherlands", "aux Pays-Bas"],
+  NZ: ["new-zealand", "nouvelle-zelande", "New Zealand", "en Nouvelle-Zélande"],
+  PT: ["portugal", "portugal", "Portugal", "au Portugal"],
+  QA: ["qatar", "qatar", "Qatar", "au Qatar"],
+  SE: ["sweden", "suede", "Sweden", "en Suède"],
+  TR: ["turkey", "turquie", "Türkiye", "en Turquie"],
+  US: ["united-states", "etats-unis", "the United States", "aux États-Unis"]
+};
+
+export function destinationLink(hl, cityId) {
+  const match = ENTRY_GUIDES[CITIES[cityId]?.country_code];
+  if (!match) return '';
+  const [slug, frSlug, name, frPlace] = match;
+  const href = hl === 'fr' ? '/fr/guides/' + frSlug : '/guides/' + slug;
+  const label = {
+    en: 'Pet entry requirements for ' + name,
+    fr: 'Formalités pour voyager avec un animal ' + frPlace,
+    es: 'Requisitos de entrada con mascota (en inglés)',
+    fa: 'شرایط ورود حیوان خانگی به کشور مقصد (به انگلیسی)'
+  };
+  return `<a class="pvp-entry" href="${esc(href)}" hreflang="${hl === 'fr' ? 'fr' : 'en'}">${esc(label[hl] || label.en)}</a>`;
+}
+
 function plannerLink(hl, cityId) {
   const name = cityId && CITIES[cityId]?.name;
   const text = {
@@ -262,7 +311,7 @@ function plannerLink(hl, cityId) {
   };
   const query = new URLSearchParams({hl, place:cityId || 'directory'});
   const url = (hl === 'fr' ? '/fr/' : '/') + '?' + query + '#journey-lab';
-  return '<p class="pvp-plan"><a class="pvp-btn" href="' + esc(url) + '">' + esc(text[hl] || text.en) + '</a></p>';
+  return '<p class="pvp-plan"><a class="pvp-btn" href="' + esc(url) + '">' + esc(text[hl] || text.en) + '</a>' + destinationLink(hl, cityId) + '</p>';
 }
 
 function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robots = 'index,follow', hreflang = true, canonicalLang = hl }) {

@@ -85,7 +85,21 @@ html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system
 .pvp-brand img { filter: brightness(0) saturate(100%) invert(12%) sepia(30%) saturate(1200%) hue-rotate(185deg) brightness(92%); }
 .pvp-lang a { color: var(--muted) !important; }
 .pvp-lang a[aria-current] { background: var(--teal-soft); color: var(--teal-ink) !important; }
-.pvp-main a:not(.pvp-btn):not(.pvp-ghost) { color: var(--teal-ink); }
+.pvp-main a:not(.pvp-btn):not(.pvp-ghost):not(.pva-cta) { color: var(--teal-ink); }
+.pvp-plan { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.25rem; }
+.pvp-entry { padding-block: .4rem; text-underline-offset: .18em; }
+.pvp .pvp-main a.pva-cta { color: #fff; background: var(--teal); max-width: 100%; text-align: center; }
+.pvp .pvp-main a.pva-cta:hover { background: var(--teal-hover); }
+.pva-box.pva-request { background: var(--teal-soft); border-color: var(--line); max-width: 76ch; }
+.pva-request ol { padding-inline-start: 1.4rem; margin: .55rem 0 1rem; }
+.pva-request li + li { margin-top: .45rem; }
+.pva-request li::marker { color: var(--teal-ink); font-weight: 700; }
+.pva-request .pva-policy { display: inline-block; padding: .7rem .6rem; }
+@media (max-width: 640px) {
+  .pvp .pva-facts { grid-template-columns: minmax(0, 1fr); gap: .1rem; overflow-wrap: anywhere; }
+  .pvp .pva-facts dd { margin-bottom: .7rem; }
+  .pva-request a { width: 100%; text-align: center; }
+}
 .pvp-crumbs a { color: var(--teal-ink); }
 .pvp h1 { color: var(--ink); }
 /* Category tabs: white chips; the current one is navy with white text (it was green on orange). */

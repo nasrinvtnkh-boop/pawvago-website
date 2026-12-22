@@ -24,6 +24,20 @@ assert.equal(ci.unverified,d.airlines.filter(a=>a.policy_status==='unverified').
 assert.equal(ev('ET',{species:'cat'}).cabin.kind!=='blocked',true);
 assert.equal(ev('HX',{species:'rabbit',from:'HK',to:'JP'}).cabin.kind,'blocked');
 assert.equal(ev('JX',{species:'rabbit'}).hold.kind,'blocked');
+// Confirm the actual flight before showing a match for a route or aircraft restriction.
+for(const method of ['cabin','hold']) {
+  const local=ev('QP',{from:'IN',to:'IN'})[method];
+  assert.equal(local.kind,'review');
+  assert.match(local.reasons.join(' '),/non-stop/);
+  assert.equal(ev('GQ',{from:'GB',to:'GR'})[method].kind,'blocked');
+  assert.equal(ev('GQ',{from:'GR',to:'GB'})[method].kind,'blocked');
+}
+assert.equal(ev('GQ',{petKg:3,crateKg:5}).hold.kind,'blocked');
+assert.equal(ev('GQ',{petKg:20,crateKg:5}).hold.kind,'review');
+assert.match(ev('GQ',{petKg:20,crateKg:5}).hold.reasons.join(' '),/ATR/);
+assert.equal(ev('GQ',{petKg:20.1,crateKg:5}).hold.kind,'blocked');
+assert.equal(ev('GQ',{petKg:7,cabinKg:1,cabinDims:[55,40,20]}).cabin.kind,'potential');
+assert.equal(ev('GQ',{cabinDims:[55,40,21]}).cabin.kind,'blocked');
 // hold.country_allowlist (Akasa: India domestic only)
 assert.notEqual(ev('QP',{from:'IN',to:'IN'}).hold.kind,'blocked');
 assert.equal(ev('QP',{from:'IN',to:'AE'}).hold.kind,'blocked');

@@ -74,6 +74,7 @@
       return reject("Your cabin bag exceeds all published aircraft-specific size options.");
     if(p.cabinDims && hasNumber(airline.cabin_max_linear_cm) && p.cabinDims.reduce((a,b)=>a+b,0)>Number(airline.cabin_max_linear_cm))
       return reject("Your cabin bag exceeds the published combined length, width and height limit.");
+    if (airline.nonstop_only) reasons.push("Only non-stop flights qualify. Confirm the itinerary with the airline.");
     if (max === null) reasons.push("One universal cabin weight limit has not been confirmed.");
     if (p.autoCarrier) {
       if (max !== null && max - p.petKg < MIN_CARRIER_KG) reasons.push("Your pet leaves less than " + readable(MIN_CARRIER_KG) + " for the carrier under the " + readable(max) + " limit.");
@@ -114,6 +115,8 @@
       return reject("The animal alone weighs more than this airline's published checked-hold total maximum.");
     if (max!==null && p.crateKg!==null && p.petKg+p.crateKg>max+0.000001)
       return reject("Pet and rigid crate total " + readable(p.petKg+p.crateKg) + " exceeds " + readable(max) + ".");
+    if (hasNumber(hold.min_combined_kg_exclusive) && p.crateKg!==null && p.petKg+p.crateKg<=Number(hold.min_combined_kg_exclusive)+0.000001)
+      return reject("Pet and crate must weigh more than " + readable(hold.min_combined_kg_exclusive) + " for the hold.");
     if (checkSize(p.crateDims,hold.dimensions_cm))
       return reject("The rigid crate exceeds a published hold size limit.");
     if(p.crateDims && hold.dimension_variants?.length && hold.dimension_variants.every(v=>checkSize(p.crateDims,v.dimensions_cm)))
@@ -131,6 +134,8 @@
     if (airline.route_rule==="confirm_operating_route")
       reasons.push("Flight/route-specific conditions apply to this carrier.");
     if (max===null) reasons.push(hold.weight_policy==='not_published'||hold.weight_policy==='no_fixed_limit' ? "The published hold policy sets no single weight cap; rigid crate and aircraft conditions apply." : "No universal hold weight maximum verified; confirm directly with the airline.");
+    if (airline.nonstop_only) reasons.push("Only non-stop flights qualify. Confirm the itinerary with the airline.");
+    if (hold.aircraft_only) reasons.push(airline.name + " offers checked pet travel only on " + hold.aircraft_only + " aircraft. Confirm the aircraft and combined crate weight with the airline.");
     if(hold.weight_policy==='route_limits')reasons.push("The published weight limit depends on origin, destination and transit countries; transit is not entered in this checker.");
     if(hold.weight_policy==='aircraft_dependent'||hold.weight_policy==='airport_dependent')reasons.push("Published hold limits vary by operating aircraft or airport; see the listed policy conditions.");
     if (p.autoCarrier) {
