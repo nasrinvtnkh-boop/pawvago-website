@@ -150,6 +150,16 @@ const RELATED = {
 };
 export const relatedLinks = lang => `<section><h2>${lang === 'fr' ? 'Préparer le vol' : 'Plan the flight'}</h2><ul class="pva-list">${RELATED[lang].map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>`;
 
+function relatedAirline(code, lang) {
+  const entry = {
+    GR: ['sky-express', 'SKY express cabin form and pet rules', 'Formulaire et conditions de transport en cabine avec SKY express'],
+    IN: ['akasa-air', 'Taking a pet on a non-stop domestic flight with Akasa Air', 'Voyager avec un animal en Inde sur un vol intérieur sans escale avec Akasa Air']
+  }[code];
+  if (!entry) return '';
+  const base = lang === 'fr' ? '/fr/compagnies-aeriennes' : '/airlines';
+  return `<p><a href="${base}/${entry[0]}">${esc(lang === 'fr' ? entry[2] : entry[1])}</a></p>`;
+}
+
 export function guidePage(c, data, lang = 'en') {
   const L = T[lang];
   YEAR = String(data.reviewed_on).slice(0, 4);
@@ -168,6 +178,7 @@ ${rules.map(r => ruleHtml(r, L)).join('')}
 ${extras.length ? `<h2>${esc(L.extras(c))}</h2>${extras.map(r => ruleHtml(r, L)).join('')}` : ''}
 <h2>${esc(L.checklist)}</h2><ul>${(c.system === 'OTHER' ? L.checkOther : L.check).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 <h2>${esc(L.airlines)}</h2><p>${esc(L.airlinesP)} <a href="${L.airlinesHref}">${esc(L.airlinesLink)}</a></p>
+${relatedAirline(c.code, lang)}
 ${cities ? `<h2>${esc(L.arrive(c))}</h2><p>${esc(L.arriveP)}</p><ul class="pva-list">${cities}</ul>` : ''}
 <p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.reviewed(reviewed))} ${esc(L.confirm)}</p>

@@ -7,3 +7,4 @@ tests/
 supabase-schema.sql
 playwright.config.cjs
 .github/
+.claude/

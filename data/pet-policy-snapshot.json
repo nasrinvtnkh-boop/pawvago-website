@@ -1047,9 +1047,9 @@
         "country_allowlist": [
           "IN"
         ],
-        "notes": "Checked at the airport up to 32 kg; 32–100 kg from the cargo terminal. Domestic flights within India only; max 1 pet in the hold per flight."
+        "notes": "Airport check-in up to 32 kg. Over 32 kg through 100 kg requires separate cargo handling. Non-stop flights within India only. One checked pet per flight."
       },
-      "notes": "Pets on Akasa (domestic India only): cats and dogs at least 3 months old. Cabin: pet and container up to 10 kg, container up to 19 × 12.6 × 10 in (about 48 × 32 × 25 cm); max 2 in the cabin per flight. Checked: up to 32 kg; heavier (to 100 kg) via cargo. Book at least 24 hours ahead.",
+      "notes": "Pets on Akasa (non-stop flights within India only): cats and dogs at least 3 months old. Cabin: pet and container up to 10 kg, container up to 19 × 12.6 × 10 in (about 48 × 32 × 25 cm); max 2 in the cabin per flight. Checked: up to 32 kg; heavier (to 100 kg) via cargo. Book at least 24 hours ahead.",
       "cabin_species": [
         "dog",
         "cat"
@@ -1058,12 +1058,19 @@
         "IN"
       ],
       "reservation_required": true,
-      "notes_fa": "فقط پروازهای داخلی هند: سگ و گربه (حداقل ۳ ماه). کابین تا ۱۰ کیلوگرم، ظرف حدود ۴۸ × ۳۲ × ۲۵ سانتی‌متر. بار تا ۳۲ کیلوگرم؛ تا ۱۰۰ کیلوگرم از طریق کارگو.",
+      "notes_fa": "فقط پروازهای داخلی بدون توقف در هند: سگ و گربه (حداقل ۳ ماه). کابین تا ۱۰ کیلوگرم، ظرف حدود ۴۸ × ۳۲ × ۲۵ سانتی‌متر. بار تا ۳۲ کیلوگرم؛ تا ۱۰۰ کیلوگرم از طریق کارگو. حداقل ۲۴ ساعت پیش از پرواز رزرو کنید.",
       "sources": [
         "https://www.akasaair.com/information/pets-on-akasa",
-        "https://www.akasaair.com/quick-links/international-conditions-of-carriage"
+        "https://www.akasaair.com/quick-links/international-conditions-of-carriage",
+        "https://www.akasaair.com/quick-links/conditions-of-carriage",
+        "https://www.akasaair.com/customer-support/pet-travel-request"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-22",
+      "reservation_hours": 24,
+      "nonstop_only": true,
+      "pet_request_urls": {
+        "en": "https://www.akasaair.com/customer-support/pet-travel-request"
+      }
     },
     {
       "id": "AS",
@@ -4614,27 +4621,55 @@
       "policy_status": "reviewed",
       "cabin_allowed": true,
       "cabin_max_kg": 8,
-      "dimensions_cm": null,
+      "dimensions_cm": [
+        55,
+        40,
+        20
+      ],
       "source": "https://www.skyexpress.gr/en/sky-experience/sky-pets",
       "hold": {
-        "allowed": null,
-        "max_combined_kg": null,
-        "dimensions_cm": null,
+        "allowed": true,
+        "max_combined_kg": 25,
+        "dimensions_cm": [
+          70,
+          50,
+          51.5
+        ],
         "source": "https://www.skyexpress.gr/en/sky-experience/sky-pets",
-        "notes": "SKY express says pets may travel in the cabin or hold depending on aircraft, weight and cage size; hold limits are not published."
+        "notes": "ATR aircraft only. Pet and crate must weigh more than 8 kg and no more than 25 kg in total. No UK flights.",
+        "min_combined_kg_exclusive": 8,
+        "aircraft_only": "ATR",
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "blocked_countries": [
+          "GB"
+        ]
       },
-      "notes": "Cabin: dogs and cats up to 8 kg including the transport cage; add the service to the booking. Microchip, pet health booklet and rabies vaccination at least 21 days before the flight required. Hold carriage depends on aircraft type; some routes are excluded.",
+      "notes": "Dogs and cats from 12 weeks, one per passenger. Cabin up to 8 kg with carrier (55 × 40 × 20 cm, soft preferred). Reserve at least 24 hours ahead and complete the online cabin form. Bring the health booklet and check microchip and vaccination requirements. No UK flights. Hold only on ATR aircraft, over 8 kg through 25 kg including crate.",
       "cabin_species": [
         "dog",
         "cat"
       ],
       "reservation_required": true,
-      "verification_note": "SKY express publishes the 8 kg cabin limit; hold limits and the list of excluded routes on its pet page were not fully readable.",
-      "notes_fa": "کابین: سگ و گربه تا ۸ کیلوگرم با قفس. میکروچیپ و واکسن هاری دست‌کم ۲۱ روز قبل. حمل در بار بسته به نوع هواپیما.",
+      "verification_note": "SKY express requires confirmation of pet space on the operating flight. Check breed restrictions before booking.",
+      "notes_fa": "سگ و گربه از ۱۲ هفتگی، هر مسافر یک حیوان. کابین با کیف تا ۸ کیلوگرم و ابعاد ۵۵ × ۴۰ × ۲۰ سانتی‌متر. حداقل ۲۴ ساعت زودتر رزرو کنید. تکمیل فرم آنلاین کابین الزامی است. دفترچه سلامت، میکروچیپ و شرایط واکسن را بررسی کنید. رفت و برگشت بریتانیا مجاز نیست. بار فقط در هواپیماهای ATR، با باکس بیش از ۸ و حداکثر ۲۵ کیلوگرم.",
       "sources": [
-        "https://www.skyexpress.gr/en/sky-experience/sky-pets"
+        "https://www.skyexpress.gr/en/sky-experience/sky-pets",
+        "https://www.skyexpress.gr/fr/sky-experience/sky-pets",
+        "https://www.skyexpress.gr/en/sky-experience/sky-pets/live-animal-acceptance",
+        "https://www.skyexpress.gr/fr/sky-experience/sky-pets/live-animal-acceptance"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-22",
+      "reservation_hours": 24,
+      "cabin_blocked_countries": [
+        "GB"
+      ],
+      "pet_request_urls": {
+        "en": "https://www.skyexpress.gr/en/sky-experience/sky-pets/live-animal-acceptance",
+        "fr": "https://www.skyexpress.gr/fr/sky-experience/sky-pets/live-animal-acceptance"
+      }
     },
     {
       "id": "IE",

@@ -108,7 +108,7 @@ ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="https://www.rampify.dev/tracker.js" data-site-id="14ccee4c-1dc2-4378-87b3-dcdf1cdccd94"></script>
 </head><body class="pvp">
-<header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher || `<a href="${BASE[lang]}">${esc(L.airlines)}</a><a href="/places">${esc(L.places)}</a>`}</nav></header>
+<header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/fr/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher || `<a href="${BASE[lang]}">${esc(L.airlines)}</a><a href="/places">${esc(L.places)}</a>`}</nav></header>
 <main class="pvp-main">${body}</main>
 <footer class="pvp-foot"><p>${esc(L.foot)}</p><p><a href="/about">PawVago</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité / Privacy</a> · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>${scripts}
 </body></html>`;
@@ -118,13 +118,13 @@ export function indexPage(snap, lang = 'en') {
   const L = T[lang];
   const list = snap.airlines.filter(a => a.policy_status !== 'ceased_operations');
   const regions = [...new Set(list.map(a => a.region))].sort((a, b) => L.region(a).localeCompare(L.region(b)));
-  const body = `<nav class="pvp-crumbs"><a href="/">PawVago</a> › ${esc(L.airlines)}</nav>
+  const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › ${esc(L.airlines)}</nav>
 <h1>${esc(L.idxH1)}</h1>
 <p class="pvp-lead">${esc(L.idxLead(list.length, fmtDate(snap.reviewed_on, L)))}</p>
-<p><a class="pva-cta" href="/#journey-lab">${esc(L.checkTrip)}</a></p>
+<p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(L.checkTrip)}</a></p>
 <p><a href="${TOOL_BASE[lang]}">${esc(P[lang].toolLink)}</a> · <a href="${PET_BASE[lang]}">${esc(P[lang].h1)}</a> · <a href="${CARRIER_BASE[lang]}">${esc(C[lang].linkFromIndex)}</a></p>
 ${regions.map(r => `<section><h2>${esc(L.region(r))}</h2><ul class="pva-list">${list.filter(a => a.region === r).sort((x, y) => x.name.localeCompare(y.name))
-    .map(a => `<li><a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}</a> · ${esc(a.cabin_allowed === true ? L.listCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.listNoCabin : L.listNp)}</li>`).join('')}</ul></section>`).join('')}
+    .map(a => `<li><a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}${indexable(a) && a.pet_request_urls ? (lang === 'fr' ? ' – formulaire et conditions' : ' – pet form and policy') : ''}</a> · ${esc(a.cabin_allowed === true ? L.listCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.listNoCabin : L.listNp)}</li>`).join('')}</ul></section>`).join('')}
 ${lang === 'en' ? `<p class="pva-note">${esc(snap.quality || '')}</p>` : ''}`;
   return layout({ lang, title: L.idxTitle, desc: L.idxDesc(list.length), path: l => BASE[l], body,
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.idxH1, url: `${SITE}${BASE[lang]}`, inLanguage: lang } });
@@ -138,7 +138,96 @@ const HUBS = {
 };
 const hubLinks = lang => `<section><h2>${lang === 'fr' ? 'Comparer et préparer' : 'Compare and prepare'}</h2><ul class="pva-list">${HUBS[lang].map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>`;
 
+// Booking actions are visible without client JS. Use only a reviewed airline's
+// own published form, never a URL from a search parameter or an external host.
+function bookingGuide(a, lang) {
+  if (!indexable(a) || !a.reservation_required || !a.cabin_allowed) return null;
+  const url = a.pet_request_urls?.[lang] || a.pet_request_urls?.en;
+  if (!url || !a.sources?.includes(url) || !URL.canParse(url) || !URL.canParse(a.source) ||
+      !url.startsWith('https://') || new URL(url).origin !== new URL(a.source).origin) return null;
+  const fr = lang === 'fr';
+  const kg = a.cabin_max_kg, size = dims(a.dimensions_cm), h = a.hold, hours = a.reservation_hours;
+  if (a.id === 'GQ') {
+    const policy = url.replace(/\/live-animal-acceptance$/, '');
+    return {
+      url, policy: a.sources.includes(policy) ? policy : a.source,
+      destination: fr ? ['/fr/guides/grece', 'Formalités pour entrer en Grèce avec un animal'] : ['/guides/greece', 'Pet entry rules for Greece'],
+      title: fr ? 'SKY express – Formulaire animal en cabine et bagages' : 'SKY express pet in cabin form and baggage rules',
+      lead: fr
+        ? `Pour voyager avec un chien ou un chat en cabine, le formulaire en ligne est obligatoire. Le poids de l’animal et de son sac est limité à ${kg} kg. Les vols depuis ou vers le Royaume-Uni sont exclus.`
+        : `Flying with a dog or cat in the cabin? The online form is mandatory. Your pet and carrier together must weigh no more than ${kg} kg. Pets cannot fly to or from the UK.`,
+      desc: fr
+        ? `Accédez au formulaire officiel SKY express pour un animal en cabine. Sac de ${size} maximum, ${kg} kg avec l’animal. Réservez au moins ${hours} h avant le vol.`
+        : `Open the official SKY express pet in cabin form. Check the ${kg} kg combined limit, ${size} carrier size and what to bring to the airport.`,
+      action: fr ? 'Remplir le formulaire sur SKY express' : 'Open the SKY express cabin form',
+      steps: fr ? [
+        `Réservez la place de votre animal au moins ${hours} h avant le départ. Un seul animal est admis par passager.`,
+        'Remplissez le formulaire en ligne pour la cabine. SKY express conseille d’en emporter une copie imprimée.',
+        'Présentez-vous à l’enregistrement au moins une heure avant le départ avec le carnet de santé.'
+      ] : [
+        `Reserve pet space at least ${hours} hours before departure. Each passenger may bring one pet.`,
+        'Complete the online cabin form. SKY express recommends bringing a printed copy.',
+        'Bring the health booklet to check-in at least one hour before departure.'
+      ],
+      cabin: fr
+        ? `Oui, à partir de 12 semaines, si le sac ne dépasse pas ${size} et si le poids total reste dans la limite de ${kg} kg. Un sac souple est préférable. L’animal doit pouvoir se tenir debout, bouger et se coucher.`
+        : `Yes, from 12 weeks of age. Use a carrier no larger than ${size} and keep the total within ${kg} kg. A soft bag is preferred. Your pet must have room to stand, move and lie down.`,
+      holdLabel: fr ? `Uniquement sur ${h.aircraft_only}` : `${h.aircraft_only} aircraft only`,
+      hold: fr
+        ? `Uniquement sur un appareil ${h.aircraft_only}. L’animal et sa caisse doivent peser ensemble plus de ${h.min_combined_kg_exclusive} kg et au maximum ${h.max_combined_kg} kg. Faites confirmer le type d’avion avant de réserver.`
+        : `Only on ${h.aircraft_only} aircraft. Your pet and crate together must weigh more than ${h.min_combined_kg_exclusive} kg and no more than ${h.max_combined_kg} kg. Confirm the aircraft before booking.`,
+      question: fr ? 'Quels justificatifs présenter avec le formulaire SKY express ?' : 'What do I need besides the SKY express pet form?',
+      answer: fr
+        ? 'Prévoyez le carnet de santé. La compagnie exige une puce électronique et une vaccination complète effectuée au moins 21 jours avant le vol et encore valide le jour du départ. Pour les races à museau court, vérifiez les recommandations de la compagnie avant de réserver.'
+        : 'Bring the health booklet. The airline requires a microchip and a full vaccination record. Vaccinations must be completed at least 21 days before the flight and still be valid on departure. For short-nosed breeds, check the airline’s advice before booking.'
+    };
+  }
+  if (a.id === 'QP') return {
+    url, policy: a.source,
+    destination: fr ? ['/fr/guides/inde', 'Formalités pour entrer en Inde avec un animal'] : ['/guides/india', 'Pet entry rules for India'],
+    title: fr ? 'Akasa Air – Chien ou chat en cabine en Inde' : 'Akasa Air pet policy and booking for flights in India',
+    lead: fr
+      ? `Akasa Air accepte les chiens et les chats dès 3 mois, uniquement sur les vols intérieurs sans escale en Inde. En cabine, le poids de l’animal et du sac est limité à ${kg} kg.`
+      : `Akasa Air accepts cats and dogs aged 3 months or older on non-stop flights within India only. The cabin limit is ${kg} kg including the carrier.`,
+    desc: fr
+      ? `Voyager en Inde avec un chien ou un chat sur Akasa Air. Limite de ${kg} kg en cabine, réservation au moins ${hours} h avant le départ et documents à fournir.`
+      : `Check Akasa Air pet rules for non-stop flights within India. See the ${kg} kg cabin limit, carrier size, required documents and official pet travel request.`,
+    action: fr ? 'Faire la demande sur Akasa Air (en anglais)' : 'Request pet travel on Akasa Air',
+    steps: fr ? [
+      'Vérifiez que le vol est sans escale. La compagnie limite les places à deux animaux en cabine et un en soute.',
+      `Réservez au moins ${hours} h avant le départ. Attendez la confirmation de la compagnie après votre demande.`,
+      'Téléchargez le document « Indemnity Form » sur la page officielle Pets on Akasa et préparez vos justificatifs vétérinaires.'
+    ] : [
+      'Check that your flight is non-stop. Space is limited to two pets in the cabin and one in the hold.',
+      `Book at least ${hours} hours before departure. Ask Akasa to confirm your pet’s place after you submit the request.`,
+      'Download the Indemnity Form from the official Pets on Akasa page and prepare your veterinary documents.'
+    ],
+    cabin: fr
+      ? `Oui, sur un vol intérieur sans escale en Inde. Le sac mesure au maximum 19 × 12,6 × 10 pouces (environ ${size}). Le poids total avec l’animal ne doit pas dépasser ${kg} kg.`
+      : `Yes, on a non-stop flight within India. The bag may measure up to 19 × 12.6 × 10 inches (about ${size}). Weigh the bag with your pet inside to check the ${kg} kg limit.`,
+    holdLabel: fr ? 'Vols intérieurs sans escale en Inde' : 'Non-stop flights within India',
+    hold: fr
+      ? `À l’aéroport, l’enregistrement est possible jusqu’à ${h.max_combined_kg} kg, caisse comprise. Au-delà, contactez le terminal de fret. Vérifiez les restrictions de race avant de réserver.`
+      : `Airport check-in covers up to ${h.max_combined_kg} kg including the crate. For a heavier animal and crate, contact the cargo terminal separately. Check breed restrictions before booking.`,
+    question: fr ? 'Quels documents vétérinaires demande Akasa Air ?' : 'Which veterinary documents does Akasa Air require?',
+    answer: fr
+      ? 'Demandez à un vétérinaire agréé une attestation de vaccination et un certificat de santé dans les 72 heures précédant le voyage. Akasa indique que le certificat de santé reste valable 15 jours à compter de sa délivrance.'
+      : 'Obtain validated vaccination and health certificates from a registered vet within 72 hours of travel. Akasa says the health certificate stays valid for 15 days from issue.'
+  };
+  return null;
+}
+
+function requestPanel(guide, lang) {
+  if (!guide) return '';
+  return `<section class="pva-box pva-request" id="pet-request">
+<h2>${lang === 'fr' ? 'Préparer la réservation' : 'How to book your pet’s place'}</h2>
+<ol>${guide.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+<a class="pva-cta" href="${esc(guide.url)}" rel="noopener" target="_blank">${esc(guide.action)} ↗</a>
+<a class="pva-policy" href="${esc(guide.policy)}" rel="noopener" target="_blank">${lang === 'fr' ? 'Conditions de la compagnie' : 'Official pet policy'} ↗</a></section>`;
+}
+
 export function airlinePage(a, snap, lang = 'en') {
+  const guide = bookingGuide(a, lang);
   const L = T[lang];
   const yn = v => v === true ? L.yes : v === false ? L.no : L.np;
   const h = a.hold || {};
@@ -150,9 +239,9 @@ export function airlinePage(a, snap, lang = 'en') {
     a.cabin_allowed && cabinDims ? [L.cabinSize, cabinDims] : null,
     a.cabin_allowed && a.soft_carrier != null ? [L.soft, yn(a.soft_carrier)] : null,
     a.reservation_required != null ? [L.booking, a.reservation_required ? L.required : L.notRequired] : null,
-    [L.hold, yn(h.allowed)],
+    [L.hold, guide?.holdLabel || yn(h.allowed)],
     h.allowed && h.max_combined_kg ? [L.holdKg, L.holdKgV(h.max_combined_kg)] : null,
-    h.allowed && holdDims ? [L.holdSize, holdDims] : null,
+    h.allowed && holdDims ? [L.holdSize, lang === 'fr' ? holdDims.replaceAll('.', ',') : holdDims] : null,
     h.allowed && h.requires_hard_crate != null ? [L.crate, yn(h.requires_hard_crate)] : null,
     h.snub_nosed_restricted != null ? [L.snub, h.snub_nosed_restricted ? L.restricted : L.accepted] : null
   ].filter(Boolean);
@@ -163,8 +252,9 @@ export function airlinePage(a, snap, lang = 'en') {
   const slug = airlineSlug(a.name);
   const cabinAnswer = a.cabin_allowed === true ? L.aCabinYes(a.name, a.cabin_max_kg, cabinDims) : a.cabin_allowed === false ? L.aCabinNo(a.name) : L.aCabinNp(a.name);
   const holdAnswer = h.allowed === true ? L.aHoldYes(h.max_combined_kg) : h.allowed === false ? L.aHoldNo(a.name) : L.aHoldNp(a.name);
-  const questions = [[L.qCabin(a.name), cabinAnswer], [L.qHold(a.name), holdAnswer]];
-  if (verified && a.reservation_required === true && (a.cabin_allowed === true || h.allowed === true)) {
+  const questions = [[L.qCabin(a.name), guide?.cabin || cabinAnswer], [L.qHold(a.name), guide?.hold || holdAnswer]];
+  if (guide) questions.push([guide.question, guide.answer]);
+  else if (verified && a.reservation_required === true && (a.cabin_allowed === true || h.allowed === true)) {
     questions.push(lang === 'fr'
       ? [`Dois-je réserver à l’avance pour mon animal avec ${a.name} ?`,
          `Oui. ${a.name} exige une réservation pour votre animal. Avant d’acheter votre billet, vérifiez auprès de la compagnie qu’il reste une place pour votre animal sur ce vol.`]
@@ -173,16 +263,21 @@ export function airlinePage(a, snap, lang = 'en') {
   }
   const home = lang === 'fr' ? '/fr/' : '/';
   // Free-text notes exist in English only: shown on the English page.
-  const notes = lang === 'en' && a.notes ? `<section class="pva-box"><h2>${esc(L.details)}</h2><p>${esc(a.notes)}</p></section>` : '';
+  const heading = guide?.title || L.h1(a.name);
+  const review = fmtDate(a.reviewed_on, L);
+  const notes = !guide && lang === 'en' && a.notes ? `<section class="pva-box"><h2>${esc(L.details)}</h2><p>${esc(a.notes)}</p></section>` : '';
   const body = `<nav class="pvp-crumbs"><a href="${home}">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(a.name)}</nav>
-<h1>${esc(L.h1(a.name))}</h1>
+<h1>${esc(heading)}</h1>
 ${ceased ? `<p class="pva-box"><strong>${esc(L.ceased(a.name, fmtDate(a.ceased_on, L)))}</strong> ${esc(L.seeOthers)}</p>` : ''}
 ${!verified && !ceased ? `<p class="pva-box">${L.unverified}</p>` : ''}
-<p class="pvp-lead">${esc(L.lead(a.name, fmtDate(a.reviewed_on, L)))}</p>
+<p class="pvp-lead">${esc(guide?.lead || L.lead(a.name, review))}</p>
+${requestPanel(guide, lang)}
+${guide ? `<p class="pva-note">${lang === 'fr' ? 'Vérifié le' : 'Reviewed'} <time datetime="${esc(a.reviewed_on)}">${esc(review)}</time></p>` : ''}
 <dl class="pva-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 ${notes}
 <section>${questions.map(([question, answer]) => `<h2>${esc(question)}</h2><p>${esc(answer)}</p>`).join('')}</section>
-${sources.length ? `<section><h2>${esc(L.sources)}</h2><ul>${sources.map(s => `<li><a href="${esc(s)}" rel="noopener" target="_blank">${esc(new URL(s).hostname.replace(/^www\./, ''))}</a></li>`).join('')}</ul></section>` : ''}
+${!guide && sources.length ? `<section><h2>${esc(L.sources)}</h2><ul>${sources.map(s => `<li><a href="${esc(s)}" rel="noopener" target="_blank">${esc(new URL(s).hostname.replace(/^www\./, ''))}</a></li>`).join('')}</ul></section>` : ''}
+${guide ? `<p><a href="${esc(guide.destination[0])}">${esc(guide.destination[1])}</a></p>` : ''}
 <p><a class="pva-cta" href="${home}#journey-lab">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.confirm(a.name))}</p>
 ${hubLinks(lang)}
@@ -193,7 +288,7 @@ ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul cla
     { '@type': 'ListItem', position: 3, name: a.name, item: `${SITE}${BASE[lang]}/${slug}` }] }];
   if (verified) ld.push({
     '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
-    url: SITE + BASE[lang] + '/' + slug, name: L.h1(a.name),
+    url: SITE + BASE[lang] + '/' + slug, name: heading,
     ...(a.reviewed_on ? { lastReviewed: a.reviewed_on } : {}),
     ...(sources.length ? { citation: sources } : {}),
     mainEntity: questions.map(([name, text]) => ({
@@ -202,7 +297,7 @@ ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul cla
   });
   const cabinD = a.cabin_allowed === true ? L.dCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.dNoCabin : L.dCabinNp;
   const holdD = h.allowed === true ? L.dHoldYes : h.allowed === false ? L.dHoldNo : L.dHoldNp;
-  return layout({ lang, title: L.title(a.name), desc: L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, body, jsonld: ld,
+  return layout({ lang, title: guide?.title || L.title(a.name), desc: guide?.desc || L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, body, jsonld: ld,
     robots: verified ? 'index,follow' : 'noindex,follow' });
 }
 
@@ -320,18 +415,18 @@ export function carrierPage(snap, lang = 'en') {
     heavy.length ? [K.q3, K.a3(fmtList(heavy, lang))] : null,
     D.holdYes.length ? [K.q4, K.a4(D.holdYes.length, D.hardCrate.length)] : null
   ].filter(Boolean);
-  const body = `<nav class="pvp-crumbs"><a href="/">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(K.crumbs)}</nav>
+  const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(K.crumbs)}</nav>
 <h1>${esc(K.h1)}</h1>
 <p class="pvp-lead">${esc(answer1)}</p>
 <p class="pva-note">${esc(K.reviewed(date))}</p>
-<p><a class="pva-cta" href="/#journey-lab">${esc(K.cta)}</a></p>
+<p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(K.cta)}</a></p>
 <section><h2>${esc(K.tableH)}</h2><div class="pvc-wrap"><table class="pvc-table"><thead><tr><th scope="col">${esc(K.colAirline)}</th><th scope="col">${esc(K.colCm)}</th><th scope="col">${esc(K.colIn)}</th><th scope="col">${esc(K.colKg)}</th><th scope="col">${esc(K.colSoft)}</th><th scope="col">${esc(K.colRev)}</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${D.unsized.length ? `<p>${esc(K.noSize)}</p><ul class="pva-list">${sortByName(D.unsized).map(a => `<li>${link(a)}${a.cabin_max_kg ? ` · ${esc(K.kg(a.cabin_max_kg))}` : ''}</li>`).join('')}</ul>` : ''}</section>
 <section><h2>${esc(K.softH)}</h2><p>${esc(K.soft(D.softYes.length, D.cabin.length))}</p></section>
 <section><h2>${esc(K.holdH)}</h2><p>${esc(K.hold(D.holdYes.length, D.hardCrate.length))}</p><p><a href="https://www.iata.org/en/programs/cargo/live-animals/pets/" rel="noopener" target="_blank">${esc(K.iata)}</a></p></section>
 ${D.noCabin.length ? `<section><h2>${esc(K.noCabinH)}</h2><p>${esc(K.noCabin(D.noCabin.length))}</p><ul class="pva-list">${sortByName(D.noCabin).map(a => `<li>${link(a)}</li>`).join('')}</ul></section>` : ''}
 <section><h2>${esc(K.faqH)}</h2>${faq.map(([qq, aa]) => `<h3>${esc(qq)}</h3><p>${esc(aa)}</p>`).join('')}</section>
-<p><a class="pva-cta" href="/#journey-lab">${esc(K.cta)}</a> <a href="${BASE[lang]}">${esc(K.seeAll)}</a></p>
+<p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(K.cta)}</a> <a href="${BASE[lang]}">${esc(K.seeAll)}</a></p>
 <p class="pva-note">${esc(K.confirm)}</p>`;
   const url = `${SITE}${CARRIER_BASE[lang]}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -449,7 +544,7 @@ export function petAirlinesPage(snap, lang = 'en') {
     D.maxCabin ? [K.q2, K.a2(D.maxCabin)] : null,
     D.neither.length ? [K.q3, K.a3(D.neither.length, neitherEx)] : null,
     D.maxCabin ? [K.q4, K.a4(D.maxCabin)] : null].filter(Boolean);
-  const body = `<nav class="pvp-crumbs"><a href="/">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(K.crumbs)}</nav>
+  const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(K.crumbs)}</nav>
 <h1>${esc(K.h1)}</h1>
 <p class="pvp-lead">${esc(K.lead(D.R.length, D.cabin.length, D.hold.length, D.neither.length))}</p>
 <p class="pva-note">${esc(K.reviewed(date))}</p>
@@ -475,7 +570,7 @@ export function toolPage(snap, lang = 'en') {
   const L = T[lang], K = P[lang], D = petAirlinesData(snap);
   const opt = (v, t, sel) => `<option value="${v}"${sel ? ' selected' : ''}>${esc(t)}</option>`;
   const faq = [[K.tq1, K.ta1(D.cats.length, D.commonKg)], D.maxCabin ? [K.tq2, K.ta2(D.maxCabin, D.commonKg)] : null, [K.tq3, K.ta3]].filter(Boolean);
-  const body = `<nav class="pvp-crumbs"><a href="/">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(K.tCrumbs)}</nav>
+  const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(K.tCrumbs)}</nav>
 <h1>${esc(K.tH1)}</h1>
 <p class="pvp-lead">${esc(K.tLead(D.R.length, D.cabin.length, D.hold.length))}</p>
 <form id="pvt-form" class="pvt-form pva-box" data-lang="${lang}" data-airline-base="${BASE[lang]}" hidden>

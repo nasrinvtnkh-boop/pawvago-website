@@ -59,7 +59,11 @@
     const kg = r.max != null ? " · " + T.max(r.max) : "";
     // Skip "add more details" prompts: show the first reason about the airline itself (English only, from the matcher).
     const useful = (r.reasons || []).find(t => !/^(Enter all three|Add the breed|Add the hard crate|Add three rigid|Complete all three)/.test(t));
-    const reason = lang === "en" && useful ? `<small>${esc(useful)}</small>` : "";
+    const review = r.kind === "review" && lang === "fr";
+    const detail = lang === "en" ? useful
+      : review && entry.airline.nonstop_only ? "Vols sans escale uniquement. Confirmez le trajet avec la compagnie."
+      : review && r.method === "hold" && entry.airline.hold?.aircraft_only ? `Soute uniquement sur ${entry.airline.hold.aircraft_only}. Confirmez le type d’avion.` : "";
+    const reason = detail ? `<small>${esc(detail)}</small>` : "";
     return `<div class="pvt-card"><a href="${esc(base)}/${esc(slug(entry.airline.name))}">${esc(entry.airline.name)}</a> · ${esc(T[r.method] || r.method)}${esc(kg)}${reason}</div>`;
   }
 
@@ -79,7 +83,7 @@
     out.innerHTML = `<div class="pva-box"><p><strong>${esc(T.summary(g.potential.length + g.review.length))}</strong></p>` +
       group("potential", g.potential) + group("review", g.review) +
       (g.blocked.length ? `<details><summary>${esc(T.showBlocked(g.blocked.length))}</summary>${g.blocked.map(card).join("")}</details>` : "") +
-      `<p class="pva-note">${esc(T.note)}</p><p><a class="pva-cta" href="/#journey-lab">${esc(T.full)}</a></p></div>`;
+      `<p class="pva-note">${esc(T.note)}</p><p><a class="pva-cta" href="${lang === "fr" ? "/fr/" : "/"}#journey-lab">${esc(T.full)}</a></p></div>`;
     out.scrollIntoView({behavior: "smooth", block: "start"});
   });
 })();

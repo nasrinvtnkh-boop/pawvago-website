@@ -24,6 +24,16 @@ async function run(query, data = rows, fn = handler, method = 'GET') {
   try { const r = res(); await fn({ method, query }, r); return { r, calls }; } finally { global.fetch = orig; }
 }
 
+test('the country guide and planner appear together on city, category and detail pages', async () => {
+  for (const q of [{}, {category:'vet'}, {category:'vet', slug:'clinique-75011'}]) {
+    const { r } = await run({city:'paris', ...q}, [rows[0]]);
+    assert.equal(r.code, 200);
+    assert.equal((r.body.match(/href="\/fr\/guides\/france"/g) || []).length, 1);
+    assert.match(r.body, /href="\/fr\/\?hl=fr&amp;place=paris#journey-lab"/);
+  }
+  assert.doesNotMatch((await run({})).r.body, /class="pvp-entry"/);
+});
+
 test('city page lists places, escapes names and puts featured first', async () => {
   const { r, calls } = await run({ city: 'paris' });
   assert.equal(r.code, 200);
