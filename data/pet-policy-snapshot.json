@@ -5574,7 +5574,7 @@
         "max_height_cm": 90
       },
       "notes": "Current main pet page: cabin carrier + pet up to 12 kg, 44 × 30 × 19 cm. Older terms still quote 10 kg; reconfirm applicable allowance. Checked pet + rigid crate up to 45 kg; crate height up to 90 cm, length/width depend on animal. Only dogs/cats; Frontier-operated legs excluded. Breed and route restrictions apply.",
-      "reviewed_on": "2026-11-16",
+      "reviewed_on": "2026-12-23",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
@@ -5685,7 +5685,7 @@
         ]
       },
       "notes": "Cabin requires a soft carrier up to 41 × 25.4 × 21.5 cm. Checked pet + rigid kennel: 45 kg, up to 101 × 68 × 81 cm. Brachycephalic and strong breeds cannot use ordinary checked baggage. Destination, heat and holiday embargoes apply; no pets to/from UK, Ireland, Barbados or Jamaica, or Hawaii.",
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-23",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
@@ -5972,10 +5972,12 @@
           "https://vskn.tarimorman.gov.tr/ipsala/Link/3/Ciftci-Sayfasi"
         ],
         "checklist": [
-          "Carry the pet's passport or health card showing its owner, and make sure the pet is microchipped.",
+          "Carry the pet's passport or an identification document showing its owner, and make sure the pet is microchipped before its rabies vaccination.",
+          "Carry an official veterinary health certificate issued by the exporting country's competent authority within 2 days before travel.",
+          "A rabies antibody titre test, taken at least 30 days after vaccination at an accredited laboratory, must exceed 0.5 IU/ml; after the first titre test wait 90 days from the result date before travelling (not needed again if the vaccine is renewed on time).",
           "A passenger may travel with at most 2 animals under Turkish customs rules."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-23"
       }
     },
     {
@@ -6168,7 +6170,7 @@
           "A first rabies vaccination must be given at least 21 days before entry."
         ],
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-uruguay",
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-23"
       }
     },
     {
@@ -6856,10 +6858,13 @@
       "pet_entry": {
         "source": "https://customs.gov.om/en/business-services/permit/veterinary-permit-to-import-dogs-and-cats",
         "checklist": [
-          "Obtain a veterinary permit to import dogs and cats through Oman's Bayan customs system before shipment.",
-          "Rabies vaccination must be more than one month and less than one year old at entry."
+          "Obtain a prior veterinary permit to import dogs and cats through Oman's Customs Bayan system before the pet arrives (fee OMR 20); the application needs the immunisation record, microchip number and rabies antibody test result.",
+          "The pet must be more than 4 months old, vaccinated against rabies after 12 weeks of age, and the vaccination must be no more than 12 months old at import.",
+          "A rabies antibody test (RNATT or FAVN) from an accredited laboratory is required: blood drawn 21–30 days after the last rabies vaccination, and the result issued at least 3 and at most 12 months before export.",
+          "On arrival carry the permit, the government veterinary health certificate from the exporting country, the passport/immunisation record and the laboratory certificate.",
+          "Dogs of breeds listed in Resolution 222/2019 (including Pit Bull, Rottweiler, Doberman Pinscher, Boxer and Great Dane) and their crosses may not be imported."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-23"
       }
     },
     {
