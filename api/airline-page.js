@@ -445,6 +445,7 @@ function comparisonIntro(D, K, lang, lead, start, end) {
 <p>${esc(K.limits)}</p>
 <details><summary>${esc(K.method)}</summary><p>${esc(K.methodText)}</p></details></section>
 </div>
+<p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(FLY[lang].plan)}</a></p>
 <p class="pvc-jumps"><a href="#carrier-table">${esc(K.skip)}</a> <a href="${TOOL_BASE[lang]}">${esc(K.routeLink)}</a></p>
 <div data-pv-brief="carrier"></div>`;
 }

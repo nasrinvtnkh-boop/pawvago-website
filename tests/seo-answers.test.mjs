@@ -81,6 +81,7 @@ test('titles and descriptions are present, distinct and not truncated for no rea
     assert.ok(!descs.has(d), `${path} repeats the description of ${descs.get(d)}`); descs.set(d, path);
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${path} has one H1`);
   }
+  for (const lang of ['en', 'fr']) assert.ok(airlines.carrierPage(snap, lang).split('id="carrier-table"')[0].includes('#journey-lab"'), 'planner link before the table');
   assert.equal(clip('short'), 'short');
   assert.ok(clip('word '.repeat(60)).length <= 158);
 });
@@ -141,6 +142,19 @@ test('planner links preselect a real city or airline and add no crawlable URL', 
       const city = /\?place=(.+)$/.exec(l)?.[1];
       if (city) assert.equal(CITIES[city].country_code, c.code, `${c.code} ${city}`);
     }
+  }
+});
+
+test('home JSON-LD: one linked organisation, site and page per language, matching the visible metadata', async () => {
+  for (const [file, path, lang] of [['index.html', '/', 'en'], ['fr/index.html', '/fr/', 'fr']]) {
+    const html = await read(file);
+    const graph = JSON.parse(html.match(/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    const of = type => graph.filter(n => n['@type'] === type);
+    assert.deepEqual([of('Organization').length, of('WebSite').length, of('WebPage').length], [1, 1, 1]);
+    const page = of('WebPage')[0];
+    assert.equal(page.url, SITE + path); assert.equal(page.inLanguage, lang);
+    assert.equal(page.name, titleOf(html)); assert.equal(page.description, descOf(html));
+    assert.equal(page.isPartOf['@id'], of('WebSite')[0]['@id']);
   }
 });
 
