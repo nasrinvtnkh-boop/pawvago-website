@@ -1,7 +1,8 @@
 /* Tell Bing (and the other IndexNow engines: Yandex, Seznam, Naver…) which pages of www.pawvago.com are new or changed.
    ChatGPT search relies heavily on Bing's index, so a page Bing does not know is invisible there too.
-   Usage: node scripts/indexnow-submit.mjs [--all | --days=N] [--dry-run]
+   Usage: node scripts/indexnow-submit.mjs [--all | --since=YYYY-MM-DD | --days=N] [--dry-run]
      --all     submit every URL in the sitemap (first run, or after a big change)
+     --since=  submit URLs whose <lastmod> is that day or later (after merging a change that waited for review)
      --days=N  submit URLs whose <lastmod> is in the last N days (default 2)
    The key is public by design: https://www.pawvago.com/<key>.txt holds it, proving we own the site. */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -32,6 +33,19 @@ export function urlsFromSitemap(xml, since = null) {
   return [...new Set(out)];
 }
 
+/** Oldest <lastmod> to submit: null means the whole sitemap. An invalid --since stops the run instead of submitting too much. */
+export function sinceFrom(args, now = Date.now()) {
+  if (args.includes('--all')) return null;
+  const value = name => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+  const day = value('since');
+  if (day) {
+    const date = new Date(`${day}T00:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== day || date > now) throw new Error('--since must be a past date: YYYY-MM-DD');
+    return date;
+  }
+  return new Date(now - Number(value('days') || 2) * 864e5);
+}
+
 export function payloads(urls, key) {
   const batches = [];
   for (let i = 0; i < urls.length; i += MAX_PER_REQUEST) {
@@ -43,8 +57,7 @@ export function payloads(urls, key) {
 async function main() {
   const args = process.argv.slice(2);
   const dry = args.includes('--dry-run');
-  const days = Number((args.find(a => a.startsWith('--days=')) || '--days=2').split('=')[1]);
-  const since = args.includes('--all') ? null : new Date(Date.now() - days * 864e5);
+  const since = sinceFrom(args);
   const key = findKey();
 
   const r = await fetch(`https://${HOST}/sitemap.xml`, { headers: { 'User-Agent': 'PawVago-IndexNow/1.0 (+https://www.pawvago.com)' } });

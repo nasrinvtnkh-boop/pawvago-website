@@ -47,12 +47,20 @@ After verification, edit the relevant policy facts and `reviewed_on`, keeping pr
 }
 ```
 
+When a country's `pet_entry` changes, update the same country in `data/destination-guides.json` in the same change (public guide, English and French):
+
+- the rules and the short answer (`answer_en`, `answer_fr`), with the official source of each rule;
+- `reviewed_on`: the day the official source was really checked;
+- `updated_on`: the day the guide text changed. The sitemap `<lastmod>`, and therefore the IndexNow submission, uses the later of the two dates.
+
+`tests/seo-answers.test.mjs` fails when a guide is older than the reviewed entry rules of its country, and when the numbers of reviewed airlines and countries on the home page no longer match the data. For edits to the wording of the home, flight or carrier-size pages, update `HOME_UPDATED` (`api/sitemap.js`) or `PAGE_UPDATED` (`api/airline-page.js`). Never move these dates without a real change. If a change was merged more than two days after its date, run the `Notify Bing (IndexNow)` workflow with `since` set to that date.
+
 Only a matching URL and content hash clear that source's pending flag. The monitor never writes approvals or travel requirements. A blocked source retains its previous readable observation and pending status. AI output cannot automatically acknowledge itself.
 
 Run:
 
 ```text
-node --test tests/policy-monitor.test.mjs
+node --test tests/policy-monitor.test.mjs tests/seo-answers.test.mjs
 node tests/europe-policy.cjs
 node tests/north-america-policy.cjs
 node tests/latin-america-caribbean-policy.cjs

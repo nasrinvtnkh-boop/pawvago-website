@@ -3,8 +3,8 @@
 // place that passes placeIndexable (the same rule the page uses for its robots tag). No ?hl= variants, no .html paths.
 
 import { CITIES, placeIndexable, twinOf } from './places-page.js';
-import { loadSnapshot, airlineSlug, indexable, BASE, CARRIER_BASE, PET_BASE, TOOL_BASE } from './airline-page.js';
-import { loadGuides, GUIDE_BASE } from './guide-page.js';
+import { loadSnapshot, airlineSlug, indexable, carrierData, BASE, CARRIER_BASE, PET_BASE, TOOL_BASE, PAGE_UPDATED } from './airline-page.js';
+import { loadGuides, guideDates, GUIDE_BASE } from './guide-page.js';
 
 const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
 const ANON = 'sb_publishable_xMRGDw5Z8nLRBDLOMFTCFw_Yu3yB7BV';
@@ -14,6 +14,11 @@ function lastModified(value) {
   const ms = Date.parse(value);
   return Number.isFinite(ms) ? '<lastmod>' + new Date(ms).toISOString().slice(0, 10) + '</lastmod>' : '';
 }
+
+// <lastmod> is what IndexNow submits, so it must be the day the page really changed: never a build date or "today".
+// The home pages are static files: update this date in the same change as their text.
+export const HOME_UPDATED = '2026-12-24';
+const latest = dates => dates.filter(Boolean).sort().at(-1);
 
 function alternates(paths) {
   if (!paths) return '';
@@ -37,7 +42,7 @@ async function allPlaces() {
 
 export function buildSitemap(places, snap, guides = null) {
   const home = { en: '/', fr: '/fr/' };
-  const urls = [{ loc: '/', paths: home, priority: '1.0', changefreq: 'weekly' }, { loc: '/fr/', paths: home, priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/verified-trip-file', priority: '0.6' }, { loc: '/mentions-legales', priority: '0.2' }, { loc: '/privacy', priority: '0.2' }, { loc: '/confidentialite', priority: '0.2' }];
+  const urls = [{ loc: '/', paths: home, lastmod: HOME_UPDATED, priority: '1.0', changefreq: 'weekly' }, { loc: '/fr/', paths: home, lastmod: HOME_UPDATED, priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/verified-trip-file', priority: '0.6' }, { loc: '/mentions-legales', priority: '0.2' }, { loc: '/privacy', priority: '0.2' }, { loc: '/confidentialite', priority: '0.2' }];
   if (snap) {
     for (const base of Object.values(BASE)) {
       urls.push({ loc: base, paths: BASE, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
@@ -45,15 +50,17 @@ export function buildSitemap(places, snap, guides = null) {
     }
   }
   if (snap) {
-    // All three comparisons use the set of reviewed airlines, including individual policy updates.
-    const lastmod = [snap.reviewed_on, ...snap.airlines.filter(indexable).map(a => a.reviewed_on)].filter(Boolean).sort().at(-1);
-    for (const paths of [PET_BASE, TOOL_BASE, CARRIER_BASE]) for (const loc of Object.values(paths)) urls.push({ loc, paths, lastmod, priority: '0.9', changefreq: 'weekly' });
+    // The table and the checker use every reviewed airline; the size comparison only those that publish a size.
+    const all = latest(snap.airlines.filter(indexable).map(a => a.reviewed_on)) || snap.reviewed_on;
+    const sized = latest(carrierData(snap).sized.map(r => r.a.reviewed_on)) || snap.reviewed_on;
+    for (const [paths, lastmod] of [[PET_BASE, latest([all, PAGE_UPDATED.pet])], [TOOL_BASE, all], [CARRIER_BASE, latest([sized, PAGE_UPDATED.carrier])]])
+      for (const loc of Object.values(paths)) urls.push({ loc, paths, lastmod, priority: '0.9', changefreq: 'weekly' });
   }
   if (guides) for (const lang of ['en', 'fr']) {
-    urls.push({ loc: GUIDE_BASE[lang], paths: GUIDE_BASE, lastmod: guides.reviewed_on, priority: '0.9', changefreq: 'weekly' });
-    for (const c of guides.countries) urls.push({ loc: `${GUIDE_BASE[lang]}/${lang === 'fr' ? c.slug_fr : c.slug}`, paths: { en: `${GUIDE_BASE.en}/${c.slug}`, fr: `${GUIDE_BASE.fr}/${c.slug_fr}` }, lastmod: guides.reviewed_on, priority: '0.9' });
+    urls.push({ loc: GUIDE_BASE[lang], paths: GUIDE_BASE, lastmod: latest(guides.countries.map(c => guideDates(c, guides).modified)), priority: '0.9', changefreq: 'weekly' });
+    for (const c of guides.countries) urls.push({ loc: `${GUIDE_BASE[lang]}/${lang === 'fr' ? c.slug_fr : c.slug}`, paths: { en: `${GUIDE_BASE.en}/${c.slug}`, fr: `${GUIDE_BASE.fr}/${c.slug_fr}` }, lastmod: guideDates(c, guides).modified, priority: '0.9' });
   }
-  urls.push({ loc: '/places', priority: '0.8', changefreq: 'weekly' });
+  urls.push({ loc: '/places', lastmod: latest(places.map(p => p.updated_at)), priority: '0.8', changefreq: 'weekly' });
   const idByName = Object.fromEntries(Object.entries(CITIES).map(([id, c]) => [c.name, id]));
   const cityLast = {}, cats = new Map(), seen = {};
   for (const p of places) {

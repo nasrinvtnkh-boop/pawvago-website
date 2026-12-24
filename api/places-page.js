@@ -301,6 +301,19 @@ export function destinationLink(hl, cityId) {
   return `<a class="pvp-entry" href="${esc(href)}" hreflang="${hl === 'fr' ? 'fr' : 'en'}">${esc(label[hl] || label.en)}</a>`;
 }
 
+// City, category and index pages also lead to the flight guide (place pages keep one action per visit).
+const FLIGHT_LINK = { en: ['/pet-friendly-airlines', 'Flying with a dog or cat: airlines and rules'], fr: ['/fr/compagnies-aeriennes-animaux', 'Voyager avec son chien ou son chat en avion'],
+  es: ['/pet-friendly-airlines', 'Aerolíneas que aceptan mascotas (en inglés)'], fa: ['/pet-friendly-airlines', 'ایرلاین‌هایی که حیوان خانگی می‌پذیرند (به انگلیسی)'] };
+const flightLink = hl => `<p class="pvp-flight"><a href="${FLIGHT_LINK[hl][0]}" hreflang="${hl === 'fr' ? 'fr' : 'en'}">${esc(FLIGHT_LINK[hl][1])}</a></p>`;
+const LOCALE = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', fa: 'fa-IR' };
+// The day the newest listing on the page changed in the directory, not the day the page was built.
+function updatedLine(rows, hl) {
+  const last = rows.map(r => Date.parse(r.updated_at)).filter(Number.isFinite).sort((a, b) => a - b).at(-1);
+  if (!last) return '';
+  const d = new Date(last);
+  return `<p class="pvp-source">${esc(T[hl].updated)} <time datetime="${d.toISOString().slice(0, 10)}">${esc(d.toLocaleDateString(LOCALE[hl], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}</time></p>`;
+}
+
 function plannerLink(hl, cityId) {
   const name = cityId && CITIES[cityId]?.name;
   const text = {
@@ -374,7 +387,7 @@ ${form('suggest', L, `<label>${esc(L.name)}<input name="name" required maxlength
 <label>${esc(L.address)}<input name="address" maxlength="300"></label>
 <fieldset><legend>${esc(L.accepts)}</legend>${SPECIES.map(s => `<label class="pvp-check"><input type="checkbox" name="species" value="${s}">${esc(L.sp[s])}</label>`).join('')}</fieldset>`)}</section>`;
   const body = `<nav class="pvp-crumbs"><a href="/">${esc(L.home)}</a> / ${cat ? `<a href="${esc(withHl(path(cityId), hl, def))}">${esc(city.name)}</a> / ${esc(L.cat[cat])}` : esc(city.name)}</nav>
-<h1>${esc(title)}</h1><p class="pvp-lead">${esc(desc)}</p>${plannerLink(hl, cityId)}${tabs}${chips(L, counts)}
+<h1>${esc(title)}</h1><p class="pvp-lead">${esc(desc)}</p>${plannerLink(hl, cityId)}${flightLink(hl)}${updatedLine(shown, hl)}${tabs}${chips(L, counts)}
 <div class="pvp-view" role="group" aria-label="${esc(L.map)} / ${esc(L.list)}"><button type="button" data-view="map" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>${esc(L.map)}</button><button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>${esc(L.list)}</button></div><div class="pvp-split" data-view="map"><div id="pvp-map" class="pvp-map" role="region" aria-label="${esc(L.map)}"></div>
 <ul class="pvp-list" aria-label="${esc(L.list)}">${shown.map(p => card(p, L, cityId, hl, def)).join('') || `<li class="pvp-empty">${esc(L.none)}</li>`}</ul></div>${suggest}`;
   const points = shown.map(p => [p.id, p.latitude, p.longitude, p.category, p.name, withHl(path(cityId, p.category, p.slug), hl, def), (p.species || []).join(' ')]);
@@ -386,18 +399,19 @@ ${form('suggest', L, `<label>${esc(L.name)}<input name="name" required maxlength
 
 
 const INDEX_T = {
-  fr: { title: 'Voyager avec son animal : villes', lead: 'Vétérinaires, animaleries, toiletteurs, pensions, hôtels et parcs, ville par ville.' },
-  en: { title: 'Pet-friendly places by city', lead: 'Vets, pet shops, groomers, boarding, hotels and dog parks, city by city.' },
-  es: { title: 'Lugares para mascotas por ciudad', lead: 'Veterinarios, tiendas, peluquerías, residencias, hoteles y parques, ciudad por ciudad.' },
-  fa: { title: 'مکان‌های مخصوص حیوانات خانگی در هر شهر', lead: 'دامپزشک، پت‌شاپ، آرایشگاه، پانسیون، هتل و پارک سگ، شهر به شهر.' }
+  fr: { title: 'Lieux pour animaux par ville : vétérinaires, hôtels, parcs', lead: (n, c) => `Vétérinaires, animaleries, toiletteurs, pensions, hôtels et parcs à chiens dans ${n} villes de ${c} pays. Choisissez la ville où vous arrivez avec votre chien ou votre chat.` },
+  en: { title: 'Pet-friendly places by city: vets, hotels, dog parks', lead: (n, c) => `Vets, pet shops, groomers, boarding, hotels and dog parks in ${n} cities across ${c} countries. Pick the city where you will arrive with your dog or cat.` },
+  es: { title: 'Lugares para mascotas por ciudad', lead: (n, c) => `Veterinarios, tiendas, peluquerías, residencias, hoteles y parques en ${n} ciudades de ${c} países. Elige la ciudad a la que llegas con tu perro o gato.` },
+  fa: { title: 'مکان‌های مخصوص حیوانات خانگی در هر شهر', lead: (n, c) => `دامپزشک، پت‌شاپ، آرایشگاه، پانسیون، هتل و پارک سگ در ${n.toLocaleString('fa-IR')} شهر از ${c.toLocaleString('fa-IR')} کشور. شهری را انتخاب کنید که با سگ یا گربه‌تان به آن می‌رسید.` }
 };
 function indexPage(hl) {
   const L = INDEX_T[hl];
   const byCountry = {};
   for (const [id, c] of Object.entries(CITIES)) (byCountry[c.country_name] ||= []).push([id, c]);
-  const body = `<h1>${esc(L.title)}</h1><p class="pvp-lead">${esc(L.lead)}</p>${plannerLink(hl)}` + Object.entries(byCountry).map(([country, list]) =>
+  const lead = L.lead(Object.keys(CITIES).length, Object.keys(byCountry).length);
+  const body = `<h1>${esc(L.title)}</h1><p class="pvp-lead">${esc(lead)}</p>${plannerLink(hl)}${flightLink(hl)}` + Object.entries(byCountry).map(([country, list]) =>
     `<h2>${esc(country)}</h2><nav class="pvp-cats">${list.map(([id, c]) => `<a href="${esc(withHl(path(id), hl, cityLang(c)))}">${esc(c.name)}</a>`).join('')}</nav>`).join('');
-  return layout({ hl, def: 'en', title: L.title, desc: L.lead, canonicalPath: '/places', body, data: { mode: 'index', center: [0, 0], zoom: 2, points: [] },
+  return layout({ hl, def: 'en', title: L.title, desc: lead, canonicalPath: '/places', body, data: { mode: 'index', center: [0, 0], zoom: 2, points: [] },
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.title, inLanguage: hl, url: SITE + withHl('/places', hl, 'en') } });
 }
 

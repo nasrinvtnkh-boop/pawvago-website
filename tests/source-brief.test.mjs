@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { airlinePage, carrierPage, carrierData, fitsListedSize, CARRIER_BASE } from '../api/airline-page.js';
+import { airlinePage, carrierPage, carrierData, fitsListedSize, CARRIER_BASE, PAGE_UPDATED } from '../api/airline-page.js';
 import { guidePage } from '../api/guide-page.js';
 import { buildSitemap } from '../api/sitemap.js';
 
@@ -23,7 +23,8 @@ test('a size match must use one complete option in order and respect any recorde
 
 test('visible comparison numbers and dates follow the reviewed records in both languages', async () => {
   const rows = sized.map(r => r.a);
-  const latest = rows.map(a => a.reviewed_on).sort().at(-1);
+  // Visible review dates come from the policies; lastmod and dateModified also count real edits of the page itself.
+  const latest = [...rows.map(a => a.reviewed_on), PAGE_UPDATED.carrier].sort().at(-1);
   const xml = buildSitemap([],snap,null);
   for (const lang of ['en','fr']) {
     const html = carrierPage(snap,lang);

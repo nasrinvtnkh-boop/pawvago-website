@@ -35,7 +35,8 @@
      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1839"
     }
    ],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "ES",
@@ -51,7 +52,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "IT",
@@ -67,7 +69,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "PT",
@@ -82,7 +85,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "au "
+   "fr_prep": "au ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "DE",
@@ -122,7 +126,8 @@
      "source": "https://www.zoll.de/EN/Private-individuals/Travel/Entering-Germany/Restrictions/Dangerous-dogs/provisions_imposed_by_individual_federal_states.html"
     }
    ],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "NL",
@@ -137,7 +142,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "aux "
+   "fr_prep": "aux ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "BE",
@@ -152,7 +158,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "IE",
@@ -167,7 +174,8 @@
    "tapeworm": true,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "CH",
@@ -298,7 +306,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "GR",
@@ -313,7 +322,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "SE",
@@ -328,7 +338,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "DK",
@@ -358,7 +369,8 @@
      "source": "https://en.foedevarestyrelsen.dk/animals/animal-welfare/danish-legislation-on-dogs"
     }
    ],
-   "fr_prep": "au "
+   "fr_prep": "au ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "NO",
@@ -393,7 +405,8 @@
      "source": "https://www.toll.no/en/goods/animals/travelling-with-pets-to-and-from-norway"
     }
    ],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "FI",
@@ -406,7 +419,8 @@
    "tapeworm": true,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "PL",
@@ -419,7 +433,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "CZ",
@@ -434,7 +449,8 @@
    "tapeworm": false,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "HR",
@@ -447,7 +463,8 @@
    "tapeworm": false,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "MT",
@@ -460,7 +477,8 @@
    "tapeworm": true,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "à "
+   "fr_prep": "à ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "US",
@@ -619,15 +637,30 @@
     "auckland",
     "wellington"
    ],
-   "answer_en": "Possible from approved countries, with an import permit (except from Australia) and at least 10 days of quarantine for cats and dogs from rabies-free and well-controlled countries. The rules are changing: a new import standard applies from 1 July 2026 and becomes the only one on 1 April 2027.",
-   "answer_fr": "Possible depuis les pays agréés, avec un permis d'importation (sauf depuis l'Australie) et au moins 10 jours de quarantaine pour les chats et chiens venant de pays indemnes ou où la rage est bien contrôlée. Les règles changent : une nouvelle norme s'applique depuis le 1er juillet 2026 et devient la seule au 1er avril 2027.",
+   "answer_en": "Possible only from countries approved by MPI. Except from Australia, cats and dogs need an import permit and at least 10 days in an approved quarantine facility. A new import standard is in transition and becomes the only one on 1 April 2027.",
+   "answer_fr": "Possible uniquement depuis les pays agréés par le MPI. Sauf depuis l’Australie, chats et chiens ont besoin d’un permis d’importation et passent au moins 10 jours dans un centre de quarantaine agréé. Une nouvelle norme est en cours de transition et devient la seule au 1er avril 2027.",
    "rules": [
+    {
+     "title_en": "Import permit and quarantine",
+     "title_fr": "Permis et quarantaine",
+     "en": "All cats and dogs except those from Australia need an MPI import permit and go straight to an MPI-approved quarantine facility for at least 10 days.",
+     "fr": "Tous les chats et chiens, sauf ceux d’Australie, ont besoin d’un permis d’importation du MPI et vont directement dans un centre de quarantaine agréé pour au moins 10 jours.",
+     "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz",
+     "source2": "https://www.mpi.govt.nz/dmsdocument/1575/direct"
+    },
     {
      "title_en": "New import standard in 2026",
      "title_fr": "Nouvelle norme en 2026",
-     "en": "A revised Import Health Standard for cats and dogs takes effect on 1 July 2026, with a 9-month transition; from 1 April 2027 all cats and dogs must meet the 2026 standard. Ask the authority of your departure country or your pet transporter which one applies.",
-     "fr": "Une nouvelle norme sanitaire d'importation pour chats et chiens s'applique depuis le 1er juillet 2026, avec 9 mois de transition ; à partir du 1er avril 2027, tous doivent respecter la norme 2026. Demandez à l'autorité de votre pays de départ ou à votre transporteur laquelle s'applique.",
-     "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz/"
+     "en": "MPI’s new Import Health Standard for cats and dogs applies from 1 July 2026. The 2021 standard is still accepted during a 9-month transition. From 1 April 2027 all cats and dogs must meet the 2026 standard. Ask MPI or your pet transporter which one applies to you.",
+     "fr": "La nouvelle norme sanitaire du MPI pour chats et chiens s’applique depuis le 1er juillet 2026. La norme de 2021 reste acceptée pendant 9 mois de transition. À partir du 1er avril 2027, tous doivent respecter la norme 2026. Demandez au MPI ou à votre transporteur laquelle s’applique.",
+     "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz"
+    },
+    {
+     "title_en": "ID check 6 months before export",
+     "title_fr": "Contrôle d’identité 6 mois avant",
+     "en": "From 1 April 2027, cats and dogs exported from a category 2 or 3 country need an official identification check at least 6 months before export.",
+     "fr": "À partir du 1er avril 2027, les chats et chiens exportés d’un pays de catégorie 2 ou 3 doivent avoir un contrôle officiel d’identification au moins 6 mois avant l’exportation.",
+     "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz/bringing-cats-and-dogs-to-nz-using-the-2026-import-health-standard/step-by-step-guide-to-bringing-cats-and-dogs-to-nz-2026"
     },
     {
      "title_en": "Three country categories",
@@ -637,20 +670,15 @@
      "source": "https://www.mpi.govt.nz/dmsdocument/1575/direct"
     },
     {
-     "title_en": "Import permit and quarantine",
-     "title_fr": "Permis et quarantaine",
-     "en": "An import permit is required from all approved countries except Australia, and cats and dogs from category 2 countries go into post-arrival quarantine for at least 10 days.",
-     "fr": "Un permis d'importation est exigé depuis tous les pays agréés sauf l'Australie, et les chats et chiens des pays de catégorie 2 font au moins 10 jours de quarantaine à l'arrivée.",
-     "source": "https://www.mpi.govt.nz/dmsdocument/1575/direct"
-    },
-    {
      "title_en": "Banned breeds",
      "title_fr": "Races interdites",
      "en": "Some cat and dog types or breeds cannot enter New Zealand; MPI publishes the list.",
      "fr": "Certains types ou races de chats et de chiens ne peuvent pas entrer en Nouvelle-Zélande ; le MPI publie la liste.",
      "source": "https://www.govt.nz/browse/immigration-and-visas/bringing-things-into-nz/bringing-pets-into-new-zealand"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-18",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "JP",
@@ -670,8 +698,8 @@
     {
      "title_en": "Microchip and two rabies vaccinations",
      "title_fr": "Puce et deux vaccins antirabiques",
-     "en": "An ISO microchip (15 digits) before the first rabies vaccination; at least two vaccinations, the first at 91 days old or older, the second at least 30 days later and within the first one's validity.",
-     "fr": "Une puce ISO (15 chiffres) avant le premier vaccin antirabique ; au moins deux vaccins, le premier à 91 jours ou plus, le second au moins 30 jours plus tard et pendant la validité du premier.",
+     "en": "An ISO microchip (15 digits) before the first rabies vaccination; at least two vaccinations, the first at 91 days old or older, the second at least 30 days later and within the first one's validity. RNA and live-virus vaccines are not accepted.",
+     "fr": "Une puce ISO (15 chiffres) avant le premier vaccin antirabique ; au moins deux vaccins, le premier à 91 jours ou plus, le second au moins 30 jours plus tard et pendant la validité du premier. Les vaccins à ARN et à virus vivant ne sont pas acceptés.",
      "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
     },
     {
@@ -695,7 +723,9 @@
      "fr": "Les animaux qui ne respectent pas les exigences peuvent être retenus jusqu'à 180 jours ou renvoyés. Les chiens n'entrent que par 19 ports désignés.",
      "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-19",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "AE",
@@ -709,38 +739,168 @@
     "dubai",
     "abu-dhabi"
    ],
-   "answer_en": "Possible with an import permit from the Ministry of Climate Change and Environment (MOCCAE), valid 30 days. Pets travel as manifested cargo, must be microchipped and at least 15 weeks old, and some dog breeds are banned.",
-   "answer_fr": "Possible avec un permis d'importation du ministère du Changement climatique et de l'Environnement (MOCCAE), valable 30 jours. L'animal voyage en fret déclaré, doit être pucé et avoir au moins 15 semaines, et certaines races de chiens sont interdites.",
+   "answer_en": "Yes, with an import permit from the Ministry of Climate Change and Environment (MOCCAE), valid for 90 days according to the ministry, a microchip and a rabies vaccination. The minimum age is 12 or 15 weeks and some origins need a rabies antibody test; several dog breeds are banned. From the United States, USDA guidance is stricter: 30 days for the permit and cargo only.",
+   "answer_fr": "Oui, avec un permis d’importation du ministère du Changement climatique et de l’Environnement (MOCCAE), valable 90 jours selon le ministère, une puce et un vaccin antirabique. L’âge minimum est de 12 ou 15 semaines et certains pays de départ exigent un titrage antirabique ; plusieurs races de chiens sont interdites. Depuis les États-Unis, les consignes de l’USDA sont plus strictes : 30 jours pour le permis et fret uniquement.",
    "rules": [
     {
-     "title_en": "Import permit valid 30 days",
-     "title_fr": "Permis d'importation valable 30 jours",
-     "en": "Get an import permit from MOCCAE before travelling. It is valid for 30 days; a pet with an expired permit is not allowed in.",
-     "fr": "Obtenez un permis d'importation du MOCCAE avant de partir. Il est valable 30 jours ; un animal avec un permis expiré est refusé.",
-     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
+     "title_en": "Import permit valid 90 days",
+     "title_fr": "Permis d’importation valable 90 jours",
+     "en": "Get an import permit on the MOCCAE website before travelling. The ministry states that it is valid for 90 days from issue, and a pet cannot enter on an expired permit. For departures from the United States, USDA says 30 days: see the comparison below.",
+     "fr": "Obtenez un permis d’importation sur le site du MOCCAE avant de partir. Le ministère indique qu’il est valable 90 jours à partir de sa délivrance ; un animal ne peut pas entrer avec un permis expiré. Au départ des États-Unis, l’USDA indique 30 jours : voir la comparaison ci-dessous.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
     },
     {
-     "title_en": "Two pets per year",
-     "title_fr": "Deux animaux par an",
-     "en": "Only 2 cats, 2 dogs, or 1 cat and 1 dog are allowed per year.",
-     "fr": "Seuls 2 chats, 2 chiens, ou 1 chat et 1 chien sont autorisés par an.",
-     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
-    },
-    {
-     "title_en": "Cargo, microchip, 15 weeks",
-     "title_fr": "Fret, puce, 15 semaines",
-     "en": "Pets must travel to the UAE as manifested cargo, be identified with a microchip and be at least 15 weeks old at import.",
-     "fr": "L'animal doit voyager vers les Émirats en fret déclaré, être identifié par puce et avoir au moins 15 semaines à l'importation.",
-     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
-    },
-    {
-     "title_en": "Banned dog breeds",
-     "title_fr": "Races de chiens interdites",
-     "en": "Some dog breeds are not allowed into the UAE; check the current list on the MOCCAE permit page before booking.",
-     "fr": "Certaines races de chiens sont interdites aux Émirats ; vérifiez la liste à jour sur la page de permis du MOCCAE avant de réserver.",
+     "title_en": "Two pets per person per year",
+     "title_fr": "Deux animaux par personne et par an",
+     "en": "Each person may import at most 2 cats, 2 dogs, or 1 cat and 1 dog per year. Returning resident pets are excepted.",
+     "fr": "Chaque personne peut importer au maximum 2 chats, 2 chiens, ou 1 chat et 1 chien par an. Les animaux résidents qui rentrent ne sont pas concernés.",
      "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+    },
+    {
+     "title_en": "Microchip and minimum age",
+     "title_fr": "Puce et âge minimum",
+     "en": "Pets need a permanent microchip. They must be at least 12 weeks old from the countries on MOCCAE’s low-risk list, or at least 15 weeks old from high-risk countries. The United States, Canada, France and Germany are not on the low-risk list.",
+     "fr": "L’animal doit avoir une puce permanente. Il doit avoir au moins 12 semaines depuis un pays de la liste à faible risque du MOCCAE, ou au moins 15 semaines depuis un pays à haut risque. La France, l’Allemagne, les États-Unis et le Canada ne figurent pas sur la liste à faible risque.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+    },
+    {
+     "title_en": "Rabies vaccination and antibody test",
+     "title_fr": "Vaccin antirabique et titrage",
+     "en": "The rabies vaccination must be given at 12 weeks or older. From high-risk countries, an antibody test of at least 0.5 IU/ml from an approved laboratory is also needed, taken at least 21 days after a first vaccination. The result is valid for 365 days if the vaccination stays valid.",
+     "fr": "Le vaccin antirabique se fait à partir de 12 semaines. Depuis un pays à haut risque, il faut aussi un titrage d’au moins 0,5 UI/ml dans un laboratoire agréé, au moins 21 jours après une première vaccination. Le résultat reste valable 365 jours tant que le vaccin est valide.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+    },
+    {
+     "title_en": "Other vaccinations",
+     "title_fr": "Autres vaccins",
+     "en": "MOCCAE also lists distemper, parvovirus, infectious hepatitis and leptospirosis for dogs, and panleukopenia, rhinotracheitis and calicivirus for cats. The record must show the vaccine name, manufacturer, batch number and date.",
+     "fr": "Le MOCCAE demande aussi, pour les chiens, la maladie de Carré, la parvovirose, l’hépatite infectieuse et la leptospirose ; pour les chats, la panleucopénie, la rhinotrachéite et le calicivirus. Le carnet doit indiquer le nom du vaccin, le fabricant, le numéro de lot et la date.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+    },
+    {
+     "title_en": "Parasite treatment",
+     "title_fr": "Traitement antiparasitaire",
+     "en": "Internal and external parasite treatment must be given within 14 days before shipment and recorded on the health certificate or passport.",
+     "fr": "Un traitement contre les parasites internes et externes doit être fait dans les 14 jours avant l’envoi et noté sur le certificat sanitaire ou le passeport.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+    },
+    {
+     "title_en": "Banned breeds",
+     "title_fr": "Races interdites",
+     "en": "Banned dogs include Pit Bull and Staffordshire types, American Bully, Fila Brasileiro, Dogo Argentino, several mastiffs, Boerboel, Cane Corso, Presa Canario and Tosa. Bengal and Serval cats need a fifth-generation pedigree certificate. Check the current list on the MOCCAE permit page before booking.",
+     "fr": "Sont interdits notamment les chiens de type Pit Bull et Staffordshire, American Bully, Fila Brasileiro, Dogue argentin, plusieurs mastiffs, Boerboel, Cane Corso, Dogue des Canaries et Tosa. Les chats Bengal et Serval ont besoin d’un certificat de pedigree de cinquième génération. Vérifiez la liste à jour sur la page du MOCCAE avant de réserver.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+    },
+    {
+     "title_en": "Cabin or cargo depends on the airline",
+     "title_fr": "Cabine ou fret selon la compagnie",
+     "en": "Etihad accepts small dogs and cats in the cabin to Abu Dhabi: at least 16 weeks old and up to 8 kg with the carrier, with a health certificate signed by a government-accredited official within 5 days before the flight. Some routes are excluded. Etihad says it is the only UAE airline that does so; Emirates and flydubai carry pets into Dubai as cargo. Confirm with your airline.",
+     "fr": "Etihad accepte les petits chiens et chats en cabine vers Abou Dhabi : au moins 16 semaines et 8 kg maximum, sac compris, avec un certificat sanitaire signé par un responsable agréé par l’État dans les 5 jours avant le vol. Certaines lignes sont exclues. Etihad se dit la seule compagnie des Émirats à le faire ; Emirates et flydubai transportent les animaux vers Dubaï en fret. Confirmez auprès de votre compagnie.",
+     "source": "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-24",
+   "updated_on": "2026-12-24",
+   "compare": {
+    "title_en": "From the United States: MOCCAE and USDA do not say the same thing",
+    "title_fr": "Au départ des États-Unis : le MOCCAE et l’USDA ne disent pas la même chose",
+    "en": "Both pages are official, and we read both on 24 December 2026. The UAE ministry (MOCCAE) issues the import permit. USDA endorses the U.S. health certificate; its page was last modified on 27 October 2026.",
+    "fr": "Les deux pages sont officielles et nous les avons lues le 24 décembre 2026. Le ministère émirien (MOCCAE) délivre le permis d’importation. L’USDA valide le certificat sanitaire américain ; sa page a été modifiée pour la dernière fois le 27 octobre 2026.",
+    "cols_en": [
+     "Point",
+     "MOCCAE (UAE ministry)",
+     "USDA (departures from the United States)",
+     "Do they agree?"
+    ],
+    "cols_fr": [
+     "Point",
+     "MOCCAE (ministère émirien)",
+     "USDA (départs des États-Unis)",
+     "Sont-ils d’accord ?"
+    ],
+    "rows_en": [
+     [
+      "Validity of the import permit",
+      "90 days from issue",
+      "30 days",
+      "No"
+     ],
+     [
+      "How the pet arrives",
+      "Under IATA pet transport conditions; the page gives no cargo-only rule",
+      "As manifested cargo",
+      "No"
+     ],
+     [
+      "Minimum age",
+      "15 weeks, because the United States is not on the low-risk list",
+      "15 weeks",
+      "Yes"
+     ],
+     [
+      "Rabies antibody test",
+      "Required from high-risk countries: at least 0.5 IU/ml, valid 365 days",
+      "Required: at least 0.5 IU/ml, blood sample no more than 12 months before travel",
+      "Yes"
+     ],
+     [
+      "Health certificate",
+      "Issued by the competent veterinary authority",
+      "Issued by a USDA-accredited vet and endorsed by USDA with an original ink signature; valid 10 days after issue",
+      "USDA adds details"
+     ]
+    ],
+    "rows_fr": [
+     [
+      "Validité du permis d’importation",
+      "90 jours à partir de la délivrance",
+      "30 jours",
+      "Non"
+     ],
+     [
+      "Arrivée de l’animal",
+      "Selon les conditions IATA de transport des animaux ; la page n’impose pas le fret",
+      "En fret déclaré (manifested cargo)",
+      "Non"
+     ],
+     [
+      "Âge minimum",
+      "15 semaines, car les États-Unis ne sont pas sur la liste à faible risque",
+      "15 semaines",
+      "Oui"
+     ],
+     [
+      "Titrage antirabique",
+      "Exigé depuis les pays à haut risque : au moins 0,5 UI/ml, valable 365 jours",
+      "Exigé : au moins 0,5 UI/ml, prise de sang dans les 12 mois avant le voyage",
+      "Oui"
+     ],
+     [
+      "Certificat sanitaire",
+      "Délivré par l’autorité vétérinaire compétente",
+      "Délivré par un vétérinaire accrédité USDA et validé par l’USDA avec une signature originale à l’encre ; valable 10 jours après sa délivrance",
+      "L’USDA ajoute des détails"
+     ]
+    ],
+    "advice_title_en": "What to do",
+    "advice_title_fr": "Que faire ?",
+    "advice_en": [
+     "Check the expiry date on your permit and plan to arrive within 30 days of its issue: that meets both readings.",
+     "Plan for cargo unless you have a written confirmation for the cabin. Etihad’s page excludes pets on flights to the United States, but does not list flights from it.",
+     "Before you pay, ask MOCCAE, the USDA endorsement office and your airline to confirm in writing. We cannot tell you which reading an officer will apply."
+    ],
+    "advice_fr": [
+     "Vérifiez la date d’expiration de votre permis et prévoyez d’arriver dans les 30 jours après sa délivrance : cela respecte les deux lectures.",
+     "Prévoyez le fret, sauf confirmation écrite pour la cabine. La page d’Etihad exclut les animaux sur les vols vers les États-Unis, mais ne cite pas les vols au départ des États-Unis.",
+     "Avant de payer, demandez une confirmation écrite au MOCCAE, au bureau de validation de l’USDA et à votre compagnie. Nous ne pouvons pas dire quelle lecture un agent appliquera."
+    ],
+    "sources": [
+     "https://www.moccae.gov.ae/en/services/import-permit-pets",
+     "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates",
+     "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
+    ]
+   }
   },
   {
    "code": "MX",
@@ -798,22 +958,29 @@
    "cities": [
     "istanbul"
    ],
-   "answer_en": "Yes, with a microchip, a rabies vaccination given after the microchip, and a rabies antibody test at an accredited lab at least 30 days after the vaccination. Up to 2 pets per person.",
-   "answer_fr": "Oui, avec une puce, un vaccin antirabique fait après la puce, et un titrage des anticorps antirabiques dans un laboratoire agréé au moins 30 jours après le vaccin. Deux animaux maximum par personne.",
+   "answer_en": "Yes, with a microchip, a rabies vaccination given after it, a rabies antibody test and an official health certificate issued within 2 days before travel. After a first antibody test, wait 90 days from the result. Up to 2 pets per person.",
+   "answer_fr": "Oui, avec une puce, un vaccin antirabique fait après la puce, un titrage des anticorps antirabiques et un certificat sanitaire officiel délivré dans les 2 jours avant le voyage. Après un premier titrage, il faut attendre 90 jours à partir du résultat. Deux animaux maximum par personne.",
    "rules": [
     {
      "title_en": "Microchip, then rabies vaccine",
      "title_fr": "Puce, puis vaccin antirabique",
-     "en": "The pet needs a passport or identification document, a microchip, and a rabies vaccination given after the microchip.",
-     "fr": "L'animal doit avoir un passeport ou document d'identification, une puce, et un vaccin antirabique fait après la puce.",
-     "source": "https://vskn.tarimorman.gov.tr/ataturk/Link/16/Kedi-Kopek-Seyahati"
+     "en": "The pet needs a passport or an identification document showing its owner, a microchip, and a rabies vaccination given after the microchip.",
+     "fr": "L’animal doit avoir un passeport ou un document d’identification indiquant son propriétaire, une puce, et un vaccin antirabique fait après la puce.",
+     "source": "https://vskn.tarimorman.gov.tr/ataturk/Link/16/Kedi-Kopek-Gelincik-Seyahati"
     },
     {
-     "title_en": "Rabies antibody test",
-     "title_fr": "Titrage des anticorps",
-     "en": "At least 30 days after the rabies vaccination, a blood test at an accredited lab must show more than 0.5 IU.",
-     "fr": "Au moins 30 jours après le vaccin antirabique, une prise de sang dans un laboratoire agréé doit dépasser 0,5 UI.",
-     "source": "https://vskn.tarimorman.gov.tr/ataturk/Link/16/Kedi-Kopek-Seyahati"
+     "title_en": "Rabies antibody test and 90-day wait",
+     "title_fr": "Titrage et attente de 90 jours",
+     "en": "At least 30 days after the rabies vaccination, a blood test at an accredited laboratory must show more than 0.5 IU/ml. After a first test, wait 90 days from the result before travelling. The wait does not apply again if the vaccination is renewed on time.",
+     "fr": "Au moins 30 jours après le vaccin antirabique, une prise de sang dans un laboratoire agréé doit dépasser 0,5 UI/ml. Après un premier titrage, attendez 90 jours à partir du résultat avant de voyager. Ce délai ne s’applique plus si le vaccin est renouvelé à temps.",
+     "source": "https://vskn.tarimorman.gov.tr/ataturk/Link/16/Kedi-Kopek-Gelincik-Seyahati"
+    },
+    {
+     "title_en": "Health certificate within 2 days",
+     "title_fr": "Certificat sanitaire dans les 2 jours",
+     "en": "The exporting country’s competent authority must issue an official veterinary health certificate within 2 days before travel.",
+     "fr": "L’autorité compétente du pays d’exportation doit délivrer un certificat sanitaire vétérinaire officiel dans les 2 jours avant le voyage.",
+     "source": "https://vskn.tarimorman.gov.tr/ataturk/Link/16/Kedi-Kopek-Gelincik-Seyahati"
     },
     {
      "title_en": "Vaccine timing",
@@ -827,9 +994,12 @@
      "title_fr": "Deux animaux par personne",
      "en": "You can bring up to 2 pets per person for a temporary stay.",
      "fr": "Vous pouvez venir avec 2 animaux par personne au maximum pour un séjour temporaire.",
-     "source": "https://losangeles-cg.mfa.gov.tr/Mission/ShowInfoNote/410171"
+     "source": "https://losangeles-cg.mfa.gov.tr/Mission/ShowInfoNote/410171",
+     "source2": "https://vskn.tarimorman.gov.tr/ataturk/Link/16/Kedi-Kopek-Gelincik-Seyahati"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-23",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "TH",
@@ -871,7 +1041,8 @@
      "fr": "Chiens et chats doivent avoir au moins 4 mois. L'importation des Pit Bull Terriers et des American Staffordshire Terriers est interdite, et les compagnies peuvent avoir leurs propres restrictions.",
      "source": "https://sydney.thaiembassy.org/en/content/pet-into-thailand"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-22"
   },
   {
    "code": "MA",
@@ -927,7 +1098,8 @@
    "tapeworm": false,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "au "
+   "fr_prep": "au ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "HU",
@@ -940,7 +1112,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "RO",
@@ -953,7 +1126,8 @@
    "tapeworm": false,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "BG",
@@ -966,7 +1140,8 @@
    "tapeworm": false,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "SI",
@@ -979,7 +1154,8 @@
    "tapeworm": false,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "SK",
@@ -992,7 +1168,8 @@
    "tapeworm": false,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "EE",
@@ -1005,7 +1182,8 @@
    "tapeworm": false,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "LV",
@@ -1018,7 +1196,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "LT",
@@ -1031,7 +1210,8 @@
    "tapeworm": false,
    "young_animals_allowed": true,
    "extra": [],
-   "fr_prep": "en "
+   "fr_prep": "en ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "CY",
@@ -1044,7 +1224,8 @@
    "tapeworm": false,
    "young_animals_allowed": false,
    "extra": [],
-   "fr_prep": "à "
+   "fr_prep": "à ",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "SG",
@@ -1058,6 +1239,13 @@
    "answer_en": "Possible with licences from NParks. Rules depend on the rabies-risk category of your departure country: from most countries a rabies vaccination and a blood test are needed, and some pets must go into quarantine.",
    "answer_fr": "Possible avec des licences de NParks. Les règles dépendent de la catégorie de risque de rage du pays de départ : depuis la plupart des pays, il faut un vaccin antirabique et une prise de sang, et certains animaux passent en quarantaine.",
    "rules": [
+    {
+     "title_en": "Two licences before arrival",
+     "title_fr": "Deux licences avant l’arrivée",
+     "en": "Apply for a cat or dog licence, then for an NParks/AVS import licence before arrival. The import licence is valid for 90 days. Some dog and cat breeds are not allowed in Singapore.",
+     "fr": "Demandez une licence pour chat ou chien, puis une licence d’importation NParks/AVS avant l’arrivée. La licence d’importation est valable 90 jours. Certaines races de chiens et de chats ne sont pas admises à Singapour.",
+     "source": "https://avs.nparks.gov.sg/pets/importing-exporting-a-pet/import/dogs-and-cats/"
+    },
     {
      "title_en": "Find your country's category",
      "title_fr": "Trouvez la catégorie de votre pays",
@@ -1087,7 +1275,9 @@
      "source": "https://www.nparks.gov.sg/-/media/flowchart-for-schedule-i-to-iii-(004).docx",
      "source2": "https://www.nparks.gov.sg/avs/pets/bringing-animals-into-singapore-and-exporting/bringing-in-and-transshipping-dogs-and-cats/preparing-to-bring-dogs-and-cats-into-singapore"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-18",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "KR",
@@ -1142,8 +1332,8 @@
    "cities": [
     "hong-kong"
    ],
-   "answer_en": "Possible only with a Special Permit from AFCD obtained in advance. Quarantine depends on the country group: none for most Group I and II countries if fully compliant, at least 30 days from Group IIIA and at least 4 months from Group IIIB.",
-   "answer_fr": "Possible uniquement avec un permis spécial de l'AFCD obtenu à l'avance. La quarantaine dépend du groupe du pays : aucune pour la plupart des pays des groupes I et II en règle, au moins 30 jours depuis le groupe IIIA et au moins 4 mois depuis le groupe IIIB.",
+   "answer_en": "Possible only with a Special Permit from AFCD obtained in advance. Quarantine depends on the country group: usually none for Group I and II countries if all permit terms are met, at least 30 days from Group IIIA and at least 120 days from Group IIIB.",
+   "answer_fr": "Possible uniquement avec un permis spécial de l’AFCD obtenu à l’avance. La quarantaine dépend du groupe du pays : en général aucune pour les groupes I et II si toutes les conditions du permis sont remplies, au moins 30 jours depuis le groupe IIIA et au moins 120 jours depuis le groupe IIIB.",
    "rules": [
     {
      "title_en": "Special Permit first",
@@ -1164,9 +1354,10 @@
     {
      "title_en": "Group IIIA and IIIB",
      "title_fr": "Groupes IIIA et IIIB",
-     "en": "From Group IIIA countries quarantine is at least 30 days; from all other countries (Group IIIB) at least 4 months.",
-     "fr": "Depuis les pays du groupe IIIA, la quarantaine dure au moins 30 jours ; depuis tous les autres (groupe IIIB), au moins 4 mois.",
-     "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/files/G125_Guideline_to_Import_Animals_Birds_Nov24E.pdf"
+     "en": "From Group IIIA countries quarantine is at least 30 days; from all other countries (Group IIIB) at least 120 days.",
+     "fr": "Depuis les pays du groupe IIIA, la quarantaine dure au moins 30 jours ; depuis tous les autres (groupe IIIB), au moins 120 jours.",
+     "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/files/G125_Guideline_to_Import_Animals_Birds_Nov24E.pdf",
+     "source2": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html"
     },
     {
      "title_en": "Book quarantine early",
@@ -1174,8 +1365,17 @@
      "en": "The average waiting time for the government quarantine facility is about 3 months for dogs and 6 months for cats.",
      "fr": "Le délai d'attente moyen pour la station de quarantaine publique est d'environ 3 mois pour les chiens et 6 mois pour les chats.",
      "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc_Group_IIIa.html"
+    },
+    {
+     "title_en": "Dog licence on arrival",
+     "title_fr": "Licence pour chien à l’arrivée",
+     "en": "Dogs aged 5 months or older must get a Hong Kong dog licence on arrival.",
+     "fr": "Les chiens de 5 mois ou plus doivent obtenir une licence pour chien de Hong Kong à l’arrivée.",
+     "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-18",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "AR",
@@ -1188,29 +1388,36 @@
    "cities": [
     "buenos-aires"
    ],
-   "answer_en": "Yes, with an International Veterinary Certificate (CVI) or a legalised official passport from the departure country, a health certificate from an authorised vet and a valid rabies vaccination.",
-   "answer_fr": "Oui, avec un certificat vétérinaire international (CVI) ou un passeport officiel légalisé du pays de départ, un certificat de santé d'un vétérinaire habilité et un vaccin antirabique valide.",
+   "answer_en": "Yes, with an International Veterinary Certificate (CVI) in Spanish from the official veterinary authority of the departure country, or an endorsed official pet passport. The CVI is valid for 60 days and requires a valid rabies vaccination, a health exam and a parasite treatment.",
+   "answer_fr": "Oui, avec un certificat vétérinaire international (CVI) en espagnol délivré par l’autorité vétérinaire officielle du pays de départ, ou un passeport officiel visé. Le CVI est valable 60 jours et exige un vaccin antirabique valide, un examen de santé et un traitement antiparasitaire.",
    "rules": [
     {
      "title_en": "International Veterinary Certificate",
      "title_fr": "Certificat vétérinaire international",
-     "en": "To enter Argentina with a dog or cat you need an International Veterinary Certificate (CVI) or a legalised official passport, meeting the health rules of resolution GMC 17/15.",
-     "fr": "Pour entrer en Argentine avec un chien ou un chat, il faut un certificat vétérinaire international (CVI) ou un passeport officiel légalisé, conforme aux règles sanitaires de la résolution GMC 17/15.",
-     "source": "https://argentina.gob.ar/sites/default/files/2018/08/preguntas_y_respuestas_mascotas.pdf"
+     "en": "The official veterinary authority of the country of origin must issue, sign and seal the CVI, and one of its languages must be Spanish. It is valid for 60 days, as long as the rabies vaccination is still valid on the day of entry.",
+     "fr": "L’autorité vétérinaire officielle du pays d’origine doit délivrer, signer et tamponner le CVI, dont l’une des langues doit être l’espagnol. Il est valable 60 jours, à condition que le vaccin antirabique soit encore valide le jour de l’entrée.",
+     "source": "https://www.argentina.gob.ar/senasa/informacion-al-viajero/ingresar-o-regresar-al-pais/ingresos-con-perros-yo-gatos"
     },
     {
-     "title_en": "Health certificate",
-     "title_fr": "Certificat de santé",
-     "en": "An authorised vet in the departure country issues a health certificate before boarding; English is accepted.",
-     "fr": "Un vétérinaire habilité du pays de départ délivre un certificat de santé avant l'embarquement ; l'anglais est accepté.",
-     "source": "https://argentina.gob.ar/sites/default/files/2018/08/preguntas_y_respuestas_mascotas.pdf"
+     "title_en": "Or an official pet passport",
+     "title_fr": "Ou un passeport officiel",
+     "en": "A valid passport showing the rabies vaccination, parasite treatment and health exam is accepted if the official veterinary authority of the exporting country or of an EU member state endorsed it. It must be in Spanish or English.",
+     "fr": "Un passeport valide mentionnant le vaccin antirabique, le traitement antiparasitaire et l’examen de santé est accepté s’il est visé par l’autorité vétérinaire officielle du pays d’exportation ou d’un État membre de l’UE. Il doit être en espagnol ou en anglais.",
+     "source": "https://www.argentina.gob.ar/senasa/informacion-al-viajero/ingresar-o-regresar-al-pais/ingresos-con-perros-yo-gatos"
+    },
+    {
+     "title_en": "Health exam and parasite treatment",
+     "title_fr": "Examen de santé et antiparasitaires",
+     "en": "An authorised vet must examine the pet within 10 days before the CVI is issued, and it must be treated for internal and external parasites within 15 days before.",
+     "fr": "Un vétérinaire habilité doit examiner l’animal dans les 10 jours avant la délivrance du CVI, et l’animal doit être traité contre les parasites internes et externes dans les 15 jours avant.",
+     "source": "https://www.argentina.gob.ar/senasa/informacion-al-viajero/ingresar-o-regresar-al-pais/ingresos-con-perros-yo-gatos"
     },
     {
      "title_en": "Rabies vaccination",
      "title_fr": "Vaccin antirabique",
-     "en": "Dogs and cats must be vaccinated against rabies with vaccines approved by the veterinary authority of the departure country.",
-     "fr": "Chiens et chats doivent être vaccinés contre la rage avec des vaccins agréés par l'autorité vétérinaire du pays de départ.",
-     "source": "https://argentina.gob.ar/sites/default/files/2018/08/preguntas_y_respuestas_mascotas.pdf"
+     "en": "The rabies vaccination must be valid on the day of entry. A first vaccination must be given at least 21 days before arrival. For pets under 3 months, the authority must certify their age and that they come from a place without a recent urban rabies case.",
+     "fr": "Le vaccin antirabique doit être valide le jour de l’entrée. Une première vaccination doit être faite au moins 21 jours avant l’arrivée. Pour un animal de moins de 3 mois, l’autorité doit certifier son âge et l’absence de cas récent de rage urbaine sur son lieu d’origine.",
+     "source": "https://www.argentina.gob.ar/senasa/informacion-al-viajero/ingresar-o-regresar-al-pais/ingresos-con-perros-yo-gatos"
     },
     {
      "title_en": "Going back",
@@ -1219,7 +1426,9 @@
      "fr": "Pour rentrer, il faut un nouveau CVI du SENASA, sauf si le CVI d'entrée indique qu'il est valable pour le retour.",
      "source": "https://www.argentina.gob.ar/node/103227"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-24",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "IS",
@@ -1320,15 +1529,16 @@
     "sao-paulo",
     "rio-de-janeiro"
    ],
-   "answer_en": "Yes, with an International Zoosanitary Certificate issued or endorsed by the official veterinary service of the departure country, and a rabies vaccination certificate for animals 90 days or older.",
-   "answer_fr": "Oui, avec un certificat zoosanitaire international délivré ou visé par le service vétérinaire officiel du pays de départ, et un certificat de vaccination antirabique pour les animaux de 90 jours ou plus.",
+   "answer_en": "Yes, with an international veterinary certificate or an official pet passport issued or endorsed by the official veterinary service of the departure country, and a rabies vaccination certificate for animals 90 days or older.",
+   "answer_fr": "Oui, avec un certificat vétérinaire international ou un passeport officiel délivré ou visé par le service vétérinaire officiel du pays de départ, et un certificat de vaccination antirabique pour les animaux de 90 jours ou plus.",
    "rules": [
     {
      "title_en": "International Zoosanitary Certificate",
      "title_fr": "Certificat zoosanitaire international",
-     "en": "Bring the original International Zoosanitary Certificate (CZI) issued, or endorsed, by the official veterinary service of the country of origin, meeting Brazil's requirements for dogs and cats.",
-     "fr": "Présentez l'original du certificat zoosanitaire international (CZI) délivré ou visé par le service vétérinaire officiel du pays d'origine, conforme aux exigences brésiliennes pour chiens et chats.",
-     "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/tratamento-administrativo/area-animal/secao-i-animais-vivos-domesticos-de-companhia-caninos-e-felinos.pdf"
+     "en": "Bring the original international veterinary certificate, or an official pet passport, issued or endorsed by the official veterinary service of the country of origin. Use the certificate model approved for your departure country under Portaria MAPA 741/2024 and check its deadlines.",
+     "fr": "Présentez l’original du certificat vétérinaire international, ou un passeport officiel pour animaux, délivré ou visé par le service vétérinaire officiel du pays d’origine. Utilisez le modèle approuvé pour votre pays de départ selon la Portaria MAPA 741/2024 et vérifiez ses délais.",
+     "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+     "source2": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/tratamento-administrativo/area-animal/secao-i-animais-vivos-domesticos-de-companhia-caninos-e-felinos.pdf"
     },
     {
      "title_en": "Rabies vaccination from 90 days",
@@ -1351,7 +1561,9 @@
      "fr": "Un CVI de sortie brésilien reste valable 60 jours pour revenir au Brésil, tant que le vaccin antirabique est valide.",
      "source": "https://www.gov.br/pt-br/servicos/solicitar-certificado-veterinario-internacional-para-viajar-com-seu-cao-ou-gato-para-o-eua"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-13",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "KW",
@@ -1448,8 +1660,8 @@
    "fr_prep": "en ",
    "system": "OTHER",
    "cities": [],
-   "answer_en": "Possible with a health certificate from the country of origin and a No Objection Certificate (NOC) from India's Animal Quarantine and Certification Service, obtained before landing. Up to two pets per passenger.",
-   "answer_fr": "Possible avec un certificat sanitaire du pays d'origine et un certificat de non-objection (NOC) du service indien de quarantaine animale, obtenu avant l'arrivée. Deux animaux maximum par passager.",
+   "answer_en": "Possible with a health certificate from the departure country and an advance No Objection Certificate (NOC) from India’s Animal Quarantine and Certification Service (AQCS). The final NOC is issued at the port of entry. Up to two pets per passenger.",
+   "answer_fr": "Possible avec un certificat sanitaire du pays de départ et un certificat de non-objection (NOC) préalable du service indien de quarantaine animale (AQCS). Le NOC final est délivré au point d’entrée. Deux animaux maximum par passager.",
    "rules": [
     {
      "title_en": "Two pets per passenger",
@@ -1459,27 +1671,32 @@
      "source": "https://cgisf.gov.in/page/pet"
     },
     {
-     "title_en": "No Objection Certificate",
-     "title_fr": "Certificat de non-objection",
-     "en": "All pets entering India need a No Objection Certificate (NOC) from the Animal Quarantine and Certification Station before landing; airlines will not carry the pet without it.",
-     "fr": "Tout animal entrant en Inde a besoin d'un NOC de la station de quarantaine animale avant l'arrivée ; les compagnies ne le transportent pas sans.",
-     "source": "https://www.aphis.usda.gov/print/pdf/node/3652"
+     "title_en": "Advance No Objection Certificate",
+     "title_fr": "NOC préalable",
+     "en": "Obtain an advance NOC from the AQCS before you fly, then email the AQCS your arrival date and time. Airlines will not carry the pet without it.",
+     "fr": "Obtenez un NOC préalable auprès de l’AQCS avant le vol, puis envoyez-lui par e-mail la date et l’heure d’arrivée. Les compagnies ne transportent pas l’animal sans ce document.",
+     "source": "https://dahd.gov.in/sites/default/files/2025-02/QuarantineClearnaceofPetDogPetCat.pdf",
+     "source2": "https://www.cgisf.gov.in/page/imports-of-pet-animal"
     },
     {
-     "title_en": "On arrival",
-     "title_fr": "À l'arrivée",
-     "en": "The quarantine officer examines the dog or cat and checks the veterinary certificate and vaccination records before release.",
-     "fr": "L'agent de quarantaine examine le chien ou le chat et vérifie le certificat vétérinaire et le carnet de vaccination avant la sortie.",
-     "source": "https://www.aphis.usda.gov/print/pdf/node/3652"
+     "title_en": "Final clearance at the airport",
+     "title_fr": "Contrôle final à l’aéroport",
+     "en": "The quarantine officer examines the dog or cat and its documents. Since a February 2025 government memo, the AQCS issues the final NOC at the port of entry at any hour, so you no longer go to an AQCS station afterwards.",
+     "fr": "L’agent de quarantaine examine le chien ou le chat et ses documents. Depuis une note du gouvernement de février 2025, l’AQCS délivre le NOC final au point d’entrée à toute heure : il n’est plus nécessaire de se rendre ensuite dans une station de l’AQCS.",
+     "source": "https://dahd.gov.in/sites/default/files/2025-02/QuarantineClearnaceofPetDogPetCat.pdf",
+     "source2": "https://cgisf.gov.in/page/pet"
     },
     {
      "title_en": "Moving to India",
      "title_fr": "S'installer en Inde",
-     "en": "Under the baggage rule for owners, importing a pet dog or cat (up to 2) requires proof of two years of stay abroad and of transfer of residence to India.",
-     "fr": "Selon la règle des bagages pour les propriétaires, importer un chien ou un chat (2 maximum) exige la preuve de deux ans de séjour à l'étranger et du transfert de résidence en Inde.",
-     "source": "https://www.cial.aero/ckeditor/upload/pets.pdf"
+     "en": "Under the baggage rule for owners, importing a pet dog or cat (up to 2) requires proof of two years of stay abroad and of transfer of residence to India. Imports outside these rules need a DGFT import licence.",
+     "fr": "Selon la règle des bagages pour les propriétaires, importer un chien ou un chat (2 maximum) exige la preuve de deux ans de séjour à l'étranger et du transfert de résidence en Inde. Les importations hors de ces règles demandent une licence d’importation du DGFT.",
+     "source": "https://www.cial.aero/ckeditor/upload/pets.pdf",
+     "source2": "https://cgisf.gov.in/page/pet"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-24",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "CO",
@@ -1492,15 +1709,16 @@
    "cities": [
     "bogota"
    ],
-   "answer_en": "Yes, with the departure country’s veterinary health certificate and vaccination records, and an inspection by ICA (Colombia’s agricultural institute) on arrival.",
-   "answer_fr": "Oui, avec le certificat sanitaire vétérinaire du pays de départ et le carnet de vaccination, puis une inspection par l’ICA (institut agricole colombien) à l’arrivée.",
+   "answer_en": "Yes, with the departure country’s veterinary health certificate and up-to-date vaccination records, and an inspection by ICA (Colombia’s agricultural institute) on arrival. Pit Bull and Staffordshire-type terriers may not be imported.",
+   "answer_fr": "Oui, avec le certificat sanitaire vétérinaire du pays de départ et le carnet de vaccination à jour, puis une inspection par l’ICA (institut agricole colombien) à l’arrivée. Les chiens de type Pit Bull et Staffordshire ne peuvent pas être importés.",
    "rules": [
     {
      "title_en": "Health certificate and vaccinations",
      "title_fr": "Certificat sanitaire et vaccins",
-     "en": "Carry the departure country’s veterinary health certificate and current vaccination records.",
-     "fr": "Munissez-vous du certificat sanitaire vétérinaire du pays de départ et du carnet de vaccination à jour.",
-     "source": "https://www.ica.gov.co/preguntas-frecuentes/impo-expo/animales-de-compania/que-se-debe-tener-en-cuenta-para-el-ingreso-de-per"
+     "en": "Carry the departure country’s veterinary health certificate and current vaccination certificates. ICA lists rabies, distemper, hepatitis, leptospirosis and parvovirus for dogs, and rabies and feline panleukopenia for cats.",
+     "fr": "Munissez-vous du certificat sanitaire vétérinaire du pays de départ et des certificats de vaccination à jour. L’ICA cite la rage, la maladie de Carré, l’hépatite, la leptospirose et la parvovirose pour les chiens, la rage et la panleucopénie féline pour les chats.",
+     "source": "https://www.ica.gov.co/preguntas-frecuentes/impo-expo/animales-de-compania/que-se-debe-tener-en-cuenta-para-el-ingreso-de-per",
+     "source2": "https://www.ica.gov.co/files/pdf/requerimiento_ingreso_salida_mascota.aspx"
     },
     {
      "title_en": "ICA inspection on arrival",
@@ -1508,9 +1726,17 @@
      "en": "Submit the SISPAP request where applicable and present the pet, documents and payment records to ICA for inspection and issuance of the CIS where required.",
      "fr": "Déposez la demande SISPAP si nécessaire, puis présentez l’animal, les documents et les justificatifs de paiement à l’ICA pour l’inspection et la délivrance du CIS lorsqu’il est exigé.",
      "source": "https://www.ica.gov.co/preguntas-frecuentes/impo-expo/animales-de-compania/que-se-debe-tener-en-cuenta-para-el-ingreso-de-per"
+    },
+    {
+     "title_en": "Banned dog breeds",
+     "title_fr": "Races de chiens interdites",
+     "en": "Colombian law (Ley 746 of 2002) bans importing Staffordshire Terrier, American Staffordshire Terrier, Pit Bull Terrier and American Pit Bull Terrier dogs, and their crosses.",
+     "fr": "La loi colombienne (Ley 746 de 2002) interdit d’importer les Staffordshire Terrier, American Staffordshire Terrier, Pit Bull Terrier et American Pit Bull Terrier, ainsi que leurs croisements.",
+     "source": "https://www.ica.gov.co/files/pdf/requerimiento_ingreso_salida_mascota.aspx"
     }
    ],
-   "reviewed_on": null
+   "reviewed_on": "2026-12-24",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "UY",
@@ -1553,7 +1779,7 @@
      "source": "https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-23"
   },
   {
    "code": "AG",
@@ -1582,7 +1808,8 @@
      "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-antigua-barbuda"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "GD",
@@ -1611,7 +1838,8 @@
      "source": "https://www.gov.gd/agriculture/forms"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "KN",
@@ -1647,7 +1875,8 @@
      "source": "https://www.aphis.usda.gov/sites/default/files/st-kitts-nevis-dog-cat-protocol.pdf"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "SX",
@@ -1678,7 +1907,8 @@
      "source2": "https://services.sintmaartengov.org/pdf/Sint%20Maarten%20Animal%20Import%20Conditions%20(2022).pdf"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "BZ",
@@ -1707,7 +1937,8 @@
      "source": "https://baha.org.bz/?p=398"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "CR",
@@ -1746,7 +1977,8 @@
      "source2": "https://www.senasa.go.cr/informacion/noticias/658-senasa-establece-identificacion-mediante-microchip-para-perros-y-gatos-que-ingresen-transiten-o-salgan-del-pais"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "NI",
@@ -1775,7 +2007,8 @@
      "source": "https://www.ipsa.gob.ni/Portals/0/5%20Cuarentena%20Agropecuaria/Requisitos%20importacion/cuarentena%20animal//requisitos%20generales/No.%20DE%20DOC.%20025%20RSI%20de%20Perros%20y%20Gatos%20referencia%2003.pdf"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "PA",
@@ -1806,7 +2039,8 @@
      "source2": "https://mida.gob.pa/requisitos-para-la-importacion-de-perros-y-gatos/"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "SA",
@@ -1817,32 +2051,35 @@
    "fr_prep": "en ",
    "system": "OTHER",
    "cities": [],
-   "answer_en": "Yes, with an import permit from MEWA’s Anaam platform, a microchip and a rabies vaccination with at least 6 months of validity left. Some dog breeds are banned.",
-   "answer_fr": "Oui, avec un permis d’importation obtenu sur la plateforme Anaam du MEWA, une puce et un vaccin antirabique encore valable au moins 6 mois. Certaines races de chiens sont interdites.",
+   "answer_en": "Yes, with an import permit requested on MEWA’s Anaam platform at least 15 days before shipment, a microchip and a rabies vaccination with at least 6 months of validity left. Pets must be at least 4 months old and some dog breeds are banned.",
+   "answer_fr": "Oui, avec un permis d’importation demandé sur la plateforme Anaam du MEWA au moins 15 jours avant l’envoi, une puce et un vaccin antirabique encore valable au moins 6 mois. L’animal doit avoir au moins 4 mois et certaines races de chiens sont interdites.",
    "rules": [
     {
      "title_en": "Import permit (Anaam)",
      "title_fr": "Permis d’importation (Anaam)",
-     "en": "Register on MEWA's Anaam platform and obtain an import permit; it is valid for 30 days from issue.",
-     "fr": "Inscrivez-vous sur la plateforme Anaam du MEWA et obtenez un permis d’importation ; il est valable 30 jours à partir de sa délivrance.",
-     "source": "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf"
+     "en": "Register on MEWA’s Anaam platform and apply for the import permit at least 15 days before shipment. It is valid for 30 days from issue.",
+     "fr": "Inscrivez-vous sur la plateforme Anaam du MEWA et demandez le permis d’importation au moins 15 jours avant l’envoi. Il est valable 30 jours à partir de sa délivrance.",
+     "source": "https://www.mewa.gov.sa/shareddata/Naama/Documents/%D8%A5%D8%B0%D9%86%20%D8%AF%D8%AE%D9%88%D9%84%20%D9%88%20%D8%AE%D8%B1%D9%88%D8%AC%20%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9%20%282%29%20%281%29.pdf",
+     "source2": "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf"
     },
     {
-     "title_en": "Microchip and rabies vaccine",
-     "title_fr": "Puce et vaccin antirabique",
-     "en": "Dogs and cats must be identified with an electronic chip, and at least 6 months of rabies-vaccine validity must remain.",
-     "fr": "Chiens et chats doivent être identifiés par une puce électronique, et le vaccin antirabique doit rester valable au moins 6 mois.",
-     "source": "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf"
+     "title_en": "Age, microchip and rabies vaccine",
+     "title_fr": "Âge, puce et vaccin antirabique",
+     "en": "Dogs and cats must be at least 4 months old and identified with an electronic chip, and at least 6 months of rabies-vaccine validity must remain.",
+     "fr": "Chiens et chats doivent avoir au moins 4 mois et être identifiés par une puce électronique, et le vaccin antirabique doit rester valable au moins 6 mois.",
+     "source": "https://www.mewa.gov.sa/shareddata/Naama/Documents/%D8%A5%D8%B0%D9%86%20%D8%AF%D8%AE%D9%88%D9%84%20%D9%88%20%D8%AE%D8%B1%D9%88%D8%AC%20%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9%20%282%29%20%281%29.pdf",
+     "source2": "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf"
     },
     {
      "title_en": "Banned dog breeds",
      "title_fr": "Races de chiens interdites",
-     "en": "Only permitted dog breeds may be imported; several breeds and their crosses are prohibited.",
-     "fr": "Seules les races de chiens autorisées peuvent être importées ; plusieurs races et leurs croisements sont interdits.",
-     "source": "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf"
+     "en": "Pit Bull, Rottweiler, Boxer, Mastiff, Tosa, Bulldog and Perro de Presa Canario dogs may not be imported, purebred or crossbred. Check the current list on Anaam before you apply.",
+     "fr": "Les Pit Bull, Rottweiler, Boxer, Mastiff, Tosa, Bulldog et Dogue des Canaries ne peuvent pas être importés, de race pure ou croisés. Vérifiez la liste à jour sur Anaam avant la demande.",
+     "source": "https://www.mewa.gov.sa/shareddata/Naama/Documents/%D8%A5%D8%B0%D9%86%20%D8%AF%D8%AE%D9%88%D9%84%20%D9%88%20%D8%AE%D8%B1%D9%88%D8%AC%20%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9%20%282%29%20%281%29.pdf"
     }
    ],
-   "reviewed_on": "2026-12-12"
+   "reviewed_on": "2026-12-18",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "IR",
@@ -1873,7 +2110,8 @@
      "source": "https://micor.agriculture.gov.au/live-animals/Pages/iran/cats.aspx"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "OM",
@@ -1884,25 +2122,47 @@
    "fr_prep": "à ",
    "system": "OTHER",
    "cities": [],
-   "answer_en": "Yes, with a veterinary import permit from Oman’s Bayan customs system and a rabies vaccination between one month and one year old.",
-   "answer_fr": "Oui, avec un permis vétérinaire d’importation obtenu sur le système douanier Bayan et un vaccin antirabique de plus d’un mois et de moins d’un an.",
+   "answer_en": "Yes, with a veterinary import permit from Oman’s Bayan customs system, a microchip, a rabies vaccination no more than 12 months old and a rabies antibody test. Pets must be more than 4 months old, and several dog breeds are banned.",
+   "answer_fr": "Oui, avec un permis vétérinaire d’importation obtenu sur le système douanier Bayan, une puce, un vaccin antirabique de moins de 12 mois et un titrage des anticorps antirabiques. L’animal doit avoir plus de 4 mois et plusieurs races de chiens sont interdites.",
    "rules": [
     {
      "title_en": "Veterinary import permit",
      "title_fr": "Permis vétérinaire d’importation",
-     "en": "Obtain a veterinary permit to import dogs and cats through Oman's Bayan customs system before shipment.",
-     "fr": "Obtenez un permis vétérinaire d’importation de chiens et chats sur le système douanier Bayan d’Oman avant l’envoi.",
+     "en": "Apply for the permit through Oman’s Customs Bayan system before the pet arrives (fee: OMR 20). The application needs the immunisation record, the microchip number and the rabies antibody test result.",
+     "fr": "Demandez le permis sur le système douanier Bayan d’Oman avant l’arrivée de l’animal (frais : 20 OMR). La demande exige le carnet de vaccination, le numéro de puce et le résultat du titrage antirabique.",
      "source": "https://customs.gov.om/en/business-services/permit/veterinary-permit-to-import-dogs-and-cats"
     },
     {
-     "title_en": "Rabies vaccination",
-     "title_fr": "Vaccin antirabique",
-     "en": "Rabies vaccination must be more than one month and less than one year old at entry.",
-     "fr": "Le vaccin antirabique doit dater de plus d’un mois et de moins d’un an à l’entrée.",
+     "title_en": "Age and rabies vaccination",
+     "title_fr": "Âge et vaccin antirabique",
+     "en": "The pet must be more than 4 months old and vaccinated against rabies after 12 weeks of age. No more than 12 months may have passed since the vaccination at import.",
+     "fr": "L’animal doit avoir plus de 4 mois et avoir été vacciné contre la rage après l’âge de 12 semaines. Le vaccin doit dater de 12 mois au maximum à l’importation.",
+     "source": "https://customs.gov.om/en/business-services/permit/veterinary-permit-to-import-dogs-and-cats"
+    },
+    {
+     "title_en": "Rabies antibody test",
+     "title_fr": "Titrage des anticorps antirabiques",
+     "en": "An accredited laboratory must run a rabies antibody test (RNATT or FAVN) on blood drawn 21 to 30 days after the last rabies vaccination. At export, the result must be at least 3 months and at most 12 months old.",
+     "fr": "Un laboratoire accrédité doit réaliser un titrage antirabique (RNATT ou FAVN) sur une prise de sang faite 21 à 30 jours après le dernier vaccin antirabique. À l’exportation, le résultat doit dater d’au moins 3 mois et d’au plus 12 mois.",
+     "source": "https://customs.gov.om/en/business-services/permit/veterinary-permit-to-import-dogs-and-cats"
+    },
+    {
+     "title_en": "Documents on arrival",
+     "title_fr": "Documents à l’arrivée",
+     "en": "Carry the import permit, a government veterinary health certificate from the exporting country, the passport or immunisation record, and the laboratory certificate.",
+     "fr": "Présentez le permis d’importation, un certificat sanitaire vétérinaire officiel du pays d’exportation, le passeport ou carnet de vaccination et le certificat du laboratoire.",
+     "source": "https://customs.gov.om/en/business-services/permit/veterinary-permit-to-import-dogs-and-cats"
+    },
+    {
+     "title_en": "Banned dog breeds",
+     "title_fr": "Races de chiens interdites",
+     "en": "Oman does not admit Pit Bull, Staffordshire Terrier, American Bully, Mastiff, Fila Brasileiro, Dogo Argentino, Japanese Tosa, Rottweiler, Doberman Pinscher, Presa Canario, Boxer, Boerboel, Caucasian Shepherd, Anatolian Karabash and Great Dane dogs, or their crosses.",
+     "fr": "Oman n’admet pas les Pit Bull, Staffordshire Terrier, American Bully, Mastiff, Fila Brasileiro, Dogue argentin, Tosa japonais, Rottweiler, Dobermann, Dogue des Canaries, Boxer, Boerboel, Berger du Caucase, Karabash d’Anatolie et Dogue allemand, ni leurs croisements.",
      "source": "https://customs.gov.om/en/business-services/permit/veterinary-permit-to-import-dogs-and-cats"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-24",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "CN",
@@ -1938,7 +2198,7 @@
      "source2": "https://english.cq.gov.cn/services/entryandexit/FAQs/202606/t20260629_15782331.html"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-24"
   },
   {
    "code": "ZA",
@@ -1949,16 +2209,24 @@
    "fr_prep": "en ",
    "system": "OTHER",
    "cities": [],
-   "answer_en": "Yes, with a veterinary import permit obtained before travel, a veterinary health certificate and a microchip.",
-   "answer_fr": "Oui, avec un permis vétérinaire d’importation obtenu avant le départ, un certificat sanitaire vétérinaire et une puce.",
+   "answer_en": "Yes, with a veterinary import permit obtained before travel, a microchip and a veterinary health certificate completed in English within 10 days of departure.",
+   "answer_fr": "Oui, avec un permis vétérinaire d’importation obtenu avant le départ, une puce et un certificat sanitaire vétérinaire rempli en anglais dans les 10 jours avant le départ.",
    "rules": [
     {
      "title_en": "Veterinary import permit",
      "title_fr": "Permis vétérinaire d’importation",
-     "en": "Apply for a veterinary import permit from the Director: Animal Health before travel; present the original permit and veterinary health certificate at the port of entry.",
-     "fr": "Demandez un permis vétérinaire d’importation au Director: Animal Health avant le départ ; présentez le permis original et le certificat sanitaire vétérinaire au point d’entrée.",
+     "en": "Apply for a veterinary import permit from the Director: Animal Health before travel; present the original permit and veterinary health certificate at the port of entry. The permit usually takes 3 to 5 working days to issue after approval.",
+     "fr": "Demandez un permis vétérinaire d’importation au Director: Animal Health avant le départ ; présentez le permis original et le certificat sanitaire vétérinaire au point d’entrée. Le permis est en général délivré 3 à 5 jours ouvrés après l’approbation.",
      "source": "https://www.gov.za/services/import/import-animals-and-animal-products",
      "source2": "https://old.dalrrd.gov.za/vetweb/ImportExport/Information%20document%20for%20import%20of%20dogs%20and%20cats%20to%20RSA%2006-2022.pdf"
+    },
+    {
+     "title_en": "Health certificate in English",
+     "title_fr": "Certificat sanitaire en anglais",
+     "en": "An authorised veterinarian must complete the veterinary health certificate in English within 10 days of departure.",
+     "fr": "Un vétérinaire habilité doit remplir le certificat sanitaire vétérinaire en anglais dans les 10 jours avant le départ.",
+     "source": "https://old.dalrrd.gov.za/vetweb/ImportExport/Information%20document%20for%20import%20of%20dogs%20and%20cats%20to%20RSA%2006-2022.pdf",
+     "source2": "https://www.gov.za/services/import/import-animals-and-animal-products"
     },
     {
      "title_en": "Microchip",
@@ -1969,7 +2237,8 @@
      "source2": "https://old.dalrrd.gov.za/vetweb/ImportExport/Information%20document%20for%20import%20of%20dogs%20and%20cats%20to%20RSA%2006-2022.pdf"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-18",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "KE",
@@ -2016,7 +2285,8 @@
      "source2": "https://assets.publishing.service.gov.uk/media/5bc702eaed915d0b01a1bd0b/2913NFG_.pdf"
     }
    ],
-   "reviewed_on": "2026-12-10"
+   "reviewed_on": "2026-12-10",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "BH",
@@ -2047,7 +2317,8 @@
      "source2": "https://www.navsea.navy.mil/Home/RMC/FDRMC/Bahrain/MovingToBahrain/Prepping/YourPets/"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "MY",
@@ -2117,7 +2388,8 @@
      "source2": "https://micor.agriculture.gov.au/live-animals/indonesia/dogs"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "PH",
@@ -2195,7 +2467,8 @@
      "source2": "https://www.mpi.govt.nz/dmsdocument/59488/direct"
     }
    ],
-   "reviewed_on": "2026-12-07"
+   "reviewed_on": "2026-12-07",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "TW",
@@ -2206,27 +2479,35 @@
    "fr_prep": "à ",
    "system": "OTHER",
    "cities": [],
-   "answer_en": "Yes, with an import quarantine permit from APHIA. From rabies-infected countries a microchip, rabies vaccine and an antibody test are needed, or quarantine applies.",
-   "answer_fr": "Oui, avec un permis de quarantaine à l’importation de l’APHIA. Depuis les pays où la rage est présente, il faut une puce, un vaccin antirabique et un titrage, sinon une quarantaine s’applique.",
+   "answer_en": "Yes, with an import quarantine permit from APHIA. From countries not recognised as rabies-free, a microchip, a rabies vaccine and an antibody test are needed, and compliant pets still spend 7 days in quarantine on arrival.",
+   "answer_fr": "Oui, avec un permis de quarantaine à l’importation de l’APHIA. Depuis les pays non reconnus indemnes de rage, il faut une puce, un vaccin antirabique et un titrage, et l’animal en règle passe quand même 7 jours en quarantaine à l’arrivée.",
    "rules": [
     {
      "title_en": "Import quarantine permit",
      "title_fr": "Permis de quarantaine à l’importation",
-     "en": "Apply to APHIA for an import quarantine permit before arrival; rules differ for rabies-free and rabies-infected origins.",
-     "fr": "Demandez un permis de quarantaine à l’importation à l’APHIA avant l’arrivée ; les règles diffèrent selon que le pays d’origine est indemne de rage ou non.",
-     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-taiwan",
+     "en": "Apply to APHIA for an import quarantine permit before arrival. From rabies-free countries, apply at least 20 days before entry. Rules differ for rabies-free and rabies-infected origins.",
+     "fr": "Demandez un permis de quarantaine à l’importation à l’APHIA avant l’arrivée. Depuis un pays indemne de rage, faites la demande au moins 20 jours avant l’entrée. Les règles diffèrent selon que le pays d’origine est indemne de rage ou non.",
+     "source": "https://law.moa.gov.tw/EngLawContent.aspx?id=526",
      "source2": "https://www.taiwanembassy.org/uploads/sites/116/2026/03/Quarantine-Requirements-for-the-Importation-of-Dogs-and-Cats.pdf"
     },
     {
      "title_en": "From rabies-infected countries",
      "title_fr": "Depuis les pays touchés par la rage",
-     "en": "From rabies-infected countries: microchip, inactivated rabies vaccine, and a rabies antibody titre of at least 0.5 IU/ml from a WOAH or APHIA-designated laboratory. Quarantine applies unless the exemption conditions are met.",
-     "fr": "Depuis les pays touchés par la rage : puce, vaccin antirabique inactivé et titrage d’au moins 0,5 UI/ml dans un laboratoire désigné par l’OMSA ou l’APHIA. Une quarantaine s’applique si les conditions d’exemption ne sont pas remplies.",
-     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-taiwan",
+     "en": "The pet needs a microchip, an inactivated rabies vaccine and a rabies antibody titre of at least 0.5 IU/ml from a WOAH or APHIA-designated laboratory.",
+     "fr": "L’animal doit avoir une puce, un vaccin antirabique inactivé et un titrage d’au moins 0,5 UI/ml dans un laboratoire désigné par l’OMSA ou l’APHIA.",
+     "source": "https://law.moa.gov.tw/EngLawContent.aspx?id=526",
      "source2": "https://www.taiwanembassy.org/uploads/sites/116/2026/03/Quarantine-Requirements-for-the-Importation-of-Dogs-and-Cats.pdf"
+    },
+    {
+     "title_en": "7 days of quarantine",
+     "title_fr": "7 jours de quarantaine",
+     "en": "A compliant dog or cat from a country not recognised as rabies-free is held for 7 days in a post-entry quarantine facility.",
+     "fr": "Un chien ou un chat en règle venant d’un pays non reconnu indemne de rage reste 7 jours dans un centre de quarantaine après l’entrée.",
+     "source": "https://law.moa.gov.tw/EngLawContent.aspx?id=526"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-18",
+   "updated_on": "2026-12-24"
   },
   {
    "code": "AM",
@@ -2255,7 +2536,8 @@
      "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-armenia"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "GE",
@@ -2286,7 +2568,8 @@
      "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-georgia"
     }
    ],
-   "reviewed_on": "2026-12-07"
+   "reviewed_on": "2026-12-07",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "AZ",
@@ -2325,7 +2608,7 @@
      "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/unknown-requirements"
     }
    ],
-   "reviewed_on": "2026-12-10"
+   "reviewed_on": "2026-12-16"
   },
   {
    "code": "UA",
@@ -2356,7 +2639,8 @@
      "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ukraine"
     }
    ],
-   "reviewed_on": "2026-12-07"
+   "reviewed_on": "2026-12-07",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "RS",
@@ -2387,7 +2671,8 @@
      "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-serbia"
     }
    ],
-   "reviewed_on": "2026-12-06"
+   "reviewed_on": "2026-12-06",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "TN",
@@ -2426,7 +2711,8 @@
      "source2": "https://www.douane.gov.tn/animaux-de-compagnie-2/"
     }
    ],
-   "reviewed_on": "2026-12-07"
+   "reviewed_on": "2026-12-07",
+   "updated_on": "2026-12-12"
   },
   {
    "code": "RU",

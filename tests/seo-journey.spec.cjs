@@ -24,8 +24,28 @@ for (const id of ['GQ', 'QP']) for (const lang of ['en', 'fr']) {
       await expect(action).toHaveAttribute('href', carrier.pet_request_urls[lang] || carrier.pet_request_urls.en);
       await expect(action).toHaveCSS('color', 'rgb(255, 255, 255)');
       await expect(action).toHaveCSS('background-color', 'rgb(31, 111, 120)');
-      await expect(page.locator('a[href$="#journey-lab"]')).toHaveAttribute('href', lang === 'fr' ? '/fr/#journey-lab' : '/#journey-lab');
+      await expect(page.locator('a[href*="#journey-lab"]')).toHaveAttribute('href', `${lang === 'fr' ? '/fr/' : '/'}#journey-lab?airline=${id}`);
       expect(await page.locator('html').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     } finally { await page.close(); }
   });
 }
+
+test('guide and airline links open the planner with the arrival city or the airline already filled in', async ({ page }) => {
+  await page.route('**/api/**', route => route.fulfill({ json: { results: [] } }));
+  await page.route('**/*.supabase.co/**', route => route.abort());
+  await page.goto('/fr/#journey-lab?place=dubai');
+  await expect(page.locator('#pvj-dest-city')).toHaveValue('Dubai, United Arab Emirates');
+  await expect(page.locator('#pvj-to')).toHaveValue('AE');
+  await expect(page.locator('#journey-lab')).toBeInViewport();
+  await page.goto('about:blank');
+  await page.goto('/#journey-lab?airline=AF');
+  await expect(page.locator('#pvj-airline-name')).toHaveValue('Air France');
+  await expect(page.locator('#pvj-dest-city')).toHaveValue('');
+});
+
+test('home page leads to the size checker and the country guides', async ({ page }) => {
+  await page.goto('/');
+  const links = page.locator('.pvj-explorer-jumps a');
+  await expect(links.filter({ hasText: 'Compare pet carrier sizes' })).toHaveAttribute('href', '/airline-pet-carrier-size');
+  await expect(links.filter({ hasText: 'Pet travel guides by country' })).toHaveAttribute('href', '/guides');
+});
