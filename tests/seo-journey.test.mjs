@@ -39,7 +39,7 @@ for (const [id, code] of [['GQ','GR'], ['QP','IN']]) {
     assert.ok(guidePage(c, guides, lang).includes(`href="${path}"`));
     assert.ok(indexPage(snap, lang).includes(`href="${path}"`));
     assert.ok(html.includes(`href="${form}" rel="noopener" target="_blank"`));
-    assert.ok(html.includes(`href="${fr ? '/fr/' : '/'}#journey-lab"`));
+    assert.ok(html.includes(`href="${fr ? '/fr/' : '/'}#journey-lab?airline=${id}"`));
     assert.ok(html.includes(`<time datetime="${carrier.reviewed_on}"`));
     assert.match(html, /24 (hours|h)/);
     assert.equal(html.match(/<h1>/g).length, 1);

@@ -69,14 +69,21 @@ if h1:
 # Head: language, canonical, hreflang, French title and description.
 soup.html['lang'] = 'fr'
 soup.html['data-page-lang'] = 'fr'
-soup.title.string = 'PawVago — Voyager avec son chien ou son chat, sans stress'
+soup.title.string = 'Voyager avec son chien ou son chat : planificateur | PawVago'
 desc = soup.find('meta', attrs={'name': 'description'})
-desc['content'] = ("Préparez un voyage avec votre chien ou votre chat : règles des compagnies aériennes en cabine et en soute, "
-                   "documents, conditions d'entrée et lieux qui acceptent les animaux.")
-for prop, val in (('og:title', 'PawVago | Voyager avec son animal, sans stress'),
-                  ('og:description', "Règles des compagnies, documents et lieux pour animaux, au même endroit.")):
+desc['content'] = ("Planifiez un voyage avec votre chien ou votre chat : règles des compagnies en cabine et en soute, taille du sac, "
+                   "formalités par pays et liste de documents.")
+for prop, val in (('og:title', soup.title.string), ('og:description', desc['content']), ('og:url', 'https://www.pawvago.com/fr/')):
     tag = soup.find('meta', attrs={'property': prop})
     if tag: tag['content'] = val
+# The WebPage entity describes this French page; the organisation and site entities are shared.
+ld = soup.find('script', type='application/ld+json')
+graph = json.loads(ld.string)
+for node in graph['@graph']:
+    if node['@type'] == 'WebPage':
+        node.update({'@id': 'https://www.pawvago.com/fr/#webpage', 'url': 'https://www.pawvago.com/fr/',
+                     'name': soup.title.string, 'description': desc['content'], 'inLanguage': 'fr'})
+ld.string.replace_with(json.dumps(graph, ensure_ascii=False))
 soup.find('link', rel='canonical')['href'] = 'https://www.pawvago.com/fr/'
 for link in soup.find_all('link', rel='alternate'):
     link.decompose()

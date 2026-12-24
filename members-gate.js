@@ -245,7 +245,7 @@
   sync();
   window.addEventListener('load', () => {
     sync();
-    if (location.hash === '#journey-lab') (signedIn() ? goToTrips() : lab.scrollIntoView({block: 'start'}));
+    if (location.hash.split('?')[0] === '#journey-lab') (signedIn() ? goToTrips() : lab.scrollIntoView({block: 'start'}));
   });
   // Persian labels for the invitation.
   const T = {

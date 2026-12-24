@@ -84,7 +84,7 @@ test('hero content and main CTA stay inside the viewport at every width', async 
 
 test('brand colours, typography and SEO metadata are present', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Plan international trips/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Pet travel planner for dogs and cats/);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /PawVago/);
   await expect(page.locator('link[href^="redesign.css"]')).toHaveCount(1);
   await expect(page.locator('link[href^="light-theme.css"]')).toHaveCount(1);
