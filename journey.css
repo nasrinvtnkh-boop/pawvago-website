@@ -430,3 +430,15 @@
 .pv-mode-docs-slot .pvj-docs-footnote { color: #4F5F70; font-size: 12px; }
 #pvTimelineCard { scroll-margin-top: 110px; }
 .pv-smart-notice { color: #1B6B3A; font-weight: 600; margin: 8px 0 12px; }
+
+/* Route advisory: two official sources disagree (compliance-engine.js). Same look in the planner,
+   the documents and the checklist, on dark and light backgrounds. */
+.pv-route-advisory { background: #FBF0DA; border: 1px solid #E3B35C; border-radius: 15px; padding: 16px 17px; margin: 14px 0; color: #14263D; text-align: start; }
+.pv-route-advisory .pv-advisory-status { display: inline-block; background: #F2C46B; color: #14263D; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 800; line-height: 1.5; }
+.pv-route-advisory .pv-advisory-title { display: block; margin: 9px 0 0; color: #14263D; font-size: 15px; line-height: 1.45; }
+.pv-route-advisory p { margin: 7px 0 0; color: #2E3C4D; font-size: 14px; line-height: 1.6; }
+.pv-route-advisory .pv-advisory-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-weight: 700; }
+.pv-route-advisory a { display: inline-flex; align-items: center; min-height: 44px; color: #14506B; font-weight: 800; text-decoration: underline; }
+.pv-route-advisory small { display: block; margin-top: 2px; color: #4A5868; font-size: 12px; }
+.pvj-match-advisory { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: #FBF0DA; color: #14263D; font-size: 13px; line-height: 1.6; font-weight: 600; }
+.pv-check-tag.pv-check-confirm { background: #FBF0DA; color: #6A4A08; border: 1px solid #E3B35C; }

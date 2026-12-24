@@ -2240,14 +2240,15 @@
         "source": "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets",
         "snub_nosed_restricted": null
       },
-      "notes": "Dogs and cats on Etihad-operated flights to and from Abu Dhabi: at least 16 weeks old and up to 8 kg including carrier; one pet per person. Under seat: 40 × 40 × 22 cm; purchased extra seat: 50 × 43 × 50 cm. Submit the form seven days ahead and documents 72 hours ahead. Excluded: all US flights and some airports (e.g. London, Manchester, Hong Kong, Melbourne, Sydney). Pit bull, Staffordshire, mastiff, Tosa, Rottweiler, Doberman, Presa Canario and Boxer types are not accepted.",
-      "reviewed_on": "2026-12-13",
+      "notes": "Dogs and cats on Etihad-operated flights to and from Abu Dhabi: at least 16 weeks old and up to 8 kg including carrier; one pet per person. Under seat: 40 × 40 × 22 cm; purchased extra seat: 50 × 43 × 50 cm. Submit the form seven days ahead and documents 72 hours ahead. Excluded: flights to the USA and some other routes (e.g. to London, Manchester, Hong Kong and Melbourne, and to or from Sydney). From the USA to the UAE, get written confirmation before booking: USDA says pets must arrive as manifested cargo. Pit bull, Staffordshire, mastiff, Tosa, Rottweiler, Doberman, Presa Canario and Boxer types are not accepted.",
+      "reviewed_on": "2026-12-24",
       "soft_carrier": null,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "سگ و گربه در پروازهای خود اتحاد به/از ابوظبی: حداقل ۱۶ هفته و با کیف تا ۸ کیلوگرم؛ هر نفر یک حیوان. زیر صندلی ۴۰ × ۴۰ × ۲۲؛ با صندلی اضافه ۵۰ × ۴۳ × ۵۰ سانتی‌متر. فرم ۷ روز و مدارک ۷۲ ساعت قبل. همهٔ پروازهای آمریکا و برخی فرودگاه‌ها (مثل لندن، منچستر، هنگ‌کنگ، ملبورن، سیدنی) مستثنا هستند. نژادهای پیت‌بول، استافوردشایر، ماستیف، توسا، روتوایلر، دوبرمن، پرسا کاناریو و باکسر پذیرفته نمی‌شوند.",
+      "notes_fa": "سگ و گربه در پروازهای خود اتحاد به/از ابوظبی: حداقل ۱۶ هفته و با کیف تا ۸ کیلوگرم؛ هر نفر یک حیوان. زیر صندلی ۴۰ × ۴۰ × ۲۲؛ با صندلی اضافه ۵۰ × ۴۳ × ۵۰ سانتی‌متر. فرم ۷ روز و مدارک ۷۲ ساعت قبل. پروازهای به مقصد آمریکا و برخی مسیرهای دیگر (مثل پرواز به لندن، منچستر، هنگ‌کنگ و ملبورن، و رفت یا برگشت سیدنی) مستثنا هستند. برای مسیر آمریکا به امارات پیش از رزرو تأیید کتبی بگیرید: USDA می‌گوید حیوان باید به‌صورت بار ثبت‌شده برسد. نژادهای پیت‌بول، استافوردشایر، ماستیف، توسا، روتوایلر، دوبرمن، پرسا کاناریو و باکسر پذیرفته نمی‌شوند.",
       "sources": [
-        "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
+        "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets",
+        "https://www.etihad.com/en-us/plan/travel-companion/travelling-with-pets"
       ],
       "cabin_dimension_variants": [
         {
@@ -2269,6 +2270,16 @@
       ],
       "cabin_blocked_countries": [
         "US"
+      ],
+      "cabin_confirm_routes": [
+        {
+          "from": [
+            "US"
+          ],
+          "to": [
+            "AE"
+          ]
+        }
       ]
     },
     {
@@ -6791,7 +6802,71 @@
           "Internal and external parasite treatment must be given within 14 days before shipment and recorded on the health certificate or passport. Several dog breeds are banned (including Pit Bull and Staffordshire types, American Bully, Fila Brasileiro, Dogo Argentino, Tibetan, Neapolitan and French Mastiffs, Boerboel, Bullmastiff, Cane Corso, Bully Kutta, Presa Canario and Tosa); Bengal and Serval cats need a fifth-generation pedigree certificate.",
           "How a pet may arrive depends on the airline: Etihad carries small dogs and cats (up to 8 kg with carrier) in the cabin into Abu Dhabi, with a MOCCAE import permit naming Zayed International Airport as port of entry and a health certificate signed within 5 days of travel; Emirates and flydubai carry pets into Dubai as cargo only. Confirm with your airline."
         ],
-        "reviewed_on": "2026-12-18"
+        "reviewed_on": "2026-12-24",
+        "origin_advisories": [
+          {
+            "id": "us-ae-permit-cargo",
+            "origins": [
+              "US"
+            ],
+            "status": "needs_confirmation",
+            "reviewed_on": "2026-12-24",
+            "title": {
+              "en": "From the USA to the UAE: two official sources disagree",
+              "fr": "Des États-Unis vers les Émirats : deux sources officielles se contredisent",
+              "es": "De EE. UU. a los Emiratos: dos fuentes oficiales no coinciden",
+              "de": "Von den USA in die VAE: Zwei offizielle Quellen widersprechen sich",
+              "tr": "ABD’den BAE’ye: iki resmî kaynak farklı bilgi veriyor",
+              "ar": "من الولايات المتحدة إلى الإمارات: مصدران رسميان غير متطابقين",
+              "zh": "从美国前往阿联酋：两个官方来源说法不一致",
+              "hi": "अमेरिका से यूएई: दो आधिकारिक स्रोतों की जानकारी अलग है",
+              "fa": "از آمریکا به امارات: دو منبع رسمی نظر یکسانی ندارند"
+            },
+            "text": {
+              "en": "The UAE ministry (MOCCAE) says that the import permit is valid for 90 days and publishes no cargo-only rule. USDA says 30 days, and that pets leaving the USA must enter the UAE as manifested cargo. Do not count on cabin travel until your airline and MOCCAE have confirmed it in writing. To be safe, plan to arrive within 30 days of the permit’s issue.",
+              "fr": "Selon le ministère émirien (MOCCAE), le permis d’importation est valable 90 jours et aucune règle n’impose le fret. L’USDA indique 30 jours et demande que l’animal parti des États-Unis entre aux Émirats en fret déclaré (manifested cargo). Ne comptez pas sur la cabine tant que votre compagnie et le MOCCAE ne l’ont pas confirmée par écrit. Par prudence, prévoyez d’arriver dans les 30 jours suivant la délivrance du permis.",
+              "es": "Según el ministerio emiratí (MOCCAE), el permiso de importación vale 90 días y no publica ninguna obligación de viajar como carga. El USDA indica 30 días y pide que las mascotas que salen de EE. UU. entren en los Emiratos como carga declarada (manifested cargo). No cuente con la cabina hasta que la aerolínea y el MOCCAE lo confirmen por escrito. Por prudencia, planee llegar en los 30 días siguientes a la emisión del permiso.",
+              "de": "Laut dem Ministerium der VAE (MOCCAE) gilt die Einfuhrgenehmigung 90 Tage; eine Frachtpflicht nennt es nicht. Das USDA nennt 30 Tage und verlangt, dass Tiere aus den USA als deklarierte Fracht (manifested cargo) in die VAE einreisen. Planen Sie nicht mit der Kabine, bevor Fluggesellschaft und MOCCAE sie schriftlich bestätigt haben. Planen Sie die Ankunft vorsichtshalber innerhalb von 30 Tagen nach Ausstellung der Genehmigung.",
+              "tr": "BAE bakanlığına (MOCCAE) göre ithalat izni 90 gün geçerlidir ve yalnızca kargo şartı yayımlanmamıştır. USDA ise 30 gün der ve ABD’den çıkan hayvanların BAE’ye manifestolu kargo (manifested cargo) olarak girmesini ister. Havayolu ve MOCCAE yazılı olarak onaylamadan kabin yolculuğuna güvenmeyin. Tedbir olarak, iznin verilmesinden sonraki 30 gün içinde varmayı planlayın.",
+              "ar": "تذكر الوزارة الإماراتية (MOCCAE) أن إذن الاستيراد صالح لمدة 90 يومًا، ولا تنشر شرطًا بالشحن فقط. أما USDA فتذكر 30 يومًا، وأن الحيوانات المغادرة من الولايات المتحدة يجب أن تدخل الإمارات كشحنة مسجلة (manifested cargo). لا تعتمد على السفر في المقصورة قبل أن تؤكده شركة الطيران والوزارة كتابيًا. ومن باب الاحتياط، خطط للوصول خلال 30 يومًا من إصدار الإذن.",
+              "zh": "阿联酋主管部门（MOCCAE）称进口许可有效期为 90 天，且未公布只能走货运的规定。USDA 则称有效期为 30 天，并要求从美国出发的宠物以舱单货物（manifested cargo）方式进入阿联酋。在航空公司和 MOCCAE 书面确认之前，请不要默认可以随客舱出行。为稳妥起见，请计划在许可签发后 30 天内抵达。",
+              "hi": "यूएई के मंत्रालय (MOCCAE) के अनुसार आयात परमिट 90 दिन तक मान्य है और उसने केवल कार्गो का कोई नियम प्रकाशित नहीं किया है। USDA 30 दिन बताता है और कहता है कि अमेरिका से जाने वाले पालतू जानवर मैनिफ़ेस्टेड कार्गो (manifested cargo) के रूप में यूएई में प्रवेश करें। जब तक एयरलाइन और MOCCAE लिखित पुष्टि न दें, केबिन यात्रा पर भरोसा न करें। सावधानी के लिए परमिट जारी होने के 30 दिनों के भीतर पहुँचने की योजना बनाएँ।",
+              "fa": "وزارت امارات (MOCCAE) می‌گوید مجوز ورود ۹۰ روز اعتبار دارد و شرط «فقط بار» منتشر نکرده است. USDA می‌گوید ۳۰ روز، و حیوانی که از آمریکا می‌رود باید به‌صورت بار ثبت‌شده (manifested cargo) وارد امارات شود. تا وقتی ایرلاین و MOCCAE کتبی تأیید نکرده‌اند، روی سفر در کابین حساب نکنید. برای احتیاط، طوری برنامه‌ریزی کنید که ظرف ۳۰ روز از صدور مجوز برسید."
+            },
+            "airline_reason": {
+              "en": "Not a confirmed acceptance: for pets leaving the USA, USDA says manifested cargo, while MOCCAE publishes no cargo-only rule. Get written approval from the airline and MOCCAE before you book.",
+              "fr": "Acceptation non confirmée : au départ des États-Unis, l’USDA indique le fret déclaré (manifested cargo), alors que le MOCCAE ne publie aucune règle imposant le fret. Demandez l’accord écrit de la compagnie et du MOCCAE avant de réserver.",
+              "es": "Aceptación no confirmada: para mascotas que salen de EE. UU., el USDA indica carga declarada (manifested cargo), mientras que el MOCCAE no publica esa obligación. Pida la aprobación escrita de la aerolínea y del MOCCAE antes de reservar.",
+              "de": "Keine bestätigte Annahme: Für Tiere aus den USA nennt das USDA deklarierte Fracht (manifested cargo), das MOCCAE veröffentlicht keine Frachtpflicht. Holen Sie vor der Buchung die schriftliche Zusage der Fluggesellschaft und des MOCCAE ein.",
+              "tr": "Kabul kesinleşmiş değil: ABD’den çıkan hayvanlar için USDA manifestolu kargo (manifested cargo) der, MOCCAE ise yalnızca kargo şartı yayımlamaz. Rezervasyondan önce havayolundan ve MOCCAE’den yazılı onay alın.",
+              "ar": "القبول غير مؤكد: بالنسبة إلى الحيوانات المغادرة من الولايات المتحدة، تذكر USDA الشحن المسجل (manifested cargo)، بينما لا تنشر MOCCAE شرطًا بالشحن فقط. احصل على موافقة كتابية من شركة الطيران ومن الوزارة قبل الحجز.",
+              "zh": "尚不能确认接收：对于从美国出发的宠物，USDA 要求以舱单货物（manifested cargo）运输，而 MOCCAE 未公布只能走货运的规定。预订前请取得航空公司和 MOCCAE 的书面同意。",
+              "hi": "स्वीकृति पक्की नहीं है: अमेरिका से जाने वाले पालतू जानवरों के लिए USDA मैनिफ़ेस्टेड कार्गो (manifested cargo) बताता है, जबकि MOCCAE ने केवल कार्गो का नियम प्रकाशित नहीं किया है। बुकिंग से पहले एयरलाइन और MOCCAE से लिखित मंज़ूरी लें।",
+              "fa": "پذیرش قطعی نیست: برای حیوانی که از آمریکا می‌رود، USDA حمل به‌صورت بار ثبت‌شده (manifested cargo) را می‌خواهد، ولی MOCCAE شرط «فقط بار» منتشر نکرده است. پیش از رزرو، تأیید کتبی ایرلاین و MOCCAE را بگیرید."
+            },
+            "checklist_overrides": {
+              "1": {
+                "en": "Obtain a MOCCAE import permit through the MOCCAE website before travel. Validity to confirm for departures from the USA: MOCCAE says 90 days from issue, USDA says 30 days. To be safe, arrive within 30 days of issue; pets cannot be imported on an expired permit.",
+                "fa": "پیش از سفر، مجوز ورود MOCCAE را از وب‌سایت این وزارت بگیرید. مدت اعتبار برای مبدأ آمریکا نیازمند تأیید است: MOCCAE می‌گوید ۹۰ روز از صدور و USDA می‌گوید ۳۰ روز. برای احتیاط ظرف ۳۰ روز از صدور برسید؛ با مجوز منقضی ورود ممکن نیست."
+              },
+              "5": {
+                "en": "Confirm in writing how your pet may arrive: USDA says manifested cargo for pets leaving the USA; MOCCAE publishes no cargo-only rule. Etihad carries small dogs and cats (up to 8 kg with carrier) in the cabin into Abu Dhabi, with a permit naming Zayed International Airport and a health certificate signed within 5 days of travel; do not count on this from the USA until Etihad and MOCCAE confirm it. Emirates and flydubai: cargo only to Dubai.",
+                "fa": "روش ورود حیوان را کتبی تأیید بگیرید. USDA می‌گوید حیوانی که از آمریکا می‌رود باید به‌صورت بار ثبت‌شده (manifested cargo) به امارات برسد؛ MOCCAE شرط «فقط بار» منتشر نکرده است. اتحاد سگ و گربهٔ کوچک (تا ۸ کیلوگرم با کیف) را در کابین به ابوظبی می‌برد، با مجوزی که فرودگاه بین‌المللی زاید در آن آمده و گواهی سلامتی امضاشده در ۵ روز پیش از سفر؛ اما از آمریکا پیش از تأیید اتحاد و MOCCAE روی کابین حساب نکنید. امارات و فلای‌دبی حیوان را فقط به‌صورت بار به دبی می‌برند."
+              }
+            },
+            "sources": [
+              {
+                "name": "MOCCAE",
+                "url": "https://www.moccae.gov.ae/en/services/import-permit-pets",
+                "url_ar": "https://www.moccae.gov.ae/ar/services/import-permit-pets"
+              },
+              {
+                "name": "USDA APHIS",
+                "url": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
+              }
+            ]
+          }
+        ]
       }
     },
     {
