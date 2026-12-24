@@ -36,6 +36,12 @@
     .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const num = v => { const n = parseFloat(String(v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
 
+  // Two official sources disagree for some departure countries (countries[].pet_entry.origin_advisories).
+  const advisoriesFor = (from, to) => (snap.countries.find(c => c.code === to)?.pet_entry?.origin_advisories || [])
+    .filter(a => (a.origins || []).includes(from));
+  const advisoryBox = a => `<div class="pva-box" role="note"><h3>${esc(a.title[lang])}</h3><p>${esc(a.text[lang])}</p><p>` +
+    a.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a>`).join(" · ") + "</p></div>";
+
   let snap = null;
   out.textContent = T.loading;
   fetch("/data/pet-policy-snapshot.json", {cache: "force-cache"})
@@ -58,7 +64,7 @@
     const r = entry.best;
     const kg = r.max != null ? " · " + T.max(r.max) : "";
     // Skip "add more details" prompts: show the first reason about the airline itself (English only, from the matcher).
-    const useful = (r.reasons || []).find(t => !/^(Enter all three|Add the breed|Add the hard crate|Add three rigid|Complete all three)/.test(t));
+    const useful = (r.reasons || []).slice(r.advisory ? 1 : 0).find(t => !/^(Enter all three|Add the breed|Add the hard crate|Add three rigid|Complete all three)/.test(t));
     const review = r.kind === "review" && lang === "fr";
     const detail = lang === "en" ? useful
       : review && entry.airline.nonstop_only ? "Vols sans escale uniquement. Confirmez le trajet avec la compagnie."
@@ -73,14 +79,15 @@
     const f = form.elements;
     const petKg = num(f.petKg.value);
     if (!petKg || petKg <= 0) { out.textContent = T.weight; f.petKg.focus(); return; }
+    const advisories = advisoriesFor(f.from.value, f.to.value);
     const result = window.PawVagoAirMatcher.evaluate(snap.airlines.filter(a => a.policy_status === "reviewed"), {
       petKg, cabinKg: num(f.cabinKg.value) || 0, crateKg: num(f.crateKg.value), species: f.species.value,
       breed: f.breed.value.trim(), snub: f.snub.checked, from: f.from.value || null, to: f.to.value || null,
-      placement: f.placement.value
+      placement: f.placement.value, advisories
     });
     const g = result.groups;
     const group = (key, list) => list.length ? `<section class="pvt-group"><h3>${esc(T[key])} (${list.length})</h3>${list.map(card).join("")}</section>` : "";
-    out.innerHTML = `<div class="pva-box"><p><strong>${esc(T.summary(g.potential.length + g.review.length))}</strong></p>` +
+    out.innerHTML = advisories.map(advisoryBox).join("") + `<div class="pva-box"><p><strong>${esc(T.summary(g.potential.length + g.review.length))}</strong></p>` +
       group("potential", g.potential) + group("review", g.review) +
       (g.blocked.length ? `<details><summary>${esc(T.showBlocked(g.blocked.length))}</summary>${g.blocked.map(card).join("")}</details>` : "") +
       `<p class="pva-note">${esc(T.note)}</p><p><a class="pva-cta" href="${lang === "fr" ? "/fr/" : "/"}#journey-lab">${esc(T.full)}</a></p></div>`;

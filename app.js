@@ -923,6 +923,7 @@ async function loadTravelData() {
       cabin_blocked_origins: a.cabin_blocked_origins,
       cabin_blocked_destinations: a.cabin_blocked_destinations,
       cabin_country_allowlist: a.cabin_country_allowlist,
+      cabin_confirm_routes: a.cabin_confirm_routes,
       hold_policy: a.hold || null,
       restricted_breeds: policy.brachycephalic_breeds || {},
       is_active: true,
@@ -1146,7 +1147,21 @@ function petIsShortNosed() {
   return Boolean(window.PawVagoBreeds?.isBrachycephalic(pet?.species, pet?.breed));
 }
 
+/* Official sources disagree on this route: see origin_advisories in compliance-engine.js. */
+function tripAdvisories() {
+  const {from, to} = tripPolicyCountries();
+  return window.PawVagoCompliance?.advisories(policySnapshot, from, to) || [];
+}
+
+// Where official sources disagree, a cabin result is never shown as compatible.
 function airlineResult(airline, rule) {
+  const checked = cabinRuleResult(airline, rule);
+  const advisory = checked.status === 'Not compatible' ? null : tripAdvisories()[0];
+  if (!advisory) return checked;
+  return {status: 'Check', cls: 'pv-warn', reason: checked.status === 'Check' ? checked.reason : '', advisory};
+}
+
+function cabinRuleResult(airline, rule) {
   const result = (status, cls, reason) => ({ status, cls, reason });
   const fail = (en, fa) => result('Not compatible', 'pv-bad', cabinText(en, fa));
   const wait = (en, fa) => result('Check', 'pv-warn', cabinText(en, fa));
@@ -1158,10 +1173,12 @@ function airlineResult(airline, rule) {
   const {from, to} = tripPolicyCountries();
   const allowed = airline.cabin_country_allowlist;
   const blocked = airline.cabin_blocked_countries || [];
-  if (blocked.includes(from) || blocked.includes(to) ||
+  // An exclusion published for one direction only: not blocked here, never an acceptance either (below).
+  const confirmRoute = (airline.cabin_confirm_routes || []).some(r => (r.from || []).includes(from) && (r.to || []).includes(to));
+  if (!confirmRoute && (blocked.includes(from) || blocked.includes(to) ||
       (airline.cabin_blocked_origins || []).includes(from) ||
       (airline.cabin_blocked_destinations || []).includes(to) ||
-      (Array.isArray(allowed) && from && to && (!allowed.includes(from) || !allowed.includes(to)))) {
+      (Array.isArray(allowed) && from && to && (!allowed.includes(from) || !allowed.includes(to))))) {
     return fail('The airline excludes cabin pets on this route.', 'این ایرلاین در این مسیر حیوان خانگی را در کابین نمی‌پذیرد.');
   }
   const weight = petWeight();
@@ -1194,6 +1211,7 @@ function airlineResult(airline, rule) {
   if (!(max > 0) && !rule.no_numeric_weight_limit) return wait('A current numeric weight limit has not been verified.', 'سقف وزن معتبر برای این ایرلاین هنوز تأیید نشده است.');
   if (!cabinCarrier.comfortable) return wait('Confirm that your pet can move naturally inside the closed carrier.', 'توانایی ایستادن، چرخیدن و درازکشیدن طبیعی حیوان داخل کیف بسته را بررسی و تأیید کنید.');
   if (airline.nonstop_only) return wait('Only non-stop flights qualify. Confirm your flight with the airline.', 'فقط پروازهای بدون توقف مجازند. شرایط پرواز را از ایرلاین بپرسید.');
+  if (confirmRoute) return wait('The published cabin exclusion does not cover this direction, but that is not an acceptance. Get written confirmation from the airline.', 'محدودیت منتشرشدهٔ کابین این جهت سفر را شامل نمی‌شود، اما این به معنی پذیرش نیست. از ایرلاین تأیید کتبی بگیرید.');
   return result('Compatible', 'pv-ok', cabinText('Weight and carrier size meet the listed limits. Flight/route approval and pet-space reservation are separate.', 'وزن و سایز کیف با حد مجاز درج‌شده تطابق دارد. پذیرش مسیر و رزرو جای حیوان جداگانه است.'));
 }
 
@@ -1204,7 +1222,7 @@ function renderCabinAirline(airline, rule, result) {
   const row = (en, fa, value) => `<div class="pv-cabin-fact"><dt>${cabinText(en,fa)}</dt><dd>${value}</dd></div>`;
   const kg = n => cabinNum(n) + ' ' + cabinText('kg','کیلوگرم');
   const dims = variants.length ? variants.map(v=>`<div>${escapeHtml(v.label)}: <bdi dir="ltr">${cabinDims(v.dimensions_cm)}</bdi></div>`).join('') : limits.every(v=>Number(v)>0) ? `<bdi dir="ltr">${cabinDims(limits)}</bdi>` : Number(rule?.carrier_max_linear_cm)>0 ? cabinText('L + W + H ≤ ', 'مجموع طول + عرض + ارتفاع ≤ ') + cabinNum(rule.carrier_max_linear_cm) + ' ' + cabinText('cm','سانتی‌متر') : cabinText('Not verified', 'تأیید نشده');
-  const label = result.cls === 'pv-ok' ? cabinText('✓ Weight & size OK','✓ وزن و سایز مناسب') : result.cls === 'pv-bad' ? cabinText('✕ Not suitable for cabin','✕ نامناسب برای کابین') : cabinText('○ More information needed','○ نیاز به تکمیل اطلاعات');
+  const label = result.advisory ? '○ ' + window.PawVagoCompliance.advisoryHtml(result.advisory, 'label') : result.cls === 'pv-ok' ? cabinText('✓ Weight & size OK','✓ وزن و سایز مناسب') : result.cls === 'pv-bad' ? cabinText('✕ Not suitable for cabin','✕ نامناسب برای کابین') : cabinText('○ More information needed','○ نیاز به تکمیل اطلاعات');
   return `<article class="pv-airline pv-cabin-card" id="pv-airline-${escapeHtml(key.replace(/[^a-z0-9]/gi,'-'))}" data-cabin-card>
     <strong>${escapeHtml(airline.name)}</strong><div><span class="pv-pill ${result.cls}">${label}</span></div>
     ${renderRouteLine(airline.route)}
@@ -1216,7 +1234,8 @@ function renderCabinAirline(airline, rule, result) {
     ${row('Your carrier dimensions','ابعاد کیف شما',[cabinCarrier.length,cabinCarrier.width,cabinCarrier.height].every(v=>Number(v)>0) ? `<bdi dir="ltr">${cabinDims([cabinCarrier.length,cabinCarrier.width,cabinCarrier.height])}</bdi>` : cabinText('Not entered','وارد نشده'))}
     ${row('Carrier type','نوع کیف',rule?.soft_carrier_required ? cabinText('Soft-sided','نرم و انعطاف‌پذیر') : cabinText('See policy details','طبق جزئیات قانون'))}</dl>
     ${variants.length ? `<label>${cabinText('Your aircraft / cabin','هواپیما / کلاس شما')}<select data-cabin-aircraft="${escapeHtml(key)}"><option value="">${cabinText('Select an option','انتخاب کنید')}</option>${variants.map((v,i)=>`<option value="${i}" ${String(cabinAircraft.get(key))===String(i)?'selected':''}>${escapeHtml(v.label)}</option>`).join('')}</select></label>` : ''}
-    <p>${escapeHtml(result.reason)}</p>
+    ${result.advisory ? `<p><strong>${window.PawVagoCompliance.advisoryHtml(result.advisory, 'reason')}</strong></p>` : ''}
+    ${result.reason ? `<p>${escapeHtml(result.reason)}</p>` : ''}
     <details><summary>${cabinText('Route, breed and booking details','جزئیات مسیر، نژاد و رزرو')}</summary><p>${escapeHtml(cabinText(airline.notes || '',airline.notes_fa || airline.notes || ''))}</p></details>
     <p class="pv-muted">${cabinText('Flight route / pet space: not booked or verified','مسیر پرواز / ظرفیت حیوان: رزرو یا تأیید نشده')}</p>
     ${rule?.source_url ? `<a href="${escapeHtml(rule.source_url)}" target="_blank" rel="noopener noreferrer">${cabinText('Official policy','قوانین رسمی ایرلاین')} ↗</a>` : ''}
@@ -1517,6 +1536,7 @@ function renderEngine() {
      We cannot determine eligibility without crate weight, dimensions and
      approval by the operating airline, so never mark this as compatible. */
   const {from: holdFrom, to: holdTo} = tripPolicyCountries();
+  const holdAdvisory = tripAdvisories()[0];
   const holdCards = airlineData.filter(a => a.policy_status === "reviewed").map(a => {
     const h = a.hold_policy;
     const snub = petIsShortNosed();
@@ -1544,6 +1564,7 @@ function renderEngine() {
     return `<div class="pv-airline" style="min-width:0">
       <strong>${escapeHtml(a.name)}</strong>
       <p><span class="pv-pill ${rejected ? 'pv-bad' : 'pv-warn'}">${escapeHtml(label)}</span></p>
+      ${holdAdvisory && !rejected ? `<p>${window.PawVagoCompliance.advisoryHtml(holdAdvisory, 'reason')}</p>` : ''}
       <div class="pv-muted">Pet: ${escapeHtml(String(pet?.name || 'your pet'))}, ${escapeHtml(String(petWeight() || '?'))} kg;
       combined weight with rigid crate is not known.</div>
       ${h?.min_combined_kg_exclusive ? `<div class="pv-muted">Pet and crate must weigh more than ${escapeHtml(h.min_combined_kg_exclusive)} kg for the hold.</div>` : ''}
@@ -1705,6 +1726,7 @@ function renderEngine() {
 
         </p>
 
+        ${renderRouteAdvisory('short')}
         ${renderDocumentRows()}
 
       </div>
@@ -1818,6 +1840,9 @@ function renderDocumentRows(rows = buildDocuments()) {
   }).join('');
 }
 
+const renderRouteAdvisory = variant => (tripCompliance()?.advisories || [])
+  .map(a => window.PawVagoCompliance.advisoryHtml(a, variant)).join('');
+
 function renderDocumentsView(content) {
   const heading = cabinText('Travel documents', 'مدارک سفر');
   const route = trip ? [trip.from, trip.to].filter(Boolean).map(place =>
@@ -1837,7 +1862,7 @@ function renderDocumentsView(content) {
       <h2 id="dashboardDocumentsHeading" tabindex="-1">${heading}</h2>
       ${trip
         ? `<p>${route} · ${escapeHtml(fmtDate(trip.date))}</p>
-           <p>${status}</p>${renderDocumentRows(buildDocuments())}${sourceLinks}`
+           <p>${status}</p>${renderRouteAdvisory('full')}${renderDocumentRows(buildDocuments())}${sourceLinks}`
         : `<p>${cabinText('Plan a trip to see the required documents for your route.', 'سفرت را ثبت کن تا مدارک لازم برای مسیرت نمایش داده شود.')}</p>
            <button type="button" class="btn dark" id="documentsPlanTrip">${cabinText('Plan a trip', 'برنامه‌ریزی سفر')}</button>`}
     </section>`;

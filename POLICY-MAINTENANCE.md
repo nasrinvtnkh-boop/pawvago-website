@@ -25,6 +25,12 @@ Source text is untrusted data. The model has no tools and cannot publish rules. 
 
 Open the full official source. Check species, animal-only versus combined weights, length/width/height order, aircraft, route, transit, destination and effective dates. Compare country-entry documents separately from airline carriage rules. Reconcile conflicting current pages and older tariffs instead of choosing an unsupported numeric value.
 
+### When two official sources disagree
+
+Do not pick one. Add `origin_advisories` to the destination's `pet_entry`: `origins` (departure countries), both `sources`, `reviewed_on`, and the wording in every site language. On that route only, every airline result becomes "Needs confirmation" instead of accepted, the lines in `checklist_overrides` (numbered as in `checklist`) replace the normal ones, and the planner, the documents and the checklist show the warning with both links. Remove the advisory once the sources agree.
+
+An airline that excludes a country in one direction only keeps `cabin_blocked_countries`; add `cabin_confirm_routes` for the exact route that the exclusion does not cover. That route then needs confirmation. It is never shown as accepted. First use: USA to the UAE (MOCCAE and USDA, Etihad), 24 December 2026.
+
 After verification, edit the relevant policy facts and `reviewed_on`, keeping primary-source links. For an observed change that has been reviewed, add an acknowledgement in `data/policy-source-approvals.json`:
 
 ```json
