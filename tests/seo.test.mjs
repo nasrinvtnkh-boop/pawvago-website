@@ -181,9 +181,9 @@ test('sitemap language links are reciprocal and use translated destination slugs
     [loc, [...body.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map(m => m.slice(1))]));
   for (const [loc, pairs] of links) {
     if (!pairs.length) continue;
-    assert.deepEqual(pairs.map(([lang]) => lang), ['en', 'fr', 'x-default']);
+    assert.deepEqual(pairs.map(([lang]) => lang), pairs.some(([lang])=>lang==='fa') ? ['en','fr','fa','x-default'] : ['en','fr','x-default']);
     assert.ok(pairs.some(([, href]) => href === loc));
-    assert.equal(pairs[0][1], pairs[2][1]);
+    assert.equal(pairs[0][1], pairs.at(-1)[1]);
     for (const [, href] of pairs) assert.deepEqual(links.get(href), pairs);
   }
   const site = 'https://www.pawvago.com';

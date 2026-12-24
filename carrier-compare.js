@@ -4,6 +4,7 @@
   const form = document.getElementById('pvc-check');
   if (!form) return;
   const fr = document.documentElement.lang === 'fr';
+  const fa = document.documentElement.lang === 'fa';
   const fields = [...form.querySelectorAll('input')];
   const unit = form.querySelector('select');
   const status = document.getElementById('pvc-status');
@@ -33,10 +34,10 @@
     event.preventDefault();
     const measurements = [];
     for (const field of fields) {
-      const raw = field.value.trim().replace(',', '.');
+      const raw = field.value.trim().replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[٫,]/g, '.');
       const value = Number(raw);
       if (!/^\d+(?:\.\d+)?$/.test(raw) || value <= 0) {
-        field.setCustomValidity(fr ? 'Indiquez une mesure positive.' : 'Enter a positive measurement.');
+        field.setCustomValidity(fa ? 'عدد مثبت وارد کنید.' : fr ? 'Indiquez une mesure positive.' : 'Enter a positive measurement.');
         field.reportValidity();
         return;
       }
@@ -55,9 +56,9 @@
       row.hidden = !fit;
       if (fit) count++;
     }
-    const label = measurements.map(n => n.toLocaleString(fr ? 'fr' : 'en', { maximumFractionDigits: 5 })).join(' × ');
-    const suffix = fr && unit.value === 'in' ? 'pouces' : unit.value;
-    const note = fr
+    const label = measurements.map(n => n.toLocaleString(fa ? 'fa' : fr ? 'fr' : 'en', { maximumFractionDigits: 5 })).join(' × ');
+    const suffix = fa ? (unit.value === 'in' ? 'اینچ' : 'سانتی‌متر') : fr && unit.value === 'in' ? 'pouces' : unit.value;
+    const note = fa ? `${count} از ${rows.length} فقط از نظر اندازه؛ وزن و شرایط پرواز را جدا بررسی کنید.` : fr
       ? `${count} sur ${rows.length} selon les dimensions seules. Vérifiez le poids et les conditions du vol.`
       : `${count} of ${rows.length} by size alone. Check weight and flight conditions separately.`;
     announce(`${label} ${suffix} — ${note}`);

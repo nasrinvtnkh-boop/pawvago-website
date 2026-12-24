@@ -243,6 +243,6 @@ test('sitemap holds only canonical, indexable URLs, each once', async () => {
   }
   assert.ok(locs.includes(`${SITE}/places/paris/vet/clinique-rich-75011`));
   assert.ok(!locs.some(l => /stub-vet-1|espace-canin-2/.test(l)), 'stubs are not in the sitemap');
-  assert.equal(locs.filter(l => /\/airlines\/[^/]+$/.test(l)).length, snap.airlines.filter(airlines.indexable).length);
+  assert.equal(locs.filter(l => l.startsWith(SITE+'/airlines/') && /\/airlines\/[^/]+$/.test(l)).length, snap.airlines.filter(airlines.indexable).length);
   assert.equal(locs.filter(l => /\/guides\/[^/]+$/.test(l) && !l.includes('/fr/')).length, guides.countries.length);
 });

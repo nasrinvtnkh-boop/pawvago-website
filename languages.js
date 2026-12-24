@@ -853,7 +853,7 @@
   // No choice saved yet: a browser set to French opens the French homepage.
   const browserFr=/^fr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');
   const query = new URLSearchParams(location.search);
-  const fromDirectory = query.has('place') && ['en','es','fa'].includes(query.get('hl')) ? query.get('hl') : null;
+  const fromDirectory = query.get('hl') === 'fa' ? 'fa' : query.has('place') && ['en','es'].includes(query.get('hl')) ? query.get('hl') : null;
   const initial=pageLang==='fr'?'fr':safeLang(fromDirectory||saved||(browserFr?'fr':'en'));
   if(initial==='fr'&&pageLang!=='fr')goTo('fr');
   apply(initial==='fr'&&pageLang!=='fr'?'en':initial);

@@ -88,9 +88,9 @@ const json = v => JSON.stringify(v).replace(/</g, '\\u003c').replace(/[\u2028\u2
 const dims = d => Array.isArray(d) && d.length ? `${d.join(' × ')} cm` : null;
 const fmtDate = (d, L) => d ? new Date(`${d}T00:00:00Z`).toLocaleDateString(L.date, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 
-function layout({ lang, title, desc, path, body, jsonld, robots = 'index,follow', css = '', scripts = '' }) {
+function layout({ lang, title, desc, path, body, jsonld, robots = 'index,follow', css = '', scripts = '', faPath = null }) {
   const L = T[lang];
-  const alt = path ? Object.keys(BASE).map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${esc(path(l))}">`).join('') +
+  const alt = path ? Object.keys(BASE).map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${esc(path(l))}">`).join('') + (faPath ? `<link rel="alternate" hreflang="fa" href="${SITE}${esc(faPath)}">` : '') +
     `<link rel="alternate" hreflang="x-default" href="${SITE}${esc(path('en'))}">` : '';
   const self = path ? path(lang) : BASE[lang];
   const switcher = path ? Object.keys(BASE).map(l => `<a href="${esc(path(l))}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('') : '';
@@ -108,7 +108,7 @@ ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="https://www.rampify.dev/tracker.js" data-site-id="14ccee4c-1dc2-4378-87b3-dcdf1cdccd94"></script>
 </head><body class="pvp">
-<header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/fr/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher || `<a href="${BASE[lang]}">${esc(L.airlines)}</a><a href="/places">${esc(L.places)}</a>`}</nav></header>
+<header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/fr/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${switcher ? switcher + (faPath ? `<a href="${esc(faPath)}" lang="fa">فارسی</a>` : '') : `<a href="${BASE[lang]}">${esc(L.airlines)}</a><a href="/places">${esc(L.places)}</a>`}</nav></header>
 <main class="pvp-main">${body}</main>
 <footer class="pvp-foot"><p>${esc(L.foot)}</p><p><a href="/about">PawVago</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité / Privacy</a> · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>${scripts}
 </body></html>`;
@@ -126,7 +126,7 @@ export function indexPage(snap, lang = 'en') {
 ${regions.map(r => `<section><h2>${esc(L.region(r))}</h2><ul class="pva-list">${list.filter(a => a.region === r).sort((x, y) => x.name.localeCompare(y.name))
     .map(a => `<li><a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}${indexable(a) && a.pet_request_urls ? (lang === 'fr' ? ' – formulaire et conditions' : ' – pet form and policy') : ''}</a> · ${esc(a.cabin_allowed === true ? L.listCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.listNoCabin : L.listNp)}</li>`).join('')}</ul></section>`).join('')}
 ${lang === 'en' ? `<p class="pva-note">${esc(snap.quality || '')}</p>` : ''}`;
-  return layout({ lang, title: L.idxTitle, desc: L.idxDesc(list.length), path: l => BASE[l], body,
+  return layout({ lang, title: L.idxTitle, desc: L.idxDesc(list.length), path: l => BASE[l], faPath: FA_BASE, body,
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.idxH1, url: `${SITE}${BASE[lang]}`, inLanguage: lang } });
 }
 
@@ -362,7 +362,7 @@ ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul cla
   });
   const cabinD = a.cabin_allowed === true ? L.dCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.dNoCabin : L.dCabinNp;
   const holdD = h.allowed === true ? L.dHoldYes : h.allowed === false ? L.dHoldNo : L.dHoldNp;
-  return layout({ lang, title: guide?.title || search?.sizeTitle || L.title(a.name), desc: guide?.desc || L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, body, jsonld: ld,
+  return layout({ lang, title: guide?.title || search?.sizeTitle || L.title(a.name), desc: guide?.desc || L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, faPath: faIndexable(a) ? FA_BASE+'/'+slug : null, body, jsonld: ld,
     scripts: verified ? '<script src="/source-brief.js?v=1" defer></script>' : '',
     robots: verified ? 'index,follow' : 'noindex,follow' });
 }
@@ -560,7 +560,7 @@ ${D.noCabin.length ? `<section><h2>${esc(K.noCabinH)}</h2><p>${esc(K.noCabin(D.n
   ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: K.h1, inLanguage: lang,
     author: { '@type': 'Organization', name: 'PawVago', url: SITE + '/' },
     mainEntityOfPage: url, dateModified: latest(dates.at(-1) || snap.reviewed_on, PAGE_UPDATED.carrier) });
-  return layout({ lang, title: K.title, desc: K.desc(D.sized.length), path: l => CARRIER_BASE[l], body, jsonld: ld, css: PVC_CSS,
+  return layout({ lang, title: K.title, desc: K.desc(D.sized.length), path: l => CARRIER_BASE[l], faPath: FA_CARRIER, body, jsonld: ld, css: PVC_CSS,
     scripts: '<script src="/carrier-compare.js?v=1" defer></script><script src="/source-brief.js?v=1" defer></script>' });
 }
 
@@ -774,8 +774,90 @@ export function toolPage(snap, lang = 'en') {
     scripts: '<script src="/airline-matcher.js?v=airlines-verified-1" defer></script><script src="/airline-tool.js?v=1" defer></script>' });
 }
 
+// Persian pages use the same reviewed snapshot and its existing Persian policy notes.
+// A canonical /fa/ route gives search engines visible Persian HTML without JavaScript.
+export const FA_BASE = '/fa/airlines';
+export const FA_CARRIER = '/fa/airline-pet-carrier-size';
+export const FA_DOCS = '/fa/pet-travel-documents';
+export const FA_PAGE_UPDATED = '2026-12-24';
+export const faIndexable = a => indexable(a) && !!a.reviewed_on && /[\u0600-\u06ff]/.test(a.notes_fa || '');
+const faAliases = { AF:'ایرفرانس (ایر فرانس)', KL:'کی‌ال‌ام', LH:'لوفتهانزا', TK:'ترکیش ایرلاینز', QR:'قطر ایرویز', EY:'اتحاد ایرویز', EK:'امارات', IR:'ایران ایر', BA:'بریتیش ایرویز', PC:'پگاسوس', VY:'ووئلینگ', TO:'ترانزاویا فرانسه', HV:'ترانزاویا', AC:'ایر کانادا', AA:'امریکن ایرلاینز', DL:'دلتا', UA:'یونایتد ایرلاینز', GQ:'اسکای اکسپرس' };
+const faName = a => faAliases[a.id] ? faAliases[a.id] + ' – ' + a.name : a.name;
+const faLink = a => `<a href="${FA_BASE}/${airlineSlug(a.name)}">${esc(faName(a))}</a>`;
+const faPlanner = id => '/?hl=fa#journey-lab' + (id ? '?airline=' + encodeURIComponent(id) : '');
+const faDate = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString('fa-IR-u-ca-gregory', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }) : 'تاریخ نامشخص';
+const faTime = d => d ? `<time datetime="${esc(d)}">${esc(faDate(d))}</time>` : 'تاریخ نامشخص';
+const faYes = v => v === true ? 'مجاز طبق شرایط اعلام‌شده' : v === false ? 'پذیرفته نمی‌شود' : 'تأیید نشده؛ از ایرلاین بپرسید';
+const faLabel = label => ({'Under the seat':'زیر صندلی','Purchased extra seat':'با خرید صندلی اضافه','Hard carrier':'باکس سخت','Soft carrier':'کیف نرم','Standard height':'ارتفاع استاندارد','Soft carrier only — must compress to 19 cm':'فقط کیف نرم؛ باید تا ارتفاع ۱۹ سانتی‌متر فشرده شود','Soft carrier (Finnair and Norra)':'کیف نرم (Finnair و Norra)'})[label] || label;
+const faSize = d => Array.isArray(d) && d.length===3 ? d.join(' × ') + ' سانتی‌متر' : '';
+const faVariants = a => (a.cabin_dimension_variants || []).filter(v => faSize(v.dimensions_cm)).map(v => `${faLabel(v.label)}: ${faSize(v.dimensions_cm)}`).join('؛ ') || faSize(a.dimensions_cm);
+const faCountryNames = codes => (codes || []).map(code => { try { return new Intl.DisplayNames(['fa'], {type:'region'}).of(code) || code; } catch { return code; } }).join('، ');
+const faSources = a => [...new Set([a.source, ...(a.sources || []), a.hold?.source, a.short_nosed?.hold?.source].filter(s => typeof s === 'string' && /^https?:\/\//.test(s) && URL.canParse(s)))];
+const faSourceLinks = urls => urls.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(/Travel-Pets-Checklist-FR\.pdf$/i.test(u) ? 'چک‌لیست رسمی سفر حیوان در کابین ایرفرانس (PDF)' : new URL(u).hostname)}</a></li>`).join('');
+const faFAQ = (qas, url, cite = []) => ({'@context':'https://schema.org','@type':'FAQPage',inLanguage:'fa',url:SITE+url,citation:cite,mainEntity:qas.map(([name,text]) => ({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});
+const faQuestions = qas => qas.map(([q,a]) => `<section><h2>${esc(q)}</h2><p>${esc(a)}</p></section>`).join('');
+const faNav = () => `<nav aria-label="راهنماهای فارسی"><a href="${FA_BASE}">قوانین ایرلاین‌ها</a> · <a href="${FA_CARRIER}">مقایسه ابعاد ساک پت</a> · <a href="${FA_DOCS}">مدارک سفر حیوانات</a></nav>`;
+const faCTA = id => `<p><a class="pvp-btn" href="${faPlanner(id)}">بررسی مسیر، مدارک و ایرلاین مناسب حیوان من</a></p>`;
+function faLayout({title,desc,path,body,alternates={},ld,robots='index,follow',scripts=''}) {
+  const versions = {...alternates,fa:path};
+  const alt = path && versions.en && versions.fr ? [...Object.entries(versions),['x-default',versions.en]].map(([l,h]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${esc(h)}">`).join('') : '';
+  return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}">${path?`<link rel="canonical" href="${SITE}${esc(path)}">`:''}${alt}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:locale" content="fa_IR"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/places.css?v=3"><style>.fa-wrap{max-width:100%;overflow-x:auto}.pva-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem 1rem;margin:1rem 0}.pva-facts dt{font-weight:bold}.pva-facts dd{margin:0}.fa-list{columns:2 16rem;padding-inline-start:1.2rem}.fa-table th,.fa-table td{text-align:start;min-width:7rem}.fa-table td:first-child{min-width:10rem}.fa-table [dir=ltr]{display:inline-block}.pvp-main{max-width:900px;margin:auto}.pvc-fit{background:#dff5e8}.pvc-fields{display:flex;flex-wrap:wrap;gap:12px}.pvc-fields label{display:flex;flex-direction:column}.pvc-fields input{max-width:7rem;padding:.5rem;font:inherit}.pvc-controls{display:flex;gap:.5rem;margin:.5rem 0}.pvp-main section{margin:1.2rem 0}.pvp-main nav{margin:.5rem 0}@media(max-width:500px){.pva-facts{grid-template-columns:1fr}.pva-facts dd{border-bottom:1px solid #eee;padding-bottom:.5rem}}</style>${ld?`<script type="application/ld+json">${json(ld)}</script>`:''}<script defer src="/_vercel/insights/script.js"></script></head><body class="pvp"><header class="pvp-top"><a class="pvp-brand" href="/?hl=fa">PawVago</a><nav class="pvp-lang" aria-label="زبان">${versions.en?`<a href="${esc(versions.en)}" lang="en">EN</a><a href="${esc(versions.fr)}" lang="fr">FR</a>`:''}<a href="${esc(path||FA_BASE)}" lang="fa" aria-current="true">فارسی</a></nav></header><main class="pvp-main">${faNav()}${body}</main><footer class="pvp-foot"><p>خلاصه قوانین بر اساس منابع رسمی؛ پذیرش حیوان را قبل از رزرو با ایرلاین و مقام رسمی مقصد تأیید کنید.</p><a href="/about">درباره پاواگو</a> · <a href="/privacy">حریم خصوصی</a> · <a href="mailto:contact@pawvago.com">تماس</a></footer>${scripts}</body></html>`;
+}
+
+export function faAirlinePage(a,snap) {
+  const slug=airlineSlug(a.name), path=FA_BASE+'/'+slug, n=faName(a), h=a.hold||{}, verified=faIndexable(a);
+  const related={en:BASE.en+'/'+slug,fr:BASE.fr+'/'+slug};
+  if (!verified) return faLayout({title:n,desc:'قانون تأیید نشده',path,body:`<h1>${esc(n)}</h1><p>قوانین این ایرلاین هنوز به فارسی تأیید نشده‌اند؛ به منبع رسمی مراجعه کنید.</p><a href="${FA_BASE}">راهنماهای بازبینی‌شده</a>`,robots:'noindex,follow'});
+  const variants=faVariants(a), single=a.cabin_allowed===true&&!a.cabin_dimension_variants?.length&&faSize(a.dimensions_cm);
+  const title=a.cabin_allowed===true&&variants?`ابعاد ساک پت در کابین ${n}${single?' ('+single+')':' بر اساس نوع پرواز'}`:`قوانین حمل سگ و گربه با ${n}`;
+  const sizeAnswer=a.cabin_allowed===false?'حیوان خانگی معمولی در کابین پذیرفته نمی‌شود؛ اندازه ساک مجاز اعلام نشده است.':a.cabin_allowed!==true?'پذیرش در کابین تأیید نشده است. از ایرلاین بپرسید.':`ابعاد اعلام‌شده: ${variants||'اندازه کامل منتشر نشده؛ قبل از خرید کیف از ایرلاین بپرسید'}.${a.cabin_max_kg?' حداکثر وزن مجموع حیوان و کیف: '+a.cabin_max_kg+' کیلوگرم.':''}${linearLimit(a)?' مجموع سه بُعد حداکثر '+linearLimit(a)+' سانتی‌متر.':''} اندازه به‌تنهایی مجوز سفر نیست؛ مسیر، نوع هواپیما و فضای کافی برای حیوان را بررسی کنید.`;
+  const refused=a.cabin_allowed===false&&h.allowed===false;
+  const docs=refused?'حیوان خانگی معمولی در کابین یا به‌عنوان بار همراه پذیرفته نمی‌شود؛ مقررات سگ کمکی و حمل بار تجاری جداست.':'مدارک به کشور مبدأ، توقف‌ها، مقصد و بازگشت بستگی دارد. بسته به مسیر ممکن است پاسپورت حیوان یا گواهی سلامت، مدرک میکروچیپ و واکسن هاری، آزمایش تیتر، مجوز ورود یا فرم ایرلاین لازم باشد. پیش از رزرو از مرجع رسمی مقصد و ایرلاین تأیید بگیرید.';
+  const exceptions=[];
+  if(a.cabin_allowed===true){
+    const both=(a.cabin_blocked_countries||[]).filter(c=>!(a.id==='EY'&&c==='US'));
+    if(both.length) exceptions.push('مبدأ یا مقصدهای مستثنا: '+faCountryNames(both)+'.');
+    if(a.cabin_blocked_origins?.length) exceptions.push('مبدأهای مستثنا: '+faCountryNames(a.cabin_blocked_origins)+'.');
+    if(a.cabin_blocked_destinations?.length) exceptions.push('مقصدهای مستثنا: '+faCountryNames(a.cabin_blocked_destinations)+'.');
+    if(a.cabin_country_allowlist?.length) exceptions.push('محدوده جغرافیایی اعلام‌شده: '+faCountryNames(a.cabin_country_allowlist)+'؛ مسیر دقیق را بررسی کنید.');
+    if(a.id==='EY'&&(a.cabin_blocked_countries||[]).includes('US')) exceptions.push('پرواز به آمریکا مستثناست؛ برای آمریکا به امارات به‌دلیل اختلاف منابع رسمی تأیید کتبی بگیرید.');
+  }
+  if(a.short_nosed?.hold?.status==='blocked') exceptions.push('سگ‌ها و گربه‌های پوزه‌کوتاه در قسمت بار پذیرفته نمی‌شوند.');
+  else if(a.short_nosed?.hold?.status==='restricted'||h.snub_nosed_restricted===true) exceptions.push('برای نژادهای پوزه‌کوتاه در بار محدودیت وجود دارد؛ تأیید بگیرید.');
+  if(a.short_nosed?.cabin?.status==='blocked') exceptions.push('حیوانات پوزه‌کوتاه در کابین پذیرفته نمی‌شوند.');
+  if(a.cabin_snub_max_kg) exceptions.push('سقف وزن اعلام‌شده برای پوزه‌کوتاه در کابین: '+a.cabin_snub_max_kg+' کیلوگرم.');
+  if(h.aircraft_only) exceptions.push('حمل در بار فقط با هواپیماهای '+h.aircraft_only+'؛ قبل از رزرو تأیید بگیرید.');
+  if(a.nonstop_only) exceptions.push('فقط پرواز بدون توقف.');
+  const restrictions=[...exceptions,'همیشه محدودیت گونه، نژاد، توقف و شرکت مجری پرواز را بررسی کنید.'].join(' ');
+  const qas=[[`ابعاد کیف یا ساک حمل پت با ${n} چقدر است؟`,sizeAnswer],[`مدارک سفر حیوان خانگی با ${n} چیست؟`,docs],[`ممنوعیت نژاد و مسیر در ${n} چیست؟`,restrictions]];
+  const rows=[['سگ و گربه در کابین',faYes(a.cabin_allowed)],['ساک کابین',a.cabin_allowed===true?(variants||'اندازه کامل منتشر نشده'):'—'],['وزن مجموع حیوان و کیف',a.cabin_allowed===true&&a.cabin_max_kg?a.cabin_max_kg+' کیلوگرم':'—'],['قسمت بار همراه',faYes(h.allowed)],['وزن حیوان و باکس در بار',h.allowed===true&&h.max_combined_kg?h.max_combined_kg+' کیلوگرم':'—'],['رزرو قبلی',a.reservation_required===true?'ضروری':a.reservation_required===false?'طبق منبع الزامی نیست':'تأیید کنید']];
+  const sources=faSources(a);
+  const ld=faFAQ(qas,path,sources);ld.lastReviewed=a.reviewed_on;
+  const others=snap.airlines.filter(x=>x.id!==a.id&&x.region===a.region&&faIndexable(x)).slice(0,8);
+  return faLayout({title,desc:`قوانین سفر سگ و گربه با ${n}؛ وزن، ابعاد کیف کابین، مدارک، محدودیت نژاد و منابع رسمی.`,path,alternates:related,ld,
+    body:`<h1>${esc(title)}</h1><p class="pvp-lead">${esc(sizeAnswer)}</p><p>آخرین بررسی منبع: ${faTime(a.reviewed_on)}</p><dl class="pva-facts">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><section><h2>جزئیات قوانین ایرلاین</h2><p>${esc(a.notes_fa)}</p></section>${faQuestions(qas)}<p><a href="${FA_DOCS}">راهنمای مدارک سفر پت</a> · <a href="/guides" lang="en">شرایط ورود کشورها (به انگلیسی)</a></p><section><h2>منابع رسمی</h2><ul>${faSourceLinks(sources)}</ul></section>${faCTA(a.id)}<section><h2>ایرلاین‌های دیگر</h2><ul class="fa-list">${others.map(x=>'<li>'+faLink(x)+'</li>').join('')}</ul></section>`});
+}
+export function faIndexPage(snap) {
+  const list=snap.airlines.filter(faIndexable), title='قوانین ایرلاین‌ها برای سفر با سگ و گربه';
+  return faLayout({title,desc:'مقایسه قوانین کابین و بار، ابعاد ساک و مدارک سفر حیوانات خانگی با منابع رسمی.',path:FA_BASE,alternates:BASE,ld:{'@context':'https://schema.org','@type':'CollectionPage',name:title,inLanguage:'fa',url:SITE+FA_BASE},body:`<h1>${title}</h1><p>راهنمای فارسی ${list.length} ایرلاین بازبینی‌شده بر اساس منابع رسمی؛ هر صفحه تاریخ بررسی، وزن، ابعاد ساک، مدارک و محدودیت‌ها را نشان می‌دهد.</p>${faCTA()}<ul class="fa-list">${list.sort((a,b)=>a.name.localeCompare(b.name)).map(a=>`<li>${faLink(a)} · ${esc(faYes(a.cabin_allowed))}</li>`).join('')}</ul>`});
+}
+export function faCarrierPage(snap) {
+  const d=carrierData({...snap,airlines:snap.airlines.filter(faIndexable)}), title='جدول ابعاد ساک حمل پت در کابین هواپیما بر اساس ایرلاین';
+  const faq=[['ابعاد استاندارد ساک پت برای هواپیما چقدر است؟',`یک سایز واحد برای همه ایرلاین‌ها وجود ندارد. پاواگو ابعاد اعلام‌شده ${d.sized.length} ایرلاین را مقایسه کرده است؛ در جدول هر مدل هواپیما یا نوع کیف را جدا ببینید.`],['آیا کیف من برای پرواز مجاز است؟','مقایسه تنها از نظر اندازه است؛ وزن حیوان همراه کیف، نوع کیف، ظرفیت حیوان، مسیر، نژاد و راحتی حیوان را جداگانه بررسی کنید.']];
+  const rows=[...d.sized].sort((a,b)=>a.a.name.localeCompare(b.a.name)).map(({a,variants})=>`<tr><th scope="row">${faLink(a)}</th><td data-pvc-max="${esc(linearLimit(a)||'')}">${variants.map(v=>`<span data-pvc-size="${v.d.join(',')}">${v.label?esc(faLabel(v.label))+' · ':''}<bdi dir="ltr">${v.d.join(' × ')}</bdi></span>`).join('<br>')}${linearLimit(a)?'<br>مجموع اضلاع ≤ '+linearLimit(a):''}</td><td>${esc(a.cabin_max_kg?a.cabin_max_kg+' کیلوگرم':'اعلام نشده')}</td><td>${esc(a.soft_carrier===true?'بله':a.soft_carrier===false?'خیر':'اعلام نشده')}</td><td><a href="${esc(a.source)}" target="_blank" rel="noopener">${faTime(a.reviewed_on)}</a></td></tr>`).join('');
+  return faLayout({title,desc:'ابعاد کیف سگ و گربه برای ایرلاین‌ها، وزن حیوان و ساک، کیف نرم و لینک منابع رسمی؛ مقایسه رایگان.',path:FA_CARRIER,alternates:CARRIER_BASE,ld:faFAQ(faq,FA_CARRIER),scripts:'<script src="/carrier-compare.js?v=fa-1" defer></script>',
+  body:`<h1>${title}</h1><div data-pv-evidence><p class="pvp-lead">ابعاد ساک ${d.sized.length} ایرلاین با منبع بازبینی‌شده؛ طول × عرض × ارتفاع (سانتی‌متر).</p><form id="pvc-check" hidden><h2>ابعاد کیف خود را بررسی کنید</h2><div class="pvc-fields">${['طول','عرض','ارتفاع'].map(x=>`<label>${x}<input type="text" inputmode="decimal" maxlength="7" required></label>`).join('')}<label>واحد<select><option value="cm">سانتی‌متر</option><option value="in">اینچ</option></select></label></div><div class="pvc-controls"><button class="pvp-btn" type="submit">مقایسه</button><button class="pvp-btn pvp-ghost" type="reset">پاک کردن</button></div><p role="status" id="pvc-status" aria-live="polite"></p></form><h2>نمونه‌های مقایسه</h2><ul>${bagExamples.map(b=>`<li><bdi dir="ltr">${b.join(' × ')}</bdi> سانتی‌متر: مطابق حداقل یک گزینه اندازه در ${d.sized.filter(row=>fitsListedSize(row,b)).length} از ${d.sized.length} ایرلاین.</li>`).join('')}</ul><p>این اعداد فقط تطابق اندازه‌های بیرونی، بدون چرخاندن یا فشردن کیف و با رعایت سقف مجموع ابعاد را نشان می‌دهند؛ مجوز سفر نیستند.</p></div><section id="carrier-table"><h2>جدول ابعاد و وزن</h2><div class="fa-wrap"><table class="fa-table"><thead><tr>${['ایرلاین','ابعاد (سانتی‌متر)','وزن کل','کیف نرم','تاریخ بررسی و منبع'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></section><h2>ایرلاین‌هایی که اندازه کامل منتشر نکرده‌اند</h2><ul class="fa-list">${d.unsized.map(a=>'<li>'+faLink(a)+'</li>').join('')}</ul><h2>ایرلاین‌هایی که حیوان عادی در کابین نمی‌پذیرند</h2><ul class="fa-list">${d.noCabin.map(a=>'<li>'+faLink(a)+'</li>').join('')}</ul>${faQuestions(faq)}${faCTA()}`});
+}
+export function faDocumentsPage(snap) {
+  const title='مدارک لازم برای سفر خارجی سگ و گربه با هواپیما';
+  const qas=[['برای سفر خارجی با سگ و گربه چه مدارکی لازم است؟','بسته به مبدأ، مقصد و توقف‌ها، مدارک شناسایی مانند میکروچیپ، واکسن هاری معتبر، پاسپورت حیوان یا گواهی سلامت دامپزشکی، فرم ایرلاین و در بعضی مسیرها مجوز ورود، آزمون تیتر هاری یا قرنطینه لازم است. قوانین بازگشت را هم جدا بررسی کنید.'],['چند روز قبل باید مدارک را آماده کرد؟','زمان‌بندی از کشوری به کشور دیگر متفاوت است؛ آزمایش هاری، واکسن جدید یا مجوز ورود ممکن است به چند ماه زمان نیاز داشته باشد. مهلت دقیق را از مقررات رسمی مسیر و دامپزشک بگیرید.'],['آیا پاسپورت حیوان برای همه کشورها کافی است؟','خیر؛ نوع مدرک به کشور مبدأ، مقصد، مسیر و وضعیت واکسیناسیون بستگی دارد. ممکن است گواهی دامپزشکی رسمی یا مجوز اضافی لازم باشد.']];
+  const o=snap.official_sources||{}, links=Object.entries({eu:'اتحادیه اروپا',eu_commission:'کمیسیون اروپا',gb:'بریتانیا',gb_documents:'مدارک ورود به بریتانیا',us:'آمریکا (ورود سگ)',ca:'کانادا',mx:'مکزیک'}).filter(([k])=>typeof o[k]==='string'&&o[k].startsWith('https://'));
+  return faLayout({title,desc:'چک‌لیست مدارک سفر حیوان خانگی: میکروچیپ، واکسن هاری، پاسپورت، گواهی سلامت، تیتر و مجوز؛ بر اساس مسیر.',path:FA_DOCS,ld:faFAQ(qas,FA_DOCS,links.map(([k])=>o[k])),body:`<h1>${title}</h1><p class="pvp-lead">چک‌لیست مدارک به مسیر و تاریخ سفر شما بستگی دارد؛ همه مدارک زیر برای همه سفرها الزامی نیستند.</p><ol><li>کشور مبدأ، مقصد، توقف و بازگشت را مشخص کنید.</li><li>میکروچیپ و اعتبار واکسن هاری را بررسی کنید.</li><li>نوع پاسپورت یا گواهی سلامت رسمی و تاریخ صدور را با دامپزشک تأیید کنید.</li><li>تیتر هاری، مجوز واردات، درمان انگل، اطلاع‌رسانی پیش از ورود یا قرنطینه را در صورت الزام بررسی کنید.</li><li>ظرفیت حیوان و فرم ایرلاین، ابعاد ساک و نژاد مجاز را جداگانه تأیید کنید.</li></ol>${faQuestions(qas)}<h2>منابع رسمی و راهنمای کشورها</h2><ul>${links.map(([k,t])=>`<li><a href="${esc(o[k])}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p><a href="/guides" lang="en">راهنمای جداگانه کشورها (انگلیسی)</a> · <a href="/fr/guides" lang="fr">راهنمای کشورها (فرانسوی)</a></p>${faCTA()}`});
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.setHeader('Allow', 'GET, HEAD'); return res.status(405).end(); }
+  const fa = req.query?.lang === 'fa';
   const lang = req.query?.lang === 'fr' ? 'fr' : 'en';
   const L = T[lang];
   const host = req.headers?.host;
@@ -786,10 +868,20 @@ export default async function handler(req, res) {
     const slug = raw.toLowerCase();
     // One URL per airline: /airlines/AIR-FRANCE goes to /airlines/air-france.
     if (raw !== slug && snap.airlines.some(x => airlineSlug(x.name) === slug)) {
-      res.setHeader('Location', `${BASE[lang]}/${slug}`); res.setHeader('Cache-Control', 'public, s-maxage=86400'); return res.status(301).end();
+      res.setHeader('Location', `${fa ? FA_BASE : BASE[lang]}/${slug}`); res.setHeader('Cache-Control', 'public, s-maxage=86400'); return res.status(301).end();
     }
     let html;
-    if (req.query?.view === 'carrier') html = carrierPage(snap, lang);
+    if (fa) {
+      if (req.query?.view === 'carrier') html = faCarrierPage(snap);
+      else if (req.query?.view === 'documents') html = faDocumentsPage(snap);
+      else if (!slug) html = faIndexPage(snap);
+      else {
+        const a=snap.airlines.find(x=>airlineSlug(x.name)===slug);
+        if (!a) { res.setHeader('Content-Type','text/html; charset=utf-8'); return res.status(404).send(faLayout({title:'ایرلاین پیدا نشد',desc:'',robots:'noindex',body:'<h1>ایرلاین پیدا نشد</h1>'})); }
+        html=faAirlinePage(a,snap);
+      }
+    }
+    else if (req.query?.view === 'carrier') html = carrierPage(snap, lang);
     else if (req.query?.view === 'pet-airlines') html = petAirlinesPage(snap, lang);
     else if (req.query?.view === 'tool') html = toolPage(snap, lang);
     else if (!slug) html = indexPage(snap, lang);

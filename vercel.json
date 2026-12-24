@@ -137,6 +137,22 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/fa/airlines/:slug",
+      "destination": "/api/airline-page?lang=fa&slug=:slug"
+    },
+    {
+      "source": "/fa/airlines",
+      "destination": "/api/airline-page?lang=fa"
+    },
+    {
+      "source": "/fa/airline-pet-carrier-size",
+      "destination": "/api/airline-page?lang=fa&view=carrier"
+    },
+    {
+      "source": "/fa/pet-travel-documents",
+      "destination": "/api/airline-page?lang=fa&view=documents"
+    },
+    {
       "source": "/airlines/:slug",
       "destination": "/api/airline-page?slug=:slug"
     },
