@@ -3,7 +3,7 @@
 // place that passes placeIndexable (the same rule the page uses for its robots tag). No ?hl= variants, no .html paths.
 
 import { CITIES, placeIndexable, twinOf } from './places-page.js';
-import { loadSnapshot, airlineSlug, indexable, carrierData, BASE, CARRIER_BASE, PET_BASE, TOOL_BASE, PAGE_UPDATED } from './airline-page.js';
+import { loadSnapshot, airlineSlug, indexable, carrierData, BASE, CARRIER_BASE, PET_BASE, TOOL_BASE, PAGE_UPDATED, AIRLINE_PAGE_UPDATED } from './airline-page.js';
 import { loadGuides, guideDates, GUIDE_BASE } from './guide-page.js';
 
 const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
@@ -46,7 +46,7 @@ export function buildSitemap(places, snap, guides = null) {
   if (snap) {
     for (const base of Object.values(BASE)) {
       urls.push({ loc: base, paths: BASE, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
-      for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, paths: { en: `${BASE.en}/${airlineSlug(a.name)}`, fr: `${BASE.fr}/${airlineSlug(a.name)}` }, lastmod: a.reviewed_on || snap.reviewed_on, priority: '0.8' });
+      for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, paths: { en: `${BASE.en}/${airlineSlug(a.name)}`, fr: `${BASE.fr}/${airlineSlug(a.name)}` }, lastmod: latest([a.reviewed_on || snap.reviewed_on, AIRLINE_PAGE_UPDATED]), priority: '0.8' });
     }
   }
   if (snap) {
