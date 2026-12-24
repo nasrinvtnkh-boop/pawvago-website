@@ -215,7 +215,13 @@ test('reviewed airline questions match visible answers and route to the localize
     assert.ok(html.includes('rel="canonical" href="' + faq.url + '"'));
     assert.ok(html.includes('href="' + (lang === 'fr' ? '/fr/' : '/') + '#journey-lab?airline=' + a.id + '"'));
     const required = a.reservation_required === true && (a.cabin_allowed === true || a.hold?.allowed === true);
-    assert.equal(faq.mainEntity.length, required ? 3 : 2);
+    assert.equal(faq.mainEntity.length, required ? 6 : 5);
+    const intents = faq.mainEntity.slice(-3);
+    assert.match(intents[0].name, lang === 'fr' ? /dimensions du sac/ : /size pet carrier/);
+    assert.match(intents[1].name, /documents/);
+    assert.match(intents[2].name, /restrictions/);
+    const esc = text => text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    for (const q of intents) assert.ok(html.includes(`<h2>${esc(q.name)}</h2><p>${esc(q.acceptedAnswer.text)}</p>`), a.id);
     if (required) {
       const q = faq.mainEntity[2];
       assert.ok(html.includes(q.name.replaceAll('&', '&amp;')));
