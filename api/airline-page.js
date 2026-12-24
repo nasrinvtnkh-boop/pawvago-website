@@ -12,7 +12,7 @@ const REGION_FR = { Europe: 'Europe', Asia: 'Asie', 'North America': 'Amérique 
 const deFr = n => /^[aeiouyhâéèêîôû]/i.test(n) ? `d’${n}` : `de ${n}`;
 const T = {
   en: {
-    yes: 'Yes', no: 'No', np: 'Not published', required: 'Required', notRequired: 'Not required', restricted: 'Restricted', accepted: 'Accepted',
+    yes: 'Yes', no: 'No', np: 'Not published', required: 'Required', notRequired: 'Not required', restricted: 'Restricted', notAccepted: 'Not accepted', accepted: 'Accepted',
     cabin: 'Pets in the cabin', cabinKg: 'Cabin weight limit', cabinKgV: kg => `${kg} kg (pet + carrier)`, cabinSize: 'Cabin carrier size',
     soft: 'Soft carrier accepted', booking: 'Booking in advance', hold: 'Pets in the hold (checked)', holdKg: 'Hold weight limit',
     holdKgV: kg => `${kg} kg (pet + crate)`, holdSize: 'Hold crate size', crate: 'Hard crate required', snub: 'Short-nosed breeds in the hold',
@@ -40,7 +40,7 @@ const T = {
     foot: 'Rules summarised from official airline pages. Always confirm with the airline before you book.', region: r => r, date: 'en-GB'
   },
   fr: {
-    yes: 'Oui', no: 'Non', np: 'Non publié', required: 'Obligatoire', notRequired: 'Non obligatoire', restricted: 'Restreint', accepted: 'Accepté',
+    yes: 'Oui', no: 'Non', np: 'Non publié', required: 'Obligatoire', notRequired: 'Non obligatoire', restricted: 'Restreint', notAccepted: 'Non accepté', accepted: 'Accepté',
     cabin: 'Animaux en cabine', cabinKg: 'Poids maximum en cabine', cabinKgV: kg => `${kg} kg (animal + sac)`, cabinSize: 'Dimensions du sac en cabine',
     soft: 'Sac souple accepté', booking: 'Réservation à l’avance', hold: 'Animaux en soute', holdKg: 'Poids maximum en soute',
     holdKgV: kg => `${kg} kg (animal + caisse)`, holdSize: 'Dimensions de la caisse en soute', crate: 'Caisse rigide obligatoire', snub: 'Races à nez court en soute',
@@ -243,7 +243,7 @@ export function airlinePage(a, snap, lang = 'en') {
     h.allowed && h.max_combined_kg ? [L.holdKg, L.holdKgV(h.max_combined_kg)] : null,
     h.allowed && holdDims ? [L.holdSize, lang === 'fr' ? holdDims.replaceAll('.', ',') : holdDims] : null,
     h.allowed && h.requires_hard_crate != null ? [L.crate, yn(h.requires_hard_crate)] : null,
-    h.snub_nosed_restricted != null ? [L.snub, h.snub_nosed_restricted ? L.restricted : L.accepted] : null
+    a.short_nosed?.hold?.status === 'blocked' ? [L.snub, L.notAccepted] : h.snub_nosed_restricted != null ? [L.snub, h.snub_nosed_restricted ? L.restricted : L.accepted] : null
   ].filter(Boolean);
   const sources = [...new Set([...(a.sources || []), a.source, h.source].filter(Boolean))];
   const ceased = a.policy_status === 'ceased_operations';
@@ -510,7 +510,7 @@ const P = {
     reviewed: d => `Last review: ${d}. Rules change; confirm with the airline before you book.`,
     toolCta: 'Check which airlines take my pet', toolLink: 'Which airlines will take my pet? (checker)',
     tableH: 'Pet policies by airline', colAirline: 'Airline', colCabin: 'Cabin', colHold: 'Hold (checked)', colSnub: 'Short-nosed breeds (hold)', colRev: 'Reviewed',
-    yes: 'Yes', no: 'No', np: 'Not published', upTo: k => `Yes, up to ${k} kg`, restricted: 'Restricted', accepted: 'Accepted',
+    yes: 'Yes', no: 'No', np: 'Not published', upTo: k => `Yes, up to ${k} kg`, restricted: 'Restricted', notAccepted: 'Not accepted', accepted: 'Accepted',
     topCabinH: 'Highest cabin weight limits', topCabin: 'These airlines publish the highest pet + carrier limits for the cabin:',
     bigH: 'Large dogs: hold limits', big: (k, list) => `No airline in our directory accepts a pet heavier than ${k} kg (with its carrier) in the cabin. Larger dogs travel in the hold, where the highest published limits are: ${list}.`,
     snubH: 'Short-nosed (brachycephalic) breeds', snub: (r, h) => `${r} of the ${h} airlines that carry pets in the hold restrict short-nosed breeds such as pugs, bulldogs and Persian cats there. Check the airline page for the exact breed list.`,
@@ -542,7 +542,7 @@ const P = {
     reviewed: d => `Dernière vérification : ${d}. Les règles changent ; confirmez auprès de la compagnie avant de réserver.`,
     toolCta: 'Vérifier quelles compagnies acceptent mon animal', toolLink: 'Quelle compagnie accepte mon animal ? (outil)',
     tableH: 'Règles animaux par compagnie', colAirline: 'Compagnie', colCabin: 'Cabine', colHold: 'Soute', colSnub: 'Races à nez court (soute)', colRev: 'Vérifié',
-    yes: 'Oui', no: 'Non', np: 'Non publié', upTo: k => `Oui, jusqu’à ${k} kg`, restricted: 'Restreint', accepted: 'Accepté',
+    yes: 'Oui', no: 'Non', np: 'Non publié', upTo: k => `Oui, jusqu’à ${k} kg`, restricted: 'Restreint', notAccepted: 'Non accepté', accepted: 'Accepté',
     topCabinH: 'Poids maximum les plus élevés en cabine', topCabin: 'Ces compagnies publient les limites animal + sac les plus élevées en cabine :',
     bigH: 'Grands chiens : limites en soute', big: (k, list) => `Aucune compagnie de notre annuaire n’accepte en cabine un animal de plus de ${k} kg (sac compris). Les grands chiens voyagent en soute, où les limites publiées les plus élevées sont : ${list}.`,
     snubH: 'Races à nez court (brachycéphales)', snub: (r, h) => `${r} des ${h} compagnies qui transportent les animaux en soute y restreignent les races à nez court comme le carlin, le bouledogue ou le chat persan. Consultez la page de la compagnie pour la liste exacte.`,
@@ -588,7 +588,7 @@ export function petAirlinesPage(snap, lang = 'en') {
   const link = a => `<a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}</a>`;
   const list = (arr, f) => fmtList(arr.map(f), lang);
   const cell = (allowed, kg) => allowed === true ? (kg ? K.upTo(kg) : K.yes) : allowed === false ? K.no : K.np;
-  const snubCell = a => a.hold?.allowed !== true ? '–' : D.snubHold.includes(a) ? K.restricted : a.hold.snub_nosed_restricted === false ? K.accepted : K.np;
+  const snubCell = a => a.hold?.allowed !== true ? '–' : a.short_nosed?.hold?.status === 'blocked' ? K.notAccepted : D.snubHold.includes(a) ? K.restricted : a.hold.snub_nosed_restricted === false ? K.accepted : K.np;
   const table = D.regions.map(r => {
     const rows = D.R.filter(a => a.region === r).sort((x, y) => x.name.localeCompare(y.name)).map(a => {
       const src = a.source || (a.sources || [])[0];
