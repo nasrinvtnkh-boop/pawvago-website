@@ -14,6 +14,10 @@ on:
         description: 'Submit every URL in the sitemap'
         type: boolean
         default: false
+      since:
+        description: 'Submit pages changed on or after this day (YYYY-MM-DD), e.g. after merging a change that waited for review'
+        type: string
+        default: ''
       dry_run:
         description: 'Only list what would be submitted'
         type: boolean
@@ -41,7 +45,10 @@ jobs:
         if: github.event_name == 'push'
         run: sleep 240
       - name: Submit changed pages
+        env:
+          SINCE: ${{ github.event_name == 'workflow_dispatch' && inputs.since || '' }}
         run: >
           node scripts/indexnow-submit.mjs
           ${{ (github.event_name == 'workflow_dispatch' && inputs.all) && '--all' || '--days=2' }}
+          ${SINCE:+"--since=$SINCE"}
           ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}

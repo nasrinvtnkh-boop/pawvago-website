@@ -833,9 +833,17 @@
   };
 
   async function fromDirectory() {
-    const slug = new URLSearchParams(location.search).get("place");
-    if (location.hash !== "#journey-lab" || !slug || !/^[a-z0-9-]{1,60}$/.test(slug)) return;
-    if (typeof journeyStep === "function") journeyStep("places_to_planner");
+    // Directory pages use /?place=paris#journey-lab. Guides and airline pages put the same choice inside the fragment
+    // (/#journey-lab?place=paris, /#journey-lab?airline=AF), so they create no extra URL for search engines.
+    const [anchor, choice = ""] = location.hash.split("?");
+    if (anchor !== "#journey-lab") return;
+    const chosen = new URLSearchParams(choice);
+    const airline = policy.airlines.find(a => a.id === chosen.get("airline"));
+    if (airline && ui.airlineName && !ui.airlineName.value) ui.airlineName.value = airline.name;
+    const listed = new URLSearchParams(location.search).get("place");
+    const slug = listed || chosen.get("place");
+    if (!slug || !/^[a-z0-9-]{1,60}$/.test(slug)) return;
+    if (listed && typeof journeyStep === "function") journeyStep("places_to_planner");
     if (slug === "directory") return;
     try {
       const response = await fetch("/data/places-cities.json");

@@ -213,7 +213,7 @@ test('reviewed airline questions match visible answers and route to the localize
     assert.equal(faq.lastReviewed, a.reviewed_on);
     assert.ok(faq.citation.includes(a.source));
     assert.ok(html.includes('rel="canonical" href="' + faq.url + '"'));
-    assert.ok(html.includes('href="' + (lang === 'fr' ? '/fr/' : '/') + '#journey-lab"'));
+    assert.ok(html.includes('href="' + (lang === 'fr' ? '/fr/' : '/') + '#journey-lab?airline=' + a.id + '"'));
     const required = a.reservation_required === true && (a.cabin_allowed === true || a.hold?.allowed === true);
     assert.equal(faq.mainEntity.length, required ? 3 : 2);
     if (required) {
