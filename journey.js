@@ -476,7 +476,10 @@
     });
     const analysis = window.PawVagoAirMatcher.evaluate(adjusted, {petKg: p.petKg, cabinKg: p.carrierKg, crateKg: p.crateKg, species: p.species,
       cabinDims: p.dims, crateDims: p.crateDims, cabinDimensionsPartial: p.dimensionsPartial, crateDimensionsPartial: p.crateDimsPartial,
-      breed: ui.breed.value, snub: p.snub, from: p.from.code, to: p.to.code, placement: p.placement, autoCarrier: true});
+      breed: ui.breed.value, snub: p.snub, from: p.from.code, to: p.to.code, placement: p.placement, autoCarrier: true,
+      advisories: p.advisories});
+    // Official sources disagree on this route: compliance-engine.js holds the wording for every language.
+    const advisoryHtml = (r, variant) => window.PawVagoCompliance.advisoryHtml((p.advisories || []).find(a => a.id === r.advisory), variant);
     const carrierFacts = (airline, petKg, placement) => {
       const n = v => Number(v) > 0 ? Number(v) : null, kg = v => (Math.round(v * 10) / 10) + " kg", cm = d => d.join(" × ") + " cm";
       const rows = [];
@@ -502,18 +505,21 @@
       return rows.length ? '<dl class="pvj-carrier-facts">' + rows.map(([k, v]) => '<div><dt>' + safe(k) + '</dt><dd>' + safe(v) + '</dd></div>').join("") + '</dl>' : "";
     };
     const showStatus = r => r.kind === "potential" ? "Passes initial policy screen" : r.kind === "review" ? "Check further" : "Not suitable under listed policy";
+    const statusHtml = r => r.advisory ? advisoryHtml(r, "label") : safe(showStatus(r));
     const card = entry => {
       const {airline, best, cabin, hold} = entry;
-      const detail = p.placement === "auto" ? '<div class="pvj-match-card-mode"><span class="pvj-match-mode-pill"><strong>Cabin:</strong> ' + safe(showStatus(cabin)) +
-        '</span><span class="pvj-match-mode-pill"><strong>Hold:</strong> ' + safe(showStatus(hold)) + '</span>' +
+      const detail = p.placement === "auto" ? '<div class="pvj-match-card-mode"><span class="pvj-match-mode-pill"><strong>Cabin:</strong> ' + statusHtml(cabin) +
+        '</span><span class="pvj-match-mode-pill"><strong>Hold:</strong> ' + statusHtml(hold) + '</span>' +
         '<span class="pvj-match-mode-pill"><strong>Cargo:</strong> ' + safe(airline.cargo?.source ? "Separate freight booking; see airline cargo rules" : "Not assessed") + '</span></div>' : "";
       const refUrl = best.method === "hold" ? (airline.hold?.source || airline.source) : airline.source;
-      const explanation = '<p>' + safe(best.reasons[0] || "Contact the operating airline for confirmation.") + '</p>' +
-        (best.reasons.slice(1, 3).length ? '<p>' + best.reasons.slice(1, 3).map(safe).join(" · ") + '</p>' : '') + detail +
+      const reasons = best.advisory ? best.reasons.slice(1) : best.reasons; // the advisory reason is shown above, translated
+      const explanation = '<p>' + safe(reasons[0] || "Contact the operating airline for confirmation.") + '</p>' +
+        (reasons.slice(1, 3).length ? '<p>' + reasons.slice(1, 3).map(safe).join(" · ") + '</p>' : '') + detail +
         (airline.notes ? '<p class="pvj-match-warning">' + safe(airline.notes) + '</p>' : '');
       return '<article class="pvj-match-card pvj-match-' + safe(best.kind) + '" data-airline="' + safe(airline.id) + '">' +
         '<div class="pvj-match-card-head"><h4>' + safe(airline.name) + '</h4>' +
-        (p.snub ? "" : '<span class="pvj-match-card-tag">' + safe((best.method === "hold" ? "Checked hold" : "Cabin") + " · " + showStatus(best)) + '</span>') + '</div>' +
+        (p.snub && !best.advisory ? "" : '<span class="pvj-match-card-tag">' + (best.advisory ? advisoryHtml(best, "label") : safe((best.method === "hold" ? "Checked hold" : "Cabin") + " · " + showStatus(best))) + '</span>') + '</div>' +
+        (best.advisory ? '<p class="pvj-match-advisory">' + advisoryHtml(best, "reason") + '</p>' : "") +
         routeBlock(routeOf.get(airline.id)) + carrierFacts(airline, p.petKg, p.placement) +
         (p.snub ? shortNosedRows(airline, p.species, ui.breed.value, {cabin, hold}, p.placement) + '<details class="pvj-short-nosed-details"><summary>' +
           safe(tFa("Weight, carrier and flight details", "جزئیات وزن، باکس و پرواز")) + '</summary>' + explanation + '</details>' : explanation) +
@@ -593,9 +599,12 @@
       to.code === "TR") && !to.eu_territory;
     const internationalRegionalEntry = regionalEntry && from.code !== to.code;
     const entry = to.pet_entry?.source_origins && !to.pet_entry.source_origins.includes(from.code) ? null : to.pet_entry;
-    const regionalItems = internationalRegionalEntry
-      ? (from.code === "US" && entry?.us_checklist) || entry?.checklist || []
-      : [];
+    const compliance = window.PawVagoCompliance;
+    const regionalItems = !internationalRegionalEntry ? []
+      : compliance?.entryLines ? compliance.entryLines(entry, from.code).map(line => document.documentElement.lang === "fa" ? line.fa : line.en)
+      : (from.code === "US" && entry?.us_checklist) || entry?.checklist || [];
+    // Two official sources disagree for this route (e.g. USA to the UAE): warn in the results, the airline cards and the checklist.
+    const advisories = internationalRegionalEntry && entry && compliance?.advisories ? compliance.advisories(policy, from.code, to.code) : [];
     const regionalSource = internationalRegionalEntry
       ? entry?.source || (from.code === "US" ? entry?.us_source : null)
       : null;
@@ -697,8 +706,9 @@
       pieces.push('<div class="pvj-diagnostic ' + cls + '"><strong>' + safe(title) + '</strong><p>' + safe(content) + '</p></div>');
     };
 
+    // First in the panel, before the free-account card that members-gate.js adds after the heading.
+    advisories.forEach(a => pieces.push(compliance.advisoryHtml(a, "full")));
     pieces.push('<div class="pvj-results-head"><span>Personalised screening</span><span class="pvj-policy-chip">Reviewed ' + safe(policy.reviewed_on) + '</span></div>');
-
 
     if (internationalRegionalEntry) {
       const title = to.name + " entry documents";
@@ -755,7 +765,7 @@
         pieces.push('<div id="pvj-air-box" class="pvj-air-routes" aria-live="polite"><p class="pvj-ground-loading">' +
           safe(document.documentElement.lang === "fa" ? "در حال بررسی پروازهای واقعی این مسیر در این تاریخ…" : "Checking which airlines fly this route on this date…") + '</p></div>');
         airJob = () => renderAirRoutes({from, to, species, petKg, carrierKg, crateKg, dims, crateDims, dimensionsPartial,
-          crateDimsPartial, snub, placement, toHawaii, mainlandHawaiiRoute});
+          crateDimsPartial, snub, placement, toHawaii, mainlandHawaiiRoute, advisories});
       }
     } else if (mode === "rail") {
       pieces.push('<div id="pvj-rail-box" class="pvj-ground" aria-live="polite"><p class="pvj-ground-loading">Loading train operator rules…</p></div>');
@@ -767,6 +777,7 @@
     // dashboard can show it in its documents section (dashboard-docs.js). Visitors see it here unchanged.
     const docStart = pieces.length;
     if (docItems.length) pieces.push('<div class="pvj-docs"><h4>Document preparation checklist</h4><p>Tick items as you verify them; this checklist is saved only on this screen.</p>' +
+      advisories.map(a => compliance.advisoryHtml(a, "short")).join("") +
       docItems.map((item, i) => '<label><input type="checkbox" data-pvj-doc="' + i + '"><span>' + safe(item) + '</span></label>').join("") +
       '<progress id="pvj-doc-meter" value="0" max="' + docItems.length + '" aria-label="Checklist progress"></progress>' +
       '<div id="pvj-doc-progress" class="pvj-doc-progress" aria-live="polite">0 of ' + docItems.length + ' items checked</div></div>');

@@ -45,8 +45,15 @@
         (rule.from||[]).includes(p.from) && (rule.to||[]).includes(p.to));
   }
 
+  // A country exclusion that the airline publishes for one direction only (e.g. flights TO the USA).
+  // Listed routes are never an acceptance: they always need the airline's written confirmation.
+  function cabinConfirmRoute(airline,p) {
+    return (airline.cabin_confirm_routes||[]).some(rule=>(rule.from||[]).includes(p.from) && (rule.to||[]).includes(p.to));
+  }
+
   function testCabin(airline, p) {
     const reasons=[];
+    const confirmRoute=cabinConfirmRoute(airline,p);
     let baseMax=valueKg(airline.cabin_max_kg);
     for (const limit of airline.cabin_country_weight_limits || []) {
       if (limit.countries.includes(p.from) || limit.countries.includes(p.to))
@@ -59,7 +66,7 @@
     if (Array.isArray(airline.cabin_species) && p.species && !airline.cabin_species.includes(p.species))
       return reject("The published cabin policy does not accept this type of pet.");
     if (p.snub && (airline.cabin_snub_restricted===true || shortNosedPolicy(airline,"cabin",p.species,p.breed).status==="blocked")) return reject("The published cabin policy excludes short-nosed breeds.");
-    if (cabinRouteBlocked(airline,p)) return reject("The published cabin policy excludes this country pair; check the airline's route restrictions.");
+    if (!confirmRoute && cabinRouteBlocked(airline,p)) return reject("The published cabin policy excludes this country pair; check the airline's route restrictions.");
     if (airline.cabin_allowed !== true) return {kind:"review",reasons:["Cabin pet acceptance has not been confirmed in PawVago."],max,method:"cabin"};
     if (p.autoCarrier && max !== null && p.petKg > max+0.000001)
       return reject("Your pet alone weighs more than the " + readable(max) + " cabin limit, which also includes the carrier.");
@@ -74,6 +81,7 @@
       return reject("Your cabin bag exceeds all published aircraft-specific size options.");
     if(p.cabinDims && hasNumber(airline.cabin_max_linear_cm) && p.cabinDims.reduce((a,b)=>a+b,0)>Number(airline.cabin_max_linear_cm))
       return reject("Your cabin bag exceeds the published combined length, width and height limit.");
+    if (confirmRoute) reasons.push(CONFIRM_ROUTE_REASON);
     if (airline.nonstop_only) reasons.push("Only non-stop flights qualify. Confirm the itinerary with the airline.");
     if (max === null) reasons.push("One universal cabin weight limit has not been confirmed.");
     if (p.autoCarrier) {
@@ -163,6 +171,16 @@
     return result;
   }
 
+  // Official sources disagree on this route (countries[].pet_entry.origin_advisories): nothing may be
+  // shown as accepted, whatever the airline's own limits say. Rejections stay rejections.
+  function withAdvisory(advisory,result) {
+    if (!advisory || result.kind==="blocked" || result.kind==="unverified") return result;
+    return {...result,kind:"review",advisory:advisory.id,
+      reasons:[advisory.airline_reason.en,...result.reasons.filter(reason=>reason!==CONFIRM_ROUTE_REASON)]};
+  }
+
+  const CONFIRM_ROUTE_REASON="The published cabin exclusion does not cover this direction, but that is not an acceptance. Get written confirmation from the airline.";
+
   // Lightest realistic soft carrier / rigid crate, used only when the traveller enters no carrier.
   const MIN_CARRIER_KG=1, MIN_CRATE_KG=2;
 
@@ -177,6 +195,7 @@
     p.enteringGB=p.to==="GB"&&p.from!=="GB";
     p.cabinDims=Array.isArray(p.cabinDims)&&p.cabinDims.length===3?p.cabinDims:null;
     p.crateDims=Array.isArray(p.crateDims)&&p.crateDims.length===3?p.crateDims:null;
+    const advisory=(p.advisories||[])[0]||null;
     const reviewed=airlines.filter(a=>a.policy_status==="reviewed");
     const unverified=airlines.length-reviewed.length;
     const entries=airlines.map(airline=>{
@@ -193,8 +212,8 @@
         const best = p.placement==="hold" ? hold : cabin;
         return {airline,cabin,hold,best};
       }
-      const cabin=withNote(airline,testCabin(airline,p));
-      const hold=withNote(airline,testHold(airline,p));
+      const cabin=withAdvisory(advisory,withNote(airline,testCabin(airline,p)));
+      const hold=withAdvisory(advisory,withNote(airline,testHold(airline,p)));
       const candidates=p.placement==="cabin"?[cabin]:p.placement==="hold"?[hold]:[cabin,hold];
       const best=candidates.slice().sort((a,b)=>rank(b.kind)-rank(a.kind)|| (a.method==="cabin"?-1:1))[0];
       return {airline,cabin,hold,best};

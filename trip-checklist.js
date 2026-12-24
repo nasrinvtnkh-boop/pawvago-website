@@ -129,6 +129,9 @@
 
   function render(box, state) {
     const {items, done, error, busy} = state;
+    // Same warning as the planner when official sources disagree on this route (compliance-engine.js).
+    const advisories = state.advisories || [];
+    const advisoryHtml = (a, variant) => root.PawVagoCompliance?.advisoryHtml(a, variant) || '';
     const p = progress(items, done);
     const locale = fa() ? 'fa-IR' : (document.documentElement.lang || 'en-GB');
     const date = d => { try { return new Intl.DateTimeFormat(locale, {day: 'numeric', month: 'short', year: 'numeric'}).format(new Date(d + 'T12:00:00')); } catch (_) { return d; } };
@@ -137,6 +140,7 @@
     const row = item => '<li class="pv-check-item' + (done.has(item.key) ? ' is-done' : '') + '"><label>' +
       '<input type="checkbox" data-key="' + esc(item.key) + '"' + (done.has(item.key) ? ' checked' : '') + (busy ? ' disabled' : '') + '>' +
       '<span>' + span(L(item.title)) + (item.mandatory ? ' <small class="pv-check-tag">' + esc(L(t('Mandatory', 'اجباری'))) + '</small>' : '') +
+      (advisories.length && item.section === 'documents' && item.verification === 'needs_confirmation' ? ' <small class="pv-check-tag pv-check-confirm">' + advisoryHtml(advisories[0], 'label') + '</small>' : '') +
       (item.due ? ' <small class="pv-check-due">' + span(L(t('by', 'تا'))) + ' ' + span(date(item.due)) + '</small>' : '') + '</span></label>' +
       (item.section === 'custom' ? '<button type="button" class="pv-check-remove" data-remove="' + esc(item.key) + '" aria-label="' + esc(L(t('Remove item', 'حذف آیتم'))) + '">×</button>' : '') + '</li>';
     box.innerHTML =
@@ -146,6 +150,7 @@
       '<p class="pv-check-summary"><strong>' + p.percent + '%</strong> · ' + span(p.done + '/' + p.total) + ' ' + span(L(t('done', 'انجام‌شده'))) +
       (p.mandatoryTotal ? ' · ' + span(L(t('mandatory documents', 'مدارک اجباری'))) + ' ' + span(p.mandatoryDone + '/' + p.mandatoryTotal) : '') + '</p></div>' +
       (error ? '<p class="pv-check-error" role="alert">' + esc(L(error)) + '</p>' : '') +
+      advisories.map(a => advisoryHtml(a, 'full')).join('') +
       SECTIONS.map(([id, title, hint]) => {
         const list = items.filter(i => i.section === id);
         if (!list.length && id !== 'custom' && id !== 'transport') return '';
@@ -164,7 +169,8 @@
   async function mount(box, {client, userId, trip, mode, compliance}) {
     box.dataset.mounted = '1';
     let st = store(client, userId, trip?.id);
-    const state = {items: build({mode, compliance}), done: new Set(), custom: [], error: null, busy: true};
+    const state = {items: build({mode, compliance}), done: new Set(), custom: [], error: null, busy: true,
+      advisories: compliance?.advisories || []};
     render(box, state);
     try {
       const saved = await st.load();

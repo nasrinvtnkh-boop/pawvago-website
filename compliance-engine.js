@@ -40,6 +40,77 @@
 
   const txt = (en, fa) => ({en, fa});
 
+  /* Route advisories (countries[].pet_entry.origin_advisories): two official sources disagree for pets
+     leaving one of `origins`. Nothing on that route may be shown as accepted, and the planner, the
+     documents and the checklist show the same warning with links to both sources. */
+  function advisories(policy, from, to) {
+    const entry = (policy?.countries || []).find(c => c.code === to)?.pet_entry;
+    return (entry?.origin_advisories || []).filter(a => (a.origins || []).includes(from));
+  }
+  // Official checklist lines for one departure country: [{en, fa, confirm}]. Item numbers never change,
+  // so saved ticks stay with their item.
+  function entryLines(entry, from) {
+    const list = (from === 'US' && entry?.us_checklist) || entry?.checklist || [];
+    const overrides = Object.assign({}, ...(entry?.origin_advisories || [])
+      .filter(a => (a.origins || []).includes(from)).map(a => a.checklist_overrides || {}));
+    return list.map((line, i) => {
+      const o = overrides[i + 1];
+      return o ? {en: o.en, fa: o.fa || o.en, confirm: true} : {en: line, fa: line, confirm: false};
+    });
+  }
+
+  const ADVISORY_LABELS = {
+    en: ['Needs confirmation', 'Official sources', 'Read on'],
+    fr: ['À confirmer', 'Sources officielles', 'Consultées le'],
+    es: ['Pendiente de confirmación', 'Fuentes oficiales', 'Consultadas el'],
+    de: ['Bestätigung nötig', 'Offizielle Quellen', 'Gelesen am'],
+    tr: ['Onay gerekli', 'Resmî kaynaklar', 'Okunma tarihi:'],
+    ar: ['يحتاج إلى تأكيد', 'المصادر الرسمية', 'تاريخ الاطلاع:'],
+    zh: ['需要确认', '官方来源', '查阅日期：'],
+    hi: ['पुष्टि आवश्यक', 'आधिकारिक स्रोत', 'देखने की तारीख:'],
+    fa: ['نیازمند تأیید', 'منابع رسمی', 'تاریخ بررسی:']
+  };
+  const escapeText = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const pageLang = () => {
+    const lang = typeof document !== 'undefined' ? document.documentElement?.lang : '';
+    return ADVISORY_LABELS[lang] ? lang : 'en';
+  };
+  const say = (value, lang) => value?.[lang] || value?.en || '';
+  function advisoryContent(a, variant, lang) {
+    const [status, sources, checked] = ADVISORY_LABELS[lang];
+    if (variant === 'label') return escapeText(status);
+    if (variant === 'reason') return escapeText(say(a.airline_reason, lang));
+    let day = a.reviewed_on;
+    try { day = new Intl.DateTimeFormat(lang, {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(a.reviewed_on + 'T12:00:00Z')); } catch (_) { /* keep the ISO date */ }
+    const links = (a.sources || []).map(s => ({name: s.name, url: s['url_' + lang] || s.url})).filter(s => /^https:\/\//.test(s.url || ''))
+      .map(s => '<a href="' + escapeText(s.url) + '" target="_blank" rel="noopener noreferrer">' + escapeText(s.name) + ' ↗</a>').join(' ');
+    return '<span class="pv-advisory-status">' + escapeText(status) + '</span>' +
+      '<strong class="pv-advisory-title">' + escapeText(say(a.title, lang)) + '</strong>' +
+      (variant === 'full' ? '<p>' + escapeText(say(a.text, lang)) + '</p>' : '') +
+      '<p class="pv-advisory-sources"><span>' + escapeText(sources) + '</span> ' + links + '</p>' +
+      '<small>' + escapeText(checked + ' ' + day) + '</small>';
+  }
+  // Shown warnings follow a language change by themselves (their text is not in the language packs).
+  const shownAdvisories = new Map();
+  let advisoryObserver = null;
+  /* variant: 'full' (warning with text), 'short' (title and links), 'reason' (airline cards), 'label'. */
+  function advisoryHtml(a, variant = 'full') {
+    if (!a?.id) return '';
+    shownAdvisories.set(a.id, a);
+    if (!advisoryObserver && typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
+      advisoryObserver = new MutationObserver(() => document.querySelectorAll('[data-pv-advisory]').forEach(el => {
+        const shown = shownAdvisories.get(el.dataset.pvAdvisory);
+        if (shown) el.innerHTML = advisoryContent(shown, el.dataset.variant, pageLang());
+      }));
+      advisoryObserver.observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+    }
+    const block = variant === 'full' || variant === 'short';
+    const attrs = ' data-pv-advisory="' + escapeText(a.id) + '" data-variant="' + variant + '"';
+    return block
+      ? '<div class="pv-route-advisory" role="note"' + attrs + '>' + advisoryContent(a, variant, pageLang()) + '</div>'
+      : '<span' + attrs + '>' + advisoryContent(a, variant, pageLang()) + '</span>';
+  }
+
   function verificationOf(source, reviewedOn, today) {
     const engine = root.PawVagoEngine;
     return engine ? engine.verification({source, reviewedOn, today}) : (source && reviewedOn ? 'verified' : 'unavailable');
@@ -47,7 +118,8 @@
 
   /* requirements(ctx, policy, opts) ->
      {regime, items:[{id, kind, title, detail, mandatory, country, authority, validity,
-                      due:{earliest, latest}|null, source, verification}], notes:[], sources:[]} */
+                      due:{earliest, latest}|null, source, verification}], notes:[], sources:[],
+      advisories:[]} (advisories: see above; empty unless official sources disagree on this route) */
   function requirements(ctx = {}, policy = {}, opts = {}) {
     const countries = policy.countries || [];
     const NIR = {code: 'GB-NIR', name: 'Northern Ireland', region: 'EU-associated'};
@@ -56,7 +128,7 @@
     const travel = parse(ctx.date);
     const today = opts.today || ctx.today || '';
     const species = String(ctx.species || '').toLowerCase();
-    const out = {regime: 'unknown', items: [], notes: [], sources: []};
+    const out = {regime: 'unknown', items: [], notes: [], sources: [], advisories: []};
     const add = item => { out.items.push({mandatory: true, kind: 'document', due: null, authority: null, validity: null, ...item}); };
     const span = (earliest, latest) => travel ? {earliest: earliest ? iso(earliest) : null, latest: latest ? iso(latest) : null} : null;
 
@@ -188,15 +260,16 @@
     }
 
     const entry = to.pet_entry?.source_origins && !to.pet_entry.source_origins.includes(from.code) ? null : to.pet_entry;
-    const list = (from.code === 'US' && entry?.us_checklist) || entry?.checklist || [];
+    const list = entryLines(entry, from.code);
     const source = (from.code === 'US' && entry?.us_source) || entry?.source || null;
     if (list.length && source) {
       out.regime = 'official-checklist';
+      out.advisories = advisories(policy, from.code, to.code);
       out.sources.push(source, ...(entry.extra_sources || []));
       // Official wording kept as published; timing stays with the source.
-      list.forEach((line, i) => add({id: 'entry-' + (i + 1), country: to.code, title: txt(line, line), detail: null,
+      list.forEach((line, i) => add({id: 'entry-' + (i + 1), country: to.code, title: txt(line.en, line.fa), detail: null,
         authority: txt('Veterinary authority of ' + to.name, 'مرجع دامپزشکی ' + to.name), source,
-        verification: verificationOf(source, entry.reviewed_on, today)}));
+        verification: line.confirm ? 'needs_confirmation' : verificationOf(source, entry.reviewed_on, today)}));
       out.notes.push(txt('Deadlines for ' + to.name + ' are in the official source; PawVago does not calculate them yet.',
         'مهلت‌های ' + to.name + ' در منبع رسمی آمده است؛ پاواگو هنوز آن‌ها را محاسبه نمی‌کند.'));
       return out;
@@ -219,7 +292,7 @@
       .slice().sort((a, b) => String(a.due.latest || a.due.earliest).localeCompare(String(b.due.latest || b.due.earliest)));
   }
 
-  const api = Object.freeze({requirements, timeline, addMonths, addDays,
+  const api = Object.freeze({requirements, timeline, advisories, entryLines, advisoryHtml, addMonths, addDays,
     TITRE_AFTER_VACCINE_DAYS, TITRE_WAIT_MONTHS, EU_CERT_VALID_DAYS});
   root.PawVagoCompliance = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
