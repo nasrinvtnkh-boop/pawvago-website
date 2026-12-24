@@ -9,6 +9,10 @@ import { loadGuides, GUIDE_BASE } from './guide-page.js';
 const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
 const ANON = 'sb_publishable_xMRGDw5Z8nLRBDLOMFTCFw_Yu3yB7BV';
 const SITE = 'https://www.pawvago.com';
+// Actual content edit dates, not the time the sitemap was requested. Keep these current when
+// substantive page copy or comparison functionality changes; IndexNow reads sitemap lastmod.
+const HOME_CONTENT_MODIFIED = '2026-12-24';
+const CARRIER_CONTENT_MODIFIED = '2026-12-24';
 const xml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 function lastModified(value) {
   const ms = Date.parse(value);
@@ -37,7 +41,7 @@ async function allPlaces() {
 
 export function buildSitemap(places, snap, guides = null) {
   const home = { en: '/', fr: '/fr/' };
-  const urls = [{ loc: '/', paths: home, priority: '1.0', changefreq: 'weekly' }, { loc: '/fr/', paths: home, priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/verified-trip-file', priority: '0.6' }, { loc: '/mentions-legales', priority: '0.2' }, { loc: '/privacy', priority: '0.2' }, { loc: '/confidentialite', priority: '0.2' }];
+  const urls = [{ loc: '/', paths: home, lastmod: HOME_CONTENT_MODIFIED, priority: '1.0', changefreq: 'weekly' }, { loc: '/fr/', paths: home, lastmod: HOME_CONTENT_MODIFIED, priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/verified-trip-file', priority: '0.6' }, { loc: '/mentions-legales', priority: '0.2' }, { loc: '/privacy', priority: '0.2' }, { loc: '/confidentialite', priority: '0.2' }];
   if (snap) {
     for (const base of Object.values(BASE)) {
       urls.push({ loc: base, paths: BASE, lastmod: snap.reviewed_on, priority: '0.9', changefreq: 'weekly' });
@@ -47,7 +51,10 @@ export function buildSitemap(places, snap, guides = null) {
   if (snap) {
     // All three comparisons use the set of reviewed airlines, including individual policy updates.
     const lastmod = [snap.reviewed_on, ...snap.airlines.filter(indexable).map(a => a.reviewed_on)].filter(Boolean).sort().at(-1);
-    for (const paths of [PET_BASE, TOOL_BASE, CARRIER_BASE]) for (const loc of Object.values(paths)) urls.push({ loc, paths, lastmod, priority: '0.9', changefreq: 'weekly' });
+    for (const paths of [PET_BASE, TOOL_BASE, CARRIER_BASE]) for (const loc of Object.values(paths)) {
+      const contentLastmod = paths === CARRIER_BASE ? [lastmod, CARRIER_CONTENT_MODIFIED].filter(Boolean).sort().at(-1) : lastmod;
+      urls.push({ loc, paths, lastmod: contentLastmod, priority: '0.9', changefreq: 'weekly' });
+    }
   }
   if (guides) for (const lang of ['en', 'fr']) {
     urls.push({ loc: GUIDE_BASE[lang], paths: GUIDE_BASE, lastmod: guides.reviewed_on, priority: '0.9', changefreq: 'weekly' });

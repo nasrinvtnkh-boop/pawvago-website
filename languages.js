@@ -719,8 +719,21 @@
     script.onerror=()=>resolve(null);
     document.head.append(script);
   });
+  // These two homepage SEO/tool labels also need translations in UI-only languages.
+  const seoLabels={
+    fr:['PawVago | Voyage avec chien ou chat, règles et documents','Comparer les dimensions des sacs en cabine'],
+    es:['PawVago | Planificador de viajes y normas aéreas para mascotas','Comparar tamaños de transportines (en inglés)'],
+    de:['PawVago | Reiseplaner und Flugregeln für Haustiere','Transporttaschen vergleichen (Englisch)'],
+    tr:['PawVago | Evcil hayvan seyahat planlayıcısı ve havayolu kuralları','Taşıma çantası ölçülerini karşılaştır (İngilizce)'],
+    ar:['PawVago | مخطط سفر الحيوانات الأليفة وسياسات شركات الطيران','مقارنة مقاسات حقائب النقل (بالإنجليزية)'],
+    zh:['PawVago | 宠物旅行规划与航空公司宠物政策','比较宠物航空包尺寸（英语）'],
+    hi:['PawVago | पालतू यात्रा योजनाकार और एयरलाइन नियम','पालतू कैरियर के आकार की तुलना करें (अंग्रेज़ी)'],
+    fa:['پاواگو | برنامه‌ریز سفر حیوانات و قوانین ایرلاین‌ها','مقایسه ابعاد کیف حمل در کابین (انگلیسی)']
+  };
   const usePack=(lang,pack)=>{
-    textMap=lang==='fa'?Object.assign({},persianText,pack?.t||{}):(pack?.t||{});
+    const labels=seoLabels[lang];
+    const seo=labels?{'PawVago | Pet Travel Planner & Airline Pet Policies':labels[0],'Compare pet carrier sizes':labels[1]}:{};
+    textMap=Object.assign({},seo,lang==='fa'?persianText:{},pack?.t||{});
     packPatterns=(pack?.p||[]).map(([source,template])=>[new RegExp(source),template]);
   };
   function translate(value) {

@@ -34,7 +34,11 @@ test('visible comparison numbers and dates follow the reviewed records in both l
     assert.equal(article.dateModified,latest);
     assert.equal(article.author.name,'PawVago');
     assert.equal(article.inLanguage,lang);
-    assert.ok(xml.includes(url + '</loc><lastmod>' + latest));
+    // The sitemap can also reflect meaningful updates to the page itself.
+    // The visible policy review dates and Article dateModified remain tied to reviewed records.
+    const lastmod = xml.split(`<loc>${url}</loc><lastmod>`)[1]?.split('</lastmod>')[0];
+    assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(lastmod >= latest);
     assert.ok((await read((lang === 'fr' ? 'fr/' : '')+'index.html')).includes(`href="${CARRIER_BASE[lang]}"`));
     for (const bag of [[46,28,24],[45,39,21],[40,30,20]]) {
       const expected = sized.filter(r => fitsListedSize(r,bag)).length;

@@ -441,7 +441,8 @@ function comparisonIntro(D, K, lang, lead, start, end) {
 <div class="pvc-controls"><button class="pvp-btn" type="submit">${esc(K.compare)}</button><button type="reset" class="pvp-btn pvp-ghost">${esc(K.reset)}</button></div>
 <p role="status" id="pvc-status" aria-live="polite"></p>
 </form>
-<p class="pvc-jumps"><a href="#carrier-table">${esc(K.skip)}</a> <a href="${TOOL_BASE[lang]}">${esc(K.routeLink)}</a></p>
+<p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(lang === 'fr' ? 'Préparer mon voyage avec mon animal' : 'Plan my pet’s trip')}</a></p>
+<p class="pvc-jumps"><a href="#carrier-table">${esc(K.skip)}</a> · <a href="${TOOL_BASE[lang]}">${esc(K.routeLink)}</a> · <a href="/places">${esc(lang === 'fr' ? 'Services pour animaux à destination' : 'Pet services at your destination')}</a></p>
 <div data-pv-brief="carrier"></div>`;
 }
 
