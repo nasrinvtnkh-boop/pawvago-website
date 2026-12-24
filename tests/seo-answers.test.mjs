@@ -40,6 +40,37 @@ test('guides carry the reviewed rules that travellers must not miss', () => {
   assert.doesNotMatch(text('AE', 'en'), /valid for 30 days|as manifested cargo/);
 });
 
+test('UAE guide shows both official readings for departures from the United States, in both languages', () => {
+  const c = guides.countries.find(x => x.code === 'AE');
+  for (const [lang, title, days, cargo, no, stay] of [
+    ['en', 'From the United States: MOCCAE and USDA do not say the same thing', ['90 days from issue', '30 days'], 'As manifested cargo', 'No', 'within 30 days of its issue'],
+    ['fr', 'Au départ des États-Unis : le MOCCAE et l’USDA ne disent pas la même chose', ['90 jours à partir de la délivrance', '30 jours'], 'En fret déclaré', 'Non', 'dans les 30 jours après sa délivrance']]) {
+    const html = guidePage(c, guides, lang);
+    const block = html.split('id="official-sources-compared"')[1].split('<h2>')[0];
+    assert.ok(block.includes(title));
+    for (const x of [...days, no]) assert.ok(block.includes(`>${x}</td>`), `${lang}: ${x}`);
+    assert.ok(block.includes(cargo)); assert.ok(block.includes(stay));
+    for (const u of ['https://www.moccae.gov.ae/en/services/import-permit-pets', 'https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates']) assert.ok(block.includes(`href="${u}"`), u);
+    assert.match(html.match(/pva-answer">(.*?)<\/p>/s)[1], lang === 'fr' ? /Depuis les États-Unis.*30 jours/ : /From the United States.*30 days/);
+  }
+});
+
+test('official-source comparisons are complete: same rows in English and French, at least two sources', () => {
+  for (const c of guides.countries.filter(x => x.compare)) {
+    const k = c.compare;
+    assert.equal(k.rows_en.length, k.rows_fr.length, c.code); assert.equal(k.advice_en.length, k.advice_fr.length, c.code);
+    for (const lang of ['en', 'fr']) for (const r of k[`rows_${lang}`]) assert.equal(r.length, k[`cols_${lang}`].length, c.code);
+    assert.ok(k.sources.length >= 2 && k.sources.every(u => u.startsWith('https://')), c.code);
+  }
+});
+
+test('Saudi guide names every breed on the official MEWA prohibited list, in both languages', () => {
+  const c = guides.countries.find(x => x.code === 'SA');
+  const rule = c.rules.find(r => r.title_en === 'Banned dog breeds');
+  for (const b of ['Pit Bull', 'Rottweiler', 'Boxer', 'Mastiff', 'Tosa', 'Bulldog']) for (const lang of ['en', 'fr']) assert.ok(rule[lang].includes(b), `${lang} ${b}`);
+  assert.match(rule.en, /Presa Canario.*crossbred/); assert.match(rule.fr, /Dogue des Canaries.*croisés/);
+});
+
 test('dates are real: never in the future, and the page, its JSON-LD and the sitemap agree', () => {
   const xml = lastmods(buildSitemap([], snap, guides));
   for (const c of guides.countries) {

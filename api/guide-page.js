@@ -189,6 +189,16 @@ function rulesOf(c, lang, data) {
 
 const host = u => new URL(u).hostname.replace(/^www\./, '');
 const ruleHtml = (r, L) => `<section class="pva-box"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p><p class="pva-note" data-pv-skip>${esc(L.source)}${L.colon} <a href="${esc(r.source)}" rel="noopener" target="_blank">${esc(host(r.source))}</a>${r.source2 ? ` · <a href="${esc(r.source2)}" rel="noopener" target="_blank">${esc(host(r.source2))}</a>` : ''}</p></section>`;
+// Two official sources that disagree for one departure country: both are shown side by side, with the cautious choice.
+function officialCompare(c, lang, L) {
+  const k = c.compare;
+  if (!k) return '';
+  const links = k.sources.map(u => `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(host(u))}</a>`).join(' · ');
+  return `<h2 id="official-sources-compared">${esc(k[`title_${lang}`])}</h2><p>${esc(k[lang])}</p>
+${table(k[`cols_${lang}`], k[`rows_${lang}`].map(r => r.map(esc)), k[`title_${lang}`])}
+<h3>${esc(k[`advice_title_${lang}`])}</h3><ul>${k[`advice_${lang}`].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+<p class="pva-note" data-pv-skip>${esc(L.source)}${L.colon} ${links}</p>`;
+}
 const slugOf = (c, lang) => lang === 'fr' ? c.slug_fr : c.slug;
 
 function layout({ lang, title, desc, path, body, jsonld, brief = false }) {
@@ -259,6 +269,7 @@ ${plan}
 ${c.system === 'EU' ? euCompare(c, lang) : ''}
 <h2>${esc(L.rules)}</h2>
 ${rules.map(r => ruleHtml(r, L)).join('')}
+${officialCompare(c, lang, L)}
 ${extras.length ? `<h2>${esc(L.extras(c))}</h2>${extras.map(r => ruleHtml(r, L)).join('')}` : ''}
 <h2>${esc(L.checklist)}</h2><ul>${(c.system === 'OTHER' ? L.checkOther : L.check).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 </div>

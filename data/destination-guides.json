@@ -739,15 +739,16 @@
     "dubai",
     "abu-dhabi"
    ],
-   "answer_en": "Yes, with an import permit from the Ministry of Climate Change and Environment (MOCCAE), valid for 90 days, a microchip and a rabies vaccination. The minimum age is 12 or 15 weeks depending on the departure country, some origins need a rabies antibody test, and several dog breeds are banned.",
-   "answer_fr": "Oui, avec un permis d’importation du ministère du Changement climatique et de l’Environnement (MOCCAE), valable 90 jours, une puce et un vaccin antirabique. L’âge minimum est de 12 ou 15 semaines selon le pays de départ, certains pays exigent un titrage antirabique et plusieurs races de chiens sont interdites.",
+   "answer_en": "Yes, with an import permit from the Ministry of Climate Change and Environment (MOCCAE), valid for 90 days according to the ministry, a microchip and a rabies vaccination. The minimum age is 12 or 15 weeks and some origins need a rabies antibody test; several dog breeds are banned. From the United States, USDA guidance is stricter: 30 days for the permit and cargo only.",
+   "answer_fr": "Oui, avec un permis d’importation du ministère du Changement climatique et de l’Environnement (MOCCAE), valable 90 jours selon le ministère, une puce et un vaccin antirabique. L’âge minimum est de 12 ou 15 semaines et certains pays de départ exigent un titrage antirabique ; plusieurs races de chiens sont interdites. Depuis les États-Unis, les consignes de l’USDA sont plus strictes : 30 jours pour le permis et fret uniquement.",
    "rules": [
     {
      "title_en": "Import permit valid 90 days",
      "title_fr": "Permis d’importation valable 90 jours",
-     "en": "Get an import permit on the MOCCAE website before travelling. It is valid for 90 days from issue, and a pet cannot enter on an expired permit.",
-     "fr": "Obtenez un permis d’importation sur le site du MOCCAE avant de partir. Il est valable 90 jours à partir de sa délivrance ; un animal ne peut pas entrer avec un permis expiré.",
-     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+     "en": "Get an import permit on the MOCCAE website before travelling. The ministry states that it is valid for 90 days from issue, and a pet cannot enter on an expired permit. For departures from the United States, USDA says 30 days: see the comparison below.",
+     "fr": "Obtenez un permis d’importation sur le site du MOCCAE avant de partir. Le ministère indique qu’il est valable 90 jours à partir de sa délivrance ; un animal ne peut pas entrer avec un permis expiré. Au départ des États-Unis, l’USDA indique 30 jours : voir la comparaison ci-dessous.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
     },
     {
      "title_en": "Two pets per person per year",
@@ -759,8 +760,8 @@
     {
      "title_en": "Microchip and minimum age",
      "title_fr": "Puce et âge minimum",
-     "en": "Pets need a permanent microchip. They must be at least 12 weeks old from low-risk countries for rabies, or at least 15 weeks old from high-risk countries.",
-     "fr": "L’animal doit avoir une puce permanente. Il doit avoir au moins 12 semaines depuis un pays à faible risque de rage, ou au moins 15 semaines depuis un pays à haut risque.",
+     "en": "Pets need a permanent microchip. They must be at least 12 weeks old from the countries on MOCCAE’s low-risk list, or at least 15 weeks old from high-risk countries. The United States, Canada, France and Germany are not on the low-risk list.",
+     "fr": "L’animal doit avoir une puce permanente. Il doit avoir au moins 12 semaines depuis un pays de la liste à faible risque du MOCCAE, ou au moins 15 semaines depuis un pays à haut risque. La France, l’Allemagne, les États-Unis et le Canada ne figurent pas sur la liste à faible risque.",
      "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
     },
     {
@@ -768,6 +769,13 @@
      "title_fr": "Vaccin antirabique et titrage",
      "en": "The rabies vaccination must be given at 12 weeks or older. From high-risk countries, an antibody test of at least 0.5 IU/ml from an approved laboratory is also needed, taken at least 21 days after a first vaccination. The result is valid for 365 days if the vaccination stays valid.",
      "fr": "Le vaccin antirabique se fait à partir de 12 semaines. Depuis un pays à haut risque, il faut aussi un titrage d’au moins 0,5 UI/ml dans un laboratoire agréé, au moins 21 jours après une première vaccination. Le résultat reste valable 365 jours tant que le vaccin est valide.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+    },
+    {
+     "title_en": "Other vaccinations",
+     "title_fr": "Autres vaccins",
+     "en": "MOCCAE also lists distemper, parvovirus, infectious hepatitis and leptospirosis for dogs, and panleukopenia, rhinotracheitis and calicivirus for cats. The record must show the vaccine name, manufacturer, batch number and date.",
+     "fr": "Le MOCCAE demande aussi, pour les chiens, la maladie de Carré, la parvovirose, l’hépatite infectieuse et la leptospirose ; pour les chats, la panleucopénie, la rhinotrachéite et le calicivirus. Le carnet doit indiquer le nom du vaccin, le fabricant, le numéro de lot et la date.",
      "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
     },
     {
@@ -787,14 +795,112 @@
     {
      "title_en": "Cabin or cargo depends on the airline",
      "title_fr": "Cabine ou fret selon la compagnie",
-     "en": "Etihad carries small dogs and cats (up to 8 kg with the carrier) in the cabin into Abu Dhabi, with a MOCCAE permit naming Zayed International Airport and a health certificate signed within 5 days of travel. Emirates and flydubai carry pets into Dubai as cargo only. Confirm with your airline.",
-     "fr": "Etihad transporte les petits chiens et chats (8 kg maximum, sac compris) en cabine vers Abou Dhabi, avec un permis du MOCCAE mentionnant l’aéroport international Zayed et un certificat sanitaire signé dans les 5 jours avant le voyage. Emirates et flydubai transportent les animaux vers Dubaï uniquement en fret. Confirmez auprès de votre compagnie.",
-     "source": "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets",
-     "source2": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+     "en": "Etihad accepts small dogs and cats in the cabin to Abu Dhabi: at least 16 weeks old and up to 8 kg with the carrier, with a health certificate signed by a government-accredited official within 5 days before the flight. Some routes are excluded. Etihad says it is the only UAE airline that does so; Emirates and flydubai carry pets into Dubai as cargo. Confirm with your airline.",
+     "fr": "Etihad accepte les petits chiens et chats en cabine vers Abou Dhabi : au moins 16 semaines et 8 kg maximum, sac compris, avec un certificat sanitaire signé par un responsable agréé par l’État dans les 5 jours avant le vol. Certaines lignes sont exclues. Etihad se dit la seule compagnie des Émirats à le faire ; Emirates et flydubai transportent les animaux vers Dubaï en fret. Confirmez auprès de votre compagnie.",
+     "source": "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
     }
    ],
-   "reviewed_on": "2026-12-18",
-   "updated_on": "2026-12-24"
+   "reviewed_on": "2026-12-24",
+   "updated_on": "2026-12-24",
+   "compare": {
+    "title_en": "From the United States: MOCCAE and USDA do not say the same thing",
+    "title_fr": "Au départ des États-Unis : le MOCCAE et l’USDA ne disent pas la même chose",
+    "en": "Both pages are official, and we read both on 24 December 2026. The UAE ministry (MOCCAE) issues the import permit. USDA endorses the U.S. health certificate; its page was last modified on 27 October 2026.",
+    "fr": "Les deux pages sont officielles et nous les avons lues le 24 décembre 2026. Le ministère émirien (MOCCAE) délivre le permis d’importation. L’USDA valide le certificat sanitaire américain ; sa page a été modifiée pour la dernière fois le 27 octobre 2026.",
+    "cols_en": [
+     "Point",
+     "MOCCAE (UAE ministry)",
+     "USDA (departures from the United States)",
+     "Do they agree?"
+    ],
+    "cols_fr": [
+     "Point",
+     "MOCCAE (ministère émirien)",
+     "USDA (départs des États-Unis)",
+     "Sont-ils d’accord ?"
+    ],
+    "rows_en": [
+     [
+      "Validity of the import permit",
+      "90 days from issue",
+      "30 days",
+      "No"
+     ],
+     [
+      "How the pet arrives",
+      "Under IATA pet transport conditions; the page gives no cargo-only rule",
+      "As manifested cargo",
+      "No"
+     ],
+     [
+      "Minimum age",
+      "15 weeks, because the United States is not on the low-risk list",
+      "15 weeks",
+      "Yes"
+     ],
+     [
+      "Rabies antibody test",
+      "Required from high-risk countries: at least 0.5 IU/ml, valid 365 days",
+      "Required: at least 0.5 IU/ml, blood sample no more than 12 months before travel",
+      "Yes"
+     ],
+     [
+      "Health certificate",
+      "Issued by the competent veterinary authority",
+      "Issued by a USDA-accredited vet and endorsed by USDA with an original ink signature; valid 10 days after issue",
+      "USDA adds details"
+     ]
+    ],
+    "rows_fr": [
+     [
+      "Validité du permis d’importation",
+      "90 jours à partir de la délivrance",
+      "30 jours",
+      "Non"
+     ],
+     [
+      "Arrivée de l’animal",
+      "Selon les conditions IATA de transport des animaux ; la page n’impose pas le fret",
+      "En fret déclaré (manifested cargo)",
+      "Non"
+     ],
+     [
+      "Âge minimum",
+      "15 semaines, car les États-Unis ne sont pas sur la liste à faible risque",
+      "15 semaines",
+      "Oui"
+     ],
+     [
+      "Titrage antirabique",
+      "Exigé depuis les pays à haut risque : au moins 0,5 UI/ml, valable 365 jours",
+      "Exigé : au moins 0,5 UI/ml, prise de sang dans les 12 mois avant le voyage",
+      "Oui"
+     ],
+     [
+      "Certificat sanitaire",
+      "Délivré par l’autorité vétérinaire compétente",
+      "Délivré par un vétérinaire accrédité USDA et validé par l’USDA avec une signature originale à l’encre ; valable 10 jours après sa délivrance",
+      "L’USDA ajoute des détails"
+     ]
+    ],
+    "advice_title_en": "What to do",
+    "advice_title_fr": "Que faire ?",
+    "advice_en": [
+     "Check the expiry date on your permit and plan to arrive within 30 days of its issue: that meets both readings.",
+     "Plan for cargo unless you have a written confirmation for the cabin. Etihad’s page excludes pets on flights to the United States, but does not list flights from it.",
+     "Before you pay, ask MOCCAE, the USDA endorsement office and your airline to confirm in writing. We cannot tell you which reading an officer will apply."
+    ],
+    "advice_fr": [
+     "Vérifiez la date d’expiration de votre permis et prévoyez d’arriver dans les 30 jours après sa délivrance : cela respecte les deux lectures.",
+     "Prévoyez le fret, sauf confirmation écrite pour la cabine. La page d’Etihad exclut les animaux sur les vols vers les États-Unis, mais ne cite pas les vols au départ des États-Unis.",
+     "Avant de payer, demandez une confirmation écrite au MOCCAE, au bureau de validation de l’USDA et à votre compagnie. Nous ne pouvons pas dire quelle lecture un agent appliquera."
+    ],
+    "sources": [
+     "https://www.moccae.gov.ae/en/services/import-permit-pets",
+     "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates",
+     "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
+    ]
+   }
   },
   {
    "code": "MX",
