@@ -6007,7 +6007,7 @@
           "Rabies vaccination must be valid on the day of entry; a first vaccination must have been given at least 21 days before arrival. Pets under 3 months need age certification instead. Accompanied pets need no prior SENASA import permit."
         ],
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-argentina",
-        "reviewed_on": "2026-12-12"
+        "reviewed_on": "2026-12-24"
       }
     },
     {
@@ -6913,7 +6913,7 @@
           "Only one dog or one cat per person per entry, with an ISO microchip and official health and vaccination certificates.",
           "From non-designated countries, a rabies antibody report (at least 0.5 IU/ml) from a GACC-designated laboratory avoids quarantine; otherwise the pet enters through a designated port for 30 days' quarantine."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-24"
       }
     },
     {
@@ -6972,14 +6972,16 @@
       "pet_entry": {
         "source": "https://cgisf.gov.in/page/pet",
         "extra_sources": [
-          "https://www.aphis.usda.gov/sites/default/files/india-cats-guidance.pdf"
+          "https://www.cgisf.gov.in/page/imports-of-pet-animal",
+          "https://dahd.gov.in/sites/default/files/2025-02/QuarantineClearnaceofPetDogPetCat.pdf"
         ],
         "checklist": [
           "Up to two dogs or cats per passenger, with a health certificate from the departure country and inspection by India's quarantine officer.",
-          "Obtain an advance No Objection Certificate (NOC) from India's Animal Quarantine and Certification Service (AQCS); airlines will not carry the pet without it.",
+          "Obtain an advance No Objection Certificate (NOC) from India's Animal Quarantine and Certification Service (AQCS) and email the AQCS your arrival date and time; airlines will not carry the pet without the advance NOC.",
+          "Since February 2025 (DAHD memo), AQCS issues the final NOC at the port of entry at any hour, so owners no longer report to an AQCS station after arrival.",
           "Imports outside the baggage/transfer-of-residence rules need a DGFT import licence."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-24"
       }
     },
     {
