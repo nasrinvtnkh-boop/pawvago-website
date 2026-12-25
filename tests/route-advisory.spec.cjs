@@ -11,14 +11,14 @@ const STATUS = { en: 'Needs confirmation', fr: 'À confirmer', fa: 'نیازمن
 
 // Synthetic route answer: Etihad and Lufthansa count as flying the route. No live flight search in tests.
 const airlines = ['EY', 'LH'].map(iata => ({ iata, name: iata, direct: true, connecting: false, itineraries: [] }));
-async function open(browser, lang, width = 390) {
+async function open(browser, lang, width = 390, routeAirlines = airlines) {
   const page = await browser.newPage({ viewport: { width, height: 844 } });
   await page.addInitScript(l => localStorage.setItem('pawvago-language', l), lang);
   // Nothing leaves the test server: no database, tracker or live flight request.
   await page.route(url => url.hostname !== '127.0.0.1', route => /supabase/.test(route.request().url())
     ? route.fulfill({ json: [] }) : route.abort());
   await page.route('**/api/**', route => route.request().url().includes('/api/flight-routes')
-    ? route.fulfill({ json: { status: 'verified', source: 'Test', checked_at: '2026-12-24T00:00:00Z', airlines } })
+    ? route.fulfill({ json: { status: 'verified', source: 'Test', checked_at: '2026-12-24T00:00:00Z', airlines: routeAirlines } })
     : route.fulfill({ json: { results: [] } }));
   await page.goto('/');
   await page.waitForFunction(() => window.PawVagoMembers && document.querySelector('#pvj-from')?.options.length > 10);
@@ -153,5 +153,28 @@ for (const lang of ['en', 'fr']) {
       await check('AE', 'US');
       await expect(page.locator('#pvt-results [role="note"]')).toHaveCount(0);
     } finally { await page.close(); }
+  });
+}
+
+
+const LHR = { city:'London, United Kingdom', country:'United Kingdom', code:'GB' };
+const AMS = { city:'Amsterdam, Netherlands', country:'Netherlands', code:'NL' };
+const PAR = { city:'Paris, France', country:'France', code:'FR' };
+const transavia = ['HV','TO','KL'].map(iata=>({iata,name:iata,direct:true,connecting:false,itineraries:[]}));
+for (const lang of ['en','fr','fa']) {
+  test(`${lang}: Transavia is excluded from both UK directions, not mainland Europe`, async ({browser})=>{
+    const page=await open(browser,lang,390,transavia);
+    try {
+      for(const [from,to] of [[LHR,AMS],[AMS,LHR]]) {
+        await plan(page,from,to);
+        for(const id of ['HV','TO']) await expect(page.locator(`.pvj-match-card[data-airline="${id}"]`)).toHaveClass(/pvj-match-blocked/);
+      }
+      await plan(page,AMS,PAR);
+      for(const id of ['HV','TO']) {
+        await expect(page.locator(`.pvj-match-card[data-airline="${id}"]`)).toBeAttached();
+        await expect(page.locator(`.pvj-match-card[data-airline="${id}"]`)).not.toHaveClass(/pvj-match-blocked/);
+      }
+      expect(await overflow(page)).toBeLessThanOrEqual(1);
+    } finally {await page.close();}
   });
 }

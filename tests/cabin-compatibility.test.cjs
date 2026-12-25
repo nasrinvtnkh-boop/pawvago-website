@@ -47,6 +47,16 @@ async function main(){
  run("trip.destination_country='Canada';pet.species='Other'");assert.equal(verdict('VY').status,'Check');
  run("pet.species='Dog';document.documentElement.lang='fa'");
  assert.match(context.renderCabinAirline(airline('A3'),context.getActiveRule(airline('A3')),verdict('A3')),/۵۵ × ۴۰ × ۲۳/);
+ run("pet={id:'p',name:'Dog',species:'Dog',breed:'Beagle',weight_kg:4.5};cabinCarrier={kg:1,length:40,width:28,height:24,type:'soft',comfortable:true};trip.origin_country='United Kingdom';trip.destination_country='Netherlands';document.documentElement.lang='en'");
+ for(const id of ['HV','TO']){
+   assert.equal(verdict(id).status,'Not compatible',id+' GB departure');
+   assert.match(verdict(id).reason,/excludes cabin pets on this route/);
+   assert.ok(airline(id).hold_policy.blocked_countries.includes('GB'));
+ }
+ run("trip.origin_country='Netherlands';trip.destination_country='United Kingdom'");
+ for(const id of ['HV','TO'])assert.equal(verdict(id).status,'Not compatible',id+' GB arrival');
+ run("trip.origin_country='Netherlands';trip.destination_country='France'");
+ for(const id of ['HV','TO'])assert.equal(verdict(id).status,'Compatible',id+' unaffected mainland itinerary');
  assert.equal(context.airlineResult({name:'Unknown'},null).status,'Check');
  console.log('PASS 16 cabin checks: exact combined limit, missing data, overweight, oversize, aircraft variants, breed cap, hard carrier, fit confirmation, GB arrival, species and Persian dimensions.');
 }

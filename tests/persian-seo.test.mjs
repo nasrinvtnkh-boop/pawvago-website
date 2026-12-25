@@ -54,7 +54,9 @@ test('French/English comparison and index reciprocate Persian; Persian size exam
   assert.equal(ld(faDocumentsPage(snap)).inLanguage,'fa');
   assert.match(faDocumentsPage(snap),/همه مدارک زیر برای همه سفرها الزامی نیستند/);
   const sm=buildSitemap([],snap);
-  for(const p of [FA_BASE,FA_CARRIER,FA_DOCS])assert.ok(sm.includes('<loc>'+SITE+p+'</loc><lastmod>'+FA_PAGE_UPDATED+'</lastmod>'));
+  const carrierLastmod=[FA_PAGE_UPDATED,...carrierData(snap).sized.map(r=>r.a.reviewed_on)].filter(Boolean).sort().at(-1);
+  const indexLastmod=[FA_PAGE_UPDATED,snap.reviewed_on].filter(Boolean).sort().at(-1);
+  for(const [p,date] of [[FA_BASE,indexLastmod],[FA_CARRIER,carrierLastmod],[FA_DOCS,FA_PAGE_UPDATED]]) assert.ok(sm.includes('<loc>'+SITE+p+'</loc><lastmod>'+date+'</lastmod>'));
   assert.ok(faIndexPage(snap).includes(FA_DOCS));
 });
 test('Persian routes are handled by existing function; invalid slug is 404 with noindex; uppercase redirects',async()=>{

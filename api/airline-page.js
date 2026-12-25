@@ -226,6 +226,14 @@ function requestPanel(guide, lang) {
 <a class="pva-policy" href="${esc(guide.policy)}" rel="noopener" target="_blank">${lang === 'fr' ? 'Conditions de la compagnie' : 'Official pet policy'} ↗</a></section>`;
 }
 
+// A route-specific exclusion must qualify the general size/acceptance answer.
+function transaviaUkNotice(a, lang) {
+  if (!['HV', 'TO'].includes(a.id) || !a.cabin_blocked_countries?.includes('GB') || !a.hold?.blocked_countries?.includes('GB')) return '';
+  return lang === 'fa' ? 'حمل حیوان خانگی معمولی در کابین و قسمت بار همراه در پروازهای به مقصد یا از مبدأ بریتانیا ممنوع است.'
+    : lang === 'fr' ? 'Les animaux de compagnie ordinaires ne sont acceptés ni en cabine ni en soute sur les vols au départ ou à destination du Royaume-Uni.'
+    : 'Ordinary pets are not accepted in the cabin or checked hold on flights to or from the United Kingdom.';
+}
+
 // Searchable, answer-first FAQs on reviewed airline pages. These are summaries of the existing
 // structured policy, not new airline rules. Documents depend on origin, transit and destination.
 export const AIRLINE_PAGE_UPDATED = '2026-12-24';
@@ -254,7 +262,8 @@ function searchAnswers(a, lang, cabinDims) {
   const docs = ordinaryRefused ? (fr ? 'Les animaux de compagnie ordinaires ne sont pas acceptés en cabine ni en soute comme bagage enregistré. Les chiens d’assistance relèvent de règles distinctes à vérifier auprès de la compagnie.' : 'Ordinary pets are not accepted in the cabin or as checked baggage. Assistance dogs have separate rules; confirm these with the airline.')
     : (fr ? `Les documents nécessaires avec ${n} dépendent du départ, des escales et du pays de destination. Selon le trajet, préparez un passeport ou certificat sanitaire, la preuve de puce et de vaccination antirabique, et tout permis ou test exigé. Confirmez auprès de la compagnie et des autorités avant de réserver.`
       : `Documents for travel with ${n} depend on the departure, transit and destination countries. Depending on the route, you may need a pet passport or health certificate, microchip and rabies vaccination records, and any required permit or test. Confirm with the airline and destination authorities before booking.`);
-  const restrictions = [];
+  const routeNotice = transaviaUkNotice(a, lang);
+  const restrictions = routeNotice ? [routeNotice] : [];
   // Old Etihad data listed the USA in both directions. Keep the question transparent until the route-specific update lands.
   const both = (a.cabin_blocked_countries || []).filter(c => !(a.id === 'EY' && c === 'US'));
   if (a.cabin_allowed === true) {
@@ -273,7 +282,7 @@ function searchAnswers(a, lang, cabinDims) {
   if (ordinaryRefused) restrictions.push(fr ? 'Les animaux de compagnie ordinaires ne sont acceptés ni en cabine ni comme bagage enregistré en soute.' : 'Ordinary pets are not accepted in the cabin or as checked baggage in the hold.');
   restrictions.push(fr ? 'Les conditions peuvent également dépendre de l’espèce, de la race, de la ligne, de l’avion et des correspondances. Vérifiez auprès de la compagnie avant de réserver.' : 'Other conditions can depend on species, breed, route, aircraft and connections. Confirm with the operating airline before booking.');
   return { sizeTitle, questions: [
-    [fr ? `Quelles sont les dimensions du sac de transport en cabine chez ${n} ?` : `What size pet carrier is allowed in the cabin on ${n}?`, [size, sizeExtra].filter(Boolean).join(' ')],
+    [fr ? `Quelles sont les dimensions du sac de transport en cabine chez ${n} ?` : `What size pet carrier is allowed in the cabin on ${n}?`, [routeNotice, size, sizeExtra].filter(Boolean).join(' ')],
     [fr ? `Quels documents pour voyager avec un animal chez ${n} ?` : `What documents are needed to travel with a pet on ${n}?`, docs],
     [fr ? `Quelles sont les restrictions pour les animaux chez ${n} ?` : `What are the pet restrictions on ${n}?`, restrictions.join(' ')]
   ] };
@@ -312,7 +321,9 @@ export function airlinePage(a, snap, lang = 'en') {
   const slug = airlineSlug(a.name);
   const cabinAnswer = a.cabin_allowed === true ? L.aCabinYes(a.name, a.cabin_max_kg, cabinDims) : a.cabin_allowed === false ? L.aCabinNo(a.name) : L.aCabinNp(a.name);
   const holdAnswer = h.allowed === true ? L.aHoldYes(h.max_combined_kg) : h.allowed === false ? L.aHoldNo(a.name) : L.aHoldNp(a.name);
-  const questions = [[L.qCabin(a.name), guide?.cabin || cabinAnswer], [L.qHold(a.name), guide?.hold || holdAnswer]];
+  const routeNotice = transaviaUkNotice(a, lang);
+  const qualify = text => [routeNotice, text].filter(Boolean).join(' ');
+  const questions = [[L.qCabin(a.name), qualify(guide?.cabin || cabinAnswer)], [L.qHold(a.name), qualify(guide?.hold || holdAnswer)]];
   if (guide) questions.push([guide.question, guide.answer]);
   else if (verified && a.reservation_required === true && (a.cabin_allowed === true || h.allowed === true)) {
     questions.push(lang === 'fr'
@@ -333,7 +344,7 @@ export function airlinePage(a, snap, lang = 'en') {
 ${ceased ? `<p class="pva-box"><strong>${esc(L.ceased(a.name, fmtDate(a.ceased_on, L)))}</strong> ${esc(L.seeOthers)}</p>` : ''}
 ${!verified && !ceased ? `<p class="pva-box">${L.unverified}</p>` : ''}
 <div data-pv-evidence>
-<p class="pvp-lead">${esc(guide?.lead || (search ? `${cabinAnswer} ${L.lead(a.name, review)}` : L.lead(a.name, review)))}</p>
+<p class="pvp-lead">${esc(qualify(guide?.lead || (search ? `${cabinAnswer} ${L.lead(a.name, review)}` : L.lead(a.name, review))))}</p>
 ${requestPanel(guide, lang)}
 ${verified && a.reviewed_on ? `<p class="pva-note">${lang === 'fr' ? 'Vérifié le' : 'Reviewed'} <time datetime="${esc(a.reviewed_on)}">${esc(review)}</time></p>` : ''}
 <dl class="pva-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -813,7 +824,8 @@ export function faAirlinePage(a,snap) {
   const sizeAnswer=a.cabin_allowed===false?'حیوان خانگی معمولی در کابین پذیرفته نمی‌شود؛ اندازه ساک مجاز اعلام نشده است.':a.cabin_allowed!==true?'پذیرش در کابین تأیید نشده است. از ایرلاین بپرسید.':`ابعاد اعلام‌شده: ${variants||'اندازه کامل منتشر نشده؛ قبل از خرید کیف از ایرلاین بپرسید'}.${a.cabin_max_kg?' حداکثر وزن مجموع حیوان و کیف: '+a.cabin_max_kg+' کیلوگرم.':''}${linearLimit(a)?' مجموع سه بُعد حداکثر '+linearLimit(a)+' سانتی‌متر.':''} اندازه به‌تنهایی مجوز سفر نیست؛ مسیر، نوع هواپیما و فضای کافی برای حیوان را بررسی کنید.`;
   const refused=a.cabin_allowed===false&&h.allowed===false;
   const docs=refused?'حیوان خانگی معمولی در کابین یا به‌عنوان بار همراه پذیرفته نمی‌شود؛ مقررات سگ کمکی و حمل بار تجاری جداست.':'مدارک به کشور مبدأ، توقف‌ها، مقصد و بازگشت بستگی دارد. بسته به مسیر ممکن است پاسپورت حیوان یا گواهی سلامت، مدرک میکروچیپ و واکسن هاری، آزمایش تیتر، مجوز ورود یا فرم ایرلاین لازم باشد. پیش از رزرو از مرجع رسمی مقصد و ایرلاین تأیید بگیرید.';
-  const exceptions=[];
+  const routeNotice=transaviaUkNotice(a,'fa');
+  const exceptions=routeNotice?[routeNotice]:[];
   if(a.cabin_allowed===true){
     const both=(a.cabin_blocked_countries||[]).filter(c=>!(a.id==='EY'&&c==='US'));
     if(both.length) exceptions.push('مبدأ یا مقصدهای مستثنا: '+faCountryNames(both)+'.');
@@ -829,13 +841,14 @@ export function faAirlinePage(a,snap) {
   if(h.aircraft_only) exceptions.push('حمل در بار فقط با هواپیماهای '+h.aircraft_only+'؛ قبل از رزرو تأیید بگیرید.');
   if(a.nonstop_only) exceptions.push('فقط پرواز بدون توقف.');
   const restrictions=[...exceptions,'همیشه محدودیت گونه، نژاد، توقف و شرکت مجری پرواز را بررسی کنید.'].join(' ');
-  const qas=[[`ابعاد کیف یا ساک حمل پت با ${n} چقدر است؟`,sizeAnswer],[`مدارک سفر حیوان خانگی با ${n} چیست؟`,docs],[`ممنوعیت نژاد و مسیر در ${n} چیست؟`,restrictions]];
+  const qualifiedSize=[routeNotice,sizeAnswer].filter(Boolean).join(' ');
+  const qas=[[`ابعاد کیف یا ساک حمل پت با ${n} چقدر است؟`,qualifiedSize],[`مدارک سفر حیوان خانگی با ${n} چیست؟`,docs],[`ممنوعیت نژاد و مسیر در ${n} چیست؟`,restrictions]];
   const rows=[['سگ و گربه در کابین',faYes(a.cabin_allowed)],['ساک کابین',a.cabin_allowed===true?(variants||'اندازه کامل منتشر نشده'):'—'],['وزن مجموع حیوان و کیف',a.cabin_allowed===true&&a.cabin_max_kg?a.cabin_max_kg+' کیلوگرم':'—'],['قسمت بار همراه',faYes(h.allowed)],['وزن حیوان و باکس در بار',h.allowed===true&&h.max_combined_kg?h.max_combined_kg+' کیلوگرم':'—'],['رزرو قبلی',a.reservation_required===true?'ضروری':a.reservation_required===false?'طبق منبع الزامی نیست':'تأیید کنید']];
   const sources=faSources(a);
   const ld=faFAQ(qas,path,sources);ld.lastReviewed=a.reviewed_on;
   const others=snap.airlines.filter(x=>x.id!==a.id&&x.region===a.region&&faIndexable(x)).slice(0,8);
   return faLayout({title,desc:`قوانین سفر سگ و گربه با ${n}؛ وزن، ابعاد کیف کابین، مدارک، محدودیت نژاد و منابع رسمی.`,path,alternates:related,ld,
-    body:`<h1>${esc(title)}</h1><p class="pvp-lead">${esc(sizeAnswer)}</p><p>آخرین بررسی منبع: ${faTime(a.reviewed_on)}</p><dl class="pva-facts">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><section><h2>جزئیات قوانین ایرلاین</h2><p>${esc(a.notes_fa)}</p></section>${faQuestions(qas)}<p><a href="${FA_DOCS}">راهنمای مدارک سفر پت</a> · <a href="/guides" lang="en">شرایط ورود کشورها (به انگلیسی)</a></p><section><h2>منابع رسمی</h2><ul>${faSourceLinks(sources)}</ul></section>${faCTA(a.id)}<section><h2>ایرلاین‌های دیگر</h2><ul class="fa-list">${others.map(x=>'<li>'+faLink(x)+'</li>').join('')}</ul></section>`});
+    body:`<h1>${esc(title)}</h1><p class="pvp-lead">${esc(qualifiedSize)}</p><p>آخرین بررسی منبع: ${faTime(a.reviewed_on)}</p><dl class="pva-facts">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><section><h2>جزئیات قوانین ایرلاین</h2><p>${esc(a.notes_fa)}</p></section>${faQuestions(qas)}<p><a href="${FA_DOCS}">راهنمای مدارک سفر پت</a> · <a href="/guides" lang="en">شرایط ورود کشورها (به انگلیسی)</a></p><section><h2>منابع رسمی</h2><ul>${faSourceLinks(sources)}</ul></section>${faCTA(a.id)}<section><h2>ایرلاین‌های دیگر</h2><ul class="fa-list">${others.map(x=>'<li>'+faLink(x)+'</li>').join('')}</ul></section>`});
 }
 export function faIndexPage(snap) {
   const list=snap.airlines.filter(faIndexable), title='قوانین ایرلاین‌ها برای سفر با سگ و گربه';
