@@ -5106,7 +5106,7 @@
       "cabin_only": false,
       "reservation_required": true,
       "source": "https://www.transavia.com/help/en-fr/children-pets-groups/pets-on-board/cabin",
-      "notes": "Cabin: pet + soft carrier up to 8 kg, 40 × 30 × 24 cm. Checked hold: up to 75 kg including a rigid crate, 102 × 69 × 76 cm. Flat-faced dogs/cats cannot travel in the hold. Use the policy of the actual operating Transavia carrier; destinations and pet-space booking have separate requirements.",
+      "notes": "Cabin: pet + soft carrier up to 8 kg, 40 × 30 × 24 cm. Checked hold: up to 75 kg including a rigid crate, 102 × 69 × 76 cm. Flat-faced dogs/cats cannot travel in the hold. Use the policy of the actual operating Transavia carrier; destinations and pet-space booking have separate requirements. Ordinary pets are not accepted in the cabin or checked hold on flights to or from the United Kingdom.",
       "hold": {
         "allowed": true,
         "max_combined_kg": 75,
@@ -5119,13 +5119,16 @@
         "source": "https://www.transavia.com/help/en-fr/children-pets-groups/pets-on-board/terms-and-conditions-pets-in-hold",
         "breed_source": "https://www.transavia.com/aide/fr-fr/enfants-animaux-groupes/animaux-de-compagnie-en-avion/animaux-nez-plat",
         "snub_nosed_restricted": true,
-        "notes": "In an IATA-compliant hard kennel; pet and crate combined max 75 kg, crate max 102×69×76 cm. Flat-faced dog/cat breeds not accepted. Route and per-flight hold spots must be confirmed."
+        "notes": "In an IATA-compliant hard kennel; pet and crate combined max 75 kg, crate max 102×69×76 cm. Flat-faced dog/cat breeds not accepted. Route and per-flight hold spots must be confirmed. No ordinary pets on flights to or from the United Kingdom.",
+        "blocked_countries": [
+          "GB"
+        ]
       },
       "region": "Europe",
       "policy_status": "reviewed",
       "cabin_allowed": true,
-      "reviewed_on": "2026-11-16",
-      "notes_fa": "کابین: حیوان و کیف نرم مجموعاً تا ۸ کیلوگرم؛ ۴۰ × ۳۰ × ۲۴ سانتی‌متر. بار: حیوان و باکس سخت مجموعاً تا ۷۵ کیلوگرم؛ ۱۰۲ × ۶۹ × ۷۶ سانتی‌متر. سگ و گربهٔ صورت‌تخت در بار ممنوع‌اند. مقررات شرکت مجری ترانزاویا اعمال می‌شود؛ مقصد و رزرو ظرفیت حیوان الزامات جدا دارند.",
+      "reviewed_on": "2026-12-25",
+      "notes_fa": "کابین: حیوان و کیف نرم مجموعاً تا ۸ کیلوگرم؛ ۴۰ × ۳۰ × ۲۴ سانتی‌متر. بار: حیوان و باکس سخت مجموعاً تا ۷۵ کیلوگرم؛ ۱۰۲ × ۶۹ × ۷۶ سانتی‌متر. سگ و گربهٔ صورت‌تخت در بار ممنوع‌اند. مقررات شرکت مجری ترانزاویا اعمال می‌شود؛ مقصد و رزرو ظرفیت حیوان الزامات جدا دارند. حمل حیوان خانگی معمولی در کابین و قسمت بار همراه در پروازهای به مقصد یا از مبدأ بریتانیا ممنوع است.",
       "short_nosed": {
         "cabin": {
           "status": "eligible",
@@ -5138,7 +5141,12 @@
       },
       "sources": [
         "https://www.transavia.com/help/en-fr/children-pets-groups/pets-on-board/cabin",
-        "https://www.transavia.com/help/en-nl/children-pets-groups/pets-on-board/snub-nosed-pets"
+        "https://www.transavia.com/help/en-nl/children-pets-groups/pets-on-board/snub-nosed-pets",
+        "https://www.transavia.com/help/en-nl/children-pets-groups/pets-on-board/pet-travel-destinations",
+        "https://www.transavia.com/aide/fr-fr/enfants-animaux-groupes/animaux-de-compagnie-en-avion/regles-animaux-compagnie"
+      ],
+      "cabin_blocked_countries": [
+        "GB"
       ]
     },
     {
@@ -5154,7 +5162,7 @@
       "cabin_only": false,
       "reservation_required": true,
       "source": "https://www.transavia.com/help/en-fr/children-pets-groups/pets-on-board/cabin",
-      "notes": "Cabin: pet + soft carrier up to 8 kg, 40 × 30 × 24 cm. Checked hold: up to 75 kg including a rigid crate, 102 × 69 × 76 cm. Flat-faced dogs/cats cannot travel in the hold. Use the policy of the actual operating Transavia carrier; destinations and pet-space booking have separate requirements.",
+      "notes": "Cabin: pet + soft carrier up to 8 kg, 40 × 30 × 24 cm. Checked hold: up to 75 kg including a rigid crate, 102 × 69 × 76 cm. Flat-faced dogs/cats cannot travel in the hold. Use the policy of the actual operating Transavia carrier; destinations and pet-space booking have separate requirements. Ordinary pets are not accepted in the cabin or checked hold on flights to or from the United Kingdom.",
       "hold": {
         "allowed": true,
         "max_combined_kg": 75,
@@ -5167,13 +5175,16 @@
         "source": "https://www.transavia.com/help/en-fr/children-pets-groups/pets-on-board/terms-and-conditions-pets-in-hold",
         "breed_source": "https://www.transavia.com/aide/fr-fr/enfants-animaux-groupes/animaux-de-compagnie-en-avion/animaux-nez-plat",
         "snub_nosed_restricted": true,
-        "notes": "In an IATA-compliant hard kennel; pet and crate combined max 75 kg, crate max 102×69×76 cm. Flat-faced dog/cat breeds not accepted. Route and per-flight hold spots must be confirmed."
+        "notes": "In an IATA-compliant hard kennel; pet and crate combined max 75 kg, crate max 102×69×76 cm. Flat-faced dog/cat breeds not accepted. Route and per-flight hold spots must be confirmed. No ordinary pets on flights to or from the United Kingdom.",
+        "blocked_countries": [
+          "GB"
+        ]
       },
       "region": "Europe",
       "policy_status": "reviewed",
       "cabin_allowed": true,
-      "reviewed_on": "2026-11-16",
-      "notes_fa": "کابین: حیوان و کیف نرم مجموعاً تا ۸ کیلوگرم؛ ۴۰ × ۳۰ × ۲۴ سانتی‌متر. بار: حیوان و باکس سخت مجموعاً تا ۷۵ کیلوگرم؛ ۱۰۲ × ۶۹ × ۷۶ سانتی‌متر. سگ و گربهٔ صورت‌تخت در بار ممنوع‌اند. مقررات شرکت مجری ترانزاویا اعمال می‌شود؛ مقصد و رزرو ظرفیت حیوان الزامات جدا دارند.",
+      "reviewed_on": "2026-12-25",
+      "notes_fa": "کابین: حیوان و کیف نرم مجموعاً تا ۸ کیلوگرم؛ ۴۰ × ۳۰ × ۲۴ سانتی‌متر. بار: حیوان و باکس سخت مجموعاً تا ۷۵ کیلوگرم؛ ۱۰۲ × ۶۹ × ۷۶ سانتی‌متر. سگ و گربهٔ صورت‌تخت در بار ممنوع‌اند. مقررات شرکت مجری ترانزاویا اعمال می‌شود؛ مقصد و رزرو ظرفیت حیوان الزامات جدا دارند. حمل حیوان خانگی معمولی در کابین و قسمت بار همراه در پروازهای به مقصد یا از مبدأ بریتانیا ممنوع است.",
       "short_nosed": {
         "cabin": {
           "status": "eligible",
@@ -5186,7 +5197,12 @@
       },
       "sources": [
         "https://www.transavia.com/help/en-fr/children-pets-groups/pets-on-board/cabin",
-        "https://www.transavia.com/help/en-fr/children-pets-groups/pets-on-board/snub-nosed-pets"
+        "https://www.transavia.com/help/en-fr/children-pets-groups/pets-on-board/snub-nosed-pets",
+        "https://www.transavia.com/help/en-nl/children-pets-groups/pets-on-board/pet-travel-destinations",
+        "https://www.transavia.com/aide/fr-fr/enfants-animaux-groupes/animaux-de-compagnie-en-avion/regles-animaux-compagnie"
+      ],
+      "cabin_blocked_countries": [
+        "GB"
       ]
     },
     {
