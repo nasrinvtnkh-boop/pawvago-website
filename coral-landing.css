@@ -95,3 +95,9 @@ html:root body #homeView :is(#journey-lab,#policy-library,#contact,#businesses,#
  html:root body .site-nav .pv-top-nav :is(summary,.pv-nav-direct){font-size:12px!important;padding:7px 2px!important;gap:2px;min-height:41px;}
  html:root body .site-nav .pv-top-nav summary::after{font-size:10px;}
 }
+
+/* Keep only useful results beside the planner; no decorative route mockup. */
+html:root body #journey-lab .pvj-journey-side:has(.pvj-results > .pvj-result-placeholder:only-child){align-self:start;padding:16px!important;}
+html:root body #journey-lab .pvj-results:has(> .pvj-result-placeholder:only-child){min-height:0!important;}
+html:root body #journey-lab .pvj-result-placeholder:only-child{padding:10px 12px!important;margin:0!important;font-size:14px!important;line-height:1.55!important;}
+html:root body #journey-lab #pvj-results{scroll-margin-top:var(--pv-nav-offset,160px)!important;}
