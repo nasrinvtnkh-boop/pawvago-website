@@ -1927,14 +1927,14 @@
      "title_fr": "Permis d’importation BAHA",
      "en": "Obtain a valid BAHA import permit before travel and meet every condition attached to it.",
      "fr": "Obtenez un permis d’importation BAHA valide avant le départ et respectez toutes les conditions qui y sont attachées.",
-     "source": "https://baha.org.bz/?p=398"
+     "source": "https://baha.org.bz/wp-content/uploads/2021/03/BAHA-pet_import-application-process.pdf"
     },
     {
      "title_en": "Inspection on arrival",
      "title_fr": "Inspection à l’arrivée",
-     "en": "All dogs and cats are inspected at the port of entry. Pets from higher-risk origins (for example screwworm risk from South America) need a veterinary inspection on arrival.",
-     "fr": "Tous les chiens et chats sont inspectés au point d’entrée. Les animaux venant de zones à risque (par exemple le risque de lucilie bouchère depuis l’Amérique du Sud) passent une inspection vétérinaire à l’arrivée.",
-     "source": "https://baha.org.bz/?p=398"
+     "en": "All dogs and cats are inspected at the port of entry. Pets from or transiting areas affected by diseases or pests of quarantine importance (such as screwworm) need a veterinary inspection on arrival.",
+     "fr": "Tous les chiens et chats sont inspectés au point d’entrée. Les animaux venant de zones touchées par des maladies ou des parasites soumis à des mesures de quarantaine (comme la lucilie bouchère), ou y ayant transité, passent une inspection vétérinaire à l’arrivée.",
+     "source": "https://baha.org.bz/wp-content/uploads/2023/01/DOGS-AND-CATS-REVISED-2023.pdf"
     }
    ],
    "reviewed_on": "2026-12-06",
@@ -2060,7 +2060,7 @@
      "en": "Register on MEWA’s Anaam platform and apply for the import permit at least 15 days before shipment. It is valid for 30 days from issue.",
      "fr": "Inscrivez-vous sur la plateforme Anaam du MEWA et demandez le permis d’importation au moins 15 jours avant l’envoi. Il est valable 30 jours à partir de sa délivrance.",
      "source": "https://www.mewa.gov.sa/shareddata/Naama/Documents/%D8%A5%D8%B0%D9%86%20%D8%AF%D8%AE%D9%88%D9%84%20%D9%88%20%D8%AE%D8%B1%D9%88%D8%AC%20%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9%20%282%29%20%281%29.pdf",
-     "source2": "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf"
+     "source2": "https://naama.sa/en/services/details/73d691ac-c9c6-4cb7-9b44-7d210757df76"
     },
     {
      "title_en": "Age, microchip and rabies vaccine",
@@ -2068,7 +2068,7 @@
      "en": "Dogs and cats must be at least 4 months old and identified with an electronic chip, and at least 6 months of rabies-vaccine validity must remain.",
      "fr": "Chiens et chats doivent avoir au moins 4 mois et être identifiés par une puce électronique, et le vaccin antirabique doit rester valable au moins 6 mois.",
      "source": "https://www.mewa.gov.sa/shareddata/Naama/Documents/%D8%A5%D8%B0%D9%86%20%D8%AF%D8%AE%D9%88%D9%84%20%D9%88%20%D8%AE%D8%B1%D9%88%D8%AC%20%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9%20%282%29%20%281%29.pdf",
-     "source2": "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf"
+     "source2": "https://naama.sa/en/services/details/73d691ac-c9c6-4cb7-9b44-7d210757df76"
     },
     {
      "title_en": "Banned dog breeds",
@@ -3548,7 +3548,7 @@
      "en": "Dogs need distemper and parvovirus vaccinations, and cats feline panleukopenia vaccination, before export (UK guidance).",
      "fr": "Les chiens doivent être vaccinés contre la maladie de Carré et la parvovirose, et les chats contre la panleucopénie féline, avant l’exportation (guide britannique).",
      "source": "https://www.us.tzembassy.go.tz/services/import-permit-food-plants-pets-and-animal-products",
-     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-tanzania"
+     "source2": "https://assets.publishing.service.gov.uk/media/66d9ada4561701fa1c214e7a/3129NFG.pdf"
     }
    ],
    "reviewed_on": "2026-12-12"
@@ -4125,7 +4125,7 @@
      "title_fr": "Permis et pays agréés",
      "en": "Every dog and cat needs a single-use import permit from New Caledonia's veterinary service (DAVAR/SIVAP). Under the published protocols, pets must have lived in an approved country (for dogs: France, Germany, Belgium, Switzerland or Sweden) for the 6 months before departure.",
      "fr": "Chaque chien et chat doit avoir un permis d’importation à usage unique délivré par le service vétérinaire de Nouvelle-Calédonie (DAVAR/SIVAP). Selon les protocoles publiés, les animaux doivent avoir vécu dans un pays agréé (pour les chiens : France, Allemagne, Belgique, Suisse ou Suède) pendant les 6 mois précédant le départ.",
-     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_specifique_pour_limportation_en_nouvelle-caledonie_de_chiens_en_provenance_de_pays_approuves_par_lautorite_competente_caledonienne_ou_le_risque_de_rage_est_negligeable.pdf",
      "source2": "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf"
     },
     {
@@ -4133,7 +4133,7 @@
      "title_fr": "Puce, vaccin et titrage antirabiques",
      "en": "The pet needs a microchip and a rabies vaccination (a first vaccination more than 6 months before departure), plus a rabies antibody test of at least 0.5 IU/ml taken more than 3 months and less than 1 year before departure.",
      "fr": "L’animal doit avoir une puce électronique et une vaccination antirabique (une primovaccination plus de 6 mois avant le départ), ainsi qu’un titrage des anticorps antirabiques d’au moins 0,5 UI/ml réalisé plus de 3 mois et moins de 1 an avant le départ.",
-     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_specifique_pour_limportation_en_nouvelle-caledonie_de_chiens_en_provenance_de_pays_approuves_par_lautorite_competente_caledonienne_ou_le_risque_de_rage_est_negligeable.pdf",
      "source2": "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf"
     },
     {
@@ -4141,7 +4141,7 @@
      "title_fr": "Antiparasitaires et analyses",
      "en": "Two internal parasite treatments (within 45 days and within 7 days before departure) and a flea and tick treatment are required; dogs also need blood tests for ehrlichiosis, brucellosis, leishmaniasis and babesiosis.",
      "fr": "Deux traitements contre les parasites internes (dans les 45 jours et dans les 7 jours précédant le départ) et un traitement contre les puces et les tiques sont exigés ; les chiens doivent aussi avoir des analyses de sang pour l’ehrlichiose, la brucellose, la leishmaniose et la babésiose.",
-     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_specifique_pour_limportation_en_nouvelle-caledonie_de_chiens_en_provenance_de_pays_approuves_par_lautorite_competente_caledonienne_ou_le_risque_de_rage_est_negligeable.pdf",
      "source2": "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf"
     },
     {
@@ -4149,7 +4149,7 @@
      "title_fr": "Certificat sanitaire et quarantaine",
      "en": "An official vet signs the health certificate within 7 days before departure. Dogs are quarantined for at least 10 days after arrival.",
      "fr": "Un vétérinaire officiel signe le certificat sanitaire dans les 7 jours précédant le départ. Les chiens sont placés en quarantaine pendant au moins 10 jours après leur arrivée.",
-     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+     "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_specifique_pour_limportation_en_nouvelle-caledonie_de_chiens_en_provenance_de_pays_approuves_par_lautorite_competente_caledonienne_ou_le_risque_de_rage_est_negligeable.pdf",
      "source2": "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf"
     }
    ],
