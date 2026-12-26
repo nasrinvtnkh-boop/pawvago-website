@@ -5601,7 +5601,7 @@
         "max_height_cm": 90
       },
       "notes": "Current main pet page: cabin carrier + pet up to 12 kg, 44 × 30 × 19 cm. Older terms still quote 10 kg; reconfirm applicable allowance. Checked pet + rigid crate up to 45 kg; crate height up to 90 cm, length/width depend on animal. Only dogs/cats; Frontier-operated legs excluded. Breed and route restrictions apply.",
-      "reviewed_on": "2026-12-23",
+      "reviewed_on": "2026-12-26",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
@@ -6140,8 +6140,15 @@
       "pet_entry": {
         "source": "https://glda.gy/wp-content/uploads/2023/10/PROCEDURE-FOR-THE-IMPORTATION-OF-ANIMALS-INTO-GUYANA.pdf",
         "checklist": [
-          "Apply to the Guyana Livestock Development Authority for an import permit and provide the pet’s health and vaccination records. Follow the origin-specific conditions on the issued permit."
-        ]
+          "Apply to the Guyana Livestock Development Agency (GLDA) for an import permit and submit the pet's health and vaccination records; permits take about 3 working days, are valid for 3 months and are single-entry. Conditions are country-specific.",
+          "The pet must travel with a health certificate signed by the Veterinary Authority of the country of origin. Give the GLDA Animal Health Unit 24 hours' notice before arrival.",
+          "Veterinary staff inspect the pet at the port of entry and may require quarantine (tests at the owner's expense). Import duty is charged by the Guyana Revenue Authority."
+        ],
+        "extra_sources": [
+          "https://agriculture.gov.gy/2016/06/27/procedure-for-the-importation-of-animals-into-guyana/",
+          "https://agriculture.gov.gy/2016/06/27/general-provisions/"
+        ],
+        "reviewed_on": "2026-12-26"
       }
     },
     {
@@ -6476,9 +6483,16 @@
       "pet_entry": {
         "source": "https://www.govt.lc/services/veterinary-import-permit",
         "checklist": [
-          "Apply for a veterinary import permit before travel. Check the supporting conditions for your departure country."
+          "Apply to Veterinary Services for a veterinary import permit in advance of travel (fee EC$45, about 2 business days); the pet must already meet the import conditions when you apply. Pets arriving without a permit or failing the conditions are refused entry or euthanised.",
+          "Microchip (ISO 11784/11785, or bring your own reader) and rabies vaccination with an inactivated vaccine at least one month before export; carry a veterinary health certificate from the exporting country's Veterinary Authority.",
+          "Pets from countries not on Saint Lucia's rabies-free list (Category 2) need a rabies antibody blood test (at least 0.5 IU/ml) at an approved laboratory, taken 30 days after vaccination, and cannot enter until 3 months after the blood sample. Pets from listed rabies-free countries must have lived there for at least 3 months.",
+          "Notify Veterinary Services of the port of entry, date, time and flight at least 3 days before arrival; the pet must travel directly to Saint Lucia."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-st-lucia"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-st-lucia",
+        "extra_sources": [
+          "https://www.govt.lc/media.govt.lc/www/resources/publications/conditions-for-dogs-cats-2018.pdf"
+        ],
+        "reviewed_on": "2026-12-26"
       }
     },
     {
