@@ -323,20 +323,42 @@ export function airlinePage(a, snap, lang = 'en') {
   const holdAnswer = h.allowed === true ? L.aHoldYes(h.max_combined_kg) : h.allowed === false ? L.aHoldNo(a.name) : L.aHoldNp(a.name);
   const routeNotice = transaviaUkNotice(a, lang);
   const qualify = text => [routeNotice, text].filter(Boolean).join(' ');
+  const ita = verified && a.id === 'AZ' && !guide && a.reservation_required && h.allowed && a.cabin_allowed;
   const questions = [[L.qCabin(a.name), qualify(guide?.cabin || cabinAnswer)], [L.qHold(a.name), qualify(guide?.hold || holdAnswer)]];
   if (guide) questions.push([guide.question, guide.answer]);
-  else if (verified && a.reservation_required === true && (a.cabin_allowed === true || h.allowed === true)) {
+  else if (!ita && verified && a.reservation_required === true && (a.cabin_allowed === true || h.allowed === true)) {
     questions.push(lang === 'fr'
       ? [`Dois-je réserver à l’avance pour mon animal avec ${a.name} ?`,
          `Oui. ${a.name} exige une réservation pour votre animal. Avant d’acheter votre billet, vérifiez auprès de la compagnie qu’il reste une place pour votre animal sur ce vol.`]
       : [`Do I need to book ahead for my pet on ${a.name}?`,
          `Yes. ${a.name} requires an advance reservation for your pet. Before buying your ticket, ask the airline to confirm space for your pet on your flight.`]);
   }
+  const booking = ita ? (lang === 'fr' ? {
+    title: 'ITA Airways avec un chien ou un chat en cabine ou en soute',
+    desc: 'Comment réserver une place pour votre animal sur ITA Airways ? Vérifiez le poids, préparez les dimensions du sac ou de la caisse et contactez la compagnie.',
+    question: 'Quand réserver pour mon animal sur un vol des États-Unis vers l’Italie ?',
+    answer: 'ITA Airways recommande de réserver le transport au moins 48 heures avant le départ. Les places sont limitées en cabine comme en soute. Avant d’acheter un billet non remboursable, demandez si une place est disponible sur le vol choisi.',
+    example: 'Exemple pour New York – Rome',
+    script: '« Je souhaite voyager avec mon chien en soute sur le vol [numéro] du [date]. Le poids total avec la caisse et la nourriture est de [kg]. La caisse mesure [L × l × h] cm. Pouvez-vous vérifier la disponibilité et me préciser comment obtenir une confirmation écrite pour ce vol ? »',
+    cta: 'Vérifier mon itinéraire avec ITA Airways'
+  } : {
+    title: 'ITA Airways pet booking for dogs and cats in cabin or hold',
+    desc: 'Flying with a dog or cat on ITA Airways? Check weight limits, see when to request pet space and use a sample booking question for New York to Rome.',
+    question: 'When should I book pet travel from the US to Italy?',
+    answer: 'ITA Airways recommends reserving pet transport at least 48 hours before departure. Space is limited in both the cabin and the hold. Before buying a nonrefundable ticket, ask whether space is available on your specific flight.',
+    example: 'What to ask for a New York to Rome flight',
+    script: '“I’d like to bring my dog in the hold on flight [number] on [date]. My dog, crate and food weigh [kg] in total. The crate measures [L × W × H] cm. Can you check availability and tell me how to get written confirmation for this flight?”',
+    cta: 'Check my ITA Airways route'
+  }) : null;
+  if (booking) {
+    sources.push('https://www.ita-airways.com/lhg/us/en/o-d/c-c/usa-italy');
+    questions.push([booking.question, booking.answer]);
+  }
   const search = verified ? searchAnswers(a, lang, cabinDims) : null;
   if (search) questions.push(...search.questions);
   const home = lang === 'fr' ? '/fr/' : '/';
   // Free-text notes exist in English only: shown on the English page.
-  const heading = guide?.title || L.h1(a.name);
+  const heading = guide?.title || booking?.title || L.h1(a.name);
   const review = fmtDate(a.reviewed_on, L);
   const notes = !guide && lang === 'en' && a.notes ? `<section class="pva-box"><h2>${esc(L.details)}</h2><p>${esc(a.notes)}</p></section>` : '';
   const body = `<nav class="pvp-crumbs"><a href="${home}">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(a.name)}</nav>
@@ -345,7 +367,8 @@ ${ceased ? `<p class="pva-box"><strong>${esc(L.ceased(a.name, fmtDate(a.ceased_o
 ${!verified && !ceased ? `<p class="pva-box">${L.unverified}</p>` : ''}
 <div data-pv-evidence>
 <p class="pvp-lead">${esc(qualify(guide?.lead || (search ? `${cabinAnswer} ${L.lead(a.name, review)}` : L.lead(a.name, review))))}</p>
-${requestPanel(guide, lang)}
+${requestPanel(guide, lang)}${booking ? `
+<section class="pva-box"><h2>${esc(booking.example)}</h2><p>${esc(booking.script)}</p><a class="pva-cta" href="${home}#journey-lab?airline=AZ">${esc(booking.cta)}</a><p class="pva-note">${esc(L.confirm(a.name))}</p></section>` : ''}
 ${verified && a.reviewed_on ? `<p class="pva-note">${lang === 'fr' ? 'Vérifié le' : 'Reviewed'} <time datetime="${esc(a.reviewed_on)}">${esc(review)}</time></p>` : ''}
 <dl class="pva-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 ${notes}
@@ -373,7 +396,7 @@ ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul cla
   });
   const cabinD = a.cabin_allowed === true ? L.dCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.dNoCabin : L.dCabinNp;
   const holdD = h.allowed === true ? L.dHoldYes : h.allowed === false ? L.dHoldNo : L.dHoldNp;
-  return layout({ lang, title: guide?.title || search?.sizeTitle || L.title(a.name), desc: guide?.desc || L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, faPath: faIndexable(a) ? FA_BASE+'/'+slug : null, body, jsonld: ld,
+  return layout({ lang, title: guide?.title || booking?.title || search?.sizeTitle || L.title(a.name), desc: guide?.desc || booking?.desc || L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, faPath: faIndexable(a) ? FA_BASE+'/'+slug : null, body, jsonld: ld,
     scripts: verified ? '<script src="/source-brief.js?v=1" defer></script>' : '',
     robots: verified ? 'index,follow' : 'noindex,follow' });
 }
