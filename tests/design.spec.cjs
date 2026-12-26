@@ -19,11 +19,10 @@ async function signInForTest(page) {
 test('hero states the brand promise and the account CTA opens sign-up', async ({ page }) => {
   await page.goto('/');
   const h1 = page.getByRole('heading', { level: 1 });
-  await expect(h1).toContainText('Travel the world');
-  await expect(h1).toContainText('with your best friend.');
+  await expect(h1).toHaveText('Your personal pet travel assistant');
   await expect(page.locator('.hero-copy .eyebrow')).toContainText('AI-powered personal assistant for pet travel');
   await expect(page.locator('.pv-hero-cta')).toHaveAttribute('href', '#journey-lab');
-  await expect(page.locator('.pv-hero-photo')).toHaveAttribute('alt', /Titi/);
+  await expect(page.locator('.pv-coral-globe')).toHaveAttribute('alt', /globe/);
   expect(await page.locator('[id="beta"], #betaForm').count()).toBe(0);
   await page.locator('#signupBtn').click();
   await expect(page.locator('#authModal')).toBeVisible();
@@ -35,10 +34,10 @@ test('hero states the brand promise and the account CTA opens sign-up', async ({
 test('navigation and on-page anchors work', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('nav[aria-label="Main navigation"] a');
-  await expect(links).toHaveCount(5);
+  await expect(links).toHaveCount(6);
   for (const item of await links.all()) {
     const href = await item.getAttribute('href');
-    if (href === '/places') continue; // the pet places directory is its own page
+    if (['/places','/airlines','/about'].includes(href)) continue; // the pet places directory is its own page
     expect(href).toMatch(/^#[\w-]+$/);
     await expect(page.locator(href)).toHaveCount(1);
   }
@@ -94,12 +93,12 @@ test('brand colours, typography and SEO metadata are present', async ({ page }) 
     const s = getComputedStyle(n); return { bg: s.backgroundColor, color: s.color };
   });
   // Teal theme: teal main button with white text on a white header and hero.
-  expect(cta.bg).toBe('rgb(31, 111, 120)');
+  expect(cta.bg).toBe('rgb(185, 54, 41)');
   expect(cta.color).toBe('rgb(255, 255, 255)');
   const nav = await page.locator('.site-nav').evaluate(n => getComputedStyle(n).backgroundColor);
-  expect(nav).toMatch(/^rgba?\(255, 255, 255/);
+  expect(nav).toBe('rgb(255, 249, 242)');
   const title = await page.locator('.pv-hero-band h1').evaluate(n => getComputedStyle(n).color);
-  expect(title).toBe('rgb(20, 38, 61)');
+  expect(title).toBe('rgb(37, 30, 41)');
 });
 
 test('save preview screenshots at desktop and mobile sizes', async ({ browser }) => {
@@ -151,7 +150,7 @@ test('travel tools are visible and the airline directory opens on demand', async
 test('airline rules search is for members: visitors are sent to the public airline pages', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#airline-directory')).toBeHidden();
-  await page.locator('.pv-hero-secondary').click();
+  await page.locator('.pv-coral-features a[href="/airlines"]').click();
   await expect(page).toHaveURL(/\/airlines$/);
 });
 
@@ -274,7 +273,7 @@ test('dashboard: the logo and the browser Back button return to the home page', 
 test('wide screens show the menu links in the header bar; narrow screens keep the Menu button', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  for (const href of ['#journey-lab', '/places', '#how', '#mobile-app', '#contact']) {
+  for (const href of ['#journey-lab', '/airlines', '/places', '#businesses', '/about', '#contact']) {
     await expect(page.locator(`.site-nav .desktop-nav a[href="${href}"]`)).toBeVisible();
   }
   await expect(page.locator('.site-nav .pv-menu-toggle')).toBeHidden();
@@ -286,7 +285,7 @@ test('wide screens show the menu links in the header bar; narrow screens keep th
   expect(fits).toBe(true);
   await page.setViewportSize({ width: 1100, height: 900 });
   await expect(page.locator('.site-nav .pv-menu-toggle')).toBeVisible();
-  await expect(page.locator('.site-nav .desktop-nav a[href="#how"]')).toBeHidden();
+  await expect(page.locator('.site-nav .desktop-nav a[href="#businesses"]')).toBeHidden();
 });
 
 test('keyboard visitors can open and close the airline directory', async ({ page }) => {
@@ -329,11 +328,11 @@ test('switching to Persian turns the page right-to-left and back', async ({ page
   await page.locator('.pv-language-menu summary').click();
   await page.getByRole('button', { name: 'پارسی' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.locator('.hero h1')).toContainText('همراه بهترین دوستتان.');
+  await expect(page.locator('.hero h1')).toContainText('دستیار شخصی سفر با حیوان خانگی');
   await page.locator('.pv-language-menu summary').click();
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  await expect(page.locator('.hero h1')).toContainText('with your best friend.');
+  await expect(page.locator('.hero h1')).toContainText('Your personal pet travel assistant');
 });
 
 test('places link and exact city input work on mobile, and a pending signup keeps the French route', async ({page}) => {
@@ -407,4 +406,28 @@ test('places link and exact city input work on mobile, and a pending signup keep
   await page.locator('#pvj-form .pvj-submit').click();
   await expect.poll(() => page.evaluate(() => window.fixtureRows.trips?.destination_country)).toBe('Armenia');
   expect(await page.evaluate(() => localStorage.getItem('pawvago:pending-journey:v1'))).toBeNull();
+});
+
+test('coral first-screen assistant shortcut leads to usable guest planner without opening login', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await expect(page.locator('.pv-coral-prompt')).toBeVisible();
+  await page.locator('.pv-coral-prompt').click();
+  await expect(page.locator('#pvj-heading')).toBeInViewport();
+  await expect(page.locator('#pvj-origin-city')).toBeVisible();
+  await expect(page.locator('#authModal')).toBeHidden();
+});
+
+test('French and Persian landing are localized without horizontal overflow',async({browser})=>{
+  for (const [path,lang,heading] of [['/fr/','fr','Votre assistant de voyage avec un animal'],['/?hl=fa','fa','دستیار شخصی سفر با حیوان خانگی']]) {
+    const page=await browser.newPage({viewport:{width:360,height:800},reducedMotion:'reduce'});
+    try {
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang',lang);
+      await expect(page.locator('.hero h1')).toHaveText(heading);
+      await expect(page.locator('.pv-coral-prompt')).toBeVisible();
+      await expect(page.locator('.pv-coral-feature')).toHaveCount(3);
+      expect(await page.locator('html').evaluate(e=>e.scrollWidth-e.clientWidth)).toBeLessThanOrEqual(2);
+    } finally { await page.close(); }
+  }
 });
