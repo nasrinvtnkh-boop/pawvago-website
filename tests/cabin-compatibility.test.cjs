@@ -57,6 +57,13 @@ async function main(){
  for(const id of ['HV','TO'])assert.equal(verdict(id).status,'Not compatible',id+' GB arrival');
  run("trip.origin_country='Netherlands';trip.destination_country='France'");
  for(const id of ['HV','TO'])assert.equal(verdict(id).status,'Compatible',id+' unaffected mainland itinerary');
+ run("pet={id:'p',species:'Dog',breed:'Maltese',weight_kg:9};cabinCarrier={kg:1,length:55,width:40,height:23,type:'soft',comfortable:true};trip.origin_country='Italy';trip.destination_country='Italy';document.documentElement.lang='en'");
+ assert.equal(run("dashboardListedHoldBreed(airlineData.find(a=>a.id==='AZ').hold_policy)"),true);
+ assert.equal(run('petIsShortNosed()'),false);
+ assert.equal(verdict('AZ').status,'Compatible');
+ assert.match(context.renderCabinAirline(airline('AZ'),context.getActiveRule(airline('AZ')),verdict('AZ')),/12 kg/);
+ run("trip.destination_country='France'");assert.equal(verdict('AZ').status,'Not compatible');
+ run("pet.breed='Labrador'");assert.equal(run("dashboardListedHoldBreed(airlineData.find(a=>a.id==='AZ').hold_policy)"),false);
  assert.equal(context.airlineResult({name:'Unknown'},null).status,'Check');
  console.log('PASS 16 cabin checks: exact combined limit, missing data, overweight, oversize, aircraft variants, breed cap, hard carrier, fit confirmation, GB arrival, species and Persian dimensions.');
 }

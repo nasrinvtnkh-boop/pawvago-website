@@ -24,18 +24,18 @@ async function open(browser, lang, width = 390, routeAirlines = airlines) {
   await page.waitForFunction(() => window.PawVagoMembers && document.querySelector('#pvj-from')?.options.length > 10);
   return page;
 }
-async function plan(page, from, to, placement = 'auto') {
-  await page.evaluate(([a, b, where]) => {
+async function plan(page, from, to, placement = 'auto', animal = {species:'cat',breed:'Siamese',weight:'4'}) {
+  await page.evaluate(([a, b, where, pet]) => {
     const set = (id, value) => { document.getElementById(id).value = value; };
     set('pvj-origin-city', a.city); set('pvj-from', a.code);
     set('pvj-dest-city', b.city); set('pvj-to', b.code);
-    set('pvj-date', '2027-05-10'); set('pvj-species', 'cat'); set('pvj-breed', 'Siamese'); set('pvj-weight', '4');
+    set('pvj-date', '2027-05-10'); set('pvj-species', pet.species); set('pvj-breed', pet.breed); set('pvj-weight', pet.weight);
     document.querySelector('input[name="pvj-mode"][value="air"]').checked = true;
     document.querySelector(`input[name="pvj-placement"][value="${where}"]`).checked = true;
     const form = document.getElementById('pvj-from').form;
     form.dispatchEvent(new Event('pawvago:restore'));
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-  }, [from, to, placement]);
+  }, [from, to, placement, animal]);
   await expect(page.locator('#pvj-air-box .pvj-match-card').first()).toBeAttached();
 }
 const overflow = page => page.locator('html').evaluate(el => el.scrollWidth - el.clientWidth);
@@ -176,5 +176,27 @@ for (const lang of ['en','fr','fa']) {
       }
       expect(await overflow(page)).toBeLessThanOrEqual(1);
     } finally {await page.close();}
+  });
+}
+
+
+const ROM = {city:'Rome, Italy',country:'Italy',code:'IT'};
+const MIL = {city:'Milan, Italy',country:'Italy',code:'IT'};
+const itaRoutes = [{iata:'AZ',name:'ITA Airways',direct:true,connecting:false,itineraries:[]}];
+for(const lang of ['en','fr','fa']){
+  test(`${lang}: ITA hold breed exclusion and domestic-only cabin weight on mobile`,async({browser})=>{
+    const page=await open(browser,lang,390,itaRoutes);
+    const card=page.locator('.pvj-match-card[data-airline="AZ"]');
+    try{
+      await plan(page,NY,ROM,'hold',{species:'dog',breed:'Maltese',weight:'4'});
+      await expect(card).toHaveClass(/pvj-match-blocked/);
+      await plan(page,NY,ROM,'hold',{species:'dog',breed:'Labrador',weight:'4'});
+      await expect(card).not.toHaveClass(/pvj-match-blocked/);
+      await plan(page,NY,ROM,'cabin',{species:'dog',breed:'Maltese',weight:'9'});
+      await expect(card).toHaveClass(/pvj-match-blocked/);
+      await plan(page,MIL,ROM,'cabin',{species:'dog',breed:'Maltese',weight:'9'});
+      await expect(card).not.toHaveClass(/pvj-match-blocked/);
+      expect(await overflow(page)).toBeLessThanOrEqual(1);
+    }finally{await page.close();}
   });
 }

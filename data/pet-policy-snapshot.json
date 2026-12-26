@@ -3018,25 +3018,100 @@
       "policy_status": "reviewed",
       "cabin_allowed": true,
       "cabin_max_kg": 8,
-      "dimensions_cm": null,
-      "source": "https://www.ita-airways.com/gh/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin",
+      "dimensions_cm": [
+        55,
+        40,
+        23
+      ],
+      "source": "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin",
       "hold": {
         "allowed": true,
         "max_combined_kg": 75,
         "dimensions_cm": null,
-        "source": "https://www.ita-airways.com/en_it/fly-ita/organize-your-trip/pets/pets-transportation.html",
+        "source": "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-as-cargo",
         "requires_hard_crate": true,
-        "notes": "Pet in the hold (AVIH): pet, crate and food up to 75 kg."
+        "notes": "Checked hold (AVIH): total up to 75 kg including crate and food; crate size varies by aircraft. No new bookings for brachycephalic dogs or cats from 26 October 2025, including the airline's named breeds. Existing confirmed bookings from before that date are grandfathered; check exact itinerary with ITA.",
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "snub_nosed_restricted": true,
+        "breed_source": "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-as-cargo",
+        "excluded_breeds": {
+          "dog": [
+            "Affenpinscher",
+            "American Pit Bull Terrier",
+            "American Staffordshire Terrier",
+            "Bichon Frise",
+            "Boston Terrier",
+            "Boxer",
+            "Brussels Griffon",
+            "Bulldog",
+            "Bullmastiff",
+            "Cane Corso",
+            "Cavalier King Charles Spaniel",
+            "Chihuahua apple-headed",
+            "Chow Chow",
+            "Dogo Argentino",
+            "Dogue de Bordeaux",
+            "English Mastiff",
+            "French Bulldog",
+            "Japanese Chin",
+            "King Charles Spaniel",
+            "Lhasa Apso",
+            "Maltese",
+            "Neapolitan Mastiff",
+            "Newfoundland",
+            "Pekingese",
+            "Presa Canario",
+            "Pug",
+            "Shar-Pei",
+            "Shih Tzu",
+            "Silky Terrier",
+            "Tibetan Spaniel",
+            "Valley Bulldog",
+            "Yorkshire Terrier"
+          ],
+          "cat": [
+            "Burmese",
+            "Exotic Shorthair",
+            "Persian",
+            "Himalayan"
+          ]
+        }
       },
-      "notes": "Dogs and cats only (from 1 December 2025), at least 3 months old. Cabin: soft carrier under the seat; pet, carrier and food up to 8 kg on international flights (12 kg on flights within Italy). Hold: up to 75 kg including crate. 'Large Dog On Board' (up to 30 kg) only on selected domestic flights.",
+      "notes": "Dogs and cats only, at least 3 months old. Standard soft cabin carrier: 55 × 40 × 23 cm (118 cm total); animal, carrier and food up to 8 kg international or 12 kg within Italy. Checked hold: up to 75 kg including crate and food, dimensions depend on aircraft; no new AVIH bookings for brachycephalic or ITA-listed breeds, including Shih Tzu, Persian and Maltese, since 26 October 2025. Book at least 48 hours before departure; confirm aircraft, exact dimensions and space. Bring the required cabin transport form in duplicate. Large Dog On Board is separate and available only on selected domestic flights.",
       "soft_carrier": true,
       "reservation_required": true,
-      "notes_fa": "فقط سگ و گربه، حداقل ۳ ماهه. کابین: کیف نرم زیر صندلی؛ مجموع حیوان، کیف و غذا تا ۸ کیلوگرم در پروازهای بین‌المللی (۱۲ کیلوگرم داخل ایتالیا). بار: تا ۷۵ کیلوگرم با باکس.",
+      "notes_fa": "فقط سگ و گربه حداقل ۳ ماهه. کیف نرم استاندارد کابین: ۵۵ × ۴۰ × ۲۳ سانتی‌متر (مجموع ۱۱۸). مجموع حیوان، کیف و غذا تا ۸ کیلوگرم در پرواز بین‌المللی و ۱۲ کیلوگرم داخل ایتالیا. بار همراه تا ۷۵ کیلوگرم با باکس و غذا؛ ابعاد باکس به هواپیما بستگی دارد. از ۲۶ اکتبر ۲۰۲۵ رزرو جدید بار همراه برای نژادهای پوزه‌کوتاه و نژادهای فهرست رسمی، از جمله شیتزو، پرشین و مالتیز ممنوع است. دست‌کم ۴۸ ساعت قبل رزرو و شرایط هواپیما و ظرفیت را تأیید کنید؛ فرم کابین در دو نسخه لازم است. خدمات سگ بزرگ جداگانه و فقط در برخی پروازهای داخلی است.",
       "sources": [
-        "https://www.ita-airways.com/gh/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin",
-        "https://www.ita-airways.com/en_it/fly-ita/organize-your-trip/pets/pets-transportation.html"
+        "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin",
+        "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-as-cargo",
+        "https://www.ita-airways.com/it/it/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin.html",
+        "https://www.ita-airways.com/it/it/book-and-prepare/other-requests/travelling-with-pets/pets-as-cargo.html",
+        "https://www.ita-airways.com/it/en/book-and-prepare/other-requests/travelling-with-pets/pet-transportation-charges"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-26",
+      "cabin_max_linear_cm": 118,
+      "cabin_domestic_weight_limit": {
+        "country": "IT",
+        "max_combined_kg": 12
+      },
+      "cabin_species": [
+        "dog",
+        "cat"
+      ],
+      "reservation_hours": 48,
+      "short_nosed": {
+        "cabin": {
+          "status": "eligible",
+          "source": "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin"
+        },
+        "hold": {
+          "status": "blocked",
+          "source": "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-as-cargo"
+        }
+      }
     },
     {
       "id": "JL",
