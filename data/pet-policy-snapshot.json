@@ -4693,13 +4693,13 @@
       "cabin_allowed": false,
       "cabin_max_kg": null,
       "dimensions_cm": null,
-      "source": "https://www.singaporeair.com/fr_FR/fr/travel-info/special-assistance/travelling-with-pets/",
+      "source": "https://www.singaporeair.com/en_UK/sg/travel-info/special-assistance/travelling-with-pets/",
       "hold": {
         "allowed": true,
         "max_combined_kg": 32,
         "dimensions_cm": null,
         "requires_hard_crate": true,
-        "source": "https://www.singaporeair.com/fr_FR/fr/travel-info/special-assistance/travelling-with-pets/",
+        "source": "https://www.singaporeair.com/en_UK/sg/travel-info/special-assistance/travelling-with-pets/",
         "snub_nosed_restricted": null,
         "blocked_destinations": [
           "HK"
@@ -4714,12 +4714,12 @@
       "route_rule": "confirm_operating_route",
       "notes_fa": "حیوان خانگی معمولی در بارِ هواپیمای واجد شرایط یا کارگو سفر می‌کند. بار تحویلی تا ۳۲ کیلوگرم مجموعاً؛ در بوئینگ ۷۳۷ ارائه نمی‌شود. ارتفاع باکس، نژاد و مسیر را بررسی کنید. نژادهای پوزه‌کوتاه سگ در بار پذیرفته نمی‌شوند.",
       "sources": [
-        "https://www.singaporeair.com/fr_FR/fr/travel-info/special-assistance/travelling-with-pets/"
+        "https://www.singaporeair.com/en_UK/sg/travel-info/special-assistance/travelling-with-pets/"
       ],
       "short_nosed": {
         "hold": {
           "status": "restricted",
-          "source": "https://www.singaporeair.com/fr_FR/fr/travel-info/special-assistance/travelling-with-pets/",
+          "source": "https://www.singaporeair.com/en_UK/sg/travel-info/special-assistance/travelling-with-pets/",
           "excluded_breeds": {
             "dog": [
               "affenpinscher",
@@ -5391,23 +5391,23 @@
         "dimensions_cm": [
           121,
           81,
-          88
+          86
         ],
-        "source": "https://www.tuifly.be/nl/faq/huisdieren/mag-ik-mijn-hond-kat-meenemen",
+        "source": "https://www.tuifly.be/en/faq/pets/what-are-conditions-transporting-pets-baggage-compartment",
         "requires_hard_crate": true,
         "snub_nosed_restricted": true,
-        "notes": "Hold: crate up to 121 × 81 × 88 cm; two pets of max 14 kg each may share. Snub-nosed breeds cabin only. No hold pets on Freebird-operated flights."
+        "notes": "Hold: crate up to 121 × 81 × 86 cm; up to two compatible pets may share; confirm with TUI fly. Snub-nosed breeds cabin only. No hold pets on Freebird-operated flights."
       },
-      "notes": "Cabin (limited flights within Europe; not on long-haul): one dog or cat per passenger, at least 12 weeks old, in a waterproof bag up to 50 × 35 × 30 cm, pet and bag up to 8 kg; window seat required. Hold: crate up to 121 × 81 × 88 cm; snub-nosed breeds not accepted in the hold.",
+      "notes": "Cabin (limited flights within Europe; not on long-haul): one dog or cat per passenger, at least 12 weeks old, in a waterproof bag up to 50 × 35 × 30 cm, pet and bag up to 8 kg; window seat required. Hold: crate up to 121 × 81 × 86 cm; snub-nosed breeds not accepted in the hold.",
       "cabin_species": [
         "dog",
         "cat"
       ],
       "reservation_required": true,
-      "notes_fa": "کابین (فقط برخی پروازهای اروپایی): یک سگ یا گربه، حداقل ۱۲ هفته، کیف تا ۵۰ × ۳۵ × ۳۰ سانتی‌متر و ۸ کیلوگرم. بار: باکس تا ۱۲۱ × ۸۱ × ۸۸؛ پوزه‌کوتاه فقط کابین.",
+      "notes_fa": "کابین (فقط برخی پروازهای اروپایی): یک سگ یا گربه، حداقل ۱۲ هفته، کیف تا ۵۰ × ۳۵ × ۳۰ سانتی‌متر و ۸ کیلوگرم. بار: باکس تا ۱۲۱ × ۸۱ × ۸۶؛ پوزه‌کوتاه فقط کابین.",
       "sources": [
         "https://www.tuifly.be/en/faq/pets/can-i-bring-my-dog-or-cat-cabine",
-        "https://www.tuifly.be/nl/faq/huisdieren/mag-ik-mijn-hond-kat-meenemen"
+        "https://www.tuifly.be/en/faq/pets/what-are-conditions-transporting-pets-baggage-compartment"
       ],
       "reviewed_on": "2026-12-06"
     },
@@ -6779,10 +6779,14 @@
       "name": "Belize",
       "region": "Central America",
       "pet_entry": {
-        "source": "https://baha.org.bz/?p=398",
+        "source": "https://baha.org.bz/wp-content/uploads/2021/03/BAHA-pet_import-application-process.pdf",
+        "extra_sources": [
+          "https://baha.org.bz/wp-content/uploads/2023/01/DOGS-AND-CATS-REVISED-2023.pdf",
+          "https://baha.org.bz/animal-health/"
+        ],
         "checklist": [
           "Obtain a valid BAHA import permit before travel and meet every condition attached to it.",
-          "All dogs and cats are inspected at the port of entry. Pets from higher-risk origins (for example screwworm risk from South America) need a veterinary inspection on arrival."
+          "All dogs and cats are inspected at the port of entry. Pets from or transiting areas affected by diseases or pests of quarantine importance (such as screwworm) need a veterinary inspection on arrival."
         ],
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-belize",
         "us_checklist": [
@@ -7066,7 +7070,7 @@
         ],
         "reviewed_on": "2026-12-18",
         "extra_sources": [
-          "https://www.mewa.gov.sa/en/InformationCenter/DocsCenter/RulesLibrary/Docs/Pet%20import%20mechanism.pdf"
+          "https://naama.sa/en/services/details/73d691ac-c9c6-4cb7-9b44-7d210757df76"
         ]
       }
     },
@@ -7513,7 +7517,7 @@
         "source": "https://dpss.gov.ua/mizhnarodne-spivrobitnictv/veterinariya-ta-bezpechnist/vimogi-do-nekomercijnogo-peremishchennya-tvarin/v-ukrainu",
         "extra_sources": [
           "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ukraine",
-          "https://dpss.gov.ua/mizhnarodne-spivrobitnictv/veterinariya-ta-bezpechnist/sertifikati-na-import-v-ukrayin"
+          "https://dpss.gov.ua/mizhnarodne-spivrobitnictv/veterinariya-ta-bezpechnist/sertifikati-na-import-v-ukrayinu/zrazki-sertifikativ"
         ],
         "checklist": [
           "Carry an official health certificate on Ukraine's model; pets must have an ISO-compliant microchip.",
@@ -7881,7 +7885,8 @@
         "reviewed_on": "2026-12-12",
         "extra_sources": [
           "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-tanzania",
-          "https://assets.publishing.service.gov.uk/media/654259d9d36c91000d935baf/3129NFG.pdf"
+          "https://assets.publishing.service.gov.uk/media/66d9ada4561701fa1c214e7a/3129NFG.pdf",
+          "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-tanzania-certificate-3129"
         ]
       }
     },
@@ -8123,7 +8128,7 @@
       "name": "New Caledonia",
       "region": "Oceania",
       "pet_entry": {
-        "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_chiens_-_pays_ou_le_risque_est_negligeable.pdf",
+        "source": "https://davar.gouv.nc/sites/default/files/atoms/files/protocole_specifique_pour_limportation_en_nouvelle-caledonie_de_chiens_en_provenance_de_pays_approuves_par_lautorite_competente_caledonienne_ou_le_risque_de_rage_est_negligeable.pdf",
         "checklist": [
           "Every dog and cat needs a single-use import permit from New Caledonia's veterinary service (DAVAR/SIVAP). Under the published protocols, pets must have lived in an approved country (for dogs: France, Germany, Belgium, Switzerland or Sweden) for the 6 months before departure.",
           "The pet needs a microchip and a rabies vaccination (a first vaccination more than 6 months before departure), plus a rabies antibody test of at least 0.5 IU/ml taken more than 3 months and less than 1 year before departure.",
@@ -8133,7 +8138,7 @@
         "reviewed_on": "2026-12-12",
         "extra_sources": [
           "https://davar.gouv.nc/sites/default/files/atoms/files/chats_i.ct_.fr_.04_23.pdf",
-          "https://davar.gouv.nc/node/25700"
+          "https://davar.gouv.nc/importations-exportations-importations-animaux-et-produits-animaux/les-chiens-et-chats"
         ]
       }
     }
