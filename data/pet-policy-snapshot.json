@@ -1873,13 +1873,20 @@
         "requires_hard_crate": true,
         "notes": "Pet and crate over 8 kg and up to 50 kg in the hold; up to two pets of max 14 kg each per crate. Over 50 kg: cargo."
       },
-      "notes": "Cabin: one animal per passenger, at least 2 months old and microchipped, pet and carrier up to 8 kg; book at least 72 hours before departure. Hold: up to 50 kg including crate; above that, cargo.",
+      "notes": "Cabin dogs and cats: one pet per passenger, minimum 2 months and microchipped; soft container with the sum of length, width and height at most 115 cm, must fit under the seat. Maximum 8 kg including carrier. No ordinary pets in cabin to/from Mauritius. Hold: rigid crate, up to 50 kg including crate; above that freight. Book at least 72 hours ahead. Health certificate issued less than 5 days before departure, with extra timing requirements for Abidjan; check official destination rules and mandatory carrier form.",
       "reservation_required": true,
-      "notes_fa": "کابین: یک حیوان، حداقل ۲ ماهه با میکروچیپ، حیوان و کیف تا ۸ کیلوگرم؛ رزرو دست‌کم ۷۲ ساعت قبل. بار: تا ۵۰ کیلوگرم با باکس.",
+      "notes_fa": "کابین سگ و گربه: یک حیوان، حداقل ۲ ماهه، میکروچیپ؛ کیف نرم با مجموع طول، عرض و ارتفاع حداکثر ۱۱۵ سانتی‌متر و قابل قرار گرفتن زیر صندلی. مجموع حیوان و کیف تا ۸ کیلوگرم. مبدأ و مقصد موریس در کابین ممنوع است. بار: باکس سخت تا ۵۰ کیلوگرم. رزرو دست‌کم ۷۲ ساعت قبل؛ گواهی سلامت کمتر از ۵ روز و ضوابط ویژه ابیجان، فرم و مقررات مقصد را بررسی کنید.",
       "sources": [
-        "https://www.flycorsair.com/en/information/before-flight/transport-animal"
+        "https://www.flycorsair.com/en/information/before-flight/transport-animal",
+        "https://www.flycorsair.com/fr/information/avant-voyage/animaux-de-compagnie"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-26",
+      "cabin_max_linear_cm": 115,
+      "reservation_hours": 72,
+      "soft_carrier": true,
+      "cabin_blocked_countries": [
+        "MU"
+      ]
     },
     {
       "id": "OU",
@@ -2520,8 +2527,12 @@
       "policy_status": "reviewed",
       "cabin_allowed": true,
       "cabin_max_kg": 8,
-      "dimensions_cm": null,
-      "source": "https://us.frenchbee.com/en/organize-my-trip/before-the-flight/animals",
+      "dimensions_cm": [
+        43,
+        35,
+        20
+      ],
+      "source": "https://www.frenchbee.com/en/organize-my-trip/before-the-flight/animals",
       "hold": {
         "allowed": true,
         "max_combined_kg": 75,
@@ -2529,21 +2540,75 @@
         "source": "https://www.frenchbee.com/sites/default/files/flatten_pdf_642d1d6b40255_279657f63f68a7b0519505d5a75ba092_642d1d6672c9d.pdf",
         "requires_hard_crate": true,
         "snub_nosed_restricted": true,
-        "notes": "Rigid plastic or fibreglass crate; up to 75 kg on transatlantic flights. Brachycephalic animals are not accepted in the hold."
+        "notes": "Rigid plastic or fibreglass crate; up to 75 kg on transatlantic flights. Brachycephalic animals are not accepted in the hold.",
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "breed_source": "https://www.frenchbee.com/en/organize-my-trip/before-the-flight/animals",
+        "excluded_breeds": {
+          "dog": [
+            "Affenpinscher",
+            "Boston Terrier",
+            "Boxer",
+            "Bulldog",
+            "Bullmastiff",
+            "Cane Corso",
+            "Pug",
+            "Chow Chow",
+            "Mastiff",
+            "Presa Canario",
+            "Tibetan Spaniel",
+            "Japanese Spaniel",
+            "English Toy Spaniel",
+            "King Charles Spaniel",
+            "Brussels Griffon",
+            "Lhasa Apso",
+            "Neapolitan Mastiff",
+            "Pekingese",
+            "Petit Brabançon",
+            "Shih Tzu",
+            "Shar Pei",
+            "Staffordshire Bull Terrier",
+            "American Bully"
+          ],
+          "cat": [
+            "Burmese",
+            "Exotic Shorthair",
+            "Himalayan",
+            "Persian"
+          ]
+        }
       },
-      "notes": "Dogs and cats only. Cabin: one pet per passenger in a soft bag under the seat, up to 8 kg including the bag. Hold: rigid crate, up to 75 kg on transatlantic flights; short-nosed breeds not accepted in the hold. Book at least 48 hours before departure.",
+      "notes": "Dogs and cats only, at least 8 weeks old. Cabin: one pet per passenger, soft bag 43 × 35 × 20 cm, total 8 kg. Hold: rigid crate up to 75 kg on transatlantic flights; confirm route and crate. Current cabin and hold sections exclude short-nosed breeds (including Shih Tzu and Persian); older wording on the same page about cabin bulldogs conflicts, so do not assume acceptance. No pet transport to/from Papeete. Request at least 48 hours before departure; check space and conformity form.",
       "cabin_species": [
         "dog",
         "cat"
       ],
       "soft_carrier": true,
       "reservation_required": true,
-      "notes_fa": "فقط سگ و گربه. کابین: کیف نرم زیر صندلی، تا ۸ کیلوگرم. بار: باکس سخت تا ۷۵ کیلوگرم در پروازهای فراآتلانتیک؛ نژاد پوزه‌کوتاه در بار ممنوع. رزرو دست‌کم ۴۸ ساعت قبل.",
+      "notes_fa": "فقط سگ و گربه حداقل ۸ هفته. کابین: یک حیوان، کیف نرم ۴۳ × ۳۵ × ۲۰ سانتی‌متر، مجموع ۸ کیلوگرم. بار: باکس سخت تا ۷۵ کیلوگرم در مسیرهای فراآتلانتیک. بخش‌های فعلی قوانین کابین و بار، نژادهای پوزه‌کوتاه از جمله شیتزو و پرشین را نمی‌پذیرند؛ متن قدیمی همان صفحه متفاوت است، تأیید کتبی بگیرید. رفت‌وبرگشت پاپیته ممنوع است. رزرو دست‌کم ۴۸ ساعت قبل، با بررسی فرم و ظرفیت.",
       "sources": [
+        "https://www.frenchbee.com/en/organize-my-trip/before-the-flight/animals",
+        "https://www.frenchbee.com/fr/preparer-voyage/avant-le-vol/animaux",
+        "https://support.frenchbee.com/hc/fr/articles/4408189999633-Quel-type-de-sac-pour-mon-animal-en-cabine",
         "https://us.frenchbee.com/en/organize-my-trip/before-the-flight/animals",
         "https://www.frenchbee.com/sites/default/files/flatten_pdf_642d1d6b40255_279657f63f68a7b0519505d5a75ba092_642d1d6672c9d.pdf"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-26",
+      "cabin_snub_restricted": true,
+      "cabin_snub_nosed_allowed": false,
+      "reservation_hours": 48,
+      "short_nosed": {
+        "cabin": {
+          "status": "blocked",
+          "source": "https://www.frenchbee.com/en/organize-my-trip/before-the-flight/animals"
+        },
+        "hold": {
+          "status": "blocked",
+          "source": "https://www.frenchbee.com/en/organize-my-trip/before-the-flight/animals"
+        }
+      }
     },
     {
       "id": "F9",
@@ -4747,7 +4812,7 @@
         "https://www.skyexpress.gr/en/sky-experience/sky-pets/live-animal-acceptance",
         "https://www.skyexpress.gr/fr/sky-experience/sky-pets/live-animal-acceptance"
       ],
-      "reviewed_on": "2026-12-22",
+      "reviewed_on": "2026-12-26",
       "reservation_hours": 24,
       "cabin_blocked_countries": [
         "GB"

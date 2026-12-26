@@ -1198,7 +1198,7 @@ function cabinRuleResult(airline, rule) {
   if (!(weight > 0)) return wait('Pet weight is missing.', 'وزن حیوان وارد نشده است.');
   const breed = String(pet?.breed || '').toLowerCase().replace(/[-_]/g, ' ');
   const snub = petIsShortNosed();
-  if (breedIsRestricted(breed, rule.breed_restrictions) || (snub && rule.cabin_snub_nosed_allowed === false)) return fail('This breed is excluded from the published cabin policy.', 'این نژاد طبق قوانین منتشرشده در کابین پذیرفته نمی‌شود.');
+  if (breedIsRestricted(breed, rule.breed_restrictions) || (rule.cabin_snub_nosed_allowed === false && (snub || dashboardListedHoldBreed(airline.hold_policy)))) return fail('This breed is excluded from the published cabin policy.', 'این نژاد طبق قوانین منتشرشده در کابین پذیرفته نمی‌شود.');
   const max = snub && Number(rule.cabin_snub_max_kg) > 0 ? Number(rule.cabin_snub_max_kg) : dashboardCabinMax(airline,rule);
   const petMax = Number(rule.max_pet_weight_kg);
   if (petMax > 0 && weight > petMax) return fail('Pet weight exceeds the pet-only limit.', 'وزن خود حیوان از سقف مجاز بیشتر است.');

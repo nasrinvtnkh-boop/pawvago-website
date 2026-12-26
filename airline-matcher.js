@@ -75,6 +75,7 @@
     if (airline.cabin_allowed === false) return reject("The airline does not accept ordinary pets in the passenger cabin.");
     if (Array.isArray(airline.cabin_species) && p.species && !airline.cabin_species.includes(p.species))
       return reject("The published cabin policy does not accept this type of pet.");
+    if (airline.cabin_snub_restricted===true && listedHoldBreed(airline,p.species,p.breed)) return reject("The published cabin policy excludes this breed.");
     if (p.snub && (airline.cabin_snub_restricted===true || shortNosedPolicy(airline,"cabin",p.species,p.breed).status==="blocked")) return reject("The published cabin policy excludes short-nosed breeds.");
     if (!confirmRoute && cabinRouteBlocked(airline,p)) return reject("The published cabin policy excludes this country pair; check the airline's route restrictions.");
     if (airline.cabin_allowed !== true) return {kind:"review",reasons:["Cabin pet acceptance has not been confirmed in PawVago."],max,method:"cabin"};
