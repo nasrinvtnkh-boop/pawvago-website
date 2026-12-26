@@ -29,7 +29,23 @@
   window.addEventListener("scroll", updateHeader, { passive: true });
 
   // Accessible navigation drawer on every screen size.
-  if (nav) {
+  if (nav?.classList.contains("pv-top-nav")) {
+    const groups = [...nav.querySelectorAll("details")];
+    const closeGroups = except => groups.forEach(group => { if (group !== except) group.open = false; });
+    groups.forEach(group => {
+      group.addEventListener("toggle", () => { if (group.open) closeGroups(group); });
+      group.querySelectorAll("a").forEach(link => link.addEventListener("click", () => closeGroups()));
+    });
+    document.addEventListener("click", e => { if (!nav.contains(e.target)) closeGroups(); });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const open = groups.find(group => group.open);
+      if (open) { closeGroups(); open.querySelector("summary").focus(); }
+    });
+    const setOffset = () => document.documentElement.style.setProperty("--pv-nav-offset", `${header.offsetHeight + 12}px`);
+    setOffset();
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(setOffset).observe(header);
+  } else if (nav) {
     nav.id = "pv-main-menu";
     const toggle = document.createElement("button");
     toggle.className = "pv-menu-toggle";

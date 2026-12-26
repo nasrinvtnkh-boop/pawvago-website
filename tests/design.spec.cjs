@@ -19,11 +19,10 @@ async function signInForTest(page) {
 test('hero states the brand promise and the account CTA opens sign-up', async ({ page }) => {
   await page.goto('/');
   const h1 = page.getByRole('heading', { level: 1 });
-  await expect(h1).toContainText('Travel the world');
-  await expect(h1).toContainText('with your best friend.');
+  await expect(h1).toHaveText('Your personal pet travel assistant');
   await expect(page.locator('.hero-copy .eyebrow')).toContainText('AI-powered personal assistant for pet travel');
   await expect(page.locator('.pv-hero-cta')).toHaveAttribute('href', '#journey-lab');
-  await expect(page.locator('.pv-hero-photo')).toHaveAttribute('alt', /Titi/);
+  await expect(page.locator('.pv-coral-globe')).toHaveAttribute('alt', /globe/);
   expect(await page.locator('[id="beta"], #betaForm').count()).toBe(0);
   await page.locator('#signupBtn').click();
   await expect(page.locator('#authModal')).toBeVisible();
@@ -35,30 +34,37 @@ test('hero states the brand promise and the account CTA opens sign-up', async ({
 test('navigation and on-page anchors work', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('nav[aria-label="Main navigation"] a');
-  await expect(links).toHaveCount(5);
-  for (const item of await links.all()) {
-    const href = await item.getAttribute('href');
-    if (href === '/places') continue; // the pet places directory is its own page
-    expect(href).toMatch(/^#[\w-]+$/);
+  const expected = ['#journey-lab','/guides','/verified-trip-file','/airlines','/pet-friendly-airlines','/which-airlines-take-my-pet','/airline-pet-carrier-size','#policy-library','/fa/airlines','/places','#businesses','#contact','#how','/about','/mentions-legales','/privacy'];
+  await expect(links).toHaveCount(expected.length);
+  expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')).sort())).toEqual([...expected].sort());
+  for (const href of expected.filter(href => href.startsWith('#'))) {
     await expect(page.locator(href)).toHaveCount(1);
   }
-  await page.locator('.pv-hero-cta').click();
+  await page.locator('.pv-top-nav details').first().locator('summary').click();
+  await page.locator('.pv-top-nav a[href="#journey-lab"]').click();
   await expect(page.locator('#journey-lab')).toBeVisible();
   await expect(page.locator('#pvj-heading')).toBeInViewport();
   await expect(page.locator('#journey-invite')).toBeHidden();
 });
 
-test('mobile menu opens and closes accessibly', async ({ page }) => {
+test('mobile categories are always visible and submenus close accessibly', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const toggle = page.locator('.pv-menu-toggle');
-  await expect(toggle).toBeVisible();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('.desktop-nav')).toBeVisible();
+  const nav = page.locator('.pv-top-nav');
+  await expect(nav).toBeVisible();
+  await expect(page.locator('.pv-menu-toggle')).toHaveCount(0);
+  const group = nav.locator('details').first();
+  const summary = group.locator('summary');
+  await expect(summary).toBeVisible();
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(group).toHaveAttribute('open', '');
+  await expect(group.locator('a[href="/guides"]')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(group).not.toHaveAttribute('open', '');
+  await expect(summary).toBeFocused();
+  await nav.locator('details').nth(1).locator('summary').click();
+  await expect(nav.locator('a[href="/airline-pet-carrier-size"]')).toBeVisible();
 });
 
 test('hero content and main CTA stay inside the viewport at every width', async ({ browser }) => {
@@ -94,12 +100,14 @@ test('brand colours, typography and SEO metadata are present', async ({ page }) 
     const s = getComputedStyle(n); return { bg: s.backgroundColor, color: s.color };
   });
   // Teal theme: teal main button with white text on a white header and hero.
-  expect(cta.bg).toBe('rgb(31, 111, 120)');
+  expect(cta.bg).toBe('rgb(185, 54, 41)');
   expect(cta.color).toBe('rgb(255, 255, 255)');
   const nav = await page.locator('.site-nav').evaluate(n => getComputedStyle(n).backgroundColor);
-  expect(nav).toMatch(/^rgba?\(255, 255, 255/);
+  expect(nav).toBe('rgb(255, 249, 242)');
   const title = await page.locator('.pv-hero-band h1').evaluate(n => getComputedStyle(n).color);
-  expect(title).toBe('rgb(20, 38, 61)');
+  expect(title).toBe('rgb(37, 30, 41)');
+  const headingSize=await page.locator('.hero h1').evaluate(n=>parseFloat(getComputedStyle(n).fontSize));
+  expect(headingSize).toBeLessThanOrEqual(40);
 });
 
 test('save preview screenshots at desktop and mobile sizes', async ({ browser }) => {
@@ -151,7 +159,7 @@ test('travel tools are visible and the airline directory opens on demand', async
 test('airline rules search is for members: visitors are sent to the public airline pages', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#airline-directory')).toBeHidden();
-  await page.locator('.pv-hero-secondary').click();
+  await page.locator('.pv-coral-features a[href="/airlines"]').click();
   await expect(page).toHaveURL(/\/airlines$/);
 });
 
@@ -271,22 +279,20 @@ test('dashboard: the logo and the browser Back button return to the home page', 
   await expect(page.locator('#homeView')).toHaveClass(/active/);
 });
 
-test('wide screens show the menu links in the header bar; narrow screens keep the Menu button', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  for (const href of ['#journey-lab', '/places', '#how', '#mobile-app', '#contact']) {
-    await expect(page.locator(`.site-nav .desktop-nav a[href="${href}"]`)).toBeVisible();
+test('top categories fit every screen and keep all tool links', async ({ page }) => {
+  for (const width of [1440, 1100, 768, 390, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const nav = page.locator('.site-nav .pv-top-nav');
+    await expect(nav).toBeVisible();
+    await expect(nav.locator(':scope > details > summary, :scope > a')).toHaveCount(5);
+    await expect(page.locator('.pv-menu-toggle')).toHaveCount(0);
+    for (const href of ['#journey-lab','/airlines','/places','#businesses','/about','#contact','/guides','/airline-pet-carrier-size','/verified-trip-file']) {
+      await expect(nav.locator(`a[href="${href}"]`)).toHaveCount(1);
+    }
+    const fits = await nav.evaluate(n => [...n.querySelectorAll(':scope > details > summary, :scope > a')].every(a => { const r = a.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth+1 && r.width > 0; }));
+    expect(fits, String(width)).toBe(true);
   }
-  await expect(page.locator('.site-nav .pv-menu-toggle')).toBeHidden();
-  const fits = await page.evaluate(() => {
-    const links = [...document.querySelectorAll('.site-nav .desktop-nav a')].map(a => a.getBoundingClientRect());
-    const picker = document.querySelector('.site-nav .pv-language-picker').getBoundingClientRect();
-    return Math.max(...links.map(r => r.right)) < picker.left;
-  });
-  expect(fits).toBe(true);
-  await page.setViewportSize({ width: 1100, height: 900 });
-  await expect(page.locator('.site-nav .pv-menu-toggle')).toBeVisible();
-  await expect(page.locator('.site-nav .desktop-nav a[href="#how"]')).toBeHidden();
 });
 
 test('keyboard visitors can open and close the airline directory', async ({ page }) => {
@@ -329,11 +335,11 @@ test('switching to Persian turns the page right-to-left and back', async ({ page
   await page.locator('.pv-language-menu summary').click();
   await page.getByRole('button', { name: 'پارسی' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.locator('.hero h1')).toContainText('همراه بهترین دوستتان.');
+  await expect(page.locator('.hero h1')).toContainText('دستیار شخصی سفر با حیوان خانگی');
   await page.locator('.pv-language-menu summary').click();
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  await expect(page.locator('.hero h1')).toContainText('with your best friend.');
+  await expect(page.locator('.hero h1')).toContainText('Your personal pet travel assistant');
 });
 
 test('places link and exact city input work on mobile, and a pending signup keeps the French route', async ({page}) => {
@@ -407,4 +413,43 @@ test('places link and exact city input work on mobile, and a pending signup keep
   await page.locator('#pvj-form .pvj-submit').click();
   await expect.poll(() => page.evaluate(() => window.fixtureRows.trips?.destination_country)).toBe('Armenia');
   expect(await page.evaluate(() => localStorage.getItem('pawvago:pending-journey:v1'))).toBeNull();
+});
+
+test('coral first-screen assistant shortcut leads to usable guest planner without opening login', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await expect(page.locator('.pv-coral-prompt')).toBeVisible();
+  await page.locator('.pv-coral-prompt').click();
+  await expect(page.locator('#pvj-heading')).toBeInViewport();
+  await expect(page.locator('#pvj-origin-city')).toBeVisible();
+  await expect(page.locator('#authModal')).toBeHidden();
+});
+
+test('French and Persian landing are localized without horizontal overflow',async({browser})=>{
+  for (const [path,lang,heading] of [['/fr/','fr','Votre assistant de voyage avec un animal'],['/?hl=fa','fa','دستیار شخصی سفر با حیوان خانگی']]) {
+    const page=await browser.newPage({viewport:{width:360,height:800},reducedMotion:'reduce'});
+    try {
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang',lang);
+      await expect(page.locator('.hero h1')).toHaveText(heading);
+      await expect(page.locator('.pv-coral-prompt')).toBeVisible();
+      await expect(page.locator('.pv-coral-feature')).toHaveCount(3);
+      expect(await page.locator('html').evaluate(e=>e.scrollWidth-e.clientWidth)).toBeLessThanOrEqual(2);
+    } finally { await page.close(); }
+  }
+});
+
+test('compact footer retains legal links and opens localized travel links on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/fr/');
+  const footer = page.locator('.pv-compact-footer');
+  await expect(footer.locator('.pv-footer-legal a[href="/confidentialite"]')).toBeVisible();
+  const tools = footer.locator('details').first();
+  await expect(tools).not.toHaveAttribute('open', '');
+  await tools.locator('summary').click();
+  await expect(tools).toHaveAttribute('open', '');
+  await expect(tools.locator('a[href="/fa/airlines"]')).toHaveText('Règles des compagnies (en persan)');
+  await expect(tools.locator('a[href="/fr/taille-sac-animal-avion"]')).toBeVisible();
+  await expect(footer.locator('a[href="https://www.youtube.com/@pawvagotravel"]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1)).toBe(true);
 });
