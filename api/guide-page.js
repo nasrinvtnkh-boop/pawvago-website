@@ -292,6 +292,9 @@ ${relatedLinks(lang)}
   return layout({ lang, title: L.title(c), desc: L.desc(c), path, body, jsonld: ld, brief: true });
 }
 
+// Shortcuts to useful existing destination guides without generating duplicate landing pages.
+export const GUIDE_SEARCH_LINK_UPDATED = '2026-12-26';
+const GUIDE_SEARCH_LINKS = { en: ['ME','BA','MD','AM','MK','PH'], fr: ['SA','SN','CI','MD','GE','NO'] };
 export function guidesIndex(data, lang = 'en') {
   const L = T[lang];
   const nameOf = c => cap(bare(lang === 'fr' ? c.name_fr : c.name_en));
@@ -299,15 +302,17 @@ export function guidesIndex(data, lang = 'en') {
   const byCode = code => { const c = data.countries.find(x => x.code === code); return c ? hrefOf(c) : GUIDE_BASE[lang]; };
   const link = c => `<a href="${hrefOf(c)}">${esc(nameOf(c))}</a>`;
   const list = [...data.countries].sort((a, b) => nameOf(a).localeCompare(nameOf(b), lang));
+  const quick = GUIDE_SEARCH_LINKS[lang].map(code => list.find(c => c.code === code)).filter(Boolean);
   const eu = list.filter(c => c.system === 'EU'), others = list.filter(c => c.system !== 'EU');
   const dates = list.map(c => guideDates(c, data));
-  const seen = dates.map(d => d.reviewed).sort(), modified = dates.map(d => d.modified).sort().at(-1);
+  const seen = dates.map(d => d.reviewed).sort(), modified = [...dates.map(d => d.modified), GUIDE_SEARCH_LINK_UPDATED].sort().at(-1);
   const official = c => { const u = rulesOf(c, lang, data)[0]?.source; return u ? `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(host(u))}</a>` : L.none; };
   const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › ${esc(L.home)}</nav>
 <h1>${esc(L.idxH1)}</h1><p class="pvp-lead">${esc(L.idxLead)}</p>
 <p class="pva-note">${esc(L.idxDates(list.length, day(seen[0], lang), day(seen.at(-1), lang)))}</p>
 <p class="pvg-plan"><a class="pva-cta" href="${plannerHref(lang)}">${esc(L.plan)}</a> <small>${esc(L.planNote)}</small></p>
 <p><a href="#eu">${esc(L.idxEuH)}</a> · <a href="#other">${esc(L.idxOtherH)}</a></p>
+${quick.length ? `<section aria-labelledby="pvg-priority-links"><h2 id="pvg-priority-links">${lang === 'fr' ? 'Guides de voyage : préparer les formalités par destination' : 'Quick links to destination entry requirements'}</h2><ul class="pva-list">${quick.map(c => `<li><a href="${hrefOf(c)}">${esc(lang === 'fr' ? `Voyager avec un animal : ${nameOf(c)}` : `Pet entry requirements: ${nameOf(c)}`)}</a></li>`).join('')}</ul></section>` : ''}
 <h2>${esc(L.idxWhenH)}</h2><ul>${L.idxWhen(byCode).map(x => `<li>${x}</li>`).join('')}</ul>
 ${eu.length ? `<h2 id="eu">${esc(L.idxEuH)}</h2><p>${esc(L.idxEuP)} <a href="${esc(data.sources.EU)}" rel="noopener" target="_blank">${esc(host(data.sources.EU))}</a></p>
 ${table(L.idxEuCols, eu.map(c => [link(c), esc(c.tapeworm ? L.twYes : L.twNo), esc(c.young_animals_allowed ? L.youngYes : L.youngNo), esc((c.extra || []).map(r => r[`title_${lang}`]).join('. ') || L.none), timeTag(guideDates(c, data).reviewed, lang)]), L.idxEuH)}` : ''}
