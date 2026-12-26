@@ -49,3 +49,27 @@ test('home page leads to the size checker and the country guides', async ({ page
   await expect(links.filter({ hasText: 'Compare pet carrier sizes' })).toHaveAttribute('href', '/airline-pet-carrier-size');
   await expect(links.filter({ hasText: 'Pet travel guides by country' })).toHaveAttribute('href', '/guides');
 });
+
+for(const [id,lang] of [['BF','fr'],['SS','fr'],['GQ','en']]){
+  test(`${id} priority search landing leads directly to preselected planner on mobile`,async({browser,baseURL})=>{
+    const {airlinePage}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+    const carrier=snapshot.airlines.find(a=>a.id===id);
+    const page=await browser.newPage({viewport:{width:390,height:844}});
+    try{
+      await page.route('**/*',route=>{
+        const u=new URL(route.request().url());
+        if(u.origin!==baseURL)return route.abort();
+        if(u.pathname==='/priority-search')return route.fulfill({contentType:'text/html',body:airlinePage(carrier,snapshot,lang)});
+        if(u.pathname.startsWith('/api/'))return route.fulfill({json:{results:[]}});
+        return route.continue();
+      });
+      await page.goto(baseURL+'/priority-search');
+      const cta=page.locator('a[href*="#journey-lab"]');
+      await expect(cta).toBeVisible();
+      expect(await cta.evaluate(a=>Boolean(a.compareDocumentPosition(document.querySelector('.pva-facts')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+      await cta.click();
+      await expect(page.locator('#pvj-airline-name')).toHaveValue(carrier.name);
+      await expect(page.locator('#journey-lab')).toBeInViewport();
+    }finally{await page.close();}
+  });
+}

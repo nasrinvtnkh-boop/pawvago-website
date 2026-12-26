@@ -251,6 +251,17 @@ function itaHoldNotice(a, lang) {
     : 'Since 26 October 2025, new checked-hold (AVIH) bookings are prohibited for brachycephalic and ITA-listed breeds, including Shih Tzu, Persian and Maltese.';
 }
 export const AIRLINE_PAGE_UPDATED = '2026-12-24';
+const priorityTravelPage = a => ['BF','SS','GQ'].includes(a.id) && a.policy_status==='reviewed';
+function priorityCarrierTitle(a, lang) {
+  if (a.id==='BF') return lang==='fr'?'French bee : animaux en cabine ou soute, sac 43 × 35 × 20 cm':'French bee pet policy: cabin carrier 43 × 35 × 20 cm and hold';
+  if (a.id==='SS') return lang==='fr'?'Corsair : animaux en cabine ou soute, sac 115 cm au total':'Corsair pet policy: cabin, hold, 115 cm combined carrier limit';
+  return '';
+}
+function priorityCarrierNotice(a, lang) {
+  if (a.id==='BF') return lang==='fa'?'فرنچ بی نژادهای پوزه‌کوتاه را در کابین و بار نمی‌پذیرد؛ متن قدیمی درباره بولداگ متفاوت است، تأیید کتبی بگیرید. رفت‌وبرگشت پاپیته ممنوع است.':lang==='fr'?'French bee exclut les races brachycéphales en cabine et en soute dans ses rubriques actuelles ; une ancienne mention sur les bouledogues diffère, demandez une confirmation écrite. Pas de transport animal vers ou depuis Papeete.':'French bee’s current cabin and hold sections exclude short-nosed breeds; older bulldog wording differs, so seek written confirmation. No pet transport to or from Papeete.';
+  if (a.id==='SS') return lang==='fa'?'کیف نرم کابین: مجموع سه بُعد تا ۱۱۵ سانتی‌متر، باید زیر صندلی جا شود. پروازهای به یا از موریس در کابین مجاز نیستند.':'fr'===lang?'Sac souple : somme des trois dimensions 115 cm maximum, sous le siège. Cabine interdite vers ou depuis Maurice.':'Soft carrier: maximum combined dimensions 115 cm, fitting under the seat. Cabin pets excluded to or from Mauritius.';
+  return '';
+}
 function searchAnswers(a, lang, cabinDims) {
   const fr = lang === 'fr', n = a.name, h = a.hold || {};
   const ordinaryRefused = a.cabin_allowed === false && h.allowed === false;
@@ -259,11 +270,12 @@ function searchAnswers(a, lang, cabinDims) {
     return [...new Set(codes || [])].map(c => names.of(c) || c).join(', ');
   };
   const singleSize = a.cabin_allowed === true && !a.cabin_dimension_variants?.length && Array.isArray(a.dimensions_cm) && a.dimensions_cm.length === 3 ? dims(a.dimensions_cm) : null;
-  const sizeTitle = a.cabin_allowed === true && cabinDims ? (fr
+  const sizeTitle = priorityCarrierTitle(a,lang) || (a.cabin_allowed === true && cabinDims ? (fr
     ? `${n} : dimensions du sac en cabine${singleSize ? ` (${singleSize})` : ' selon le vol'}`
-    : `${n} pet carrier size${singleSize ? ` (${singleSize})` : ' by aircraft'} and cabin rules`) : null;
+    : `${n} pet carrier size${singleSize ? ` (${singleSize})` : ' by aircraft'} and cabin rules`) : null);
   const size = a.cabin_allowed === false ? (fr ? `${n} ne publie pas de taille autorisée pour un animal de compagnie en cabine, car ce transport n’est pas accepté.` : `${n} does not accept ordinary pets in the cabin, so there is no approved cabin bag size for them.`)
     : a.cabin_allowed !== true ? (fr ? 'La possibilité de voyager avec un animal en cabine doit être confirmée auprès de la compagnie.' : 'Confirm whether ordinary pets are accepted in the cabin directly with the airline.')
+    : a.id==='SS' && a.cabin_max_linear_cm ? (fr ? 'La compagnie publie une limite cumulée de 115 cm, et non trois longueurs individuelles.' : 'The airline publishes a 115 cm combined limit, not three separate dimensions.')
     : cabinDims ? (fr ? `Les dimensions publiées par ${n} sont : ${cabinDims}.` : `The published cabin carrier limits for ${n} are: ${cabinDims}.`)
     : (fr ? `${n} ne publie pas de dimensions complètes dans notre référence. Demandez les limites du vol avant tout achat.` : `Our reviewed reference has no complete cabin carrier dimensions for ${n}. Ask the airline about your flight before buying a bag.`);
   const sizeExtra = a.cabin_allowed === true ? [
@@ -277,7 +289,7 @@ function searchAnswers(a, lang, cabinDims) {
     : (fr ? `Les documents nécessaires avec ${n} dépendent du départ, des escales et du pays de destination. Selon le trajet, préparez un passeport ou certificat sanitaire, la preuve de puce et de vaccination antirabique, et tout permis ou test exigé. Confirmez auprès de la compagnie et des autorités avant de réserver.`
       : `Documents for travel with ${n} depend on the departure, transit and destination countries. Depending on the route, you may need a pet passport or health certificate, microchip and rabies vaccination records, and any required permit or test. Confirm with the airline and destination authorities before booking.`);
   const routeNotice = transaviaUkNotice(a, lang);
-  const restrictions = [routeNotice,itaHoldNotice(a,lang)].filter(Boolean);
+  const restrictions = [routeNotice,itaHoldNotice(a,lang),priorityCarrierNotice(a,lang)].filter(Boolean);
   // Old Etihad data listed the USA in both directions. Keep the question transparent until the route-specific update lands.
   const both = (a.cabin_blocked_countries || []).filter(c => !(a.id === 'EY' && c === 'US'));
   if (a.cabin_allowed === true) {
@@ -296,7 +308,7 @@ function searchAnswers(a, lang, cabinDims) {
   if (ordinaryRefused) restrictions.push(fr ? 'Les animaux de compagnie ordinaires ne sont acceptés ni en cabine ni comme bagage enregistré en soute.' : 'Ordinary pets are not accepted in the cabin or as checked baggage in the hold.');
   restrictions.push(fr ? 'Les conditions peuvent également dépendre de l’espèce, de la race, de la ligne, de l’avion et des correspondances. Vérifiez auprès de la compagnie avant de réserver.' : 'Other conditions can depend on species, breed, route, aircraft and connections. Confirm with the operating airline before booking.');
   return { sizeTitle, questions: [
-    [fr ? `Quelles sont les dimensions du sac de transport en cabine chez ${n} ?` : `What size pet carrier is allowed in the cabin on ${n}?`, [routeNotice, size, sizeExtra].filter(Boolean).join(' ')],
+    [fr ? `Quelles sont les dimensions du sac de transport en cabine chez ${n} ?` : `What size pet carrier is allowed in the cabin on ${n}?`, [routeNotice,priorityCarrierNotice(a,lang), size, sizeExtra].filter(Boolean).join(' ')],
     [fr ? `Quels documents pour voyager avec un animal chez ${n} ?` : `What documents are needed to travel with a pet on ${n}?`, docs],
     [fr ? `Quelles sont les restrictions pour les animaux chez ${n} ?` : `What are the pet restrictions on ${n}?`, restrictions.join(' ')]
   ] };
@@ -319,7 +331,7 @@ export function airlinePage(a, snap, lang = 'en') {
   const rows = [
     [L.cabin, yn(a.cabin_allowed)],
     a.cabin_allowed && a.cabin_max_kg ? [L.cabinKg, itaWeight(a,lang) || L.cabinKgV(a.cabin_max_kg)] : null,
-    a.cabin_allowed && cabinDims ? [L.cabinSize, cabinDims] : null,
+    a.cabin_allowed && cabinDims ? [L.cabinSize, cabinDims] : a.id==='SS' && a.cabin_max_linear_cm ? [L.cabinSize,lang==='fr'?'115 cm au total (L + l + H)':'115 cm combined (L + W + H)'] : null,
     a.cabin_allowed && a.soft_carrier != null ? [L.soft, yn(a.soft_carrier)] : null,
     a.reservation_required != null ? [L.booking, a.reservation_required ? L.required : L.notRequired] : null,
     [L.hold, guide?.holdLabel || yn(h.allowed)],
@@ -336,9 +348,10 @@ export function airlinePage(a, snap, lang = 'en') {
   const cabinAnswer = itaWeight(a,lang) ? (lang==='fr' ? `Cabine standard : ${cabinDims} ; ${itaWeight(a,lang)}. Confirmez le vol exact.` : `Standard cabin: ${cabinDims}; ${itaWeight(a,lang)}. Confirm the exact flight.`) : a.cabin_allowed === true ? L.aCabinYes(a.name, a.cabin_max_kg, cabinDims) : a.cabin_allowed === false ? L.aCabinNo(a.name) : L.aCabinNp(a.name);
   const holdAnswer = itaHoldNotice(a,lang) ? (lang==='fr' ? `${itaHoldNotice(a,lang)} Pour les autres races admissibles, maximum ${h.max_combined_kg} kg, caisse et nourriture comprises ; vérifiez l’avion.` : `${itaHoldNotice(a,lang)} For other eligible breeds, up to ${h.max_combined_kg} kg including crate and food; confirm aircraft.`) : h.allowed === true ? L.aHoldYes(h.max_combined_kg) : h.allowed === false ? L.aHoldNo(a.name) : L.aHoldNp(a.name);
   const routeNotice = transaviaUkNotice(a, lang);
-  const qualify = text => [routeNotice, text].filter(Boolean).join(' ');
+  const qualify = text => [routeNotice,priorityCarrierNotice(a,lang), text].filter(Boolean).join(' ');
   const questions = [[L.qCabin(a.name), qualify(guide?.cabin || cabinAnswer)], [L.qHold(a.name), qualify(guide?.hold || holdAnswer)]];
   if (itaWeight(a,lang)) questions.push(lang==='fr' ? ['Quand réserver et quel formulaire faut-il ?','Contactez ITA pour réserver au moins 48 heures avant le vol, avec les dimensions exactes. Remplissez le formulaire de transport en cabine en deux exemplaires.'] : ['When should I book and what form is required?','Contact ITA at least 48 hours before departure with the exact carrier measurements. Complete the cabin transport form in duplicate.']);
+  else if (['BF','SS'].includes(a.id) && a.reservation_hours) questions.push(lang==='fr' ? [`Comment réserver un chien ou un chat avec ${a.name} ?`,`Demandez à la compagnie de réserver la place de l’animal au moins ${a.reservation_hours} h avant le vol, avec son poids, sa race et son contenant. Consultez le formulaire de transport et les conditions du pays.`] : [`How do I book a dog or cat on ${a.name}?`,`Reserve pet space with the airline at least ${a.reservation_hours} hours before departure; give the pet’s breed, weight and carrier measurements. Check the carrier form and country requirements.`]);
   else if (guide) questions.push([guide.question, guide.answer]);
   else if (verified && a.reservation_required === true && (a.cabin_allowed === true || h.allowed === true)) {
     questions.push(lang === 'fr'
@@ -350,6 +363,7 @@ export function airlinePage(a, snap, lang = 'en') {
   const search = verified ? searchAnswers(a, lang, cabinDims) : null;
   if (search) questions.push(...search.questions);
   const home = lang === 'fr' ? '/fr/' : '/';
+  const tripLink = `<p><a class="pva-cta" href="${home}#journey-lab${verified ? `?airline=${esc(a.id)}` : ''}">${esc(L.cta)}</a></p>`;
   // Free-text notes exist in English only: shown on the English page.
   const heading = guide?.title || L.h1(a.name);
   const review = fmtDate(a.reviewed_on, L);
@@ -360,6 +374,7 @@ ${ceased ? `<p class="pva-box"><strong>${esc(L.ceased(a.name, fmtDate(a.ceased_o
 ${!verified && !ceased ? `<p class="pva-box">${L.unverified}</p>` : ''}
 <div data-pv-evidence>
 <p class="pvp-lead">${esc(qualify(guide?.lead || (search ? `${cabinAnswer} ${L.lead(a.name, review)}` : L.lead(a.name, review))))}</p>
+${priorityTravelPage(a)?tripLink:""}
 ${requestPanel(guide, lang)}
 ${verified && a.reviewed_on ? `<p class="pva-note">${lang === 'fr' ? 'Vérifié le' : 'Reviewed'} <time datetime="${esc(a.reviewed_on)}">${esc(review)}</time></p>` : ''}
 <dl class="pva-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -368,7 +383,7 @@ ${notes}
 </div>
 ${!guide && sources.length ? `<section><h2>${esc(L.sources)}</h2><ul>${sources.map(s => `<li><a href="${esc(s)}" rel="noopener" target="_blank">${esc(sourceCaption(s, a, lang))}</a></li>`).join('')}</ul></section>` : ''}
 ${guide ? `<p><a href="${esc(guide.destination[0])}">${esc(guide.destination[1])}</a></p>` : ''}
-<p><a class="pva-cta" href="${home}#journey-lab${verified ? `?airline=${esc(a.id)}` : ''}">${esc(L.cta)}</a></p>
+${priorityTravelPage(a)?"":tripLink}
 <p class="pva-note">${esc(L.confirm(a.name))}</p>
 ${verified ? `<div data-pv-brief="airline" data-review="${esc(a.reviewed_on)}"></div>` : ''}
 ${hubLinks(lang)}
@@ -797,7 +812,7 @@ export function toolPage(snap, lang = 'en') {
     { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
   const css = PVC_CSS + '.pvt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem 1rem}.pvt-grid label{display:flex;flex-direction:column;gap:.3rem;font-weight:600}.pvt-grid input,.pvt-grid select{font:inherit;padding:.5rem .6rem;border:1px solid #bcccdc;border-radius:10px}.pvt-check{flex-direction:row!important;align-items:center;gap:.5rem!important;font-weight:500!important}.pvt-group h3{margin-top:1.2rem}.pvt-card{border-bottom:1px solid #d9e2ec;padding:.55rem 0}.pvt-card small{display:block;color:#52606d}';
   return layout({ lang, title: K.tTitle, desc: K.tDesc(D.R.length), path: l => TOOL_BASE[l], body, jsonld: ld, css,
-    scripts: '<script src="/airline-matcher.js?v=ita-policy-1" defer></script><script src="/airline-tool.js?v=1" defer></script>' });
+    scripts: '<script src="/airline-matcher.js?v=gsc-policy-1" defer></script><script src="/airline-tool.js?v=1" defer></script>' });
 }
 
 // Persian pages use the same reviewed snapshot and its existing Persian policy notes.
@@ -840,7 +855,7 @@ export function faAirlinePage(a,snap) {
   const refused=a.cabin_allowed===false&&h.allowed===false;
   const docs=refused?'حیوان خانگی معمولی در کابین یا به‌عنوان بار همراه پذیرفته نمی‌شود؛ مقررات سگ کمکی و حمل بار تجاری جداست.':'مدارک به کشور مبدأ، توقف‌ها، مقصد و بازگشت بستگی دارد. بسته به مسیر ممکن است پاسپورت حیوان یا گواهی سلامت، مدرک میکروچیپ و واکسن هاری، آزمایش تیتر، مجوز ورود یا فرم ایرلاین لازم باشد. پیش از رزرو از مرجع رسمی مقصد و ایرلاین تأیید بگیرید.';
   const routeNotice=transaviaUkNotice(a,'fa');
-  const exceptions=[routeNotice,itaHoldNotice(a,'fa')].filter(Boolean);
+  const exceptions=[routeNotice,itaHoldNotice(a,'fa'),priorityCarrierNotice(a,'fa')].filter(Boolean);
   if(a.cabin_allowed===true){
     const both=(a.cabin_blocked_countries||[]).filter(c=>!(a.id==='EY'&&c==='US'));
     if(both.length) exceptions.push('مبدأ یا مقصدهای مستثنا: '+faCountryNames(both)+'.');
@@ -856,9 +871,9 @@ export function faAirlinePage(a,snap) {
   if(h.aircraft_only) exceptions.push('حمل در بار فقط با هواپیماهای '+h.aircraft_only+'؛ قبل از رزرو تأیید بگیرید.');
   if(a.nonstop_only) exceptions.push('فقط پرواز بدون توقف.');
   const restrictions=[...exceptions,'همیشه محدودیت گونه، نژاد، توقف و شرکت مجری پرواز را بررسی کنید.'].join(' ');
-  const qualifiedSize=[routeNotice,sizeAnswer,itaHoldNotice(a,'fa')].filter(Boolean).join(' ');
+  const qualifiedSize=[routeNotice,sizeAnswer,itaHoldNotice(a,'fa'),priorityCarrierNotice(a,'fa')].filter(Boolean).join(' ');
   const qas=[[`ابعاد کیف یا ساک حمل پت با ${n} چقدر است؟`,qualifiedSize],[`مدارک سفر حیوان خانگی با ${n} چیست؟`,docs],[`ممنوعیت نژاد و مسیر در ${n} چیست؟`,restrictions]];
-  const rows=[['سگ و گربه در کابین',faYes(a.cabin_allowed)],['ساک کابین',a.cabin_allowed===true?(variants||'اندازه کامل منتشر نشده'):'—'],['وزن مجموع حیوان و کیف',itaWeight(a,'fa')||(a.cabin_allowed===true&&a.cabin_max_kg?a.cabin_max_kg+' کیلوگرم':'—')],['قسمت بار همراه',itaHoldNotice(a,'fa')||faYes(h.allowed)],['وزن حیوان و باکس در بار',h.allowed===true&&h.max_combined_kg?h.max_combined_kg+' کیلوگرم':'—'],['رزرو قبلی',a.reservation_required===true?'ضروری':a.reservation_required===false?'طبق منبع الزامی نیست':'تأیید کنید']];
+  const rows=[['سگ و گربه در کابین',faYes(a.cabin_allowed)],['ساک کابین',a.cabin_allowed===true?(variants||(a.id==='SS'&&a.cabin_max_linear_cm?'مجموع سه بُعد تا ۱۱۵ سانتی‌متر':'اندازه کامل منتشر نشده')):'—'],['وزن مجموع حیوان و کیف',itaWeight(a,'fa')||(a.cabin_allowed===true&&a.cabin_max_kg?a.cabin_max_kg+' کیلوگرم':'—')],['قسمت بار همراه',itaHoldNotice(a,'fa')||faYes(h.allowed)],['وزن حیوان و باکس در بار',h.allowed===true&&h.max_combined_kg?h.max_combined_kg+' کیلوگرم':'—'],['رزرو قبلی',a.reservation_required===true?'ضروری':a.reservation_required===false?'طبق منبع الزامی نیست':'تأیید کنید']];
   const sources=faSources(a);
   const ld=faFAQ(qas,path,sources);ld.lastReviewed=a.reviewed_on;
   const others=snap.airlines.filter(x=>x.id!==a.id&&x.region===a.region&&faIndexable(x)).slice(0,8);
