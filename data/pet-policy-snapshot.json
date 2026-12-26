@@ -6798,7 +6798,7 @@
           "The Israeli veterinary certificate records a rabies antibody titre of at least 0.5 IU/ml from an EU- or WOAH-approved laboratory (some rabies-free origins are exempt).",
           "Breeds whose entry is restricted need a separate permit; they do not qualify for the exemption."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-25"
       }
     },
     {
@@ -6894,9 +6894,10 @@
         "checklist": [
           "Obtain an import permit from Qatar's Ministry of Municipality before travel.",
           "Rabies vaccination and a rabies antibody titre of at least 0.5 IU/ml are required.",
+          "Dogs and cats must be microchipped and at least 4 months old, and travel with an original official veterinary health certificate (MICoR summary of Qatari permit conditions).",
           "Large or dangerous dog breeds need a special permit from the Ministry of Interior."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-25"
       }
     },
     {
@@ -7378,10 +7379,12 @@
           "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-serbia"
         ],
         "checklist": [
-          "The pet must be permanently identified with a microchip and have a valid rabies vaccination.",
+          "The pet must be permanently identified with a microchip and vaccinated against rabies; after a first rabies vaccination, 21 days must pass before entry.",
+          "The pet must travel with a correctly completed pet passport issued by an authorised veterinarian of the country you are coming from.",
+          "Pets under 16 weeks old may enter with a signed declaration that they had no contact with wild animals susceptible to rabies, or when travelling with a mother whose passport shows rabies vaccination before their birth.",
           "Requirements differ for pets from most European countries and from other countries; check the Serbian guidance for your departure country."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-25"
       }
     },
     {
