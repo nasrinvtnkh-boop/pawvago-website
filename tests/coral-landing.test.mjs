@@ -14,7 +14,8 @@ for (const [lang,file,canonical,air,guide,match] of [
   assert.ok(html.includes('href="'+canonical+'"'));
   assert.match(html,/<meta[^>]*name="robots"[^>]*content="index,follow"|<meta[^>]*content="index,follow"[^>]*name="robots"/);
   assert.ok(html.includes('id="journey-lab"'));
-  for(const path of [air,guide,match,'/places','/about','#contact','#businesses','#how','#mobile-app']) assert.ok(html.includes('href="'+path+'"'),path);
+  for(const path of [air,guide,match,'/places','/about','#contact','#businesses','#how']) assert.ok(html.includes('href="'+path+'"'),path);
+  assert.doesNotMatch(html, /id="mobile-app"|href="#mobile-app"|mobile-preview\.(?:js|css)|mpPhoneContent|mobile%20early%20access/);
   assert.match(html,/<a class="pv-coral-prompt" href="#journey-lab">/);
   assert.match(html,/<a class="pv-hero-cta" href="#journey-lab">/);
   assert.match(html,/<a class="pv-coral-trip-watch" href="#journey-lab">/);
