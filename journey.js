@@ -544,6 +544,14 @@
       (blocked.length ? '<details class="pvj-match-blocked-list"><summary>' + safe(tFa("Route available, pet not accepted", "مسیر موجود، عدم پذیرش حیوان")) + ' (' + blocked.length + ')</summary><div class="pvj-match-list" style="margin-top:12px">' + blocked.map(card).join("") + '</div></details>' : '');
   }
 
+  // An incomplete form has no result card. Keep genuine errors and guidance when available.
+  const setIdleResults = message => {
+    const hint = document.createElement("p");
+    hint.className = "pvj-result-placeholder pvj-idle-placeholder";
+    hint.textContent = message;
+    ui.results.replaceChildren(hint);
+  };
+
   const render = () => {
     if (!policy) return;
     let airJob = null;
@@ -562,7 +570,7 @@
     const dimensionsPartial = dimsInput.some(s => String(s).trim() !== "") && !dimensionsComplete;
     const dims = dimensionsComplete ? dimsInput.map(Number) : null;
     if (!from || !to || !(petKg > 0) || !ui.date.value) {
-      ui.results.innerHTML = '<p class="pvj-result-placeholder">Enter the departure, destination, travel date and your pet’s weight to compare airlines automatically.</p>';
+      setIdleResults("Enter the departure, destination, travel date and your pet’s weight to compare airlines automatically.");
       return;
     }
     const crateValue = "";
@@ -900,7 +908,7 @@
         .map(a => '<option value="' + safe(a.name) + '"></option>').join("");
       renderLibrary();
       updatePreview();
-      ui.results.textContent = "Complete your journey details to see personalized travel guidance.";
+      setIdleResults("Complete your journey details to see personalized travel guidance.");
       window.PawVagoMembers?.ready?.();
       fromDirectory();
     } catch (error) {
@@ -924,7 +932,7 @@
   // The directory no longer narrows itself to the route's continents (that looked like a route search).
   const syncRouteRegions = () => { if (policy) renderLibrary(); };
 
-  const rerender = () => {syncRouteRegions();updatePreview();if(policy && form.checkValidity())render();else if(policy) ui.results.textContent = document.documentElement.lang==='fa' ? 'مشخصات سفر را کامل کنید تا نتیجهٔ متناسب با مبدأ و مقصد جدید نمایش داده شود.' : 'Complete the journey details to see results for the selected departure and destination.';};
+  const rerender = () => {syncRouteRegions();updatePreview();if(policy && form.checkValidity())render();else if(policy) setIdleResults(document.documentElement.lang==='fa' ? 'مشخصات سفر را کامل کنید تا نتیجهٔ متناسب با مبدأ و مقصد جدید نمایش داده شود.' : 'Complete the journey details to see results for the selected departure and destination.');};
   form.addEventListener("pawvago:restore", rerender);
   [ui.from,ui.to,ui.fromState,ui.toState,ui.originCity,ui.destCity,ui.date,ui.species,ui.weight,
     ui.bag,ui.crateWeight,ui.breed,ui.snub,ui.airlineName,

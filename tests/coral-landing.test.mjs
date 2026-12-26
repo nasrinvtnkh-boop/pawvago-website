@@ -23,6 +23,7 @@ for (const [lang,file,canonical,air,guide,match] of [
   assert.doesNotMatch(html, /قوانین ایرلاین‌ها \(فارسی\)/);
   assert.doesNotMatch(html, /class="pvj-map(?:"|-head|-disclaimer)|id="pvj-route-arc"/);
   assert.ok(html.includes('id="pvj-results"'));
+  assert.match(html,/class="pvj-result-placeholder pvj-idle-placeholder"/);
   assert.ok(html.includes('id="pvj-form"'));
   assert.doesNotMatch(html, /id="video"|pv-teaser-play|youtube-teaser\.js|i\.ytimg\.com/);
   assert.ok(html.includes('href="https://www.youtube.com/@pawvagotravel"'));
@@ -31,7 +32,7 @@ for (const [lang,file,canonical,air,guide,match] of [
   assert.match(html,/<a class="pv-hero-cta" href="#journey-lab">/);
   assert.match(html,/<a class="pv-coral-trip-watch" href="#journey-lab">/);
   assert.match(html,/<script[^>]*journey\.js\?/);
-  assert.ok(html.includes('/coral-landing.css?v=5'));
+  assert.ok(html.includes('/coral-landing.css?v=6'));
 });
 test('globe uses responsive compressed assets, with no paid or blocking 3D dependency',()=>{
   for(const [size,budget] of [[480,55000],[960,125000]]) {

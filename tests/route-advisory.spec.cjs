@@ -200,3 +200,20 @@ for(const lang of ['en','fr','fa']){
     }finally{await page.close();}
   });
 }
+
+for (const [lang,width] of [['fr',390],['en',1440]]) {
+  test(`${lang}: empty result card collapses and real route results reopen it`, async ({ browser }) => {
+    const page = await open(browser, lang, width);
+    try {
+      await expect(page.locator('#journey-lab .pvj-journey-side')).toBeHidden();
+      await expect(page.locator('#pvj-form')).toBeVisible();
+      await expect(page.locator('#pvj-results .pvj-idle-placeholder')).toHaveCount(1);
+      await plan(page, NY, AUH);
+      await expect(page.locator('#journey-lab .pvj-journey-side')).toBeVisible();
+      await expect(page.locator('#pvj-results > .pv-route-advisory')).toBeVisible();
+      await expect(page.locator('#pvj-results .pv-save-trip')).toBeVisible();
+      await page.locator('#pvj-weight').fill('');
+      await expect(page.locator('#journey-lab .pvj-journey-side')).toBeHidden();
+    } finally { await page.close(); }
+  });
+}
