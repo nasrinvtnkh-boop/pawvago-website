@@ -34,14 +34,14 @@ test('hero states the brand promise and the account CTA opens sign-up', async ({
 test('navigation and on-page anchors work', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('nav[aria-label="Main navigation"] a');
-  await expect(links).toHaveCount(6);
-  for (const item of await links.all()) {
-    const href = await item.getAttribute('href');
-    if (['/places','/airlines','/about'].includes(href)) continue; // the pet places directory is its own page
-    expect(href).toMatch(/^#[\w-]+$/);
+  const expected = ['#journey-lab','/guides','/verified-trip-file','/airlines','/pet-friendly-airlines','/which-airlines-take-my-pet','/airline-pet-carrier-size','#policy-library','/fa/airlines','/places','#businesses','#contact','#how','/about','/mentions-legales','/privacy'];
+  await expect(links).toHaveCount(expected.length);
+  expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')).sort())).toEqual([...expected].sort());
+  for (const href of expected.filter(href => href.startsWith('#'))) {
     await expect(page.locator(href)).toHaveCount(1);
   }
-  await page.locator('.pv-hero-cta').click();
+  await page.locator('.pv-top-nav details').first().locator('summary').click();
+  await page.locator('.pv-top-nav a[href="#journey-lab"]').click();
   await expect(page.locator('#journey-lab')).toBeVisible();
   await expect(page.locator('#pvj-heading')).toBeInViewport();
   await expect(page.locator('#journey-invite')).toBeHidden();
