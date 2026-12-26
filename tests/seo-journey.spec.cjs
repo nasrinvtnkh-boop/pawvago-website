@@ -45,7 +45,7 @@ test('guide and airline links open the planner with the arrival city or the airl
 
 test('home page leads to the size checker and the country guides', async ({ page }) => {
   await page.goto('/');
-  const links = page.locator('.pvj-explorer-jumps a');
+  const links = page.locator('.pv-top-nav a');
   await expect(links.filter({ hasText: 'Compare pet carrier sizes' })).toHaveAttribute('href', '/airline-pet-carrier-size');
   await expect(links.filter({ hasText: 'Pet travel guides by country' })).toHaveAttribute('href', '/guides');
 });

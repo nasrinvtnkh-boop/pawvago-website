@@ -47,17 +47,24 @@ test('navigation and on-page anchors work', async ({ page }) => {
   await expect(page.locator('#journey-invite')).toBeHidden();
 });
 
-test('mobile menu opens and closes accessibly', async ({ page }) => {
+test('mobile categories are always visible and submenus close accessibly', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const toggle = page.locator('.pv-menu-toggle');
-  await expect(toggle).toBeVisible();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('.desktop-nav')).toBeVisible();
+  const nav = page.locator('.pv-top-nav');
+  await expect(nav).toBeVisible();
+  await expect(page.locator('.pv-menu-toggle')).toHaveCount(0);
+  const group = nav.locator('details').first();
+  const summary = group.locator('summary');
+  await expect(summary).toBeVisible();
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(group).toHaveAttribute('open', '');
+  await expect(group.locator('a[href="/guides"]')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(group).not.toHaveAttribute('open', '');
+  await expect(summary).toBeFocused();
+  await nav.locator('details').nth(1).locator('summary').click();
+  await expect(nav.locator('a[href="/airline-pet-carrier-size"]')).toBeVisible();
 });
 
 test('hero content and main CTA stay inside the viewport at every width', async ({ browser }) => {
@@ -272,22 +279,20 @@ test('dashboard: the logo and the browser Back button return to the home page', 
   await expect(page.locator('#homeView')).toHaveClass(/active/);
 });
 
-test('wide screens show the menu links in the header bar; narrow screens keep the Menu button', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  for (const href of ['#journey-lab', '/airlines', '/places', '#businesses', '/about', '#contact']) {
-    await expect(page.locator(`.site-nav .desktop-nav a[href="${href}"]`)).toBeVisible();
+test('top categories fit every screen and keep all tool links', async ({ page }) => {
+  for (const width of [1440, 1100, 768, 390, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const nav = page.locator('.site-nav .pv-top-nav');
+    await expect(nav).toBeVisible();
+    await expect(nav.locator(':scope > details > summary, :scope > a')).toHaveCount(5);
+    await expect(page.locator('.pv-menu-toggle')).toHaveCount(0);
+    for (const href of ['#journey-lab','/airlines','/places','#businesses','/about','#contact','/guides','/airline-pet-carrier-size','/verified-trip-file']) {
+      await expect(nav.locator(`a[href="${href}"]`)).toHaveCount(1);
+    }
+    const fits = await nav.evaluate(n => [...n.querySelectorAll(':scope > details > summary, :scope > a')].every(a => { const r = a.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth+1 && r.width > 0; }));
+    expect(fits, String(width)).toBe(true);
   }
-  await expect(page.locator('.site-nav .pv-menu-toggle')).toBeHidden();
-  const fits = await page.evaluate(() => {
-    const links = [...document.querySelectorAll('.site-nav .desktop-nav a')].map(a => a.getBoundingClientRect());
-    const picker = document.querySelector('.site-nav .pv-language-picker').getBoundingClientRect();
-    return Math.max(...links.map(r => r.right)) < picker.left;
-  });
-  expect(fits).toBe(true);
-  await page.setViewportSize({ width: 1100, height: 900 });
-  await expect(page.locator('.site-nav .pv-menu-toggle')).toBeVisible();
-  await expect(page.locator('.site-nav .desktop-nav a[href="#businesses"]')).toBeHidden();
 });
 
 test('keyboard visitors can open and close the airline directory', async ({ page }) => {

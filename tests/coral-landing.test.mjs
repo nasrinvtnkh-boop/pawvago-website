@@ -16,11 +16,13 @@ for (const [lang,file,canonical,air,guide,match] of [
   assert.ok(html.includes('id="journey-lab"'));
   for(const path of [air,guide,match,'/places','/about','#contact','#businesses','#how']) assert.ok(html.includes('href="'+path+'"'),path);
   assert.doesNotMatch(html, /id="mobile-app"|href="#mobile-app"|mobile-preview\.(?:js|css)|mpPhoneContent|mobile%20early%20access/);
+  assert.match(html, /class="desktop-nav pv-top-nav"/);
+  assert.doesNotMatch(html, /class="pvj-explorer-jumps"|class="pvj-explorer-trigger"/);
   assert.match(html,/<a class="pv-coral-prompt" href="#journey-lab">/);
   assert.match(html,/<a class="pv-hero-cta" href="#journey-lab">/);
   assert.match(html,/<a class="pv-coral-trip-watch" href="#journey-lab">/);
   assert.match(html,/<script[^>]*journey\.js\?/);
-  assert.ok(html.includes('/coral-landing.css?v=2'));
+  assert.ok(html.includes('/coral-landing.css?v=3'));
 });
 test('globe uses responsive compressed assets, with no paid or blocking 3D dependency',()=>{
   for(const [size,budget] of [[480,55000],[960,125000]]) {
