@@ -114,6 +114,15 @@ ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 </body></html>`;
 }
 
+// Focused navigation based on observed search intent; only existing, reviewed pages are linked.
+// This date reflects a real index-page navigation change, not a new policy review.
+export const AIRLINE_SEARCH_LINK_UPDATED = '2026-12-26';
+const AIRLINE_SEARCH_LINKS = { en: ['GQ','QP','ME','XQ','AF','KL'], fr: ['BF','SS','TX','UU','XK','TS','UX'] };
+function priorityAirlineLinks(snap, lang) {
+  const rows = AIRLINE_SEARCH_LINKS[lang].map(id => snap.airlines.find(a => a.id === id && indexable(a))).filter(Boolean);
+  return rows.length ? `<section aria-labelledby="pva-priority-links"><h2 id="pva-priority-links">${lang === 'fr' ? 'Règles pour voyager avec un animal par compagnie' : 'Find pet travel rules for your airline'}</h2><ul class="pva-list">${rows.map(a => `<li><a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(lang === 'fr' ? `${a.name} : voyager avec son animal` : `${a.name} pet travel rules`)}</a></li>`).join('')}</ul></section>` : '';
+}
+
 export function indexPage(snap, lang = 'en') {
   const L = T[lang];
   const list = snap.airlines.filter(a => a.policy_status !== 'ceased_operations');
@@ -123,6 +132,7 @@ export function indexPage(snap, lang = 'en') {
 <p class="pvp-lead">${esc(L.idxLead(list.length, fmtDate(snap.reviewed_on, L)))}</p>
 <p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(L.checkTrip)}</a></p>
 <p><a href="${TOOL_BASE[lang]}">${esc(P[lang].toolLink)}</a> · <a href="${PET_BASE[lang]}">${esc(P[lang].h1)}</a> · <a href="${CARRIER_BASE[lang]}">${esc(C[lang].linkFromIndex)}</a></p>
+${priorityAirlineLinks(snap, lang)}
 ${regions.map(r => `<section><h2>${esc(L.region(r))}</h2><ul class="pva-list">${list.filter(a => a.region === r).sort((x, y) => x.name.localeCompare(y.name))
     .map(a => `<li><a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}${indexable(a) && a.pet_request_urls ? (lang === 'fr' ? ' – formulaire et conditions' : ' – pet form and policy') : ''}</a> · ${esc(a.cabin_allowed === true ? L.listCabin(a.cabin_max_kg) : a.cabin_allowed === false ? L.listNoCabin : L.listNp)}</li>`).join('')}</ul></section>`).join('')}
 ${lang === 'en' ? `<p class="pva-note">${esc(snap.quality || '')}</p>` : ''}`;
@@ -251,10 +261,14 @@ function itaHoldNotice(a, lang) {
     : 'Since 26 October 2025, new checked-hold (AVIH) bookings are prohibited for brachycephalic and ITA-listed breeds, including Shih Tzu, Persian and Maltese.';
 }
 export const AIRLINE_PAGE_UPDATED = '2026-12-24';
-const priorityTravelPage = a => ['BF','SS','GQ'].includes(a.id) && a.policy_status==='reviewed';
+export const hasSearchPriorityRefresh = a => ['TX','UU','XK'].includes(a.id) && a.policy_status==='reviewed';
+const priorityTravelPage = a => hasSearchPriorityRefresh(a) || ['BF','SS','GQ'].includes(a.id) && a.policy_status==='reviewed';
 function priorityCarrierTitle(a, lang) {
   if (a.id==='BF') return lang==='fr'?'French bee : animaux en cabine ou soute, sac 43 × 35 × 20 cm':'French bee pet policy: cabin carrier 43 × 35 × 20 cm and hold';
   if (a.id==='SS') return lang==='fr'?'Corsair : animaux en cabine ou soute, sac 115 cm au total':'Corsair pet policy: cabin, hold, 115 cm combined carrier limit';
+  if (hasSearchPriorityRefresh(a)) return lang==='fr'
+    ? `${a.name} : voyager avec un chien ou un chat en cabine ou en soute`
+    : `${a.name} pet travel: dogs and cats in cabin or hold`;
   return '';
 }
 function priorityCarrierNotice(a, lang) {
