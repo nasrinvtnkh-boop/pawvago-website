@@ -924,6 +924,7 @@ async function loadTravelData() {
       cabin_blocked_destinations: a.cabin_blocked_destinations,
       cabin_country_allowlist: a.cabin_country_allowlist,
       cabin_confirm_routes: a.cabin_confirm_routes,
+      cabin_domestic_weight_limit: a.cabin_domestic_weight_limit,
       hold_policy: a.hold || null,
       restricted_breeds: policy.brachycephalic_breeds || {},
       is_active: true,
@@ -1154,6 +1155,18 @@ function tripAdvisories() {
 }
 
 // Where official sources disagree, a cabin result is never shown as compatible.
+// A domestic-only allowance must not be used for international itineraries.
+function dashboardCabinMax(airline, rule) {
+  const {from,to}=tripPolicyCountries(), limit=airline.cabin_domestic_weight_limit;
+  return limit && from===limit.country && to===limit.country ? Number(limit.max_combined_kg) : Number(rule?.max_combined_weight_kg);
+}
+function dashboardListedHoldBreed(hold) {
+  const breeds=window.PawVagoBreeds;
+  const species=breeds?.speciesOf(pet?.species) || String(pet?.species||'').toLowerCase();
+  const list=hold?.excluded_breeds?.[species] || [];
+  const canonical=breeds?.classify(species,pet?.breed)?.canonical;
+  return Boolean(breeds?.inList(pet?.breed,list) || breeds?.inList(canonical,list));
+}
 function airlineResult(airline, rule) {
   const checked = cabinRuleResult(airline, rule);
   const advisory = checked.status === 'Not compatible' ? null : tripAdvisories()[0];
@@ -1186,7 +1199,7 @@ function cabinRuleResult(airline, rule) {
   const breed = String(pet?.breed || '').toLowerCase().replace(/[-_]/g, ' ');
   const snub = petIsShortNosed();
   if (breedIsRestricted(breed, rule.breed_restrictions) || (snub && rule.cabin_snub_nosed_allowed === false)) return fail('This breed is excluded from the published cabin policy.', 'این نژاد طبق قوانین منتشرشده در کابین پذیرفته نمی‌شود.');
-  const max = snub && Number(rule.cabin_snub_max_kg) > 0 ? Number(rule.cabin_snub_max_kg) : Number(rule.max_combined_weight_kg);
+  const max = snub && Number(rule.cabin_snub_max_kg) > 0 ? Number(rule.cabin_snub_max_kg) : dashboardCabinMax(airline,rule);
   const petMax = Number(rule.max_pet_weight_kg);
   if (petMax > 0 && weight > petMax) return fail('Pet weight exceeds the pet-only limit.', 'وزن خود حیوان از سقف مجاز بیشتر است.');
   if (max > 0 && weight >= max) return fail(`The pet alone is ${cabinNum(weight)} kg; the ${cabinNum(max)} kg limit also includes the carrier.`, `وزن خود حیوان ${cabinNum(weight)} کیلوگرم است؛ سقف ${cabinNum(max)} کیلوگرمی شامل وزن کیف هم می‌شود.`);
@@ -1226,7 +1239,7 @@ function renderCabinAirline(airline, rule, result) {
   return `<article class="pv-airline pv-cabin-card" id="pv-airline-${escapeHtml(key.replace(/[^a-z0-9]/gi,'-'))}" data-cabin-card>
     <strong>${escapeHtml(airline.name)}</strong><div><span class="pv-pill ${result.cls}">${label}</span></div>
     ${renderRouteLine(airline.route)}
-    <dl>${row('Pet + carrier maximum','حداکثر وزن حیوان + کیف', Number(rule?.max_combined_weight_kg)>0 ? kg(rule.max_combined_weight_kg) : rule?.no_numeric_weight_limit ? cabinText('No numeric cap published; carrier fit required','سقف عددی منتشر نشده؛ جاگیری طبیعی در کیف الزامی است') : cabinText('Not verified','تأیید نشده'))}
+    <dl>${row('Pet + carrier maximum','حداکثر وزن حیوان + کیف', dashboardCabinMax(airline,rule)>0 ? kg(dashboardCabinMax(airline,rule)) : rule?.no_numeric_weight_limit ? cabinText('No numeric cap published; carrier fit required','سقف عددی منتشر نشده؛ جاگیری طبیعی در کیف الزامی است') : cabinText('Not verified','تأیید نشده'))}
     ${Number(rule?.max_pet_weight_kg)>0 ? row('Pet-only maximum','حداکثر وزن خود حیوان',kg(rule.max_pet_weight_kg)) : ''}
     ${Number(rule?.cabin_snub_max_kg)>0 ? row('Short-nosed pet + carrier maximum','سقف مجموع وزن برای نژاد پوزه‌کوتاه',kg(rule.cabin_snub_max_kg)) : ''}
     ${row('Carrier limit · L × W × H','سایز مجاز کیف · طول × عرض × ارتفاع',dims)}
@@ -1237,6 +1250,7 @@ function renderCabinAirline(airline, rule, result) {
     ${result.advisory ? `<p><strong>${window.PawVagoCompliance.advisoryHtml(result.advisory, 'reason')}</strong></p>` : ''}
     ${result.reason ? `<p>${escapeHtml(result.reason)}</p>` : ''}
     <details><summary>${cabinText('Route, breed and booking details','جزئیات مسیر، نژاد و رزرو')}</summary><p>${escapeHtml(cabinText(airline.notes || '',airline.notes_fa || airline.notes || ''))}</p></details>
+    ${airline.cabin_domestic_weight_limit ? '<p class="pv-muted">'+cabinText('The cabin limit includes food: add its weight to the carrier. Confirm the exact aircraft and pet space.','وزن غذا نیز در سقف کابین محاسبه می‌شود؛ آن را به وزن کیف اضافه کنید. هواپیما و ظرفیت را تأیید کنید.')+'</p>' : ''}
     <p class="pv-muted">${cabinText('Flight route / pet space: not booked or verified','مسیر پرواز / ظرفیت حیوان: رزرو یا تأیید نشده')}</p>
     ${rule?.source_url ? `<a href="${escapeHtml(rule.source_url)}" target="_blank" rel="noopener noreferrer">${cabinText('Official policy','قوانین رسمی ایرلاین')} ↗</a>` : ''}
     <small style="display:block">${cabinText('Source reviewed: ','تاریخ بررسی منبع: ')}${escapeHtml(airline.reviewed_on || '—')}</small>
@@ -1548,14 +1562,16 @@ function renderEngine() {
       (h?.blocked_origins || []).includes(holdFrom) ||
       (Array.isArray(h?.country_allowlist) && (!h.country_allowlist.includes(holdFrom) || !h.country_allowlist.includes(holdTo))) ||
       (a.route_rule === 'hold_domestic_tr_only' && holdFrom && holdTo && (holdFrom !== 'TR' || holdTo !== 'TR'));
-    const breedBlocked = snub && (h?.snub_nosed_restricted === true ||
-      (h?.snub_nosed_dogs_restricted === true && String(pet?.species || '').toLowerCase() === 'dog'));
+    const listedBreedBlocked = dashboardListedHoldBreed(h);
+    const breedBlocked = listedBreedBlocked || (snub && (h?.snub_nosed_restricted === true ||
+      (h?.snub_nosed_dogs_restricted === true && String(pet?.species || '').toLowerCase() === 'dog')));
     const rejected = gbArrival || h?.allowed === false || routeBlocked || breedBlocked;
     const label = gbArrival
       ? 'GB arrival: air cargo normally required, not checked baggage'
       : h?.allowed === false ? 'Not offered by this airline'
       : h?.allowed !== true ? 'Hold eligibility requires individual confirmation'
       : routeBlocked ? cabinText('Checked hold is excluded or unverified for this route', 'بار تحویلی برای این مسیر مستثنا یا تأییدنشده است')
+      : listedBreedBlocked ? cabinText('This breed is excluded from new checked-hold bookings','رزرو جدید بار همراه برای این نژاد ممنوع است')
       : breedBlocked ? 'This short-nosed breed is not accepted in the hold'
       : h?.aircraft_only ? `${h.aircraft_only} aircraft only — confirm the aircraft and crate with the airline`
       : a.nonstop_only ? 'Non-stop flights only — confirm with the airline'

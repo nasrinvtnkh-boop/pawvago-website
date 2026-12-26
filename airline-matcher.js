@@ -15,11 +15,19 @@
   const breedKey = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
+  // An explicit carrier list is checked even when the user has not selected a short-nosed flag.
+  function listedHoldBreed(airline, species, breed) {
+    const list=airline.hold?.excluded_breeds?.[species] || [];
+    const canonical=root.PawVagoBreeds?.classify(species,breed)?.canonical;
+    const matches=value=>{const key=breedKey(value); return key && list.some(name=>(" "+key+" ").includes(" "+breedKey(name)+" "));};
+    return Boolean(matches(breed)||matches(canonical));
+  }
+
   function shortNosedPolicy(airline, mode, species, breed) {
     const rule = airline.short_nosed?.[mode];
     const source = rule?.source || (mode === "hold" ? airline.hold?.source : null) || airline.source;
     const modeOffered = {cabin:airline.cabin_allowed,hold:airline.hold?.allowed,cargo:airline.cargo?.allowed}[mode];
-    if (modeOffered === false || (mode === "hold" && species === "dog" && airline.hold?.snub_nosed_dogs_restricted))
+    if (modeOffered === false || (mode === "hold" && (listedHoldBreed(airline,species,breed) || (species === "dog" && airline.hold?.snub_nosed_dogs_restricted))))
       return {status:"blocked",source};
     if (rule) {
       const normalized = " " + breedKey(breed) + " ";
@@ -55,6 +63,8 @@
     const reasons=[];
     const confirmRoute=cabinConfirmRoute(airline,p);
     let baseMax=valueKg(airline.cabin_max_kg);
+    const domestic=airline.cabin_domestic_weight_limit;
+    if (domestic && p.from===domestic.country && p.to===domestic.country) baseMax=valueKg(domestic.max_combined_kg) ?? baseMax;
     for (const limit of airline.cabin_country_weight_limits || []) {
       if (limit.countries.includes(p.from) || limit.countries.includes(p.to))
         baseMax=Math.min(baseMax ?? Infinity,limit.max_combined_kg);
@@ -117,6 +127,7 @@
       return reject("The published checked-hold policy excludes this country pair; confirm with the airline.");
     if (airline.route_rule==="hold_domestic_tr_only" && !(p.from==="TR"&&p.to==="TR"))
       return reject("Checked hold service is restricted to eligible Turkish domestic / North Cyprus journeys; this route is not verified as eligible.");
+    if (listedHoldBreed(airline,p.species,p.breed)) return reject("This breed is excluded from new checked-hold bookings by the airline.");
     if (p.snub && (hold.snub_nosed_restricted===true || shortNosedPolicy(airline,"hold",p.species,p.breed).status==="blocked"))
       return reject("Short-nosed dogs or cats are prohibited from the checked hold by this airline.");
     if (max!==null && p.petKg>max+0.000001)

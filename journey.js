@@ -329,6 +329,7 @@
       const hold = a.hold || {};
       const cabinAllowed = a.cabin_allowed === true;
       const cabinText = a.cabin_allowed === false ? "No ordinary pets" :
+        a.cabin_domestic_weight_limit ? tFa("8 kg international / 12 kg within Italy", "۸ کیلوگرم بین‌المللی / ۱۲ کیلوگرم داخل ایتالیا") :
         cabinAllowed && a.cabin_max_kg != null ? formatKg(a.cabin_max_kg) + " kg max" :
         cabinAllowed ? "See published carrier conditions" : "Cabin service not documented";
       const cabinDetail = a.dimensions_cm ? a.dimensions_cm.join(" × ") + " cm carrier" :
@@ -480,12 +481,13 @@
       advisories: p.advisories});
     // Official sources disagree on this route: compliance-engine.js holds the wording for every language.
     const advisoryHtml = (r, variant) => window.PawVagoCompliance.advisoryHtml((p.advisories || []).find(a => a.id === r.advisory), variant);
-    const carrierFacts = (airline, petKg, placement) => {
+    const carrierFacts = (airline, petKg, placement, cabin) => {
       const n = v => Number(v) > 0 ? Number(v) : null, kg = v => (Math.round(v * 10) / 10) + " kg", cm = d => d.join(" × ") + " cm";
       const rows = [];
       if ((placement === "cabin" || placement === "auto") && airline.cabin_allowed === true) {
-        const max = n(airline.cabin_max_kg), parts = [];
+        const max = n(airline.cabin_domestic_weight_limit ? cabin.max : airline.cabin_max_kg), parts = [];
         if (max) parts.push(tFa("Pet + carrier up to ", "حیوان + کیف تا ") + kg(max) + (petKg < max ? tFa(" (carrier up to " + kg(max - petKg) + " for your pet)", " (برای حیوان شما کیف تا " + kg(max - petKg) + ")") : ""));
+        if (airline.cabin_domestic_weight_limit) parts.push(tFa("Limit includes food; confirm aircraft and pet space.", "وزن غذا نیز محاسبه می‌شود؛ هواپیما و ظرفیت را تأیید کنید."));
         if (Array.isArray(airline.dimensions_cm)) parts.push(tFa("carrier max ", "حداکثر ابعاد کیف ") + cm(airline.dimensions_cm));
         (airline.cabin_dimension_variants || []).forEach(v => parts.push(v.label + ": " + cm(v.dimensions_cm)));
         if (n(airline.cabin_max_linear_cm)) parts.push(tFa("length + width + height up to ", "مجموع طول، عرض و ارتفاع تا ") + n(airline.cabin_max_linear_cm) + " cm");
@@ -520,7 +522,7 @@
         '<div class="pvj-match-card-head"><h4>' + safe(airline.name) + '</h4>' +
         (p.snub && !best.advisory ? "" : '<span class="pvj-match-card-tag">' + (best.advisory ? advisoryHtml(best, "label") : safe((best.method === "hold" ? "Checked hold" : "Cabin") + " · " + showStatus(best))) + '</span>') + '</div>' +
         (best.advisory ? '<p class="pvj-match-advisory">' + advisoryHtml(best, "reason") + '</p>' : "") +
-        routeBlock(routeOf.get(airline.id)) + carrierFacts(airline, p.petKg, p.placement) +
+        routeBlock(routeOf.get(airline.id)) + carrierFacts(airline, p.petKg, p.placement, cabin) +
         (p.snub ? shortNosedRows(airline, p.species, ui.breed.value, {cabin, hold}, p.placement) + '<details class="pvj-short-nosed-details"><summary>' +
           safe(tFa("Weight, carrier and flight details", "جزئیات وزن، باکس و پرواز")) + '</summary>' + explanation + '</details>' : explanation) +
         (airline.reviewed_on ? '<small class="pvj-policy-chip">Reviewed ' + safe(airline.reviewed_on) + '</small>' : '') +
