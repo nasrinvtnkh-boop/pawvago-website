@@ -438,3 +438,18 @@ test('French and Persian landing are localized without horizontal overflow',asyn
     } finally { await page.close(); }
   }
 });
+
+test('compact footer retains legal links and opens localized travel links on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/fr/');
+  const footer = page.locator('.pv-compact-footer');
+  await expect(footer.locator('.pv-footer-legal a[href="/confidentialite"]')).toBeVisible();
+  const tools = footer.locator('details').first();
+  await expect(tools).not.toHaveAttribute('open', '');
+  await tools.locator('summary').click();
+  await expect(tools).toHaveAttribute('open', '');
+  await expect(tools.locator('a[href="/fa/airlines"]')).toHaveText('Règles des compagnies (en persan)');
+  await expect(tools.locator('a[href="/fr/taille-sac-animal-avion"]')).toBeVisible();
+  await expect(footer.locator('a[href="https://www.youtube.com/@pawvagotravel"]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1)).toBe(true);
+});

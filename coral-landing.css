@@ -101,3 +101,26 @@ html:root body #journey-lab .pvj-journey-side:has(.pvj-results > .pvj-result-pla
 html:root body #journey-lab .pvj-results:has(> .pvj-result-placeholder:only-child){min-height:0!important;}
 html:root body #journey-lab .pvj-result-placeholder:only-child{padding:10px 12px!important;margin:0!important;font-size:14px!important;line-height:1.55!important;}
 html:root body #journey-lab #pvj-results{scroll-margin-top:var(--pv-nav-offset,160px)!important;}
+/* Compact, consistent footer. Keep all resource links accessible and crawlable. */
+html:root body #homeView .pv-compact-footer{background:#fff5ed!important;color:#251e29!important;border-top:1px solid #e8cdbf;padding:26px clamp(16px,4vw,48px) 25px!important;}
+html:root body #homeView .pv-compact-footer .pv-footer-inner{max-width:1260px;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));align-items:start;gap:12px 24px;}
+html:root body #homeView .pv-compact-footer .pv-footer-brand{grid-column:auto;min-width:0;}
+html:root body #homeView .pv-compact-footer .pv-footer-name{font:800 23px/1.2 var(--pv-text)!important;color:#251e29!important;margin:0 0 6px!important;}
+html:root body #homeView .pv-compact-footer .pv-footer-text{font-size:13px!important;color:#685049!important;line-height:1.55;margin:0 0 8px;max-width:48ch;}
+html:root body #homeView .pv-compact-footer .pv-footer-mail{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:13px;color:#9b2b20!important;text-decoration:none;word-break:normal;overflow-wrap:anywhere;}
+html:root body #homeView .pv-compact-footer .pv-footer-social{gap:7px;margin-top:3px;}
+html:root body #homeView .pv-compact-footer .pv-footer-social a{width:37px;height:37px;border:1px solid #ddbdab;color:#9b2b20!important;background:#fff9f3!important;}
+html:root body #homeView .pv-compact-footer .pv-footer-social svg{width:18px;height:18px;}
+html:root body #homeView .pv-compact-footer .pv-footer-group{border:1px solid #ead4c4;border-radius:12px;background:#fffaf6;min-width:0;padding:0 12px;}
+html:root body #homeView .pv-compact-footer .pv-footer-group summary{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;font:700 14px/1.3 var(--pv-text);color:#251e29!important;list-style:none;cursor:pointer;}
+html:root body #homeView .pv-compact-footer .pv-footer-group summary::-webkit-details-marker{display:none;}
+html:root body #homeView .pv-compact-footer .pv-footer-group summary::after{content:"+";color:#b93629;font-size:18px;}
+html:root body #homeView .pv-compact-footer .pv-footer-group[open] summary::after{content:"−";}
+html:root body #homeView .pv-compact-footer .pv-footer-group ul{gap:2px;padding:0 0 9px;}
+html:root body #homeView .pv-compact-footer .pv-footer-group a{font-size:13px!important;min-height:34px;color:#493b3b!important;line-height:1.4;}
+html:root body #homeView .pv-compact-footer .pv-footer-group a:hover,html:root body #homeView .pv-compact-footer .pv-footer-legal a:hover{color:#9b2b20!important;text-decoration:underline;}
+html:root body #homeView .pv-compact-footer .pv-footer-bottom{max-width:1260px;color:#685049!important;font-size:12px;margin:17px auto 0;padding-top:12px;border-color:#e8cdbf;}
+html:root body #homeView .pv-compact-footer .pv-footer-legal{display:flex;gap:8px 18px;flex-wrap:wrap;margin-bottom:8px;}
+html:root body #homeView .pv-compact-footer .pv-footer-legal a{font-size:13px;font-weight:600;color:#251e29!important;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;}
+html:root body #homeView .pv-compact-footer :is(summary,a):focus-visible{outline:2px solid #b93629!important;outline-offset:3px;}
+@media(max-width:760px){html:root body #homeView .pv-compact-footer .pv-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}html:root body #homeView .pv-compact-footer .pv-footer-brand{grid-column:1/-1;}html:root body #homeView .pv-compact-footer{padding:18px 16px 88px!important;}}

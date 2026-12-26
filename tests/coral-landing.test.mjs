@@ -17,6 +17,10 @@ for (const [lang,file,canonical,air,guide,match] of [
   for(const path of [air,guide,match,'/places','/about','#contact','#businesses','#how']) assert.ok(html.includes('href="'+path+'"'),path);
   assert.doesNotMatch(html, /id="mobile-app"|href="#mobile-app"|mobile-preview\.(?:js|css)|mpPhoneContent|mobile%20early%20access/);
   assert.match(html, /class="desktop-nav pv-top-nav"/);
+  assert.match(html, /class="pv-footer pv-compact-footer"/);
+  assert.equal((html.match(/<details class="pv-footer-col pv-footer-group">/g)||[]).length,2);
+  assert.equal((html.match(/href="\/fa\/airlines" hreflang="fa"/g)||[]).length,2);
+  assert.doesNotMatch(html, /قوانین ایرلاین‌ها \(فارسی\)/);
   assert.doesNotMatch(html, /class="pvj-map(?:"|-head|-disclaimer)|id="pvj-route-arc"/);
   assert.ok(html.includes('id="pvj-results"'));
   assert.ok(html.includes('id="pvj-form"'));
@@ -27,7 +31,7 @@ for (const [lang,file,canonical,air,guide,match] of [
   assert.match(html,/<a class="pv-hero-cta" href="#journey-lab">/);
   assert.match(html,/<a class="pv-coral-trip-watch" href="#journey-lab">/);
   assert.match(html,/<script[^>]*journey\.js\?/);
-  assert.ok(html.includes('/coral-landing.css?v=4'));
+  assert.ok(html.includes('/coral-landing.css?v=5'));
 });
 test('globe uses responsive compressed assets, with no paid or blocking 3D dependency',()=>{
   for(const [size,budget] of [[480,55000],[960,125000]]) {
