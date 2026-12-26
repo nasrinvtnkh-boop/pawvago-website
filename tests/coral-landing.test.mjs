@@ -19,7 +19,7 @@ for (const [lang,file,canonical,air,guide,match] of [
   assert.match(html,/<a class="pv-hero-cta" href="#journey-lab">/);
   assert.match(html,/<a class="pv-coral-trip-watch" href="#journey-lab">/);
   assert.match(html,/<script[^>]*journey\.js\?/);
-  assert.ok(html.includes('/coral-landing.css?v=1'));
+  assert.ok(html.includes('/coral-landing.css?v=2'));
 });
 test('globe uses responsive compressed assets, with no paid or blocking 3D dependency',()=>{
   for(const [size,budget] of [[480,55000],[960,125000]]) {

@@ -99,6 +99,8 @@ test('brand colours, typography and SEO metadata are present', async ({ page }) 
   expect(nav).toBe('rgb(255, 249, 242)');
   const title = await page.locator('.pv-hero-band h1').evaluate(n => getComputedStyle(n).color);
   expect(title).toBe('rgb(37, 30, 41)');
+  const headingSize=await page.locator('.hero h1').evaluate(n=>parseFloat(getComputedStyle(n).fontSize));
+  expect(headingSize).toBeLessThanOrEqual(40);
 });
 
 test('save preview screenshots at desktop and mobile sizes', async ({ browser }) => {
