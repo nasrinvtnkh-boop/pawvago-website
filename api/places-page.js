@@ -89,14 +89,14 @@ const LANGS = ['fr', 'en', 'es', 'fa'];
 const T = {
   fr: {
     catDesc: {
-      vet: (c, n) => `${n} vétérinaires à ${c} pour chiens, chats et NAC : adresses, téléphones, horaires et carte.`,
+      vet: (c, n) => `${n} vétérinaires à ${c} pour chiens, chats et NAC, sur la carte.`,
       pet_shop: (c, n) => `${n} animaleries à ${c} : nourriture, accessoires et soins pour chiens, chats et autres animaux, sur la carte.`,
-      grooming: (c, n) => `${n} toiletteurs pour chiens et chats à ${c} : adresses, contacts et carte.`,
+      grooming: (c, n) => `${n} toiletteurs pour chiens et chats à ${c}, sur la carte.`,
       boarding: (c, n) => `${n} pensions et gardes pour animaux à ${c} : où faire garder votre chien ou votre chat pendant le voyage.`,
       hotel: (c, n) => `${n} hôtels qui acceptent les animaux à ${c}, avec leur politique chiens et chats et la carte.`,
       dog_park: (c, n) => `${n} espaces canins et parcs à chiens à ${c}, sur la carte.`
     },
-    placeDesc: (name, one, where, sp, has) => `${name}, ${one.toLowerCase()} à ${where}.${sp ? ` Animaux : ${sp.toLowerCase()}.` : ''}${has.length ? ` ${has.join(', ')} et itinéraire.` : ' Adresse et itinéraire.'}`,
+    placeDesc: (name, one, where, sp, has, hours, street) => `${name}, ${one.toLowerCase()} à ${where}.${hours ? ` ${hours}.` : ''}${has.length ? ` ${has.join(', ')} et itinéraire.` : street ? ' Adresse et itinéraire.' : ' Carte et itinéraire.'}${sp ? ` Animaux : ${sp.toLowerCase()}.` : ''}`,
     hasWords: { phone: 'Téléphone', site: 'site web', hours: 'horaires' },
     cat: { vet: 'Vétérinaires', pet_shop: 'Animaleries', grooming: 'Toiletteurs', boarding: 'Pensions pour animaux', hotel: 'Hôtels acceptant les animaux', dog_park: 'Espaces canins', pet_sitter: 'Pet-sitters', pet_taxi: 'Taxis animaliers' },
     one: { vet: 'Vétérinaire', pet_shop: 'Animalerie', grooming: 'Toiletteur', boarding: 'Pension pour animaux', hotel: 'Hôtel', dog_park: 'Espace canin', pet_sitter: 'Pet-sitter', pet_taxi: 'Taxi animalier' },
@@ -118,14 +118,14 @@ const T = {
   },
   en: {
     catDesc: {
-      vet: (c, n) => `${n} vets in ${c} for dogs, cats and exotic pets: addresses, phone numbers, opening hours and map.`,
+      vet: (c, n) => `${n} vets in ${c} for dogs, cats and exotic pets, on the map.`,
       pet_shop: (c, n) => `${n} pet shops in ${c}: food, accessories and care for dogs, cats and other pets, on the map.`,
-      grooming: (c, n) => `${n} dog and cat groomers in ${c}: addresses, contacts and map.`,
+      grooming: (c, n) => `${n} dog and cat groomers in ${c}, on the map.`,
       boarding: (c, n) => `${n} pet boarding places in ${c}: where to leave your dog or cat while you travel.`,
       hotel: (c, n) => `${n} pet-friendly hotels in ${c}, with their dog and cat policy and the map.`,
       dog_park: (c, n) => `${n} dog parks and off-leash areas in ${c}, on the map.`
     },
-    placeDesc: (name, one, where, sp, has) => `${name}, ${one.toLowerCase()} in ${where}.${sp ? ` Pets: ${sp.toLowerCase()}.` : ''}${has.length ? ` ${has.join(', ')} and directions.` : ' Address and directions.'}`,
+    placeDesc: (name, one, where, sp, has, hours, street) => `${name}, ${one.toLowerCase()} in ${where}.${hours ? ` ${hours}.` : ''}${has.length ? ` ${has.join(', ')} and directions.` : street ? ' Address and directions.' : ' Map and directions.'}${sp ? ` Pets: ${sp.toLowerCase()}.` : ''}`,
     hasWords: { phone: 'Phone', site: 'website', hours: 'opening hours' },
     cat: { vet: 'Vets', pet_shop: 'Pet shops', grooming: 'Groomers', boarding: 'Pet boarding', hotel: 'Pet-friendly hotels', dog_park: 'Dog parks', pet_sitter: 'Pet sitters', pet_taxi: 'Pet taxis' },
     one: { vet: 'Vet', pet_shop: 'Pet shop', grooming: 'Groomer', boarding: 'Pet boarding', hotel: 'Hotel', dog_park: 'Dog park', pet_sitter: 'Pet sitter', pet_taxi: 'Pet taxi' },
@@ -147,14 +147,14 @@ const T = {
   },
   es: {
     catDesc: {
-      vet: (c, n) => `${n} veterinarios en ${c} para perros, gatos y exóticos: direcciones, teléfonos, horarios y mapa.`,
+      vet: (c, n) => `${n} veterinarios en ${c} para perros, gatos y exóticos, en el mapa.`,
       pet_shop: (c, n) => `${n} tiendas de mascotas en ${c}: comida, accesorios y cuidados para perros, gatos y otras mascotas, en el mapa.`,
-      grooming: (c, n) => `${n} peluquerías caninas y felinas en ${c}: direcciones, contactos y mapa.`,
+      grooming: (c, n) => `${n} peluquerías caninas y felinas en ${c}, en el mapa.`,
       boarding: (c, n) => `${n} residencias para mascotas en ${c}: dónde dejar a tu perro o gato mientras viajas.`,
       hotel: (c, n) => `${n} hoteles que admiten mascotas en ${c}, con su política para perros y gatos y el mapa.`,
       dog_park: (c, n) => `${n} parques para perros en ${c}, en el mapa.`
     },
-    placeDesc: (name, one, where, sp, has) => `${name}, ${one.toLowerCase()} en ${where}.${sp ? ` Mascotas: ${sp.toLowerCase()}.` : ''}${has.length ? ` ${has.join(', ')} y cómo llegar.` : ' Dirección y cómo llegar.'}`,
+    placeDesc: (name, one, where, sp, has, hours, street) => `${name}, ${one.toLowerCase()} en ${where}.${hours ? ` ${hours}.` : ''}${has.length ? ` ${has.join(', ')} y cómo llegar.` : street ? ' Dirección y cómo llegar.' : ' Mapa y cómo llegar.'}${sp ? ` Mascotas: ${sp.toLowerCase()}.` : ''}`,
     hasWords: { phone: 'Teléfono', site: 'web', hours: 'horario' },
     cat: { vet: 'Veterinarios', pet_shop: 'Tiendas de mascotas', grooming: 'Peluquerías caninas', boarding: 'Residencias para mascotas', hotel: 'Hoteles que admiten mascotas', dog_park: 'Parques para perros', pet_sitter: 'Cuidadores de mascotas', pet_taxi: 'Taxis para mascotas' },
     one: { vet: 'Veterinario', pet_shop: 'Tienda de mascotas', grooming: 'Peluquería canina', boarding: 'Residencia para mascotas', hotel: 'Hotel', dog_park: 'Parque para perros', pet_sitter: 'Cuidador de mascotas', pet_taxi: 'Taxi para mascotas' },
@@ -176,14 +176,14 @@ const T = {
   },
   fa: {
     catDesc: {
-      vet: (c, n) => `${n} دامپزشک در ${c} برای سگ، گربه و حیوانات خاص: آدرس، تلفن، ساعت کاری و نقشه.`,
+      vet: (c, n) => `${n} دامپزشک در ${c} برای سگ، گربه و حیوانات خاص، روی نقشه.`,
       pet_shop: (c, n) => `${n} پت‌شاپ در ${c}: غذا، لوازم و مراقبت برای سگ، گربه و حیوانات دیگر، روی نقشه.`,
-      grooming: (c, n) => `${n} آرایشگاه سگ و گربه در ${c}: آدرس، تماس و نقشه.`,
+      grooming: (c, n) => `${n} آرایشگاه سگ و گربه در ${c}، روی نقشه.`,
       boarding: (c, n) => `${n} پانسیون حیوانات در ${c}: جایی برای نگه‌داری سگ یا گربه‌تان در سفر.`,
       hotel: (c, n) => `${n} هتل پت‌فرندلی در ${c}، با قوانین پذیرش سگ و گربه و نقشه.`,
       dog_park: (c, n) => `${n} پارک سگ در ${c}، روی نقشه.`
     },
-    placeDesc: (name, one, where, sp, has) => `${name}، ${one} در ${where}.${sp ? ` حیوانات: ${sp}.` : ''}${has.length ? ` ${has.join('، ')} و مسیریابی.` : ' آدرس و مسیریابی.'}`,
+    placeDesc: (name, one, where, sp, has, hours, street) => `${name}، ${one} در ${where}.${hours ? ` ${hours}.` : ''}${has.length ? ` ${has.join('، ')} و مسیریابی.` : street ? ' آدرس و مسیریابی.' : ' نقشه و مسیریابی.'}${sp ? ` حیوانات: ${sp}.` : ''}`,
     hasWords: { phone: 'تلفن', site: 'وب‌سایت', hours: 'ساعت کاری' },
     cat: { vet: 'دامپزشک‌ها', pet_shop: 'پت‌شاپ‌ها', grooming: 'آرایشگاه‌های حیوانات', boarding: 'پانسیون‌ها', hotel: 'هتل‌های پت‌فرندلی', dog_park: 'پارک‌های سگ', pet_sitter: 'پت‌سیترها', pet_taxi: 'تاکسی حیوانات' },
     one: { vet: 'دامپزشک', pet_shop: 'پت‌شاپ', grooming: 'آرایشگاه حیوانات', boarding: 'پانسیون حیوانات', hotel: 'هتل', dog_park: 'پارک سگ', pet_sitter: 'پت‌سیتر', pet_taxi: 'تاکسی حیوانات' },
@@ -247,6 +247,90 @@ export const placeArea = (p, cityName) => {
   const first = String(p.address || '').split(',')[0].trim();
   return first && first.toLowerCase() !== String(cityName).toLowerCase() && !/^\d{4,}/.test(first) ? first : '';
 };
+
+// ---- Search titles and contact details ----
+// A title or description only mentions a phone number or opening hours that the listings really have.
+const SEO_T = {
+  fr: { days: ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'], to: '–', daily: 'tous les jours', open: h => `Ouvert ${h}`,
+    list: { both: ' : téléphone et horaires', hours: ' : horaires et carte', phone: ' : téléphone et carte', map: ' : carte et liste' },
+    place: { both: ' : téléphone et horaires', hours: ' : horaires', phone: ' : téléphone et itinéraire' },
+    withPhone: n => `${n} avec téléphone`, withHours: n => `${n} avec horaires`, comma: ', ' },
+  en: { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], to: '–', daily: 'daily', open: h => `Open ${h}`,
+    list: { both: ': phone and opening hours', hours: ': opening hours and map', phone: ': phone and map', map: ': map and list' },
+    place: { both: ': phone and hours', hours: ': opening hours', phone: ': phone and directions' },
+    withPhone: n => `${n} with a phone number`, withHours: n => `${n} with opening hours`, comma: ', ' },
+  es: { days: ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'], to: '–', daily: 'todos los días', open: h => `Abierto ${h}`,
+    list: { both: ': teléfono y horario', hours: ': horario y mapa', phone: ': teléfono y mapa', map: ': mapa y lista' },
+    place: { both: ': teléfono y horario', hours: ': horario', phone: ': teléfono y cómo llegar' },
+    withPhone: n => `${n} con teléfono`, withHours: n => `${n} con horario`, comma: ', ' },
+  fa: { days: ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه'], to: ' تا ', daily: 'هر روز', open: h => `ساعت کاری: ${h}`,
+    list: { both: ': تلفن و ساعت کاری', hours: ': ساعت کاری و نقشه', phone: ': تلفن و نقشه', map: ': نقشه و فهرست' },
+    place: { both: ': تلفن و ساعت کاری', hours: ': ساعت کاری', phone: ': تلفن و مسیریابی' },
+    withPhone: n => `${n} مورد با تلفن`, withHours: n => `${n} مورد با ساعت کاری`, comma: '، ' }
+};
+const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const DAY_LIST = /^(?:(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)(?:,\s*(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*$/;
+const TIME_LIST = /^\d{2}:\d{2}-\d{2}:\d{2}(?:,\s*\d{2}:\d{2}-\d{2}:\d{2})*$/;
+// OpenStreetMap opening hours in plain words, for the simple cases only ("Mo-Fr 09:00-19:00; Sa 09:00-12:00").
+// Anything else (comments, dates, overlapping rules, long lists) returns '' so nothing wrong or unreadable is shown.
+export function hoursText(raw, hl = 'en') {
+  const S = SEO_T[hl], value = String(raw || '').trim();
+  if (value === '24/7') return value;
+  const seen = new Set(), out = [];
+  for (const part of value.split(';').map(x => x.trim()).filter(Boolean)) {
+    if (/^(PH|SH)(,\s*(PH|SH))*\s/.test(part)) continue; // public and school holidays
+    const at = part.search(/\s(?=\d{2}:|off$|closed$)/);
+    const days = at < 0 ? 'Mo-Su' : part.slice(0, at).trim(), times = at < 0 ? part : part.slice(at).trim();
+    const closed = times === 'off' || times === 'closed';
+    if (!DAY_LIST.test(days) || !(closed || TIME_LIST.test(times))) return '';
+    const names = [];
+    for (const token of days.split(',').map(x => x.trim()).filter(x => x !== 'PH')) {
+      const [from, to = from] = token.split('-'), a = DAYS.indexOf(from), b = DAYS.indexOf(to);
+      if (a < 0 || b < a) return '';
+      for (let i = a; i <= b; i++) { if (seen.has(i)) return ''; seen.add(i); }
+      names.push(a === 0 && b === 6 ? S.daily : b === a ? S.days[a] : b === a + 1 ? S.days[a] + S.comma + S.days[b] : S.days[a] + S.to + S.days[b]);
+    }
+    if (!closed) out.push(`${names.join(S.comma)} ${times.replace(/,\s*/g, ' / ').replace(/-/g, '–')}`);
+  }
+  const text = out.join(S.comma);
+  return out.length && out.length <= 3 && text.length <= 90 ? text : '';
+}
+// Longest version that fits in a search result (about 60 characters). The details win over the brand name, which
+// Google shows above the title anyway; the part that tells pages apart is never cut.
+export function searchTitle(base, extra = '', max = 60) {
+  const brand = ' | PawVago';
+  return [base + extra + brand, base + extra, base + brand].find(t => t.length <= max) || base;
+}
+const contactKind = (phone, hours) => phone && hours ? 'both' : hours ? 'hours' : phone ? 'phone' : '';
+// The country tells Vienna in Austria from Vienna in Virginia. Left out where readers of that language expect the city.
+const HOME = { en: ['US', 'GB', 'AU', 'NZ', 'IE'], fr: ['FR'], es: ['ES'], fa: ['IR'] };
+const countryLabel = (city, hl) => {
+  if (HOME[hl].includes(city.country_code) || city.name === city.country_name) return '';
+  try { return new Intl.DisplayNames([hl], { type: 'region' }).of(city.country_code) || ''; } catch { return ''; }
+};
+export function categoryTitle(cat, city, rows, hl) {
+  const L = T[hl], S = SEO_T[hl], n = rows.length;
+  const share = k => rows.filter(r => r[k]).length / (n || 1);
+  const label = n < 5 ? L.cat[cat] : hl === 'fa' ? `${n} ${L.one[cat]}` : `${n} ${L.cat[cat].toLowerCase()}`;
+  const country = countryLabel(city, hl), place = country ? city.name + S.comma + country : city.name;
+  const extra = S.list[contactKind(share('phone') >= .5, share('opening_hours') >= .5) || 'map'];
+  const full = searchTitle(L.catTitle(label, place), extra);
+  return full.includes(extra) ? full : searchTitle(L.catTitle(label, city.name), extra);
+}
+const contactCounts = (cat, rows, hl) => {
+  if (!['vet', 'pet_shop', 'grooming', 'boarding'].includes(cat)) return '';
+  const S = SEO_T[hl], phones = rows.filter(r => r.phone).length, hours = rows.filter(r => r.opening_hours).length;
+  const text = [phones && S.withPhone(phones), hours && S.withHours(hours)].filter(Boolean).join(S.comma);
+  return text ? ` ${text}.` : '';
+};
+// "North Harbour Veterinary Clinic" already says it is a vet; "Domvet" and "Ziggy" need the word.
+const SAYS_IT = { vet: /veterin|vétérin|tierarzt|tierärzt|tierklinik|dierenarts|animal hospital|\bvets?\b/i, hotel: /h[oôó]tel/i };
+export function placeTitle(p, city, hl) {
+  const L = T[hl], S = SEO_T[hl], area = placeArea(p, city.name), one = L.one[p.category];
+  const known = SAYS_IT[p.category]?.test(p.name) || p.name.toLowerCase().includes(one.toLowerCase());
+  const base = p.name + (known ? S.comma : ` — ${one}${S.comma}`) + (area ? area + S.comma : '') + city.name;
+  return searchTitle(base, S.place[contactKind(p.phone, p.opening_hours)] || '');
+}
 
 const path = (city, cat, slug) => `/places/${city}${cat ? '/' + cat : ''}${slug ? '/' + encodeURIComponent(slug) : ''}`;
 const withHl = (p, hl, def) => hl === def ? p : `${p}?hl=${hl}`;
@@ -327,20 +411,20 @@ function plannerLink(hl, cityId) {
   return '<p class="pvp-plan"><a class="pvp-btn" href="' + esc(url) + '">' + esc(text[hl] || text.en) + '</a>' + destinationLink(hl, cityId) + '</p>';
 }
 
-function layout({ hl, def, title, desc, canonicalPath, body, jsonld, data, robots = 'index,follow', hreflang = true, canonicalLang = hl }) {
+function layout({ hl, def, title, titleTag = `${title} | PawVago`, desc, canonicalPath, body, jsonld, data, robots = 'index,follow', hreflang = true, canonicalLang = hl }) {
   const L = T[hl];
   // x-default is the English version, as on the home page. No hreflang on noindex pages or single-language pages.
   const alt = hreflang && robots.startsWith('index') ? LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${withHl(canonicalPath, l, def)}">`).join('') +
     `<link rel="alternate" hreflang="x-default" href="${SITE}${withHl(canonicalPath, 'en', def)}">` : '';
   const switcher = LANGS.map(l => `<a href="${esc(withHl(canonicalPath, l, def))}"${l === hl ? ' aria-current="true"' : ''} lang="${l}">${{ fr: 'FR', en: 'EN', es: 'ES', fa: 'فا' }[l]}</a>`).join('');
   return `<!doctype html><html lang="${hl}" dir="${hl === 'fa' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titleTag)}</title>
 <meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}"><meta name="theme-color" content="#1E3A5F">
 <link rel="canonical" href="${SITE}${esc(withHl(canonicalPath, canonicalLang, def))}">${alt}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2"><link rel="stylesheet" href="/places.css?v=5">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2"><link rel="stylesheet" href="/places.css?v=6">
 ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="https://www.rampify.dev/tracker.js" data-site-id="14ccee4c-1dc2-4378-87b3-dcdf1cdccd94"></script>
@@ -362,10 +446,12 @@ ${SPECIES.filter(s => counts[s]).map(s => `<button type="button" class="pvp-chip
 function card(p, L, cityId, hl, def) {
   const href = withHl(path(cityId, p.category, p.slug), hl, def);
   const sp = (p.species || []).map(s => L.sp[s]).join(' · ');
+  const hours = hoursText(p.opening_hours, hl);
+  const contact = [p.phone && `<bdi dir="ltr">${esc(p.phone)}</bdi>`, hours && `<bdi>${esc(hours).replace(/ (?=\d{2}:)/g, '&nbsp;')}</bdi>`].filter(Boolean).join(' · ');
   return `<li class="pvp-card" data-id="${esc(p.id)}" data-cat="${esc(p.category)}" data-species="${esc((p.species || []).join(' '))}">
 <a href="${esc(href)}"><span class="pvp-dot pvp-c-${esc(p.category)}" aria-hidden="true"></span><strong>${esc(p.name)}</strong>
 ${p.plan !== 'free' || p.verified_at ? `<span class="pvp-badge">${esc(L.checked)}</span>` : ''}
-<small>${esc(L.one[p.category])}${p.district ? ' · ' + esc(p.district) : ''}</small>${sp ? `<small class="pvp-sp">${esc(sp)}</small>` : ''}</a></li>`;
+<small>${esc(L.one[p.category])}${p.district ? ' · ' + esc(p.district) : ''}</small>${sp ? `<small class="pvp-sp">${esc(sp)}</small>` : ''}${contact ? `<small class="pvp-contact">${contact}</small>` : ''}</a></li>`;
 }
 
 const form = (kind, L, extra = '') => `<form class="pvp-form" data-form="${kind}" hidden>
@@ -378,7 +464,8 @@ function cityPage(cityId, city, rows, hl, def, cat) {
   const counts = {}; for (const r of shown) for (const s of r.species || []) counts[s] = (counts[s] || 0) + 1;
   const byCat = Object.fromEntries(CATS.map(c => [c, rows.filter(r => r.category === c).length]));
   const title = cat ? L.catTitle(L.cat[cat], city.name) : L.cityTitle(city.name);
-  const desc = cat && L.catDesc[cat] ? L.catDesc[cat](city.name, shown.length) : L.cityDesc(city.name, rows.length);
+  const titleTag = cat ? categoryTitle(cat, city, shown, hl) : undefined;
+  const desc = cat && L.catDesc[cat] ? L.catDesc[cat](city.name, shown.length) + contactCounts(cat, shown, hl) : L.cityDesc(city.name, rows.length);
   const tabs = `<nav class="pvp-cats" aria-label="${esc(L.category)}"><a href="${esc(withHl(path(cityId), hl, def))}"${!cat ? ' aria-current="page"' : ''}>${esc(L.all)} <span>${rows.length}</span></a>${CATS.filter(c => byCat[c]).map(c =>
     `<a href="${esc(withHl(path(cityId, c), hl, def))}"${c === cat ? ' aria-current="page"' : ''}><span class="pvp-dot pvp-c-${c}" aria-hidden="true"></span>${esc(L.cat[c])} <span>${byCat[c]}</span></a>`).join('')}</nav>`;
   const suggest = `<section class="pvp-cta"><h2>${esc(L.suggestQ)}</h2><button type="button" class="pvp-btn" data-open="suggest">${esc(L.suggestBtn)}</button>
@@ -392,7 +479,7 @@ ${form('suggest', L, `<label>${esc(L.name)}<input name="name" required maxlength
 <ul class="pvp-list" aria-label="${esc(L.list)}">${shown.map(p => card(p, L, cityId, hl, def)).join('') || `<li class="pvp-empty">${esc(L.none)}</li>`}</ul></div>${suggest}`;
   const points = shown.map(p => [p.id, p.latitude, p.longitude, p.category, p.name, withHl(path(cityId, p.category, p.slug), hl, def), (p.species || []).join(' ')]);
   // A city or category with no place yet is an empty shell: keep it for visitors, not for search engines.
-  return layout({ hl, def, title, desc, canonicalPath: path(cityId, cat), body, data: { mode: 'city', city: city.name, center: city.center, zoom: city.zoom, points },
+  return layout({ hl, def, title, titleTag, desc, canonicalPath: path(cityId, cat), body, data: { mode: 'city', city: city.name, center: city.center, zoom: city.zoom, points },
     robots: shown.length ? 'index,follow' : 'noindex,follow',
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, inLanguage: hl, url: SITE + withHl(path(cityId, cat), hl, def) } });
 }
@@ -423,9 +510,11 @@ function placePage(cityId, city, p, hl, def, twin = null) {
   const dir = `https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`;
   const area = placeArea(p, city.name);
   const title = `${p.name} — ${L.one[p.category]}, ${area ? `${area}, ` : ''}${city.name}`;
-  const has = [p.phone && L.hasWords.phone, p.website_url && L.hasWords.site, p.opening_hours && L.hasWords.hours].filter(Boolean);
+  const hours = hoursText(p.opening_hours, hl);
+  const has = [p.phone && L.hasWords.phone, p.website_url && L.hasWords.site, p.opening_hours && !hours && L.hasWords.hours].filter(Boolean);
   const where = p.district && p.district !== city.name ? `${p.district}, ${city.name}` : city.name;
-  const desc = L.placeDesc(p.name, L.one[p.category], where, (p.species || []).map(s => L.sp[s]).join(', '), has);
+  const desc = L.placeDesc(p.name, L.one[p.category], where, (p.species || []).map(s => L.sp[s]).join(', '), has,
+    hours && SEO_T[hl].open(hours), hasStreetAddress(p, city.name));
   const osm = p.osm_key ? `https://www.openstreetmap.org/${p.osm_key}` : null;
   const body = `<nav class="pvp-crumbs"><a href="/">${esc(L.home)}</a> / <a href="${esc(withHl(path(cityId), hl, def))}">${esc(city.name)}</a> / <a href="${esc(withHl(path(cityId, p.category), hl, def))}">${esc(L.cat[p.category])}</a></nav>
 <article class="pvp-place" data-id="${esc(p.id)}">
@@ -457,14 +546,14 @@ ${!twin && placeIndexable(p, city.name) ? `<section class="pvp-cta pvp-quiet"><h
   // the city-language page: they point their canonical to it (no hreflang) so links and signals are consolidated there.
   // Only thin pages are noindex, in every language.
   const robots = !twin && placeIndexable(p, city.name) ? 'index,follow' : 'noindex,follow';
-  return layout({ hl, def, title, desc, canonicalPath: path(cityId, p.category, (twin || p).slug), body, jsonld: ld, robots, hreflang: false, canonicalLang: def,
+  return layout({ hl, def, title, titleTag: placeTitle(p, city, hl), desc, canonicalPath: path(cityId, p.category, (twin || p).slug), body, jsonld: ld, robots, hreflang: false, canonicalLang: def,
     data: { mode: 'place', city: city.name, id: p.id, name: p.name, category: p.category, center: [p.latitude, p.longitude], zoom: 16, points: [[p.id, p.latitude, p.longitude, p.category, p.name, '', '']] } });
 }
 
 function notFound(res, hl = 'fr') {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
-  return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/assets/fonts/fonts.css?v=2"><link rel="stylesheet" href="/places.css?v=5"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
+  return res.status(404).send(`<!doctype html><html lang="${hl}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | PawVago</title><link rel="stylesheet" href="/assets/fonts/fonts.css?v=2"><link rel="stylesheet" href="/places.css?v=6"><body class="pvp"><main class="pvp-main"><h1>404</h1><p><a href="/places/paris">PawVago · Paris</a></p></main></body></html>`);
 }
 
 export default async function handler(req, res) {

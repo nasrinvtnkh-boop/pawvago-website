@@ -111,3 +111,60 @@ test('directory, city, category and detail pages link to the localized journey p
     }
   }
 });
+
+const title = b => b.match(/<title>(.*?)<\/title>/)[1];
+const desc = b => b.match(/<meta name="description" content="(.*?)">/)[1];
+const { hoursText, searchTitle, categoryTitle, placeTitle, CITIES } = await import('../api/places-page.js');
+
+test('opening hours are put in plain words only when they are simple and unambiguous', () => {
+  assert.equal(hoursText('Mo-Fr 08:00-18:00; Sa 08:30-12:00; Su off', 'en'), 'Mon–Fri 08:00–18:00, Sat 08:30–12:00');
+  assert.equal(hoursText('Mo-Fr 09:00-12:00,14:00-19:00', 'fr'), 'lun–ven 09:00–12:00 / 14:00–19:00');
+  assert.equal(hoursText('Mo-Su 10:00-20:00; PH off', 'es'), 'todos los días 10:00–20:00');
+  assert.equal(hoursText('10:00-22:00', 'en'), 'daily 10:00–22:00');
+  assert.equal(hoursText('24/7', 'fa'), '24/7');
+  // Overlapping rules, comments, dates, wrapped weeks and empty values are never guessed.
+  for (const raw of ['Mo-Fr 08:00-17:00; Mo-Sa 07:30-15:00', 'Mo-Su 09:00-20:00; Su off', '"nach Vereinbarung"', 'Sa-Fr 12:00-20:00',
+    'Mo-Fr 08:00-12:00+', 'Mo-Sa 09:00-20:00; Aug 15 off', 'Mo-Fr 09:00-12:00 open "x"', '<b>', '', null]) assert.equal(hoursText(raw, 'en'), '', String(raw));
+});
+
+test('search titles stay within 60 characters when they carry extra details', () => {
+  assert.equal(searchTitle('A', ': b'), 'A: b | PawVago');
+  assert.equal(searchTitle('x'.repeat(50), ': details'), 'x'.repeat(50) + ': details');
+  assert.equal(searchTitle('x'.repeat(58), ': details'), 'x'.repeat(58));
+});
+
+test('category titles give the count and country, and promise contact details only when most listings have them', () => {
+  const many = (n, phones, hours) => Array.from({ length: n }, (_, i) => ({ phone: i < phones ? '+431' : null, opening_hours: i < hours ? '24/7' : null }));
+  assert.equal(categoryTitle('pet_shop', CITIES.vienna, many(86, 18, 64), 'en'), '86 pet shops in Vienna, Austria: opening hours and map');
+  assert.equal(categoryTitle('vet', CITIES.montpellier, many(23, 11, 10), 'fr'), '23 vétérinaires à Montpellier : carte et liste | PawVago');
+  assert.equal(categoryTitle('vet', CITIES.rennes, many(17, 14, 16), 'fr'), '17 vétérinaires à Rennes : téléphone et horaires | PawVago');
+  assert.equal(categoryTitle('vet', CITIES['hong-kong'], many(48, 0, 0), 'en'), '48 vets in Hong Kong: map and list | PawVago');
+  assert.match(categoryTitle('boarding', CITIES.paris, many(1, 1, 1), 'en'), /^Pet boarding in Paris, France/, 'no "1 pet boarding"');
+  for (const hl of ['fr', 'en', 'es', 'fa']) for (const cat of ['vet', 'pet_shop', 'grooming', 'boarding', 'hotel', 'dog_park']) for (const c of Object.values(CITIES))
+    assert.ok(categoryTitle(cat, c, many(300, 200, 200), hl).length <= 60, `${hl} ${cat} ${c.name}`);
+});
+
+test('place titles name the kind of place once and mention only the details we have', () => {
+  const p = { name: 'North Harbour Veterinary Clinic', category: 'vet', address: 'Auckland', phone: '+6494796034', opening_hours: 'Mo-Fr 08:00-18:00' };
+  assert.equal(placeTitle(p, CITIES.auckland, 'en'), 'North Harbour Veterinary Clinic, Auckland: phone and hours');
+  assert.equal(placeTitle({ ...p, name: 'Ziggy', category: 'pet_shop', address: 'Paris', opening_hours: null }, CITIES.paris, 'fr'), 'Ziggy — Animalerie, Paris : téléphone et itinéraire');
+  assert.equal(placeTitle({ ...p, name: 'Domvet', address: 'Paris', phone: null, opening_hours: null }, CITIES.paris, 'fr'), 'Domvet — Vétérinaire, Paris | PawVago');
+});
+
+test('list cards show phone and hours, and descriptions count them', async () => {
+  const { r } = await run({ city: 'paris', category: 'vet' }, [rows[0], { ...rows[0], id: '3', slug: 'b', name: 'B', phone: null, opening_hours: '"sur rendez-vous"' }]);
+  assert.match(r.body, /<small class="pvp-contact"><bdi dir="ltr">\+33143552211<\/bdi> · <bdi>lun–ven&nbsp;09:00–19:00<\/bdi><\/small>/);
+  assert.equal((r.body.match(/pvp-contact/g) || []).length, 1, 'no empty line when nothing is known');
+  assert.match(desc(r.body), /1 avec téléphone, 2 avec horaires\.$/);
+  assert.doesNotMatch(desc((await run({ city: 'paris', category: 'vet' }, [{ ...rows[0], phone: null, opening_hours: null }])).r.body), /téléphone|horaires|adresses/);
+  assert.match(r.body, /<h1>Vétérinaires à Paris<\/h1>/);
+});
+
+test('place descriptions start with the opening hours and never promise an address we do not have', async () => {
+  const one = async extra => desc((await run({ city: 'paris', category: 'vet', slug: 'clinique-75011', hl: 'en' }, [{ ...rows[0], name: 'Domvet', ...extra }])).r.body);
+  assert.equal(await one({}), 'Domvet, vet in Paris 11e, Paris. Open Mon–Fri 09:00–19:00. Phone, website and directions. Pets: dogs, cats, birds.');
+  assert.match(await one({ opening_hours: '"by appointment"' }), /Phone, website, opening hours and directions\./);
+  assert.match(await one({ phone: null, website_url: null, opening_hours: null, address: 'Paris' }), /Map and directions\./);
+  assert.match(await one({ phone: null, website_url: null, opening_hours: null }), /Address and directions\./);
+  assert.match(title((await run({ city: 'paris', category: 'vet', slug: 'clinique-75011' }, [{ ...rows[0], name: '<b>' }])).r.body), /^&lt;b&gt; — Vétérinaire, Paris 11e, Paris/);
+});
