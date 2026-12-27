@@ -35,7 +35,8 @@ html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system
 .pvp-card .pvp-sp { color: var(--gold-ink); }
 .pvp-card .pvp-badge { grid-column: 3; grid-row: 1; }
 .pvp-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
-.pvp-card .pvp-dot { grid-row: 1 / span 3; }
+.pvp-card .pvp-dot { grid-row: 1 / span 4; }
+.pvp-card .pvp-contact { color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .pvp-c-vet { background: #C0392B; } .pvp-c-pet_shop { background: #1E3A5F; } .pvp-c-grooming { background: #8E44AD; } .pvp-c-boarding { background: #B9770E; }
 .pvp-c-hotel { background: #117A65; } .pvp-c-dog_park { background: #2E86C1; } .pvp-c-pet_sitter { background: #7A5414; } .pvp-c-pet_taxi { background: #566573; }
 .pvp-badge { display: inline-block; font-size: 12px; font-weight: 700; color: #0B5E43; background: #DDF5EA; border-radius: 999px; padding: 2px 8px; margin: 0; }
