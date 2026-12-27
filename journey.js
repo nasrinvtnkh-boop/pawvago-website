@@ -824,6 +824,7 @@
     pieces.push('<p class="pvj-docs-footnote">Reference data last manually reviewed ' + safe(policy.reviewed_on) + '. Official sources may change without notice. No live inventory, veterinarian assessment, border clearance or booking is provided.</p>');
     pieces.push('<div class="pvj-doc-pack">' + pieces.splice(docStart).join("") + '</div>');
     ui.results.innerHTML = pieces.join("");
+    window.pvChecklistMail?.(ui.results,{from:from.code,to:to.code,species,mode});
     if (airJob) airJob();
     const ground = window.PawVagoGround;
     // Same shared trip context as the dashboard (travel-engine.js).

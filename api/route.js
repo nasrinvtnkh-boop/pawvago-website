@@ -3,7 +3,9 @@ import { flightRoutesHandler } from '../lib/flight-routes.js';
 import { summarizeTransit, rankStations } from '../lib/rail-route.js';
 import { reminderConfirmHandler } from '../lib/reminder-confirm.js';
 import { journeyStepHandler } from '../lib/journey-step.js';
+import { checklistHandler } from '../lib/checklist-mail.js';
 export default async function handler(req, res) {
+  if (req.query?.action === 'checklist-mail') return checklistHandler(req, res);
   if (req.query?.action === 'journey-step') return journeyStepHandler(req, res);
   // /api/flight-routes is rewritten here (Hobby plan: max 12 functions). Air route verification.
   if (req.query?.action === 'flights') return flightRoutesHandler(req, res);
