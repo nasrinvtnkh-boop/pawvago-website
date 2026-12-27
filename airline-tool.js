@@ -62,7 +62,11 @@
 
   function card(entry) {
     const r = entry.best;
-    const kg = r.max != null ? " · " + T.max(r.max) : "";
+    const a = entry.airline;
+    const scoped = r.method === "cabin" && a.cabin_regional_max_kg ? a.cabin_regional_max_kg+(lang==="fr" ? " kg régional / " : " kg regional / ")+a.cabin_max_kg+(lang==="fr"?" kg transatlantique":" kg transatlantic")
+      : r.method === "hold" && a.hold?.regional_max_combined_kg ? a.hold.regional_max_combined_kg+(lang==="fr" ? " kg régional / " : " kg regional / ")+a.hold.max_combined_kg+(lang==="fr"?" kg transatlantique":" kg transatlantic")
+      : r.method==="cabin" && a.cabin_max_kg_exclusive ? (lang==="fr" ? "moins de " : "less than ")+a.cabin_max_kg+" kg" : "";
+    const kg = scoped ? " · "+scoped : r.max != null ? " · " + T.max(r.max) : "";
     // Skip "add more details" prompts: show the first reason about the airline itself (English only, from the matcher).
     const useful = (r.reasons || []).slice(r.advisory ? 1 : 0).find(t => !/^(Enter all three|Add the breed|Add the hard crate|Add three rigid|Complete all three)/.test(t));
     const review = r.kind === "review" && lang === "fr";

@@ -64,6 +64,17 @@ async function main(){
  assert.match(context.renderCabinAirline(airline('AZ'),context.getActiveRule(airline('AZ')),verdict('AZ')),/12 kg/);
  run("trip.destination_country='France'");assert.equal(verdict('AZ').status,'Not compatible');
  run("pet.breed='Labrador'");assert.equal(run("dashboardListedHoldBreed(airlineData.find(a=>a.id==='AZ').hold_policy)"),false);
+ run("pet={id:'p',species:'Dog',breed:'Beagle',weight_kg:7};cabinCarrier={kg:1,length:43,width:35,height:20,type:'soft',comfortable:true};trip.origin_country='France';trip.destination_country='Guadeloupe';document.documentElement.lang='en'");
+ assert.equal(verdict('TX').status,'Check','regional classification not inferred from countries');
+ assert.match(context.renderCabinAirline(airline('TX'),context.getActiveRule(airline('TX')),verdict('TX')),/5 kg regional \/ 8 kg transatlantic/);
+ assert.equal(verdict('UU').status,'Not compatible','strict 8 kg boundary');
+ assert.match(context.renderCabinAirline(airline('UU'),context.getActiveRule(airline('UU')),verdict('UU')),/Less than 8 kg/);
+ run("cabinCarrier={kg:1,length:46,width:40,height:30,type:'soft',comfortable:true}");
+ assert.equal(verdict('XK').status,'Not compatible','116 cm sum');
+ run("cabinCarrier.height=29");
+ assert.equal(verdict('XK').status,'Compatible','115 cm sum only; personal comfort checked separately');
+ run("pet.breed='Bull Terrier'");
+ assert.equal(run("dashboardListedHoldBreed(airlineData.find(a=>a.id==='XK').hold_policy)"),true);
  assert.equal(context.airlineResult({name:'Unknown'},null).status,'Check');
  console.log('PASS 16 cabin checks: exact combined limit, missing data, overweight, oversize, aircraft variants, breed cap, hard carrier, fit confirmation, GB arrival, species and Persian dimensions.');
 }

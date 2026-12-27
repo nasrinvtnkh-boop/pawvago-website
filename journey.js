@@ -330,7 +330,8 @@
       const cabinAllowed = a.cabin_allowed === true;
       const cabinText = a.cabin_allowed === false ? "No ordinary pets" :
         a.cabin_domestic_weight_limit ? tFa("8 kg international / 12 kg within Italy", "۸ کیلوگرم بین‌المللی / ۱۲ کیلوگرم داخل ایتالیا") :
-        cabinAllowed && a.cabin_max_kg != null ? formatKg(a.cabin_max_kg) + " kg max" :
+        a.cabin_regional_max_kg ? formatKg(a.cabin_regional_max_kg)+tFa(" kg regional / "," کیلوگرم منطقه‌ای / ")+formatKg(a.cabin_max_kg)+tFa(" kg transatlantic"," کیلوگرم فراآتلانتیک") :
+        cabinAllowed && a.cabin_max_kg != null ? (a.cabin_max_kg_exclusive ? tFa("Less than ","کمتر از ") + formatKg(a.cabin_max_kg) + " kg" : formatKg(a.cabin_max_kg) + " kg max") :
         cabinAllowed ? "See published carrier conditions" : "Cabin service not documented";
       const cabinDetail = a.dimensions_cm ? a.dimensions_cm.join(" × ") + " cm carrier" :
         a.cabin_allowed === false ? "Assistance animals follow a separate policy" :
@@ -339,6 +340,7 @@
       const holdText = a.cargo_only ? "Separate cargo service" :
         hold.allowed === false ? "Not offered" :
         hold.weight_label ? hold.weight_label :
+        hold.regional_max_combined_kg ? formatKg(hold.regional_max_combined_kg)+tFa(" kg regional / "," کیلوگرم منطقه‌ای / ")+formatKg(hold.max_combined_kg)+tFa(" kg transatlantic"," کیلوگرم فراآتلانتیک") :
         hold.allowed === true && hold.max_combined_kg != null ? formatKg(hold.max_combined_kg) + " kg max" :
         hold.allowed === true ? (hold.weight_policy==='not_published' || hold.weight_policy==='no_fixed_limit' ? "No single published weight cap" : "Accepted in checked hold") : "Checked-hold service not documented";
       const holdDetail = a.cargo_only ? "Booked through a specialist cargo provider, not passenger baggage" :
@@ -486,7 +488,9 @@
       const rows = [];
       if ((placement === "cabin" || placement === "auto") && airline.cabin_allowed === true) {
         const max = n(airline.cabin_domestic_weight_limit ? cabin.max : airline.cabin_max_kg), parts = [];
-        if (max) parts.push(tFa("Pet + carrier up to ", "حیوان + کیف تا ") + kg(max) + (petKg < max ? tFa(" (carrier up to " + kg(max - petKg) + " for your pet)", " (برای حیوان شما کیف تا " + kg(max - petKg) + ")") : ""));
+        if (airline.cabin_regional_max_kg) parts.push(tFa("Pet + carrier: ", "حیوان + کیف: ")+kg(airline.cabin_regional_max_kg)+tFa(" regional / "," منطقه‌ای / ")+kg(max)+tFa(" transatlantic; confirm the route"," فراآتلانتیک؛ مسیر را تأیید کنید"));
+        else if (airline.cabin_max_kg_exclusive) parts.push(tFa("Pet + carrier strictly less than ", "حیوان + کیف کمتر از ") + kg(max));
+        else if (max) parts.push(tFa("Pet + carrier up to ", "حیوان + کیف تا ") + kg(max) + (petKg < max ? tFa(" (carrier up to " + kg(max - petKg) + " for your pet)", " (برای حیوان شما کیف تا " + kg(max - petKg) + ")") : ""));
         if (airline.cabin_domestic_weight_limit) parts.push(tFa("Limit includes food; confirm aircraft and pet space.", "وزن غذا نیز محاسبه می‌شود؛ هواپیما و ظرفیت را تأیید کنید."));
         if (Array.isArray(airline.dimensions_cm)) parts.push(tFa("carrier max ", "حداکثر ابعاد کیف ") + cm(airline.dimensions_cm));
         (airline.cabin_dimension_variants || []).forEach(v => parts.push(v.label + ": " + cm(v.dimensions_cm)));
@@ -497,7 +501,8 @@
       const hold = airline.hold || {};
       if ((placement === "hold" || placement === "auto") && hold.allowed === true) {
         const max = n(hold.max_combined_kg), parts = [];
-        if (max) parts.push(tFa("Pet + crate up to ", "حیوان + باکس تا ") + kg(max));
+        if (hold.regional_max_combined_kg) parts.push(tFa("Pet + crate: ", "حیوان + باکس: ")+kg(hold.regional_max_combined_kg)+tFa(" regional / "," منطقه‌ای / ")+kg(max)+tFa(" transatlantic; confirm the route"," فراآتلانتیک؛ مسیر را تأیید کنید"));
+        else if (max) parts.push(tFa("Pet + crate up to ", "حیوان + باکس تا ") + kg(max));
         if (Array.isArray(hold.dimensions_cm)) parts.push(tFa("crate max ", "حداکثر ابعاد باکس ") + cm(hold.dimensions_cm));
         (hold.dimension_variants || []).forEach(v => parts.push(v.label + ": " + cm(v.dimensions_cm)));
         if (n(hold.max_linear_cm)) parts.push(tFa("length + width + height up to ", "مجموع طول، عرض و ارتفاع تا ") + n(hold.max_linear_cm) + " cm");

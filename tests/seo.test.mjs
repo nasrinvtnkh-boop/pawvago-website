@@ -136,7 +136,7 @@ test('pet-friendly airlines and checker pages: canonical, hreflang, FAQ JSON-LD,
     assert.match(tool, new RegExp(`<link rel="canonical" href="https://www\\.pawvago\\.com${TOOL_BASE[lang]}">`));
     for (const h of [pet, tool]) { assert.match(h, /hreflang="fr"/); assert.match(h, /"@type":"FAQPage"/); }
     assert.equal((pet.match(/<tr><th scope="row">/g) || []).length, d.R.length);
-    assert.match(tool, /<script src="\/airline-tool\.js\?v=1" defer><\/script>/);
+    assert.match(tool, /<script src="\/airline-tool\.js\?v=regional-weight-1" defer><\/script>/);
   }
   const { buildSitemap } = await load('sitemap.js');
   const xml = buildSitemap([], snap, null);

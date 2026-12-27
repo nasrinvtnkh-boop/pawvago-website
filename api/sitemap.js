@@ -45,8 +45,8 @@ export function buildSitemap(places, snap, guides = null) {
   const urls = [{ loc: '/', paths: home, lastmod: HOME_UPDATED, priority: '1.0', changefreq: 'weekly' }, { loc: '/fr/', paths: home, lastmod: HOME_UPDATED, priority: '1.0', changefreq: 'weekly' }, { loc: '/about', priority: '0.5' }, { loc: '/verified-trip-file', priority: '0.6' }, { loc: '/mentions-legales', priority: '0.2' }, { loc: '/privacy', priority: '0.2' }, { loc: '/confidentialite', priority: '0.2' }];
   if (snap) {
     for (const base of Object.values(BASE)) {
-      urls.push({ loc: base, paths: {...BASE, fa:FA_BASE}, lastmod: latest([snap.reviewed_on,FA_PAGE_UPDATED,AIRLINE_SEARCH_LINK_UPDATED]), priority: '0.9', changefreq: 'weekly' });
-      for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, paths: { en: `${BASE.en}/${airlineSlug(a.name)}`, fr: `${BASE.fr}/${airlineSlug(a.name)}`, ...(faIndexable(a) ? {fa:`${FA_BASE}/${airlineSlug(a.name)}`} : {}) }, lastmod: latest([a.reviewed_on || snap.reviewed_on, AIRLINE_PAGE_UPDATED, hasSearchPriorityRefresh(a) ? AIRLINE_SEARCH_LINK_UPDATED : null]), priority: '0.8' });
+      urls.push({ loc: base, paths: {...BASE, fa:FA_BASE}, lastmod: latest([snap.reviewed_on,FA_PAGE_UPDATED,AIRLINE_SEARCH_LINK_UPDATED,...snap.airlines.filter(indexable).map(a=>a.policy_updated_on)]), priority: '0.9', changefreq: 'weekly' });
+      for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, paths: { en: `${BASE.en}/${airlineSlug(a.name)}`, fr: `${BASE.fr}/${airlineSlug(a.name)}`, ...(faIndexable(a) ? {fa:`${FA_BASE}/${airlineSlug(a.name)}`} : {}) }, lastmod: latest([a.reviewed_on || snap.reviewed_on, a.policy_updated_on, AIRLINE_PAGE_UPDATED, hasSearchPriorityRefresh(a) ? AIRLINE_SEARCH_LINK_UPDATED : null]), priority: '0.8' });
     }
   }
   if (snap) {
@@ -54,14 +54,14 @@ export function buildSitemap(places, snap, guides = null) {
     urls.push({loc:FA_BASE,paths:faPaths,lastmod:latest([snap.reviewed_on,FA_PAGE_UPDATED]),priority:'0.9'});
     for (const a of snap.airlines.filter(faIndexable)) {
       const slug=airlineSlug(a.name);
-      urls.push({loc:FA_BASE+'/'+slug,paths:{en:BASE.en+'/'+slug,fr:BASE.fr+'/'+slug,fa:FA_BASE+'/'+slug},lastmod:latest([a.reviewed_on,FA_PAGE_UPDATED]),priority:'0.8'});
+      urls.push({loc:FA_BASE+'/'+slug,paths:{en:BASE.en+'/'+slug,fr:BASE.fr+'/'+slug,fa:FA_BASE+'/'+slug},lastmod:latest([a.reviewed_on,a.policy_updated_on,FA_PAGE_UPDATED]),priority:'0.8'});
     }
     urls.push({loc:FA_DOCS,lastmod:FA_PAGE_UPDATED,priority:'0.9'});
     const carrierPaths={...CARRIER_BASE,fa:FA_CARRIER};
     // The table and the checker use every reviewed airline; the size comparison only those that publish a size.
-    const all = latest(snap.airlines.filter(indexable).map(a => a.reviewed_on)) || snap.reviewed_on;
+    const all = latest(snap.airlines.filter(indexable).flatMap(a => [a.reviewed_on,a.policy_updated_on])) || snap.reviewed_on;
     const sized = latest(carrierData(snap).sized.map(r => r.a.reviewed_on)) || snap.reviewed_on;
-    for (const [paths, lastmod] of [[PET_BASE, latest([all, PAGE_UPDATED.pet])], [TOOL_BASE, all], [carrierPaths, latest([sized, PAGE_UPDATED.carrier,FA_PAGE_UPDATED])]])
+    for (const [paths, lastmod] of [[PET_BASE, latest([all, PAGE_UPDATED.pet])], [TOOL_BASE, all], [carrierPaths, latest([sized, PAGE_UPDATED.carrier,FA_PAGE_UPDATED,...snap.airlines.filter(indexable).map(a=>a.policy_updated_on)])]])
       for (const loc of Object.values(paths)) urls.push({ loc, paths, lastmod, priority: '0.9', changefreq: 'weekly' });
   }
   if (guides) for (const lang of ['en', 'fr']) {
