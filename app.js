@@ -925,6 +925,8 @@ async function loadTravelData() {
       cabin_country_allowlist: a.cabin_country_allowlist,
       cabin_confirm_routes: a.cabin_confirm_routes,
       cabin_domestic_weight_limit: a.cabin_domestic_weight_limit,
+      cabin_regional_max_kg: a.cabin_regional_max_kg,
+      cabin_max_kg_exclusive: a.cabin_max_kg_exclusive,
       hold_policy: a.hold || null,
       restricted_breeds: policy.brachycephalic_breeds || {},
       is_active: true,
@@ -1204,6 +1206,7 @@ function cabinRuleResult(airline, rule) {
   if (petMax > 0 && weight > petMax) return fail('Pet weight exceeds the pet-only limit.', 'وزن خود حیوان از سقف مجاز بیشتر است.');
   if (max > 0 && weight >= max) return fail(`The pet alone is ${cabinNum(weight)} kg; the ${cabinNum(max)} kg limit also includes the carrier.`, `وزن خود حیوان ${cabinNum(weight)} کیلوگرم است؛ سقف ${cabinNum(max)} کیلوگرمی شامل وزن کیف هم می‌شود.`);
   const bag = Number(cabinCarrier.kg);
+  if (airline.cabin_max_kg_exclusive && max > 0 && bag > 0 && weight + bag >= max - 1e-8) return fail('Pet + carrier must weigh strictly less than the published limit.', 'مجموع وزن حیوان و کیف باید کمتر از سقف اعلام‌شده باشد.');
   if (max > 0 && bag > 0 && weight + bag > max + 1e-8) return fail('Pet + carrier exceeds the combined weight limit.', 'مجموع وزن حیوان و کیف بیشتر از حد مجاز است.');
   const variants = cabinVariants(rule);
   const selection = cabinAircraft.get(airline.id || airline.name);
@@ -1224,6 +1227,7 @@ function cabinRuleResult(airline, rule) {
   if (!(max > 0) && !rule.no_numeric_weight_limit) return wait('A current numeric weight limit has not been verified.', 'سقف وزن معتبر برای این ایرلاین هنوز تأیید نشده است.');
   if (!cabinCarrier.comfortable) return wait('Confirm that your pet can move naturally inside the closed carrier.', 'توانایی ایستادن، چرخیدن و درازکشیدن طبیعی حیوان داخل کیف بسته را بررسی و تأیید کنید.');
   if (airline.nonstop_only) return wait('Only non-stop flights qualify. Confirm your flight with the airline.', 'فقط پروازهای بدون توقف مجازند. شرایط پرواز را از ایرلاین بپرسید.');
+  if (airline.cabin_regional_max_kg > 0) return wait('Regional and transatlantic weight limits differ. Confirm the operating flight and connections.', 'سقف وزن پروازهای منطقه‌ای و فراآتلانتیک متفاوت است؛ پرواز و توقف‌ها را تأیید کنید.');
   if (confirmRoute) return wait('The published cabin exclusion does not cover this direction, but that is not an acceptance. Get written confirmation from the airline.', 'محدودیت منتشرشدهٔ کابین این جهت سفر را شامل نمی‌شود، اما این به معنی پذیرش نیست. از ایرلاین تأیید کتبی بگیرید.');
   return result('Compatible', 'pv-ok', cabinText('Weight and carrier size meet the listed limits. Flight/route approval and pet-space reservation are separate.', 'وزن و سایز کیف با حد مجاز درج‌شده تطابق دارد. پذیرش مسیر و رزرو جای حیوان جداگانه است.'));
 }
@@ -1239,7 +1243,7 @@ function renderCabinAirline(airline, rule, result) {
   return `<article class="pv-airline pv-cabin-card" id="pv-airline-${escapeHtml(key.replace(/[^a-z0-9]/gi,'-'))}" data-cabin-card>
     <strong>${escapeHtml(airline.name)}</strong><div><span class="pv-pill ${result.cls}">${label}</span></div>
     ${renderRouteLine(airline.route)}
-    <dl>${row('Pet + carrier maximum','حداکثر وزن حیوان + کیف', dashboardCabinMax(airline,rule)>0 ? kg(dashboardCabinMax(airline,rule)) : rule?.no_numeric_weight_limit ? cabinText('No numeric cap published; carrier fit required','سقف عددی منتشر نشده؛ جاگیری طبیعی در کیف الزامی است') : cabinText('Not verified','تأیید نشده'))}
+    <dl>${row('Pet + carrier maximum','حداکثر وزن حیوان + کیف', airline.cabin_regional_max_kg > 0 ? kg(airline.cabin_regional_max_kg) + cabinText(' regional / ',' منطقه‌ای / ') + kg(dashboardCabinMax(airline,rule)) + cabinText(' transatlantic',' فراآتلانتیک') : dashboardCabinMax(airline,rule)>0 ? (airline.cabin_max_kg_exclusive ? cabinText('Less than ','کمتر از ') : '') + kg(dashboardCabinMax(airline,rule)) : rule?.no_numeric_weight_limit ? cabinText('No numeric cap published; carrier fit required','سقف عددی منتشر نشده؛ جاگیری طبیعی در کیف الزامی است') : cabinText('Not verified','تأیید نشده'))}
     ${Number(rule?.max_pet_weight_kg)>0 ? row('Pet-only maximum','حداکثر وزن خود حیوان',kg(rule.max_pet_weight_kg)) : ''}
     ${Number(rule?.cabin_snub_max_kg)>0 ? row('Short-nosed pet + carrier maximum','سقف مجموع وزن برای نژاد پوزه‌کوتاه',kg(rule.cabin_snub_max_kg)) : ''}
     ${row('Carrier limit · L × W × H','سایز مجاز کیف · طول × عرض × ارتفاع',dims)}
@@ -1584,7 +1588,7 @@ function renderEngine() {
       <div class="pv-muted">Pet: ${escapeHtml(String(pet?.name || 'your pet'))}, ${escapeHtml(String(petWeight() || '?'))} kg;
       combined weight with rigid crate is not known.</div>
       ${h?.min_combined_kg_exclusive ? `<div class="pv-muted">Pet and crate must weigh more than ${escapeHtml(h.min_combined_kg_exclusive)} kg for the hold.</div>` : ''}
-      <div class="pv-muted">Hold published maximum: ${h?.max_combined_kg ? escapeHtml(h.max_combined_kg) + ' kg including crate' : h?.allowed ? 'confirm with airline' : 'n/a'}</div>
+      <div class="pv-muted">Hold published maximum: ${h?.regional_max_combined_kg ? escapeHtml(h.regional_max_combined_kg) + ' kg regional / ' + escapeHtml(h.max_combined_kg) + ' kg transatlantic including crate; confirm operating route' : h?.max_combined_kg ? escapeHtml(h.max_combined_kg) + ' kg including crate' : h?.allowed ? 'confirm with airline' : 'n/a'}</div>
       ${h?.max_linear_cm ? `<div class="pv-muted">${cabinText('Combined crate dimensions', 'مجموع طول، عرض و ارتفاع باکس')}: ${escapeHtml(h.max_linear_cm)} cm</div>` : ''}
       <div class="pv-muted">IATA-style rigid transport crate and breed / route acceptance must be confirmed.</div>
       ${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Official checked-hold policy →</a>` : ''}

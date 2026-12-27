@@ -247,7 +247,7 @@
       "cabin_allowed": true,
       "cabin_max_kg": 8,
       "dimensions_cm": null,
-      "source": "https://www.air-austral.com/en/prepare-your-flight/special-requests/animaux.html",
+      "source": "https://www.air-austral.com/preparer-mon-vol/demandes-speciales/animaux.html",
       "hold": {
         "allowed": true,
         "max_combined_kg": 75,
@@ -258,20 +258,22 @@
           "dog",
           "cat"
         ],
-        "notes": "Cats and dogs over 8 kg must travel in the pressurised, ventilated hold, up to 75 kg including crate; above that, freight."
+        "notes": "Hold for dogs and cats over 8 kg, with combined pet and crate limit 75 kg. Confirm classification at exactly 8 kg combined; category 1 and 2 dogs excluded."
       },
-      "notes": "Dogs and cats only. Cabin: pet and container under 8 kg (category 1 and 2 dogs excluded); limited numbers per aircraft. Hold: compulsory above 8 kg, up to 75 kg including crate.",
+      "notes": "Cabin: dogs and cats, combined pet + container strictly below 8 kg. At exactly 8 kg, confirm hold arrangements directly with Air Austral; hold has an upper combined limit of 75 kg. Category 1 and 2 dogs are excluded from cabin and checked hold. Contact the airline at least 72 hours before departure. Bangkok transfer with cabin or hold pet requires at least 4 hours.",
       "cabin_species": [
         "dog",
         "cat"
       ],
       "reservation_required": true,
-      "notes_fa": "فقط سگ و گربه. کابین: کمتر از ۸ کیلوگرم با ظرف. بار: بالای ۸ تا ۷۵ کیلوگرم.",
+      "notes_fa": "کابین: سگ و گربه با مجموع وزن حیوان و کیف کمتر از ۸ کیلوگرم. در وزن دقیقاً ۸ کیلوگرم درباره حمل در بار از ایرلاین تأیید بگیرید؛ حداکثر بار با باکس ۷۵ کیلوگرم است. سگ‌های دسته ۱ و ۲ در کابین و بار پذیرفته نمی‌شوند. حداقل ۷۲ ساعت پیش تماس بگیرید؛ توقف بانکوک حداقل ۴ ساعت است.",
       "sources": [
         "https://www.air-austral.com/en/prepare-your-flight/special-requests/animaux.html",
         "https://www.air-austral.com/preparer-mon-vol/demandes-speciales/animaux.html"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-06",
+      "cabin_max_kg_exclusive": true,
+      "policy_updated_on": "2026-12-27"
     },
     {
       "id": "AC",
@@ -377,27 +379,39 @@
         35,
         20
       ],
-      "source": "https://www.aircaraibes.com/en/before-travel/special-requests/pets",
+      "source": "https://www.aircaraibes.com/avant-voyage/demandes-particulieres/animaux",
       "hold": {
         "allowed": true,
-        "max_combined_kg": null,
+        "max_combined_kg": 75,
         "dimensions_cm": null,
-        "source": "https://www.aircaraibes.com/en/before-travel/special-requests/pets",
+        "source": "https://www.aircaraibes.com/avant-voyage/demandes-particulieres/animaux",
         "requires_hard_crate": true,
         "species": [
           "dog",
           "cat"
         ],
-        "notes": "Dogs and cats only in the hold, subject to acceptance; declare at booking."
+        "notes": "Combined crate limits depend on route (50 kg regional / 75 kg transatlantic). Short-nosed pets prohibited in transatlantic hold and freight; regional hold only without long-haul connection. No hold on St Barth Commuter.",
+        "regional_max_combined_kg": 50,
+        "weight_policy": "route_limits"
       },
-      "notes": "Cabin: dogs, cats, dwarf rabbits and guinea pigs in a soft bag up to 43 × 35 × 20 cm; pet and bag up to 8 kg on transatlantic flights (5 kg on regional flights). Hold: dogs and cats only, subject to acceptance. Declare the pet when booking.",
+      "notes": "Cabin: dogs and cats in a soft bag up to 43 × 35 × 20 cm; combined weight up to 5 kg regional or 8 kg transatlantic. Other accepted species have separate container and codeshare rules. Checked hold: dogs and cats, up to 50 kg regional or 75 kg transatlantic including crate. Short-nosed breeds are excluded from transatlantic hold and freight; regional hold only without a long-haul connection. Hold is not offered on St Barth Commuter. Confirm each operating segment before booking.",
       "soft_carrier": true,
       "reservation_required": true,
-      "notes_fa": "کابین: کیف نرم تا ۴۳ × ۳۵ × ۲۰ سانتی‌متر؛ تا ۸ کیلوگرم در پروازهای فراآتلانتیک (۵ کیلوگرم پروازهای منطقه‌ای). بار: فقط سگ و گربه.",
+      "notes_fa": "کابین سگ و گربه: کیف نرم ۴۳ × ۳۵ × ۲۰ سانتی‌متر، مجموع وزن در پرواز منطقه‌ای تا ۵ و فراآتلانتیک تا ۸ کیلوگرم. بار همراه: منطقه‌ای ۵۰ و فراآتلانتیک ۷۵ کیلوگرم با باکس. پوزه‌کوتاه در بار و حمل تجاری فراآتلانتیک ممنوع؛ بار منطقه‌ای فقط بدون اتصال به پرواز دوربرد. در St Barth Commuter بار حیوان پذیرفته نمی‌شود. مسیر دقیق را تأیید کنید.",
       "sources": [
+        "https://www.aircaraibes.com/avant-voyage/demandes-particulieres/animaux",
         "https://www.aircaraibes.com/en/before-travel/special-requests/pets"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-06",
+      "cabin_regional_max_kg": 5,
+      "route_rule": "confirm_operating_route",
+      "short_nosed": {
+        "hold": {
+          "status": "restricted",
+          "source": "https://www.aircaraibes.com/avant-voyage/demandes-particulieres/animaux"
+        }
+      },
+      "policy_updated_on": "2026-12-27"
     },
     {
       "id": "CA",
@@ -437,15 +451,52 @@
         "allowed": true,
         "max_combined_kg": 75,
         "dimensions_cm": null,
-        "source": "https://www.pp.aircorsica.com/transport-des-animaux.html",
+        "source": "https://www.aircorsica.com/transport-des-animaux.html?language=fr",
         "requires_hard_crate": true,
         "snub_nosed_restricted": true,
         "blocked_countries": [
           "GB"
         ],
-        "notes": "Cats and dogs 8–75 kg including crate in the hold, up to 3 animals per passenger; snub-nosed breeds not accepted in the hold. No pets on UK flights."
+        "notes": "Eligible dogs and cats up to 75 kg including crate, maximum 3 per passenger. Short-nosed and listed breeds excluded from checked hold; ask a freight specialist if cabin is unsuitable. No ordinary pets on UK flights.",
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "excluded_breeds": {
+          "dog": [
+            "Affenpinscher",
+            "Boston Terrier",
+            "Boxer",
+            "Brussels Griffon",
+            "Bulldog",
+            "Bull Terrier",
+            "Pug",
+            "Cane Corso",
+            "Chow Chow",
+            "Dogue de Bordeaux",
+            "English Toy Spaniel",
+            "Japanese Chin",
+            "King Charles Spaniel",
+            "Cavalier King Charles Spaniel",
+            "Lhasa Apso",
+            "Mastiff",
+            "Shar Pei",
+            "Canary Mastiff",
+            "Shih Tzu",
+            "Tibetan Spaniel",
+            "Pekingese",
+            "Petit Brabançon",
+            "Staffordshire Bull Terrier"
+          ],
+          "cat": [
+            "Burmese",
+            "Himalayan",
+            "Persian",
+            "Exotic Shorthair"
+          ]
+        }
       },
-      "notes": "Cabin: a small cat or dog, up to 8 kg including the carrier (container up to 115 cm total). Hold: 8–75 kg including crate, up to 3 animals per passenger; snub-nosed breeds cabin-only. Pets are not carried on UK flights (assistance animals only).",
+      "notes": "Cabin: dogs and cats up to 8 kg including a soft carrier; L + W + H at most 115 cm, fitting under the seat. Short-nosed breeds and the airline’s listed breeds cannot travel in checked hold. Hold for eligible dogs and cats up to 75 kg including crate; up to 3 per passenger. For short-nosed pets over the cabin limit, ask a specialist freight agent. No ordinary pets on UK flights.",
       "cabin_species": [
         "dog",
         "cat"
@@ -453,12 +504,22 @@
       "cabin_blocked_countries": [
         "GB"
       ],
-      "notes_fa": "کابین: گربه یا سگ کوچک تا ۸ کیلوگرم با کیف. بار: ۸ تا ۷۵ کیلوگرم، حداکثر ۳ حیوان؛ پوزه‌کوتاه فقط کابین. در پروازهای بریتانیا حیوان خانگی پذیرفته نمی‌شود.",
+      "notes_fa": "کابین: سگ و گربه تا ۸ کیلوگرم با کیف نرم، مجموع طول و عرض و ارتفاع حداکثر ۱۱۵ سانتی‌متر؛ کیف باید زیر صندلی جا شود. نژادهای پوزه‌کوتاه و نژادهای فهرست ایرلاین در بار همراه ممنوع‌اند. بار همراه برای نژادهای مجاز تا ۷۵ کیلوگرم با باکس. در پروازهای بریتانیا حیوان خانگی معمولی پذیرفته نمی‌شود.",
       "sources": [
         "https://www.aircorsica.com/flights/transporting-animals.html",
-        "https://www.pp.aircorsica.com/transport-des-animaux.html"
+        "https://www.aircorsica.com/transport-des-animaux.html?language=fr"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-06",
+      "cabin_max_linear_cm": 115,
+      "soft_carrier": true,
+      "reservation_required": true,
+      "short_nosed": {
+        "hold": {
+          "status": "blocked",
+          "source": "https://www.aircorsica.com/transport-des-animaux.html?language=fr"
+        }
+      },
+      "policy_updated_on": "2026-12-27"
     },
     {
       "id": "D6",
