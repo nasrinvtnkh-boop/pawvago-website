@@ -58,6 +58,7 @@ test('every noindex directive lives in a known place (no global or accidental no
     'api/airline-page.js': 'unverified airlines and 404s',
     'api/guide-page.js': '404s',
     'api/unsubscribe.js': 'private unsubscribe page',
+    'checklist-email.html': 'private confirmation and unsubscribe page',
     'reset-password.html': 'private password reset page',
     '404.html': 'not-found page',
     'vercel.json': 'X-Robots-Tag on /api/ only'
