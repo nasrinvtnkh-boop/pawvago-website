@@ -1502,6 +1502,13 @@
      "source": "https://www.mpi.govt.nz/dmsdocument/64350/direct"
     },
     {
+     "title_en": "Microchip and minimum age",
+     "title_fr": "Puce et âge minimum",
+     "en": "Dogs and cats must be microchipped, at least 4 months old and travel with an original official veterinary health certificate.",
+     "fr": "Chiens et chats doivent être pucés, avoir au moins 4 mois et voyager avec un certificat sanitaire vétérinaire officiel original.",
+     "source": "https://micor.agriculture.gov.au/live-animals/qatar/dogs"
+    },
+    {
      "title_en": "Banned dog breeds",
      "title_fr": "Races de chiens interdites",
      "en": "Qatar publishes a list of dog breeds that cannot enter, including American Staffordshire Terrier, Boxer, Bull Terrier, Bulldog, Shar-Pei and Doberman. Check the full list before travelling.",
@@ -1515,7 +1522,9 @@
      "fr": "Les races de chiens dangereuses et agressives exigent une autorisation spéciale du ministère de l'Intérieur.",
      "source": "https://micor.agriculture.gov.au/live-animals/qatar/dogs"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-25",
+   "updated_on": "2026-12-25"
   },
   {
    "code": "BR",
@@ -1649,7 +1658,8 @@
      "fr": "Les chiens de races dangereuses, leurs croisements ou les chiens qui leur ressemblent ont besoin d'un permis d'importation spécifique des services vétérinaires israéliens.",
      "source": "https://www.aphis.usda.gov/sites/default/files/guidance-information-for-pets-to-israel_1.pdf"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-25"
   },
   {
    "code": "IN",
@@ -2651,16 +2661,30 @@
    "fr_prep": "en ",
    "system": "OTHER",
    "cities": [],
-   "answer_en": "Yes, with a microchip and a valid rabies vaccination. Other requirements depend on the country you travel from.",
-   "answer_fr": "Oui, avec une puce et un vaccin antirabique valide. Les autres exigences dépendent du pays de départ.",
+   "answer_en": "Yes, with a microchip, a rabies vaccination (at least 21 days after a first vaccination) and a pet passport from an authorised vet. Other requirements depend on the country you travel from.",
+   "answer_fr": "Oui, avec une puce, un vaccin antirabique (au moins 21 jours après une première vaccination) et un passeport délivré par un vétérinaire habilité. Les autres exigences dépendent du pays de départ.",
    "rules": [
     {
      "title_en": "Microchip and rabies vaccine",
      "title_fr": "Puce et vaccin antirabique",
-     "en": "The pet must be permanently identified with a microchip and have a valid rabies vaccination.",
-     "fr": "L’animal doit être identifié de façon permanente par une puce et avoir un vaccin antirabique valide.",
+     "en": "The pet must be permanently identified with a microchip and vaccinated against rabies; after a first rabies vaccination, 21 days must pass before entry.",
+     "fr": "L’animal doit être identifié de façon permanente par une puce et vacciné contre la rage ; après une première vaccination, 21 jours doivent s’écouler avant l’entrée.",
      "source": "https://welcometoserbia.gov.rs/putovanje-sa-kucnim-ljubimcem",
      "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-serbia"
+    },
+    {
+     "title_en": "Pet passport",
+     "title_fr": "Passeport de l’animal",
+     "en": "The pet must travel with a correctly completed pet passport issued by an authorised veterinarian of the country you come from.",
+     "fr": "L’animal doit voyager avec un passeport correctement rempli, délivré par un vétérinaire habilité du pays de départ.",
+     "source": "https://welcometoserbia.gov.rs/putovanje-sa-kucnim-ljubimcem"
+    },
+    {
+     "title_en": "Young pets",
+     "title_fr": "Jeunes animaux",
+     "en": "Pets under 16 weeks may enter with a signed declaration that they had no contact with wild animals susceptible to rabies, or when travelling with a mother whose passport shows rabies vaccination before their birth.",
+     "fr": "Les animaux de moins de 16 semaines peuvent entrer avec une déclaration signée attestant l’absence de contact avec des animaux sauvages sensibles à la rage, ou s’ils voyagent avec leur mère dont le passeport montre une vaccination antirabique avant leur naissance.",
+     "source": "https://welcometoserbia.gov.rs/putovanje-sa-kucnim-ljubimcem"
     },
     {
      "title_en": "Depends on departure country",
@@ -2671,8 +2695,8 @@
      "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-serbia"
     }
    ],
-   "reviewed_on": "2026-12-06",
-   "updated_on": "2026-12-12"
+   "reviewed_on": "2026-12-25",
+   "updated_on": "2026-12-25"
   },
   {
    "code": "TN",
