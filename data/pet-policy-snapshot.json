@@ -6880,12 +6880,14 @@
       "pet_entry": {
         "source": "https://www.maga.gob.gt/sitios/visar/wp-content/uploads/2025/02/requisitos-Mascotas1302.pdf",
         "checklist": [
-          "Carry a health certificate signed and stamped by a practising veterinarian in the departure country, plus the pet's vaccination record. Present both to the SEPA/OIRSA inspector at the point of entry, where a per-pet inspection fee applies."
+          "Carry a health certificate signed and stamped by a practising veterinarian in the departure country, stating the pet is healthy, listing its vaccines with their validity, and showing deworming with products approved in the country of origin. Bring the pet's vaccination record (a valid pet passport from the country of origin can replace it). Documents in another language need a simple Spanish translation.",
+          "Rabies vaccination must be valid and given at least 1 month before travel; pets under 3 months old are exempt.",
+          "Present the documents to the SEPA/OIRSA inspector at the point of entry, where a per-pet inspection fee (US$14, by weight) applies."
         ],
         "us_checklist": [
           "From the U.S.: present the agreed U.S.–Guatemala 'Health Certificate for the Export of Dogs and Cats' to the SEPA/OIRSA inspector on arrival."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-28"
       }
     },
     {
