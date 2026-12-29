@@ -99,13 +99,13 @@ test('brand colours, typography and SEO metadata are present', async ({ page }) 
   const cta = await page.locator('.pv-hero-cta').evaluate(n => {
     const s = getComputedStyle(n); return { bg: s.backgroundColor, color: s.color };
   });
-  // Teal theme: teal main button with white text on a white header and hero.
+  // Coral main button with white text on a warm header and hero.
   expect(cta.bg).toBe('rgb(185, 54, 41)');
   expect(cta.color).toBe('rgb(255, 255, 255)');
   const nav = await page.locator('.site-nav').evaluate(n => getComputedStyle(n).backgroundColor);
   expect(nav).toBe('rgb(255, 249, 242)');
   const title = await page.locator('.pv-hero-band h1').evaluate(n => getComputedStyle(n).color);
-  expect(title).toBe('rgb(37, 30, 41)');
+  expect(title).toBe('rgb(20, 38, 61)'); // navy text, coral-navy.css
   const headingSize=await page.locator('.hero h1').evaluate(n=>parseFloat(getComputedStyle(n).fontSize));
   expect(headingSize).toBeLessThanOrEqual(40);
 });
