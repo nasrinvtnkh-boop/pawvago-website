@@ -16,11 +16,12 @@ test('the existing high-intent airline pages use localized titles, early route C
  for(const id of ['TX','UU','XK']) for(const [lang,prefix] of langs){const a=get(id),html=airlinePage(a,snap,lang);assert.ok(html.includes(`href="https://www.pawvago.com${prefix}/${airlineSlug(a.name)}"`));assert.ok(html.indexOf(`#journey-lab?airline=${id}`)<html.indexOf('class="pva-facts"'));assert.match(html,lang==='fr'?/<title>[^<]+voyager avec un chien ou un chat en cabine ou en soute/:/<title>[^<]+pet travel: dogs and cats in cabin or hold/);assert.ok(html.includes(a.source));assert.ok(html.includes(a.reviewed_on));}
 });
 test('selected destination guide links are localized and existing guides remain canonical',()=>{
- for(const [lang,,prefix] of langs){const html=guidesIndex(guides,lang),section=prioritySection(html,'pvg-priority-links');assert.ok(section);for(const code of lang==='fr'?['SA','SN','CI','MD','GE','NO']:['ME','BA','MD','AM','MK','PH']){const c=guides.countries.find(x=>x.code===code);assert.ok(c,code);assert.ok(section.includes(`href="${prefix}/${lang==='fr'?c.slug_fr:c.slug}"`),code);}assert.match(html,/dateModified":"2026-12-26/);}
+ for(const [lang,,prefix] of langs){const html=guidesIndex(guides,lang),section=prioritySection(html,'pvg-priority-links');assert.ok(section);for(const code of lang==='fr'?['SA','SN','CI','MD','GE','NO']:['ME','BA','MD','AM','MK','PH']){const c=guides.countries.find(x=>x.code===code);assert.ok(c,code);assert.ok(section.includes(`href="${prefix}/${lang==='fr'?c.slug_fr:c.slug}"`),code);}assert.match(html,/dateModified":"2026-12-29/);}
 });
 test('lastmod records actual navigation and title changes without advancing unaffected airline dates',()=>{
  const xml=buildSitemap([],snap,guides);
- for(const url of ['/','/fr/','/guides','/fr/guides']) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>2026-12-26</lastmod>`),url);
+ for(const url of ['/','/fr/']) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>2026-12-26</lastmod>`),url);
+ for(const url of ['/guides','/fr/guides']) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>2026-12-29</lastmod>`),url);
  for(const url of ['/airlines','/fr/compagnies-aeriennes',...['TX','UU','XK'].flatMap(id=>langs.map(([,base])=>`${base}/${airlineSlug(get(id).name)}`))]) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>2026-12-27</lastmod>`),url);
  const af=get('AF');assert.ok(xml.includes(`<loc>https://www.pawvago.com/airlines/${airlineSlug(af.name)}</loc><lastmod>2026-12-24</lastmod>`));
 });

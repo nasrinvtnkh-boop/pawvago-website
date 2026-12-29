@@ -1965,10 +1965,18 @@
     {
      "title_en": "Health certificate and rabies",
      "title_fr": "Certificat sanitaire et rage",
-     "en": "Carry an official health certificate from the departure country. Dogs and cats older than 3 months need a rabies vaccination that is valid on the day of arrival.",
-     "fr": "Munissez-vous d’un certificat sanitaire officiel du pays de départ. Les chiens et chats de plus de 3 mois doivent avoir un vaccin antirabique valide le jour de l’arrivée.",
+     "en": "Carry an official health certificate issued by the departure country's competent authority, based on a veterinary clinical examination within the 2 weeks before travel. Dogs and cats older than 3 months need a rabies vaccination that is valid on the day of arrival.",
+     "fr": "Munissez-vous d’un certificat sanitaire officiel délivré par l’autorité compétente du pays de départ, établi après un examen clinique vétérinaire dans les 2 semaines précédant le voyage. Les chiens et chats de plus de 3 mois doivent avoir un vaccin antirabique valide le jour de l’arrivée.",
      "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas",
-     "source2": "https://www.senasa.go.cr/informacion/noticias/658-senasa-establece-identificacion-mediante-microchip-para-perros-y-gatos-que-ingresen-transiten-o-salgan-del-pais"
+     "source2": "https://www.senasa.go.cr/informacion/noticias/617-conozca-los-requisitos-sanitarios-establecidos-por-senasa-para-la-importacion-de-perros-y-gatos"
+    },
+    {
+     "title_en": "Parasite treatment within 15 days",
+     "title_fr": "Traitement antiparasitaire dans les 15 jours",
+     "en": "Treat your pet against internal and external parasites within the 15 days before arrival and record the product's trade name, lot and expiry on the certificate. Pets that do not meet the requirements are refused entry and returned to the country of origin.",
+     "fr": "Traitez votre animal contre les parasites internes et externes dans les 15 jours précédant l’arrivée et indiquez le nom commercial, le lot et la date d’expiration du produit sur le certificat. Les animaux qui ne remplissent pas les conditions sont refoulés vers leur pays d’origine.",
+     "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas",
+     "source2": "https://www.senasa.go.cr/informacion/noticias/617-conozca-los-requisitos-sanitarios-establecidos-por-senasa-para-la-importacion-de-perros-y-gatos"
     },
     {
      "title_en": "Microchip from 24 February 2027",
@@ -1987,8 +1995,8 @@
      "source2": "https://www.senasa.go.cr/informacion/noticias/658-senasa-establece-identificacion-mediante-microchip-para-perros-y-gatos-que-ingresen-transiten-o-salgan-del-pais"
     }
    ],
-   "reviewed_on": "2026-12-06",
-   "updated_on": "2026-12-12"
+   "reviewed_on": "2026-12-29",
+   "updated_on": "2026-12-29"
   },
   {
    "code": "NI",
