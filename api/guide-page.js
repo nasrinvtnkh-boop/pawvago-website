@@ -29,6 +29,9 @@ export function clip(text, max = 158) {
   const part = text.slice(0, max - 1), stop = part.lastIndexOf('. ');
   return stop > 90 ? part.slice(0, stop + 1) : part.slice(0, part.lastIndexOf(' ')).replace(/[\s,;:]+$/, '') + '…';
 }
+// A guide may carry its own title, description, short answer and checklist (title_en, desc_en, lead_en, checklist_en…).
+// "{year}" in a title is the year of the last review, as in the shared titles.
+const own = (c, field, lang) => c[`${field}_${lang}`]?.replace('{year}', YEAR);
 const extraTitles = (c, lang) => (c.extra || []).length ? ` ${c.extra.map(r => r[`title_${lang}`]).join('. ')}.` : '';
 // reviewed: the day the official sources were last checked. modified: the last real change of the page (sitemap lastmod).
 export function guideDates(c, data) {
@@ -54,10 +57,10 @@ const CITY_NAMES = { paris: 'Paris', lyon: 'Lyon', marseille: 'Marseille', nice:
 const T = {
   en: {
     h1: c => `Travelling to ${c.name_en} with a dog or cat (${YEAR} rules)`,
-    title: c => `Bring a dog or cat to ${c.name_en}: ${YEAR} entry rules`,
-    desc: c => c.system === 'EU'
+    title: c => own(c, 'title', 'en') || `Bring a dog or cat to ${c.name_en}: ${YEAR} entry rules`,
+    desc: c => own(c, 'desc', 'en') || (c.system === 'EU'
       ? clip(`Taking a dog or cat to ${c.name_en}: microchip, rabies vaccine 21 days before, EU pet passport or health certificate${c.tapeworm ? ', tapeworm treatment for dogs' : ''}.${extraTitles(c, 'en')}`)
-      : clip(`Taking a dog or cat to ${c.name_en}: ${lower(T.en.answer(c))}`),
+      : clip(`Taking a dog or cat to ${c.name_en}: ${lower(T.en.answer(c))}`)),
     answer: c => c.answer_en || (c.system === 'EU'
       ? `Yes, dogs, cats and ferrets can travel to ${c.name_en} if they are microchipped, vaccinated against rabies at least 21 days before travel, and carry an EU pet passport (from the EU) or an EU animal health certificate (from outside the EU).`
       : c.system === 'GB'
@@ -88,10 +91,10 @@ const T = {
   },
   fr: {
     h1: c => `Voyager ${c.fr_prep}${c.name_fr} avec son chien ou son chat (règles ${YEAR})`,
-    title: c => `Chien ou chat ${c.fr_prep}${c.name_fr} : règles d'entrée ${YEAR}`,
-    desc: c => c.system === 'EU'
+    title: c => own(c, 'title', 'fr') || `Chien ou chat ${c.fr_prep}${c.name_fr} : règles d'entrée ${YEAR}`,
+    desc: c => own(c, 'desc', 'fr') || (c.system === 'EU'
       ? clip(`Chien ou chat ${c.fr_prep}${c.name_fr} : puce, vaccin antirabique 21 jours avant, passeport européen ou certificat sanitaire${c.tapeworm ? ', traitement contre le ténia' : ''}.${extraTitles(c, 'fr')}`)
-      : clip(`Chien ou chat ${c.fr_prep}${c.name_fr} : ${lower(T.fr.answer(c))}`),
+      : clip(`Chien ou chat ${c.fr_prep}${c.name_fr} : ${lower(T.fr.answer(c))}`)),
     answer: c => c.answer_fr || (c.system === 'EU'
       ? `Oui, chiens, chats et furets peuvent voyager ${c.fr_prep}${c.name_fr} s'ils sont pucés, vaccinés contre la rage au moins 21 jours avant le départ, avec un passeport européen pour animaux (depuis l'UE) ou un certificat sanitaire de l'UE (hors UE).`
       : c.system === 'GB'
@@ -199,6 +202,14 @@ ${table(k[`cols_${lang}`], k[`rows_${lang}`].map(r => r.map(esc)), k[`title_${la
 <h3>${esc(k[`advice_title_${lang}`])}</h3><ul>${k[`advice_${lang}`].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 <p class="pva-note" data-pv-skip>${esc(L.source)}${L.colon} ${links}</p>`;
 }
+// What changes with the departure country, for destinations outside the shared EU rules.
+function originTable(c, lang, L) {
+  const o = c.origins;
+  if (!o) return '';
+  const links = o.sources.map(u => `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(new URL(u).pathname.split('/').pop().replace(/-/g, ' '))} (${esc(host(u))})</a>`).join(' · ');
+  return `<h2 id="documents-by-origin">${esc(o[`title_${lang}`])}</h2>${table(o[`cols_${lang}`], o[`rows_${lang}`].map(r => r.map(esc)), o[`title_${lang}`])}
+<p>${esc(o[`note_${lang}`])}</p><p class="pva-note" data-pv-skip>${esc(L.source)}${L.colon} ${links}</p>`;
+}
 const slugOf = (c, lang) => lang === 'fr' ? c.slug_fr : c.slug;
 
 function layout({ lang, title, desc, path, body, jsonld, brief = false }) {
@@ -263,18 +274,18 @@ export function guidePage(c, data, lang = 'en') {
   const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › <a href="${GUIDE_BASE[lang]}">${esc(L.home)}</a> › ${esc(cap(name))}</nav>
 <h1>${esc(L.h1(c))}</h1>
 <div data-pv-evidence>
-<p class="pva-box pva-answer">${esc(L.answer(c))}</p>
+<p class="pva-box pva-answer">${esc(own(c, 'lead', lang) || L.answer(c))}</p>
 <p class="pva-note" data-pv-skip>${esc(L.reviewed('@')).replace('@', timeTag(rev, lang))}</p>
 ${plan}
-${c.system === 'EU' ? euCompare(c, lang) : ''}
+${c.system === 'EU' ? euCompare(c, lang) : originTable(c, lang, L)}
 <h2>${esc(L.rules)}</h2>
 ${rules.map(r => ruleHtml(r, L)).join('')}
 ${officialCompare(c, lang, L)}
 ${extras.length ? `<h2>${esc(L.extras(c))}</h2>${extras.map(r => ruleHtml(r, L)).join('')}` : ''}
-<h2>${esc(L.checklist)}</h2><ul>${(c.system === 'OTHER' ? L.checkOther : L.check).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+<h2>${esc(L.checklist)}</h2><ul>${(c[`checklist_${lang}`] || (c.system === 'OTHER' ? L.checkOther : L.check)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 </div>
 <h2>${esc(L.airlines)}</h2><p>${esc(L.airlinesP)} <a href="${L.airlinesHref}">${esc(L.airlinesLink)}</a></p>
-${relatedAirline(c.code, lang)}
+${relatedAirline(c.code, lang)}${(c.links || []).length ? `<ul class="pva-list">${c.links.map(l => `<li><a href="${esc(l[lang])}">${esc(l[`text_${lang}`])}</a></li>`).join('')}</ul>` : ''}
 ${cities ? `<h2>${esc(L.arrive(c))}</h2><p>${esc(L.arriveP)}</p><ul class="pva-list">${cities}</ul>` : ''}
 <p><a class="pva-cta" href="${plannerHref(lang, c)}">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.reviewed(reviewed))} ${esc(L.confirm)}</p>
