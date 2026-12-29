@@ -26,7 +26,7 @@ const paris = d => d.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday
 async function rest(path, { method = 'GET', body, prefer } = {}) {
   const r = await fetch(`${SB}/rest/v1/${path}`, { method, body: body && JSON.stringify(body),
     headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...(prefer ? { Prefer: prefer } : {}) } });
-  if (!r.ok) throw new Error(`${method} ${path.split('?')[0]} → ${r.status} ${(await r.text()).slice(0, 300)}`);
+  if (!r.ok) throw new Error(`${method} ${path.split('?')[0]} → ${r.status}`);
   const text = await r.text();
   return text ? JSON.parse(text) : null;
 }
@@ -38,13 +38,16 @@ const CITIES = settings?.cities || ['Paris'];
 // A late or repeated run (GitHub schedule delays, manual runs) must not send a second quota for the same day.
 // sent_at / followed_up_at hold the delivery time, so they count for the day the email is delivered.
 const [a, b] = [day.dayStart.toISOString(), day.dayEnd.toISOString()];
-const sentToday = (await rest(`outreach?select=id&or=(and(sent_at.gte.${a},sent_at.lt.${b}),and(followed_up_at.gte.${a},followed_up_at.lt.${b}))`)).length;
-const quota = dailyBudget(settings?.ramp_start, settings?.daily_limit ?? 150, day.from);
+const counts = await Promise.all(['sent_at','followed_up_at','reserved_at'].map(async col =>
+  (await rest(`outreach?select=id&${col}=gte.${a}&${col}=lt.${b}`)).length));
+const sentToday = counts.reduce((x,y) => x+y,0);
+const quota = dailyBudget(settings?.ramp_start, Math.min(20, settings?.daily_limit ?? 20), day.from);
 let budget = remainingToday(quota, sentToday);
 console.log(`Sending day: ${paris(day.from)} → ${paris(day.until)} (Paris). Budget: ${quota} emails for ${CITIES.length} cities; already planned for that day: ${sentToday}; left: ${budget}.`);
 if (budget <= 0) { console.log('The emails for that day are already planned or sent: nothing more to do.'); process.exit(0); }
 const SLOTS = spreadTimes(budget, day.from, day.until); // one delivery time per email, spread through the day
 let slot = 0;
+const accepted = [];
 const totals = [];
 // French cities come first, in the order listed in outreach_settings.cities, and each one may use all of the budget
 // that is left. The other cities then share what remains fairly.
@@ -58,32 +61,36 @@ for (const [i, CITY] of ORDERED.entries()) {
   const lang = LANG_OK.has(cityLang) ? cityLang : 'en';
   // Unused room rolls over to the next cities.
   const LIMIT = priority(CITY) ? budget : Math.max(1, Math.ceil(budget / (ORDERED.length - i)));
-  const queued = await rest('rpc/queue_outreach', { method: 'POST', body: { p_city: CITY, p_language: lang } });
+  const queued = DRY ? 0 : await rest('rpc/queue_outreach', { method: 'POST', body: { p_city: CITY, p_language: lang } });
   console.log(`${CITY}: newly queued ${queued}`);
 
   const sel = 'id,email,template,language,status,unsubscribe_token,sent_at,service_providers!inner(name,category,slug,city_name,is_active,is_claimed)';
   const cityF = `&service_providers.city_name=eq.${encodeURIComponent(CITY)}&service_providers.is_active=eq.true&service_providers.is_claimed=eq.false`;
   const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString();
-  const followups = await rest(`outreach?select=${sel}&status=eq.sent&sent_at=lt.${weekAgo}&followed_up_at=is.null${cityF}&order=sent_at.asc&limit=${LIMIT}`);
+  const followups = await rest(`outreach?select=${sel}&reserved_at=is.null&status=eq.sent&sent_at=lt.${weekAgo}&followed_up_at=is.null${cityF}&order=sent_at.asc&limit=${LIMIT}`);
   const room = Math.max(0, LIMIT - followups.length); // follow-ups count towards the daily limit
-  const fresh = room ? await rest(`outreach?select=${sel}&status=eq.queued${cityF}&order=created_at.asc&limit=${room}`) : [];
-  const suppressed = new Set((await rest('outreach_suppressions?select=email')).map(s => s.email));
+  const fresh = room ? await rest(`outreach?select=${sel}&reserved_at=is.null&status=eq.queued${cityF}&order=created_at.asc&limit=${room}`) : [];
+  const suppressed = new Set((await rest('outreach_suppressions?select=email')).map(s => s.email.trim().toLowerCase()));
 
   let sent = 0, failed = 0;
   for (const [kind, rows] of [['followup', followups], ['first', fresh]]) {
     for (const o of rows) {
       const p = o.service_providers;
-      if (suppressed.has(o.email.toLowerCase())) { await rest(`outreach?id=eq.${o.id}`, { method: 'PATCH', body: { status: 'unsubscribed' } }); continue; }
+      if (!DRY && suppressed.has(o.email.trim().toLowerCase())) { await rest(`outreach?id=eq.${o.id}`, { method: 'PATCH', body: { status: 'unsubscribed' } }); continue; }
       const pageUrl = `https://www.pawvago.com/places/${cityId}/${p.category}/${encodeURIComponent(p.slug)}`;
       const unsubscribeUrl = `https://www.pawvago.com/unsubscribe?t=${o.unsubscribe_token}`;
       const mail = buildEmail({ category: p.category, name: p.name, pageUrl, unsubscribeUrl, kind, lang: o.language || lang, city: CITY });
       const at = SLOTS[slot++];
       if (!at || at.getTime() > LATEST) continue; // left for the next run
-      if (DRY) { console.log(`[dry-run] ${paris(at)} ${kind} → ${o.email}: ${mail.subject}`); continue; }
+      if (DRY) { console.log(`[dry-run] ${paris(at)} ${kind}`); continue; }
+      // Persist before calling Brevo. Keep ambiguous outcomes reserved for manual reconciliation.
+      const granted = await rest('rpc/reserve_partner_email', { method: 'POST',
+        body: { p_id: o.id, p_kind: kind, p_at: at.toISOString() } });
+      if (granted !== true) continue;
       const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', signal: AbortSignal.timeout(20000),
         headers: { 'api-key': BREVO, 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          sender: SENDER, to: [{ email: o.email, name: p.name }], replyTo: { email: SENDER.email, name: SENDER.name }, // replies go straight to the contact@pawvago.com inbox
+          sender: SENDER, to: [{ email: o.email.trim(), name: p.name }], replyTo: { email: SENDER.email, name: SENDER.name }, // replies go straight to the contact@pawvago.com inbox
           subject: mail.subject, htmlContent: mail.html, textContent: mail.text, tags: ['partner-outreach', p.category, kind],
           scheduledAt: at.toISOString(),
           headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>, <mailto:${replyAddress(o.unsubscribe_token)}?subject=STOP>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
@@ -92,13 +99,14 @@ for (const [i, CITY] of ORDERED.entries()) {
       const now = at.toISOString(); // delivery time
       if (r.ok) {
         sent++;
-        await rest(`outreach?id=eq.${o.id}`, { method: 'PATCH', body: kind === 'first'
-          ? { status: 'sent', sent_at: now, brevo_message_id: res.messageId || null, last_error: null }
-          : { status: 'followed_up', followed_up_at: now, last_error: null } });
+        accepted.push(at);
+        await rest(`outreach?id=eq.${o.id}&status=eq.${o.status}`, { method: 'PATCH', body: kind === 'first'
+          ? { status: 'sent', reserved_at: null, sent_at: now, brevo_message_id: res.messageId || null, last_error: null }
+          : { status: 'followed_up', reserved_at: null, followup_message_id: res.messageId || null, followed_up_at: now, last_error: null } });
       } else {
         failed++;
         const bad = r.status === 400 && /email/i.test(JSON.stringify(res));
-        await rest(`outreach?id=eq.${o.id}`, { method: 'PATCH', body: { last_error: `${r.status} ${JSON.stringify(res).slice(0, 300)}`, ...(bad ? { status: 'bounced' } : {}) } });
+        await rest(`outreach?id=eq.${o.id}`, { method: 'PATCH', body: { ...(r.status >= 400 && r.status < 500 && r.status !== 408 ? { reserved_at: null } : {}), last_error: `${r.status} ${JSON.stringify(res).slice(0, 300)}`, ...(bad ? { status: 'bounced' } : {}) } });
         if (r.status === 401 || r.status === 403) { console.error('Brevo refused the API key or sender. Stopping.', res); process.exit(1); }
       }
       await new Promise(res => setTimeout(res, 300)); // gentle on the API; delivery is spread by scheduledAt
@@ -109,4 +117,4 @@ for (const [i, CITY] of ORDERED.entries()) {
 
 }
 console.log(JSON.stringify(totals));
-if (!DRY && slot) console.log(`Planned ${Math.min(slot, SLOTS.length)} emails; Brevo delivers them from ${paris(SLOTS[0])} to ${paris(SLOTS[Math.min(slot, SLOTS.length) - 1])}.`);
+if (!DRY) console.log(`Accepted for scheduling by Brevo: ${accepted.length}.`);
