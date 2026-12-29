@@ -125,7 +125,7 @@
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       // Without a real graphics chip the stage is drawn once per choice instead of continuously.
       const still = /swiftshader|llvmpipe|software|basic render/i.test(name) || matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const {createScene} = await import('/trip-scene.js?v=1');
+      const {createScene} = await import('/trip-scene.js?v=2');
       try { await document.fonts?.load('800 40px Vazirmatn', 'سفر'); } catch (_) { /* Labels then use the system font. */ }
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classList.remove('tb-live'); });
       stage.append(canvas); scene = await createScene(canvas, {reduced: still}); show(); stage.classList.add('tb-live');

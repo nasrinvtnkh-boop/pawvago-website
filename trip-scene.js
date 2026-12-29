@@ -268,17 +268,17 @@ export async function createScene(canvas, {reduced = false} = {}) {
   }
 
   // ---------- celebration ----------
-  const N = 46, pawShape = new T.Shape(); pawShape.absellipse(0, -0.06, 0.15, 0.12, 0, 7); const bits = [new T.ExtrudeGeometry(pawShape, {depth: 0.04, bevelEnabled: false})];
-  for (const [a, b] of [[-0.17, 0.08], [-0.06, 0.17], [0.07, 0.17], [0.18, 0.08]]) { const s = new T.Shape(); s.absarc(a, b, 0.06, 0, 7); bits.push(new T.ExtrudeGeometry(s, {depth: 0.04, bevelEnabled: false, curveSegments: 8})); }
+  const N = 34, pawShape = new T.Shape(); pawShape.absellipse(0, -0.06, 0.15, 0.12, 0, Math.PI * 2); const bits = [new T.ExtrudeGeometry(pawShape, {depth: 0.04, bevelEnabled: false})];
+  for (const [a, b] of [[-0.17, 0.08], [-0.06, 0.17], [0.07, 0.17], [0.18, 0.08]]) { const s = new T.Shape(); s.absarc(a, b, 0.06, 0, Math.PI * 2); bits.push(new T.ExtrudeGeometry(s, {depth: 0.04, bevelEnabled: false, curveSegments: 8})); }
   const pg = bits.map(g => g.index ? g.toNonIndexed() : g), pos = [], nor = []; pg.forEach(g => { pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); });
   const pawG = new T.BufferGeometry(); pawG.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); pawG.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
   const party = new T.InstancedMesh(pawG, std(0xffffff, {roughness: 0.4}), N); party.frustumCulled = false; party.visible = false; world.add(party);
-  const seeds = Array.from({length: N}, (_, i) => { party.setColorAt(i, new T.Color([COL.coral, COL.gold, 0xf6c9b2, 0x8fb7b0][i % 4])); return {x: (Math.random() - 0.5) * 11, z: (Math.random() - 0.5) * 6 + 1, vy: 6 + Math.random() * 6, vx: (Math.random() - 0.5) * 3, r: Math.random() * 6, w: (Math.random() - 0.5) * 6, s: 0.8 + Math.random() * 0.9}; });
+  const seeds = Array.from({length: N}, (_, i) => { party.setColorAt(i, new T.Color([COL.coral, COL.gold, 0xf6c9b2, 0x8fb7b0][i % 4])); return {x: (Math.random() - 0.5) * 14, z: (Math.random() - 0.5) * 3 - 5.5, vy: 9 + Math.random() * 5, vx: (Math.random() - 0.5) * 3, r: Math.random() * 6, w: (Math.random() - 0.5) * 6, s: 1 + Math.random() * 0.8}; });
   let partyT = -1;
 
   // ---------- state ----------
   const pops = {bed: pop(bed, [0, -2.4, 0], 80), crate: pop(crate, [0, 8, 0], 70), tag: pop(tagHold, [0, 2.5, 0.5], 90), cat: pop(cat.root, [0, 2, 0], 90)};
-  const bagS = spring(() => 0, v => { bagG.visible = v > 0.01; bag.material.opacity = Math.min(1, Math.max(0, v * 1.6 - 0.1)); bagG.position.set((1 - v) * 3.2, (1 - v) * 1.4, 0); bagG.rotation.z = (1 - v) * -0.12; }, 62, 12.5);
+  const bagS = spring(() => 0, v => { bagG.visible = v > 0.01; bag.material.opacity = T.MathUtils.smoothstep(v, 0.15, 0.8); bagG.position.set((1 - v) * 0.7, (1 - v) * 0.9, (1 - v) * -1); bagG.rotation.z = (1 - v) * -0.05; }, 62, 12.5);
   const titiS = spring(() => 0, v => { titiG.visible = v > 0.01; titi.material.opacity = Math.min(1, Math.max(0, v)); titi.scale.setScalar(0.85 + 0.15 * v); titi.position.y = (1 - v) * -1; }, 80, 13);
   const dogY = spring(() => 0, v => { titiG.position.y = v; }), dogZ = spring(() => 0, v => { titiG.position.z = v; }), dogScale = spring(() => 1, v => { titiG.scale.setScalar(v); });
   const catY = spring(() => 0, v => { cat.root.children[0].position.y = v; }), catZ = spring(() => 0, v => { cat.root.children[0].position.z = v; }), catK = spring(() => 1, v => cat.root.children[0].scale.setScalar(v));
