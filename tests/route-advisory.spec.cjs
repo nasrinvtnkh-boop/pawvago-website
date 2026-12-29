@@ -205,6 +205,7 @@ for (const [lang,width] of [['fr',390],['en',1440]]) {
   test(`${lang}: empty result card collapses and real route results reopen it`, async ({ browser }) => {
     const page = await open(browser, lang, width);
     try {
+      await page.locator('.tb-swap').click(); // full form: every field on one screen
       await expect(page.locator('#journey-lab .pvj-journey-side')).toBeHidden();
       await expect(page.locator('#pvj-form')).toBeVisible();
       await expect(page.locator('#pvj-results .pvj-idle-placeholder')).toHaveCount(1);

@@ -166,6 +166,7 @@ test('airline rules search is for members: visitors are sent to the public airli
 test('visitors see their results; the full checklist and saving ask for a free account', async ({ page }) => {
   await page.goto('/');
   await page.waitForFunction(() => window.PawVagoMembers && document.getElementById('pvj-results'));
+  await page.locator('.tb-swap').click(); // full form: results show without going through the steps
   await page.evaluate(() => {
     document.getElementById('pvj-results').innerHTML = '<div class="pvj-docs"><h4>Document preparation checklist</h4>' +
       [1, 2, 3, 4, 5].map(i => '<label><input type="checkbox" data-pvj-doc="' + i + '"><span>Doc ' + i + '</span></label>').join('') +
@@ -347,6 +348,7 @@ test('places link and exact city input work on mobile, and a pending signup keep
   await page.route('**/api/**', route => route.fulfill({json:{results:[]}}));
   await page.route('**/*.supabase.co/**', route => route.abort());
   await page.goto('/fr/?hl=fr&place=bordeaux#journey-lab');
+  await page.locator('.tb-swap').click(); // full form: every field on one screen
   await expect(page.locator('#pvj-dest-city')).toHaveValue('Bordeaux, France');
   await expect(page.locator('#pvj-to')).toHaveValue('FR');
   const origin=page.locator('#pvj-origin-city'), destination=page.locator('#pvj-dest-city');

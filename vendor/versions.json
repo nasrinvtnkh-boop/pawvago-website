@@ -3,5 +3,11 @@
     "version": "2.120.0",
     "source_sha384": "52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV",
     "fetched": "2026-12-07"
+  },
+  "three": {
+    "version": "0.180.0",
+    "source_sha384": "G204cH8yiGRBsIeOd0ayBXn7MSDuf0X5To614xt+2b1ApqNUxAWn/XqL8Xilauyd",
+    "core_sha384": "Aa12tAyxIBJJAFu3qP8FVQCMM0U5JQGdmu9Plhyw4kRdmajEzNw8jChNzDqgEu9x",
+    "fetched": "2026-12-29"
   }
 }

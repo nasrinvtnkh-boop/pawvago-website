@@ -1,0 +1,89 @@
+/* Guided trip builder with the 3D stage. Applies only to .tb-on (home page, guided mode). */
+#journey-lab .tb-stage,#journey-lab .tb-top,#journey-lab .tb-nav,#journey-lab .tb-fit,#journey-lab .tb-alert,#journey-lab .tb-sum,#journey-lab .tb-docs{display:none}
+#journey-lab .tb-swap{display:block;margin:14px auto 0;padding:10px 14px;min-height:44px;background:none!important;border:0!important;box-shadow:none!important;color:#7a4a3c!important;font:600 14px/1.4 var(--pv-text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#journey-lab .tb-swap[hidden]{display:none}
+html:root body #homeView #journey-lab.tb-guided{padding-block:34px 60px!important;background:radial-gradient(ellipse 60% 55% at 32% 38%,#ffd8c5,transparent 70%),linear-gradient(#fff8f0,#ffefe2)!important}
+/* The page already reserves the sticky header with scroll-padding; do not count it twice. */
+html:root body #homeView #travel-tools #journey-lab.tb-guided{scroll-margin-top:16px!important}
+html:root body #homeView #journey-lab.tb-guided::before{display:none}
+html:root body #homeView #journey-lab.tb-guided .pvj-heading{display:block;max-width:1260px;margin-bottom:10px}
+html:root body #homeView #journey-lab.tb-guided .pvj-heading h2{font-size:clamp(26px,3vw,42px)!important;margin:0 0 6px!important;line-height:1.15!important}
+html:root body #homeView #journey-lab.tb-guided .pvj-heading,html:root body #homeView #journey-lab.tb-guided .pvj-heading>div{max-width:1260px!important}
+html:root body #homeView #journey-lab.tb-guided .pvj-heading h2 br{display:none}
+#journey-lab.tb-guided .pvj-heading h2 span::before{content:" "}
+html:root body #homeView #journey-lab.tb-guided :is(.pvj-heading p,.pvj-heading-aside,.pvj-heading .eyebrow,.pvj-panel-header,.pvj-airline-auto-note){display:none!important}
+html:root body #homeView #travel-tools #journey-lab .pvj-shell.tb-on{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;gap:18px clamp(16px,2.6vw,40px);max-width:1260px!important;box-shadow:none!important;align-items:start!important;background:none}
+#journey-lab .tb-on .tb-stage{display:block;position:sticky;top:calc(var(--pv-nav-offset,90px) - 6px);grid-column:1;height:clamp(420px,calc(100vh - 230px),620px)}
+#journey-lab .tb-stage :is(canvas,.tb-poster){-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#journey-lab .tb-stage :is(canvas,.tb-poster){position:absolute;inset:0;width:100%;height:100%;display:block}
+#journey-lab .tb-poster{object-fit:contain;transition:opacity .6s}
+#journey-lab .tb-stage canvas{opacity:0;transition:opacity .6s;touch-action:pan-y;cursor:grab}
+#journey-lab .tb-stage canvas:active{cursor:grabbing}
+#journey-lab .tb-live canvas{opacity:1}#journey-lab .tb-live .tb-poster{opacity:0}
+#journey-lab .tb-hint{position:absolute;inset-block-end:6px;inset-inline:0;margin:auto;width:max-content;max-width:90%;padding:5px 13px;border-radius:99px;background:rgba(255,250,244,.88);color:#66504a;font:600 13px/1.4 var(--pv-text);opacity:0;pointer-events:none;transition:opacity .4s}
+#journey-lab .tb-live .tb-hint{opacity:1;animation:tb-hint 6s 1.5s forwards}
+@keyframes tb-hint{70%{opacity:1}to{opacity:0}}
+html:root body #homeView #journey-lab .tb-on .pvj-form-side{grid-column:2;background:rgba(255,252,248,.96)!important;border:1px solid #f0d6c6!important;border-radius:28px!important;padding:24px clamp(18px,2.2vw,32px) 16px!important;box-shadow:0 26px 60px rgba(155,70,40,.13)!important}
+html:root body #homeView #journey-lab .tb-on .pvj-journey-side{grid-column:1/-1;margin-top:8px;border-radius:28px!important}
+html:root body #homeView #journey-lab .tb-on:not([data-tb-at="4"]) .pvj-journey-side{display:none!important}
+#journey-lab .tb-on .tb-top{display:block}
+#journey-lab .tb-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;list-style:none;margin:0 0 12px;padding:0}
+#journey-lab .tb-steps button{width:100%;min-height:44px;padding:9px 0 0!important;display:grid;gap:7px;align-content:start;background:none!important;border:0!important;border-radius:4px!important;box-shadow:none!important;color:#7d655c!important;font:600 13px/1.3 var(--pv-text);text-align:start;cursor:pointer;overflow-wrap:anywhere}
+#journey-lab .tb-steps button::before{content:"";height:5px;border-radius:9px;background:linear-gradient(90deg,#c8503f 50%,#f0d3c3 50%) 100% 0/200% 100%;transition:background-position .5s cubic-bezier(.4,0,.2,1)}
+[dir=rtl] #journey-lab .tb-steps button::before{background-image:linear-gradient(270deg,#c8503f 50%,#f0d3c3 50%);background-position:0 0}
+#journey-lab .tb-steps :is(.on,.done)::before{background-position:0 0}
+[dir=rtl] #journey-lab .tb-steps :is(.on,.done)::before{background-position:100% 0}
+#journey-lab .tb-steps .on{color:#251e29!important;font-weight:800}
+html:root body #homeView #journey-lab .tb-title{margin:0 0 16px;color:#251e29;font:800 clamp(23px,2.3vw,31px)/1.25 var(--pv-text);letter-spacing:0;outline:none;text-wrap:balance}
+html[dir=rtl]:root body #homeView #journey-lab .tb-title{font-family:Vazirmatn,var(--pv-text)}
+#journey-lab .tb-on [data-tb-step]:not([data-tb-now]){display:none!important}
+#journey-lab .tb-on .pvj-form{gap:15px}
+#journey-lab .tb-on .pvj-form>.pvj-fields-two:not(:has(>[data-tb-now])):has(>[data-tb-step]){display:none}
+#journey-lab .tb-on .pvj-fields-two:has(>[data-tb-step]:not([data-tb-now])){grid-template-columns:minmax(0,1fr)!important}
+#journey-lab .tb-on #pvj-us-states{order:3}#journey-lab .tb-on .pvj-form>:is(.tb-alert,.tb-fit,.tb-nav){order:9}
+#journey-lab .tb-on [data-tb-now]{animation:tb-in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tb-in{from{opacity:0;transform:translateY(16px)}}
+html:root body #homeView #journey-lab .tb-on .pvj-form :is(select,input:not([type=radio]):not([type=checkbox])){min-height:52px!important;height:52px;font-size:16px!important}
+html:root body #homeView #journey-lab .tb-on .pvj-form :is(label,legend){font-size:14px!important;text-transform:none!important;letter-spacing:0!important}
+html:root body #homeView #journey-lab .tb-on .pvj-air-transport{background:none!important;border:0!important;padding:0!important;gap:14px}
+html:root body #homeView #journey-lab .tb-on .pvj-placement{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+html:root body #homeView #journey-lab .tb-on :is(.pvj-placement,.pvj-mode) label>span{min-height:58px;height:auto;display:grid;place-content:center;padding:9px 8px!important;border:2px solid #f0d9cb!important;border-radius:16px!important;background:#fffdf9!important;color:#3a2c33!important;font-size:15px!important;box-shadow:0 5px 14px rgba(173,78,43,.07);transition:border-color .2s,background-color .2s,transform .2s}
+html:root body #homeView #journey-lab .tb-on :is(.pvj-placement,.pvj-mode) label>span small{font-size:13px!important;color:#7d655c!important;margin-top:1px}
+html:root body #homeView #journey-lab .tb-on :is(.pvj-placement,.pvj-mode) input:checked+span{border-color:#c8503f!important;background:#ffe9dd!important;color:#8d271d!important}
+html:root body #homeView #journey-lab .tb-on :is(.pvj-placement,.pvj-mode) input:checked+span small{color:#8d4a3b!important}
+#journey-lab .tb-on .pvj-placement-hint{display:none}
+html:root body #homeView #journey-lab .tb-on .pvj-submit{min-height:56px;border-radius:99px!important;padding:0 26px!important;background:#b93629!important;border-color:#b93629!important;color:#fff!important;font-size:17px!important;box-shadow:0 12px 24px rgba(185,54,41,.24)!important}
+html:root body #homeView #journey-lab .tb-on .pvj-submit:hover{background:#9b2b20!important}
+html:root body #homeView #journey-lab .tb-on :is(.pvj-form-note,.pvj-airline-preference small,.pvj-snub-label small,.pvj-optional){font-size:13px!important;line-height:1.5!important}
+#journey-lab .tb-on .pvj-form>.tb-alert:not([hidden]){display:block;margin:0;padding:11px 14px;border-radius:14px;background:#fff0dc;color:#7c3d10;font:600 14.5px/1.55 var(--pv-text)}
+#journey-lab .tb-on .pvj-form>.tb-fit:not([hidden]){display:flex;align-items:center;gap:12px;margin:0;color:#66504a;font:500 14px/1.45 var(--pv-text)}
+#journey-lab .tb-fit strong{font:800 34px/1 var(--pv-text);color:#b93629;min-width:1.7em;font-variant-numeric:tabular-nums}
+#journey-lab .tb-on .tb-sum[data-tb-now]{display:block;margin:0}
+#journey-lab .tb-sum>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #f0ddd0}
+#journey-lab .tb-sum dt{flex:none;color:#7d655c;font:500 15px/1.5 var(--pv-text)}#journey-lab .tb-sum dd{margin:0;color:#251e29;font:700 15.5px/1.5 var(--pv-text);text-align:end}
+#journey-lab .tb-on .tb-docs[data-tb-now]:not([hidden]){display:grid;gap:1px;margin:0;color:#66504a;font:500 14px/1.5 var(--pv-text)}#journey-lab .tb-docs strong{color:#b93629;font-size:19px}
+#journey-lab .tb-on .tb-nav{display:flex;gap:10px;margin-top:3px}
+#journey-lab .tb-nav button{min-height:54px;border-radius:99px!important;font:700 17px/1.2 var(--pv-text);cursor:pointer;transition:background-color .2s,transform .15s}
+#journey-lab .tb-nav [hidden]{display:none!important}
+#journey-lab .tb-next{flex:1;border:0!important;background:#b93629!important;color:#fff!important;padding:0 26px;box-shadow:0 12px 24px rgba(185,54,41,.24)}#journey-lab .tb-next:hover{background:#9b2b20!important}#journey-lab .tb-next:active{transform:scale(.98)}
+#journey-lab .tb-back{border:2px solid #ecd0bf!important;background:none!important;color:#3a2c33!important;padding:0 22px}
+#journey-lab :is(.tb-nav,.tb-steps,.tb-swap) button:focus-visible,#journey-lab .tb-swap:focus-visible{outline:3px solid #8e2d20!important;outline-offset:3px}
+html[dir=rtl]:root body #homeView #journey-lab .tb-on :is(.tb-steps button,.tb-nav button,.tb-fit,.tb-alert,.tb-sum dt,.tb-sum dd,.tb-docs),html[dir=rtl]:root body #homeView #journey-lab .tb-swap{font-family:Vazirmatn,var(--pv-text)}
+@media(max-width:900px){
+ html:root body #homeView #journey-lab.tb-guided{padding:22px 12px 44px!important}
+ html:root body #homeView #journey-lab.tb-guided .pvj-heading{text-align:center;margin-bottom:0;padding:0 8px}
+ html:root body #homeView #travel-tools #journey-lab .pvj-shell.tb-on{grid-template-columns:minmax(0,1fr)!important;gap:0}
+ #journey-lab .tb-on .tb-stage,html:root body #homeView #journey-lab .tb-on .pvj-form-side{grid-column:1}
+ #journey-lab .tb-on .tb-stage{position:relative;top:0;height:clamp(250px,37vh,390px);margin-inline:-12px}
+ html:root body #homeView #journey-lab .tb-on .pvj-form-side{padding:18px 16px 10px!important;border-radius:26px!important}
+}
+@media(prefers-reduced-motion:reduce){#journey-lab .tb-on [data-tb-now],#journey-lab .tb-live .tb-hint{animation:none}#journey-lab .tb-steps button::before,#journey-lab .tb-stage :is(canvas,.tb-poster){transition:none}}
+@media(max-width:900px){
+ html:root body.tb-view .pv-back-to-top{opacity:0!important;pointer-events:none!important}
+ html:root body.tb-view .pv-ai-toggle{width:52px!important;min-width:0!important;height:52px!important;padding:0!important;font-size:0!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+ html:root body.tb-view .pv-ai-toggle::before{content:"✦";font-size:23px;line-height:52px;display:block}
+ html:root body.tb-view .pv-ai-toggle>*{display:none!important}
+}
+@media(max-width:520px){#journey-lab .tb-on .pvj-fields-two:has(>label>#pvj-breed){grid-template-columns:minmax(0,1fr)!important}}
+/* The step title already asks this question; keep the group name for screen readers only. */
+#journey-lab .tb-on .pvj-mode legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
