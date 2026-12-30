@@ -33,7 +33,8 @@ const T = {
     dCabin: kg => `pets in cabin${kg ? ` up to ${kg} kg` : ''}`, dNoCabin: 'no pets in cabin', dCabinNp: 'cabin rule not published',
     dHoldYes: 'available', dHoldNo: 'not available', dHoldNp: 'not published',
     idxTitle: 'Airline pet policies: cabin & hold rules for dogs and cats', idxH1: 'Airline pet policies',
-    idxLead: (n, d) => `Cabin and hold rules for dogs and cats on ${n} airlines: weight limits, carrier sizes and short-nosed breed restrictions, each linked to the airline's official page. Last review: ${d}.`,
+    idxLead: (n, a, b) => `Cabin and hold rules for dogs and cats on ${n} airlines: weight limits, carrier sizes and short-nosed breed restrictions. Each one was checked against the airline's official pages between ${a} and ${b}, and shows its own check date.`,
+    idxUnverified: names => `Listed but not yet verified: ${names}. Contact the airline for its pet rules.`, checked: 'checked', notVerified: 'not yet verified',
     idxDesc: n => `Pet policies of ${n} airlines: can your dog or cat fly in the cabin or hold, weight limits, carrier sizes and short-nosed breed rules.`,
     listCabin: kg => `cabin${kg ? ` up to ${kg} kg` : ''}`, listNoCabin: 'no pets in cabin', listNp: 'cabin not published',
     checkTrip: 'Check my trip', home: 'PawVago', airlines: 'Airlines', places: 'Places', notFound: 'Airline not found', seeAll: 'See all airline pet policies',
@@ -61,7 +62,8 @@ const T = {
     dCabin: kg => `cabine${kg ? ` jusqu’à ${kg} kg` : ''}`, dNoCabin: 'pas d’animaux en cabine', dCabinNp: 'règle cabine non publiée',
     dHoldYes: 'possible', dHoldNo: 'impossible', dHoldNp: 'non publiée',
     idxTitle: 'Compagnies aériennes et animaux : règles cabine et soute', idxH1: 'Compagnies aériennes : voyager avec son chien ou son chat',
-    idxLead: (n, d) => `Règles en cabine et en soute pour les chiens et les chats sur ${n} compagnies : poids maximum, dimensions du sac et races à nez court, avec le lien vers la page officielle. Dernière vérification : ${d}.`,
+    idxLead: (n, a, b) => `Règles en cabine et en soute pour les chiens et les chats sur ${n} compagnies : poids maximum, dimensions du sac et races à nez court. Chacune a été vérifiée sur les pages officielles de la compagnie entre le ${a} et le ${b}, et indique sa propre date de vérification.`,
+    idxUnverified: names => `Dans la liste mais pas encore vérifié : ${names}. Contactez la compagnie pour connaître ses règles.`, checked: 'vérifié le', notVerified: 'pas encore vérifié',
     idxDesc: n => `Règles animaux de ${n} compagnies aériennes : chien ou chat en cabine ou en soute, poids maximum, dimensions du sac et races à nez court.`,
     listCabin: kg => `cabine${kg ? ` jusqu’à ${kg} kg` : ''}`, listNoCabin: 'pas en cabine', listNp: 'cabine non publiée',
     checkTrip: 'Vérifier mon voyage', home: 'PawVago', airlines: 'Compagnies', places: 'Lieux', notFound: 'Compagnie introuvable', seeAll: 'Voir toutes les compagnies',
@@ -117,6 +119,8 @@ ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 // Focused navigation based on observed search intent; only existing, reviewed pages are linked.
 // This date reflects a real index-page navigation change, not a new policy review.
 export const AIRLINE_SEARCH_LINK_UPDATED = '2026-12-26';
+// The last change to the airline directory pages themselves (check dates, counts and labels).
+export const AIRLINE_INDEX_UPDATED = '2026-12-30';
 const AIRLINE_SEARCH_LINKS = { en: ['GQ','QP','ME','XQ','AF','KL'], fr: ['BF','SS','TX','UU','XK','TS','UX'] };
 function priorityAirlineLinks(snap, lang) {
   const rows = AIRLINE_SEARCH_LINKS[lang].map(id => snap.airlines.find(a => a.id === id && indexable(a))).filter(Boolean);
@@ -126,17 +130,25 @@ function priorityAirlineLinks(snap, lang) {
 export function indexPage(snap, lang = 'en') {
   const L = T[lang];
   const list = snap.airlines.filter(a => a.policy_status !== 'ceased_operations');
+  // Counts only name airlines whose rules were checked on an official page; the others are listed and labelled.
+  const reviewed = list.filter(indexable), unverified = list.filter(a => !indexable(a));
+  const dates = reviewed.map(a => a.reviewed_on).filter(Boolean).sort();
+  const checkedOn = a => indexable(a) && a.reviewed_on
+    ? `<small class="pva-checked">${esc(L.checked)} <time datetime="${esc(a.reviewed_on)}">${esc(fmtDate(a.reviewed_on, L))}</time></small>`
+    : `<small class="pva-checked pva-unverified">${esc(L.notVerified)}</small>`;
   const regions = [...new Set(list.map(a => a.region))].sort((a, b) => L.region(a).localeCompare(L.region(b)));
   const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › ${esc(L.airlines)}</nav>
 <h1>${esc(L.idxH1)}</h1>
-<p class="pvp-lead">${esc(L.idxLead(list.length, fmtDate(snap.reviewed_on, L)))}</p>
+<p class="pvp-lead">${esc(L.idxLead(reviewed.length, fmtDate(dates[0], L), fmtDate(dates.at(-1), L)))}</p>
+${unverified.length ? `<p class="pva-note">${esc(L.idxUnverified(unverified.map(a => a.name).join(', ')))}</p>` : ''}
 <p><a class="pva-cta" href="${lang === 'fr' ? '/fr/' : '/'}#journey-lab">${esc(L.checkTrip)}</a></p>
 <p><a href="${TOOL_BASE[lang]}">${esc(P[lang].toolLink)}</a> · <a href="${PET_BASE[lang]}">${esc(P[lang].h1)}</a> · <a href="${CARRIER_BASE[lang]}">${esc(C[lang].linkFromIndex)}</a></p>
 ${priorityAirlineLinks(snap, lang)}
 ${regions.map(r => `<section><h2>${esc(L.region(r))}</h2><ul class="pva-list">${list.filter(a => a.region === r).sort((x, y) => x.name.localeCompare(y.name))
-    .map(a => `<li><a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}${indexable(a) && a.pet_request_urls ? (lang === 'fr' ? ' – formulaire et conditions' : ' – pet form and policy') : ''}</a> · ${esc(a.cabin_allowed === true ? (scopedWeight(a,lang)||L.listCabin(a.cabin_max_kg)) : a.cabin_allowed === false ? L.listNoCabin : L.listNp)}</li>`).join('')}</ul></section>`).join('')}
+    .map(a => `<li><a href="${BASE[lang]}/${airlineSlug(a.name)}">${esc(a.name)}${indexable(a) && a.pet_request_urls ? (lang === 'fr' ? ' – formulaire et conditions' : ' – pet form and policy') : ''}</a> · ${esc(a.cabin_allowed === true ? (scopedWeight(a,lang)||L.listCabin(a.cabin_max_kg)) : a.cabin_allowed === false ? L.listNoCabin : L.listNp)} ${checkedOn(a)}</li>`).join('')}</ul></section>`).join('')}
 ${lang === 'en' ? `<p class="pva-note">${esc(snap.quality || '')}</p>` : ''}`;
-  return layout({ lang, title: L.idxTitle, desc: L.idxDesc(list.length), path: l => BASE[l], faPath: FA_BASE, body,
+  return layout({ lang, title: L.idxTitle, desc: L.idxDesc(reviewed.length), path: l => BASE[l], faPath: FA_BASE, body,
+    css: '.pva-list li{break-inside:avoid}.pva-checked{display:block;color:#52606d;font-size:.82rem}.pva-unverified{color:#9b2b20;font-weight:700}',
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.idxH1, url: `${SITE}${BASE[lang]}`, inLanguage: lang } });
 }
 
@@ -876,7 +888,7 @@ const faCTA = id => `<p><a class="pvp-btn" href="${faPlanner(id)}">بررسی م
 function faLayout({title,desc,path,body,alternates={},ld,robots='index,follow',scripts=''}) {
   const versions = {...alternates,fa:path};
   const alt = path && versions.en && versions.fr ? [...Object.entries(versions),['x-default',versions.en]].map(([l,h]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${esc(h)}">`).join('') : '';
-  return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}">${path?`<link rel="canonical" href="${SITE}${esc(path)}">`:''}${alt}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:locale" content="fa_IR"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/places.css?v=3"><style>.fa-wrap{max-width:100%;overflow-x:auto}.pva-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem 1rem;margin:1rem 0}.pva-facts dt{font-weight:bold}.pva-facts dd{margin:0}.fa-list{columns:2 16rem;padding-inline-start:1.2rem}.fa-table th,.fa-table td{text-align:start;min-width:7rem}.fa-table td:first-child{min-width:10rem}.fa-table [dir=ltr]{display:inline-block}.pvp-main{max-width:900px;margin:auto}.pvc-fit{background:#dff5e8}.pvc-fields{display:flex;flex-wrap:wrap;gap:12px}.pvc-fields label{display:flex;flex-direction:column}.pvc-fields input{max-width:7rem;padding:.5rem;font:inherit}.pvc-controls{display:flex;gap:.5rem;margin:.5rem 0}.pvp-main section{margin:1.2rem 0}.pvp-main nav{margin:.5rem 0}@media(max-width:500px){.pva-facts{grid-template-columns:1fr}.pva-facts dd{border-bottom:1px solid #eee;padding-bottom:.5rem}}</style>${ld?`<script type="application/ld+json">${json(ld)}</script>`:''}<script defer src="/_vercel/insights/script.js"></script></head><body class="pvp"><header class="pvp-top"><a class="pvp-brand" href="/?hl=fa">PawVago</a><nav class="pvp-lang" aria-label="زبان">${versions.en?`<a href="${esc(versions.en)}" lang="en">EN</a><a href="${esc(versions.fr)}" lang="fr">FR</a>`:''}<a href="${esc(path||FA_BASE)}" lang="fa" aria-current="true">فارسی</a></nav></header><main class="pvp-main">${faNav()}${body}</main><footer class="pvp-foot"><p>خلاصه قوانین بر اساس منابع رسمی؛ پذیرش حیوان را قبل از رزرو با ایرلاین و مقام رسمی مقصد تأیید کنید.</p><a href="/about">درباره پاواگو</a> · <a href="/privacy">حریم خصوصی</a> · <a href="mailto:contact@pawvago.com">تماس</a></footer>${scripts}</body></html>`;
+  return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | PawVago</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}">${path?`<link rel="canonical" href="${SITE}${esc(path)}">`:''}${alt}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:locale" content="fa_IR"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/places.css?v=3"><style>.fa-wrap{max-width:100%;overflow-x:auto}.pva-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem 1rem;margin:1rem 0}.pva-facts dt{font-weight:bold}.pva-facts dd{margin:0}.fa-list{columns:2 16rem;padding-inline-start:1.2rem}.fa-table th,.fa-table td{text-align:start;min-width:7rem}.fa-table td:first-child{min-width:10rem}.fa-table [dir=ltr]{display:inline-block}.pvp-main{max-width:900px;margin:auto}.pvc-fit{background:#dff5e8}.pvc-fields{display:flex;flex-wrap:wrap;gap:12px}.pvc-fields label{display:flex;flex-direction:column}.pvc-fields input{max-width:7rem;padding:.5rem;font:inherit}.pvc-controls{display:flex;gap:.5rem;margin:.5rem 0}.fa-list li{break-inside:avoid;margin:.35rem 0}.pva-checked{display:block;color:#52606d;font-size:.85rem}.pvp-main section{margin:1.2rem 0}.pvp-main nav{margin:.5rem 0}@media(max-width:500px){.pva-facts{grid-template-columns:1fr}.pva-facts dd{border-bottom:1px solid #eee;padding-bottom:.5rem}}</style>${ld?`<script type="application/ld+json">${json(ld)}</script>`:''}<script defer src="/_vercel/insights/script.js"></script></head><body class="pvp"><header class="pvp-top"><a class="pvp-brand" href="/?hl=fa">PawVago</a><nav class="pvp-lang" aria-label="زبان">${versions.en?`<a href="${esc(versions.en)}" lang="en">EN</a><a href="${esc(versions.fr)}" lang="fr">FR</a>`:''}<a href="${esc(path||FA_BASE)}" lang="fa" aria-current="true">فارسی</a></nav></header><main class="pvp-main">${faNav()}${body}</main><footer class="pvp-foot"><p>خلاصه قوانین بر اساس منابع رسمی؛ پذیرش حیوان را قبل از رزرو با ایرلاین و مقام رسمی مقصد تأیید کنید.</p><a href="/about">درباره پاواگو</a> · <a href="/privacy">حریم خصوصی</a> · <a href="mailto:contact@pawvago.com">تماس</a></footer>${scripts}</body></html>`;
 }
 
 export function faAirlinePage(a,snap) {
@@ -916,7 +928,7 @@ export function faAirlinePage(a,snap) {
 }
 export function faIndexPage(snap) {
   const list=snap.airlines.filter(faIndexable), title='قوانین ایرلاین‌ها برای سفر با سگ و گربه';
-  return faLayout({title,desc:'مقایسه قوانین کابین و بار، ابعاد ساک و مدارک سفر حیوانات خانگی با منابع رسمی.',path:FA_BASE,alternates:BASE,ld:{'@context':'https://schema.org','@type':'CollectionPage',name:title,inLanguage:'fa',url:SITE+FA_BASE},body:`<h1>${title}</h1><p>راهنمای فارسی ${list.length} ایرلاین بازبینی‌شده بر اساس منابع رسمی؛ هر صفحه تاریخ بررسی، وزن، ابعاد ساک، مدارک و محدودیت‌ها را نشان می‌دهد.</p>${faCTA()}<ul class="fa-list">${list.sort((a,b)=>a.name.localeCompare(b.name)).map(a=>`<li>${faLink(a)} · ${esc(faYes(a.cabin_allowed))}</li>`).join('')}</ul>`});
+  return faLayout({title,desc:'مقایسه قوانین کابین و بار، ابعاد ساک و مدارک سفر حیوانات خانگی با منابع رسمی.',path:FA_BASE,alternates:BASE,ld:{'@context':'https://schema.org','@type':'CollectionPage',name:title,inLanguage:'fa',url:SITE+FA_BASE},body:`<h1>${title}</h1><p>راهنمای فارسی ${list.length} ایرلاین بازبینی‌شده بر اساس منابع رسمی؛ هر صفحه تاریخ بررسی، وزن، ابعاد ساک، مدارک و محدودیت‌ها را نشان می‌دهد.</p>${faCTA()}<ul class="fa-list">${list.sort((a,b)=>a.name.localeCompare(b.name)).map(a=>`<li>${faLink(a)} · ${esc(faYes(a.cabin_allowed))} <small class="pva-checked">بررسی: ${faTime(a.reviewed_on)}</small></li>`).join('')}</ul>`});
 }
 export function faCarrierPage(snap) {
   const d=carrierData({...snap,airlines:snap.airlines.filter(faIndexable)}), title='جدول ابعاد ساک حمل پت در کابین هواپیما بر اساس ایرلاین';

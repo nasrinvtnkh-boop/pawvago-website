@@ -285,7 +285,7 @@ test('top categories fit every screen and keep all tool links', async ({ page })
     await page.goto('/');
     const nav = page.locator('.site-nav .pv-top-nav');
     await expect(nav).toBeVisible();
-    await expect(nav.locator(':scope > details > summary, :scope > a')).toHaveCount(5);
+    await expect(nav.locator(':scope > details > summary, :scope > a')).toHaveCount(4);
     await expect(page.locator('.pv-menu-toggle')).toHaveCount(0);
     for (const href of ['#journey-lab','/airlines','/places','#businesses','/about','#contact','/guides','/airline-pet-carrier-size','/verified-trip-file']) {
       await expect(nav.locator(`a[href="${href}"]`)).toHaveCount(1);

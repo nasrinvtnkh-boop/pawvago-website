@@ -23,6 +23,8 @@ test('selected destination guide links are localized and existing guides remain 
 test('lastmod records actual navigation and title changes without advancing unaffected airline dates',()=>{
  const xml=buildSitemap([],snap,guides);
  for(const [url,date] of [['/',HOME_UPDATED],['/fr/',HOME_UPDATED],['/guides',guidesUpdated],['/fr/guides',guidesUpdated]]) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>${date}</lastmod>`),url);
- for(const url of ['/airlines','/fr/compagnies-aeriennes',...['TX','UU','XK'].flatMap(id=>langs.map(([,base])=>`${base}/${airlineSlug(get(id).name)}`))]) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>2026-12-27</lastmod>`),url);
+ // The directory pages changed on 30 December (check dates); the airline pages did not.
+ for(const url of ['/airlines','/fr/compagnies-aeriennes']) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>2026-12-30</lastmod>`),url);
+ for(const url of [...['TX','UU','XK'].flatMap(id=>langs.map(([,base])=>`${base}/${airlineSlug(get(id).name)}`))]) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>2026-12-27</lastmod>`),url);
  const af=get('AF');assert.ok(xml.includes(`<loc>https://www.pawvago.com/airlines/${airlineSlug(af.name)}</loc><lastmod>2026-12-24</lastmod>`));
 });
