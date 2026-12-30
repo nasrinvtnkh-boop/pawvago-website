@@ -1,8 +1,13 @@
 const { test, expect } = require('@playwright/test');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const src = file => readFileSync(join(__dirname, '../api', file), 'utf8');
+const uri = code => 'data:text/javascript;base64,' + Buffer.from(code).toString('base64');
+const guide = () => import(uri(src('guide-page.js').replace('./places-page.js', uri(src('places-page.js')))));
 const guides = require('../data/destination-guides.json');
 const codes = ['EG','JO','CL','PE','EC','BS','JM','DO','PR'];
 for (const code of codes) test(`${code}: both guide languages fit a narrow phone and switch language`, async ({browser,baseURL})=>{
-  const {guidePage}=await import('../api/guide-page.js');
+  const {guidePage}=await guide();
   const g=guides.countries.find(c=>c.code===code);
   const links={en:'/guides/'+g.slug,fr:'/fr/guides/'+g.slug_fr};
   const page=await browser.newPage({viewport:{width:320,height:780},javaScriptEnabled:false});
