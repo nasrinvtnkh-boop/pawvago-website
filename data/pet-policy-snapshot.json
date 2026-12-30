@@ -8521,8 +8521,8 @@
       "VU",
       "WF"
     ],
-    "reviewed_on": "2026-12-06",
-    "titre_exempt_update_source": "https://www.gov.si/novice/2026-06-12-premik-hisnih-zivali-iz-srbije-in-crne-gore-poslej-brez-testa-titracije-protiteles-proti-steklini/"
+    "reviewed_on": "2026-12-30",
+    "titre_exempt_update_source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en"
   },
   "cargo_info": {
     "clarification": "Freight / cargo is a separate shipment booked through a specialist air cargo provider, not the same as checked-in hold baggage on a passenger booking.",
@@ -8652,6 +8652,6 @@
       "WF",
       "YT"
     ],
-    "reviewed_on": "2026-12-06"
+    "reviewed_on": "2026-12-30"
   }
 }

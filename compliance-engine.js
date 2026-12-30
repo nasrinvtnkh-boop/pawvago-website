@@ -33,9 +33,12 @@
   const TITRE_AFTER_VACCINE_DAYS = 30, TITRE_WAIT_MONTHS = 3, EU_TITRE_WAIT_DAYS = 90;
   // An EU animal health certificate must be presented at the first EU entry point within 10 days of issue.
   const EU_CERT_VALID_DAYS = 10;
+  // Great Britain: its own certificate is valid for 10 days; dogs coming directly from these countries need no tapeworm treatment.
+  const GB_CERT_VALID_DAYS = 10, GB_TAPEWORM_EXEMPT = new Set(['FI', 'IE', 'MT', 'NO']);
+  const GB_DECLARATION = 'https://www.gov.uk/government/publications/pet-travel-declaration-for-the-non-commercial-movement-of-animals';
 
   const EU_ENTRY_RULES = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en';
-  const EU_ENTRY_POINTS = 'https://food.ec.europa.eu/animals/movement-pets/travellers-points-entry_en';
+  const EU_ENTRY_POINTS = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/travellers-points-entry_en';
   const FR_ENTRY_RULES = 'https://www.douane.gouv.fr/demarche/vous-voyagez-avec-un-chien-chat-ou-furet';
 
   const txt = (en, fa) => ({en, fa});
@@ -174,10 +177,15 @@
         'پس از واکسن اولیه دست‌کم ' + waitDays + ' روز تا ورود صبر کنید. یادآوری که پیش از انقضای واکسن قبلی زده شود انتظار تازه ندارد.'),
       authority: txt('Authorised veterinarian', 'دامپزشک مجاز'), validity: txt('As stated by the vaccine manufacturer', 'طبق اعلام سازندهٔ واکسن'),
       due: span(null, latest), planningOnly, source, verification: verificationOf(source, reviewed, today)});
-    const tapeworm = source => {
+    const tapeworm = (source, directExempt = false) => {
       const hours = to.dog_tapeworm_hours;
       if (species !== 'dog' || !Array.isArray(hours)) return;
       const [min, max] = hours;
+      if (directExempt) return add({id: 'tapeworm', country: to.code, mandatory: false,
+        title: txt('Tapeworm (Echinococcus) treatment', 'درمان انگل نواری (اکینوکوک)'),
+        detail: txt('Not needed if your dog comes directly from ' + from.name + '. If you pass through another country, a vet must give and record the treatment ' + min + '–' + max + ' hours before arrival.',
+          'اگر سگ شما مستقیم از ' + from.name + ' بیاید لازم نیست. اگر از کشور دیگری عبور می‌کنید، دامپزشک باید درمان را ' + min + ' تا ' + max + ' ساعت پیش از ورود انجام دهد و ثبت کند.'),
+        authority: txt('Veterinarian', 'دامپزشک'), source, verification: verificationOf(source, gb.reviewed_on, today)});
       // Safe calendar days for any arrival time on the travel day: inside [max h, min h] before arrival.
       add({id: 'tapeworm', country: to.code,
         title: txt('Tapeworm (Echinococcus) treatment', 'درمان انگل نواری (اکینوکوک)'),
@@ -242,19 +250,46 @@
       const source = gb.source || src.gb, reviewed = gb.reviewed_on;
       const listed = euZone(from) || (gb.listed_origins || []).includes(from.code);
       out.sources.push(source);
+      if (from.code === 'GB-NIR') {
+        // GOV.UK asks for no travel document on this route, so none of the steps below apply.
+        add({id: 'gb-from-ni', country: 'GB', mandatory: false,
+          title: txt('No pet passport or health certificate needed', 'پاسپورت حیوان یا گواهی سلامت لازم نیست'),
+          detail: txt('A pet dog or cat coming from Northern Ireland needs neither to enter Great Britain. A dog coming directly needs no tapeworm treatment either.',
+            'سگ یا گربه‌ای که از ایرلند شمالی می‌آید برای ورود به بریتانیای کبیر به هیچ‌کدام نیاز ندارد. سگی که مستقیم می‌آید درمان انگل نواری هم لازم ندارد.'),
+          source, verification: verificationOf(source, reviewed, today)});
+        return out;
+      }
       const sampleLatest = travel ? addMonths(travel, -TITRE_WAIT_MONTHS) : null;
       const vaccineLatest = listed ? rabiesLatest : (sampleLatest && addDays(sampleLatest, -TITRE_AFTER_VACCINE_DAYS));
       microchip(source, reviewed, vaccineLatest);
       rabies(source, reviewed, vaccineLatest);
       add({id: 'gb-document', country: 'GB', title: txt('Approved pet travel document for Great Britain', 'مدرک سفر مورد تأیید بریتانیا'),
-        detail: txt('Pet passport or animal health certificate accepted by Great Britain.', 'پاسپورت حیوان یا گواهی سلامتی که بریتانیا می‌پذیرد.'),
+        detail: passportOrigin
+          ? txt('One of these: a valid pet passport from the EU or another accepted country, an animal health certificate issued in Great Britain, or a Great Britain pet health certificate issued no more than ' + GB_CERT_VALID_DAYS + ' days before entry.',
+            'یکی از این‌ها: پاسپورت معتبر حیوان از اتحادیهٔ اروپا یا کشور پذیرفته‌شدهٔ دیگر، گواهی سلامت حیوان صادرشده در بریتانیا، یا گواهی سلامت حیوان بریتانیای کبیر که حداکثر ' + GB_CERT_VALID_DAYS + ' روز پیش از ورود صادر شده باشد.')
+          : txt('A Great Britain pet health certificate signed by an official vet of ' + from.name + '. Enter Great Britain within ' + GB_CERT_VALID_DAYS + ' days of the day it is issued. A pet passport issued in Great Britain before 1 January 2021 is also accepted.',
+            'گواهی سلامت حیوان بریتانیای کبیر با امضای دامپزشک رسمی ' + from.name + '. باید ظرف ' + GB_CERT_VALID_DAYS + ' روز از صدور وارد بریتانیا شوید. پاسپورت حیوان صادرشده در بریتانیا پیش از ۱ ژانویهٔ ۲۰۲۱ هم پذیرفته می‌شود.'),
         source, verification: verificationOf(source, reviewed, today)});
+      add({id: 'gb-declaration', country: 'GB', title: txt('Non-commercial movement declaration', 'اظهارنامهٔ جابه‌جایی غیرتجاری'),
+        detail: txt('Sign the form that confirms you will not sell the pet or pass it to a new owner. The person who travels with the pet must carry it.',
+          'فرمی را امضا کنید که تأیید می‌کند حیوان را نمی‌فروشید و به صاحب تازه نمی‌دهید. کسی که همراه حیوان سفر می‌کند باید آن را همراه داشته باشد.'),
+        due: span(null, travel), source: GB_DECLARATION, verification: verificationOf(GB_DECLARATION, reviewed, today)});
+      if (from.code === 'AU' && species === 'cat') add({id: 'gb-hendra', country: 'GB',
+        title: txt('Hendra virus certificate for cats from Australia', 'گواهی ویروس هندرا برای گربه‌های استرالیا'),
+        detail: txt('The Australian Department of Agriculture must confirm that your cat was not exposed to the Hendra virus in the 60 days before departure.',
+          'وزارت کشاورزی استرالیا باید تأیید کند که گربهٔ شما در ۶۰ روز پیش از حرکت در معرض ویروس هندرا نبوده است.'),
+        authority: txt('Australian Department of Agriculture', 'وزارت کشاورزی استرالیا'), source, verification: verificationOf(source, reviewed, today)});
+      if (from.code === 'MY') add({id: 'gb-nipah', country: 'GB', mandatory: false,
+        title: txt('Nipah virus certificate (required from Peninsular Malaysia)', 'گواهی ویروس نیپا (الزامی از مالزی شبه‌جزیره‌ای)'),
+        detail: txt('The Malaysian government veterinary service must confirm that, in the 60 days before departure, your pet had no contact with pigs and was not on a holding with Nipah disease. It must also show a negative Nipah antibody test on blood taken no more than 10 days before departure.',
+          'خدمات دامپزشکی دولت مالزی باید تأیید کند که حیوان در ۶۰ روز پیش از حرکت با خوک تماس نداشته و در محل دارای بیماری نیپا نبوده است. نتیجهٔ منفی آزمایش آنتی‌بادی نیپا هم لازم است؛ نمونهٔ خون حداکثر ۱۰ روز پیش از حرکت گرفته شود.'),
+        authority: txt('Malaysian government veterinary service', 'خدمات دامپزشکی دولت مالزی'), source, verification: verificationOf(source, reviewed, today)});
       if (!listed) add({id: 'rabies-titre', country: 'GB', title: txt('Rabies blood test', 'آزمایش خون هاری'),
         detail: txt('Blood sample at least ' + TITRE_AFTER_VACCINE_DAYS + ' days after vaccination; enter no sooner than ' + TITRE_WAIT_MONTHS + ' months after the sample.',
           'نمونهٔ خون دست‌کم ' + TITRE_AFTER_VACCINE_DAYS + ' روز پس از واکسن؛ ورود زودتر از ' + TITRE_WAIT_MONTHS + ' ماه پس از نمونه‌گیری ممکن نیست.'),
         due: span(null, sampleLatest), source: gb.blood_test_source || source, verification: verificationOf(gb.blood_test_source || source, reviewed, today)});
-      tapeworm(source);
-      out.notes.push(txt('Pets entering Great Britain must use an approved route.', 'ورود حیوان به بریتانیا فقط از مسیرهای تأییدشده ممکن است.'));
+      tapeworm(source, GB_TAPEWORM_EXEMPT.has(from.code));
+      if (from.code !== 'IE') out.notes.push(txt('Pets entering Great Britain must use an approved route.', 'ورود حیوان به بریتانیا فقط از مسیرهای تأییدشده ممکن است.'));
       if (src.gb_routes) out.sources.push(src.gb_routes);
       return out;
     }

@@ -47,6 +47,7 @@
         `Signez la déclaration et gardez-la avec les documents de l’animal pour le ${d}.`,
         `اظهارنامه را امضا کنید و برای ${d} کنار مدارک حیوان نگه دارید.`)}
   };
+  DOC['gb-declaration'] = DOC['eu-declaration']; // same step, on the GOV.UK form
 
   const VACCINES = {title: t('Vaccines check', 'Vérification des vaccins', 'بررسی واکسن‌ها'),
     detail: t('Check your pet’s vaccines with your vet (rabies and the usual boosters) so there is time to vaccinate before the trip.',
