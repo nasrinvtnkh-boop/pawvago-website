@@ -6269,14 +6269,29 @@
       "name": "Chile",
       "region": "South America",
       "pet_entry": {
-        "source": "https://www.sag.gob.cl/tramites/solicitud-de-autorizacion-sanitaria-para-ingresar-chile-con-perros-y-gatos-mascotas",
+        "source": "https://www.sag.gob.cl/ambitos-de-accion/ingreso-de-perros-gatos-y-hurones-mascotas-animales-de-compania-tradicionales",
         "checklist": [
-          "Carry the original official health certificate from the departure country's official veterinary authority, written in Spanish and in the departure country's official language; it is valid for at most 10 days (SAG).",
-          "A veterinarian must examine the pet within the 10 days before departure; rabies vaccination must be given at least 1 month and at most 12 months before departure (or a rabies antibody test done 3 to 24 months before travel).",
-          "Internal and external parasite treatment within the 30 days before departure, with product, dose and date on the certificate. Present the pet at the border control; no prior permit or fee is needed, and the pet must stay confined at home for 10 days after arrival."
+          "Under SAG Resolution 3343/2026 as amended by 5444/2026, effective 27 July 2026, bring an original international veterinary certificate (CVI) from the competent authority, in Spanish plus the origin language or English. It is valid for 10 days, with up to 5 extra days depending on travel circumstances. Pets from EU member states may instead use an EU pet passport in Spanish or English that records compliance.",
+          "A permanent tattoo or ISO 11784/11785 microchip is required; the number must match the travel document. A vet must examine the animal within 10 days before the CVI is issued and certify fitness for travel and absence of infectious or parasitic signs.",
+          "First rabies vaccinations or vaccinations after a lapse must be at least 21 days before arrival. For continuous vaccination, document the last two doses. An exemption is possible for pets born in or continuously resident for at least 6 months in a country officially recognised by Chile as free of dog-mediated rabies, if certified by the origin authority.",
+          "Obtain approved internal and external parasite treatments 5 to 30 days before CVI issuance. SAG checks the certification and may apply further health controls on arrival; confirm a compliant passport records the same requirements.",
+          "Dogs and cats temporarily leaving Chile may return using the SAG export certificate within 60 calendar days of its issue if rabies vaccination stays valid and permanent identification is recorded.",
+          "USDA’s linked certificate (November 2024) says permanent ID is optional and measures parasite treatment 5–30 days before arrival, while Chile’s rules in force since July 2026 require permanent ID and measure treatment 5–30 days before CVI issuance. Ask USDA and SAG to confirm the correct certificate and timing before travel, and plan to satisfy both sets of requirements. USDA also says official observation for at least 30 days may be requested; consular endorsement is not required for personal dogs and cats."
         ],
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-chile",
-        "reviewed_on": "2026-12-13"
+        "reviewed_on": "2026-12-30",
+        "extra_sources": [
+          "https://www.bcn.cl/leychile/navegar?idNorma=1223605&idVersion=2026-07-27",
+          "https://www.sag.gob.cl/ambitos-de-accion/retorno-de-mascotas-perros-y-gatos-que-salieron-desde-chile",
+          "https://www.aphis.usda.gov/sites/default/files/chile-dog-cat.pdf"
+        ],
+        "us_checklist": [
+          "Under SAG Resolution 3343/2026 as amended by 5444/2026, effective 27 July 2026, bring an original international veterinary certificate (CVI) from the competent authority, in Spanish plus the origin language or English. It is valid for 10 days, with up to 5 extra days depending on travel circumstances. Pets from EU member states may instead use an EU pet passport in Spanish or English that records compliance.",
+          "A permanent tattoo or ISO 11784/11785 microchip is required; the number must match the travel document. A vet must examine the animal within 10 days before the CVI is issued and certify fitness for travel and absence of infectious or parasitic signs.",
+          "First rabies vaccinations or vaccinations after a lapse must be at least 21 days before arrival. For continuous vaccination, document the last two doses. An exemption is possible for pets born in or continuously resident for at least 6 months in a country officially recognised by Chile as free of dog-mediated rabies, if certified by the origin authority.",
+          "Obtain approved internal and external parasite treatments 5 to 30 days before CVI issuance. SAG checks the certification and may apply further health controls on arrival; confirm a compliant passport records the same requirements.",
+          "USDA’s linked certificate (November 2024) says permanent ID is optional and measures parasite treatment 5–30 days before arrival, while Chile’s rules in force since July 2026 require permanent ID and measure treatment 5–30 days before CVI issuance. Ask USDA and SAG to confirm the correct certificate and timing before travel, and plan to satisfy both sets of requirements. USDA also says official observation for at least 30 days may be requested; consular endorsement is not required for personal dogs and cats."
+        ]
       }
     },
     {
@@ -6304,11 +6319,16 @@
       "pet_entry": {
         "source": "https://www.agrocalidad.gob.ec/ingreso-al-ecuador-de-animales-de-compania-perros-y-gatos/",
         "checklist": [
-          "Carry an export zoosanitary certificate issued by the departure country's official veterinary service, in Spanish or English (Agrocalidad).",
-          "Pets arriving in the cabin or as accompanied baggage need only that certificate. Pets arriving as cargo also need an Agrocalidad import permit, with documents emailed to the arrival airport 72 hours before arrival."
+          "Agrocalidad requires an official export health certificate in Spanish or English. Resolution 150 (2024) for mainland Ecuador specifies issuance within 10 calendar days before entry, dogs and cats older than 4 months, identification by name, tattoo or microchip and a clinical exam within 10 days before travel. Confirm the latest model with Agrocalidad before departure.",
+          "Resolution 150 lists current rabies and core dog or cat vaccines, at least 14 days after a first rabies vaccination, and internal and external parasite treatment within 21 days before embarkation. Ask your veterinarian to check the latest requirements for your origin.",
+          "For accompanied pets in cabin or delivered with checked baggage (or arriving over land), the export certificate is sufficient for the import-permit step. For manifested cargo, Agrocalidad also requires an import permit: email the arrival airport documents at least 72 hours ahead, including air waybill, owner passport, contact details, export certificate and vaccination records.",
+          "For a temporary trip from Ecuador, the Agrocalidad export certificate can be reused on return within 30 calendar days of issue. For the Galápagos, check separate biosecurity rules; this guide is for the mainland."
         ],
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-ecuador",
-        "reviewed_on": "2026-12-13"
+        "reviewed_on": "2026-12-30",
+        "extra_sources": [
+          "https://www.agrocalidad.gob.ec/wp-content/uploads/2024/06/5-6-2024-resolucion-150-SCC-final.pdf"
+        ]
       }
     },
     {
@@ -6357,13 +6377,19 @@
       "name": "Peru",
       "region": "South America",
       "pet_entry": {
-        "source": "https://bienvenidoalperu.sunat.gob.pe/es.ingreso-al-peru-con-tus-mascotas.html",
+        "source": "https://www.gob.pe/institucion/senasa/noticias/1150430-midagri-lo-que-debes-saber-para-salir-o-ingresar-del-pais-con-tus-perros-y-gatos",
         "checklist": [
-          "Bring the pet's vaccination certificate and present the pet to SENASA for inspection on arrival.",
-          "You may bring more than one pet, but only one is exempt from import taxes (SUNAT)."
+          "SENASA requires the original international export health certificate issued by the competent authority of the departure country and payment for the health inspection. Ask the departure authority about the certificate format and timing.",
+          "SENASA lists current distemper, hepatitis, parvovirus, leptospirosis and rabies vaccination for dogs; panleukopenia and rabies for cats. Have the vet record internal and external parasite treatment and confirm which vaccines apply to the pet’s age and origin.",
+          "Present your pet and vaccination certificate to SENASA and airport authorities on arrival. SUNAT says multiple pets may enter, but only one is exempt from import taxes."
         ],
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-peru",
-        "reviewed_on": "2026-12-13"
+        "reviewed_on": "2026-12-30",
+        "extra_sources": [
+          "https://www.gob.pe/institucion/senasa/noticias/1371151-midagri-conoce-los-requisitos-para-viajar-con-mascotas-dentro-y-fuera-del-pais-en-semana-santa",
+          "https://www.gob.pe/institucion/senasa/noticias/296059-conoce-los-requisitos-para-la-salida-e-ingreso-de-mascotas-al-pais",
+          "https://bienvenidoalperu.sunat.gob.pe/es.ingreso-al-peru-con-tus-mascotas.html"
+        ]
       }
     },
     {
@@ -6550,11 +6576,28 @@
       "name": "Bahamas",
       "region": "Caribbean",
       "pet_entry": {
-        "source": "https://cdn.bahamas.gov.bs/tenant/tenanttgotb/documents/TheBahamasAnimalImportRequirements-20250527063506.pdf",
+        "source": "https://www.bahfsabahamas.com/product-cats-and-dogs",
         "checklist": [
-          "Obtain a Bahamas pet import permit and carry the supporting veterinary documentation and vaccination records required by the permit."
+          "Obtain the BAHFSA import permit before travel; it is valid for a single entry within 6 months. Notify Veterinary Services at least 24 hours before arrival with the port, date, time and flight or vessel details.",
+          "Dogs and cats must be at least 6 months old and have an ISO microchip implanted before rabies vaccination. Dogs vaccinated at 12 weeks or older need a one-year vaccine given 1 to 10 months before entry or a three-year vaccine given 1 to 34 months before entry. Cats need an inactivated adjuvanted rabies vaccine given at 12 weeks or older, 1 to 10 months before entry.",
+          "All cats, and dogs from countries not considered high risk for dog rabies, need a health certificate from a registered vet. Dogs from high-risk rabies countries need an export health certificate endorsed by the competent authority and a rabies antibody result of at least 0.5 IU/ml from a WOAH-approved laboratory. Confirm the risk category using the BAHFSA list.",
+          "BAHFSA requires additional species-specific vaccines, internal and external parasite treatment and a clinical assessment within 10 days before export, including inspection for myiasis. Have your vet apply the full checklist and check additional requirements for affected zones.",
+          "BAHFSA lists Pit Bull, Presa Canario, Cane Corso, American Bully, Dogo Argentino and Staffordshire Terrier dogs and their crosses as prohibited. Bengal, Chausie and Savannah cats and their crosses are also banned. Assistance animals are not exempt from the import conditions.",
+          "USDA says that from 1 January 2027 pets from the US must travel with the prescribed export health certificate electronically signed by a US-licensed veterinarian, without APHIS endorsement. Apply for the import permit at least 4 weeks ahead. For travel before that date confirm the applicable certificate; special New World screwworm-zone requirements also apply."
         ],
-        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-bahamas"
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-bahamas",
+        "reviewed_on": "2026-12-30",
+        "extra_sources": [
+          "https://www.bahfsabahamas.com/service-details"
+        ],
+        "us_checklist": [
+          "Obtain the BAHFSA import permit before travel; it is valid for a single entry within 6 months. Notify Veterinary Services at least 24 hours before arrival with the port, date, time and flight or vessel details.",
+          "Dogs and cats must be at least 6 months old and have an ISO microchip implanted before rabies vaccination. Dogs vaccinated at 12 weeks or older need a one-year vaccine given 1 to 10 months before entry or a three-year vaccine given 1 to 34 months before entry. Cats need an inactivated adjuvanted rabies vaccine given at 12 weeks or older, 1 to 10 months before entry.",
+          "All cats, and dogs from countries not considered high risk for dog rabies, need a health certificate from a registered vet. Dogs from high-risk rabies countries need an export health certificate endorsed by the competent authority and a rabies antibody result of at least 0.5 IU/ml from a WOAH-approved laboratory. Confirm the risk category using the BAHFSA list.",
+          "BAHFSA requires additional species-specific vaccines, internal and external parasite treatment and a clinical assessment within 10 days before export, including inspection for myiasis. Have your vet apply the full checklist and check additional requirements for affected zones.",
+          "BAHFSA lists Pit Bull, Presa Canario, Cane Corso, American Bully, Dogo Argentino and Staffordshire Terrier dogs and their crosses as prohibited. Bengal, Chausie and Savannah cats and their crosses are also banned. Assistance animals are not exempt from the import conditions.",
+          "USDA says that from 1 January 2027 pets from the US must travel with the prescribed export health certificate electronically signed by a US-licensed veterinarian, without APHIS endorsement. Apply for the import permit at least 4 weeks ahead. For travel before that date confirm the applicable certificate; special New World screwworm-zone requirements also apply."
+        ]
       }
     },
     {
@@ -6589,7 +6632,21 @@
       "pet_entry": {
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-dominican-republic",
         "us_checklist": [
-          "Use the official veterinary health certificate for U.S. departures. For eligible pets at least 12 weeks old, rabies vaccination is required and at least 30 days must pass before travel."
+          "The Dominican livestock authority (DIGEGA) requires an individual veterinary health certificate endorsed by the origin country’s official veterinary service. Its brochure specifies an examination within 72 hours before departure and internal and external parasite treatment. Bring original documents and vaccination records.",
+          "DIGEGA’s brochure specifies an inactivated valid rabies vaccine administered 30 days to 12 months before travel. For animals under 3 months, the official vet may certify that they are too young to be vaccinated. Confirm the departure-specific certificate before booking.",
+          "Present the originals to the animal health inspector at entry, who issues the import zoosanitary certificate. The DIGEGA prior-permit procedure described in its brochure is for commercial imports, not ordinary accompanied pets.",
+          "USDA supplies the bilateral health certificate, valid for 10 days after issue, with a 30-day wait for first rabies vaccination and validity according to the vaccine manufacturer. No consular endorsement is needed for personal dogs and cats. USDA’s page says eligible pets at least 12 weeks old must be vaccinated; have the vet confirm booster timing and the appropriate certificate."
+        ],
+        "source": "https://ganaderia.gob.do/phocadownload/Publicaciones/Brochures/2021/Brochure%20Requisitos%20Zoosanitarios%20Importacion%20de%20Mascotas%20-%20Direccion%20General%20de%20Ganaderia%20Rev.%2003.pdf",
+        "checklist": [
+          "The Dominican livestock authority (DIGEGA) requires an individual veterinary health certificate endorsed by the origin country’s official veterinary service. Its brochure specifies an examination within 72 hours before departure and internal and external parasite treatment. Bring original documents and vaccination records.",
+          "DIGEGA’s brochure specifies an inactivated valid rabies vaccine administered 30 days to 12 months before travel. For animals under 3 months, the official vet may certify that they are too young to be vaccinated. Confirm the departure-specific certificate before booking.",
+          "Present the originals to the animal health inspector at entry, who issues the import zoosanitary certificate. The DIGEGA prior-permit procedure described in its brochure is for commercial imports, not ordinary accompanied pets.",
+          "USDA supplies the bilateral health certificate, valid for 10 days after issue, with a 30-day wait for first rabies vaccination and validity according to the vaccine manufacturer. No consular endorsement is needed for personal dogs and cats. USDA’s page says eligible pets at least 12 weeks old must be vaccinated; have the vet confirm booster timing and the appropriate certificate."
+        ],
+        "reviewed_on": "2026-12-30",
+        "extra_sources": [
+          "https://www.aphis.usda.gov/sites/default/files/dominican-republic-dog-cat.pdf"
         ]
       }
     },
@@ -6628,20 +6685,20 @@
       "name": "Jamaica",
       "region": "Caribbean",
       "pet_entry": {
-        "source": "https://moa.gov.jm/node/1232",
+        "source": "https://www.moa.gov.jm/content/guidelines-importation-dogs-and-cats-jamaica-animals-diseases-importation-control-amendment",
         "checklist": [
-          "Obtain a Veterinary Import Permit from the Veterinary Services Division (preliminary application, then online via MOATRADE) before travel; pets arriving without one are refused entry. Pet passports are not recognised.",
-          "Direct import only from Category 1 countries (including the US, UK, Canada and Trinidad and Tobago); pets from other countries need at least 6 months' continuous residence in a Category 1 country first.",
-          "Microchip (ISO 11784/11785) before rabies vaccination, then a FAVN rabies antibody test 30 days after vaccination. A first-vaccinated puppy or kitten under 12 months does not qualify until 180 days after the primary vaccination; an adult (12 months or older) 3 months after.",
-          "Carry the original official veterinary export health certificate. The pet must arrive in Kingston unless the Director of Veterinary Services authorises otherwise; an inspector may order at least 14 days of quarantine.",
-          "Pets may travel in the cabin, as checked baggage or as manifested cargo (IATA-standard crate), subject to airline rules. Dogo Argentino, Fila Brasileiro, Japanese Tosa, Pit Bull Terrier and hybrids are prohibited."
+          "Submit the preliminary application to Jamaica’s Veterinary Services Division (VSD), then obtain a veterinary import permit before travel. Only Category 1 origins may arrive directly; pets from other countries need 6 continuous months of residence in an approved country. A pet passport alone is insufficient.",
+          "The pet must be microchipped before rabies vaccination. The Ministry’s guidance requires an FAVN titre test 30 days after a first vaccination, with young pets first vaccinated before 12 months not eligible until 180 days after vaccination and first-vaccinated dogs aged 12 months or older until 3 months after vaccination. Confirm the applicable schedule including boosters with VSD.",
+          "Complete the tests, vaccinations and treatments required by the approved permit. Carry the original official veterinary export health certificate and permit, with signed supporting records. Do not start other tests or treatments until the preliminary application is approved as advised by VSD.",
+          "Submit the arrival notification 3 weeks ahead and confirm arrival 72 hours before landing with the health documents. Kingston is required unless the Director authorises another port. The official guidelines describe quarantine where applicable; the trade portal describes at least 14 days. Confirm arrangements with VSD in writing before booking.",
+          "Dogo Argentino, Fila Brasileiro, Japanese Tosa, Pit Bull Terrier and hybrids of domestic pets with other species are prohibited. The guidelines allow cabin, checked baggage or manifested cargo subject to airline and permit conditions; containers must comply with IATA transport standards. No pet food without a separate permit."
         ],
         "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-jamaica",
         "extra_sources": [
           "https://www.moa.gov.jm/sites/default/files/Test_Vaccination_and_Treatment_Entry_Requirements.pdf",
-          "https://www.moa.gov.jm/sites/default/files/DECEMBER%202%202025%20update%20DOMESTIC%20IMPORT%20OF%20ANIMAL%20and%20animal%20products%20document%20for%20NMIA%20and%20MBJ.pdf"
+          "https://frontend.jamaicatradeportal.gov.jm/en-gb/search-procedure/view/80"
         ],
-        "reviewed_on": "2026-12-16"
+        "reviewed_on": "2026-12-30"
       }
     },
     {
@@ -6730,13 +6787,19 @@
       "pet_entry": {
         "us_source": "https://docs.pr.gov/files/Agricultura/Secretaria%20Auxiliar/State%20Regulations%20for%20Imports%20to%20Puerto%20Rico%20-%20UPDATE%2011.11.24.pdf",
         "us_checklist": [
-          "Carry the official veterinary health certificate for interstate entry into Puerto Rico. Check the required rabies and parasite treatment declarations and deadlines in the Department of Agriculture guide."
+          "Puerto Rico is a US territory. For interstate movement, the PR Department of Agriculture (PRDA) does not require an import permit for dogs or cats. An accredited vet in the departure state or territory must sign the official veterinary inspection certificate (CVI), valid 30 days from examination, stating the animal is not from a rabies-quarantined area.",
+          "PRDA specifies a microchip or a collar with a metal ID tag. Dogs and cats over 4 months need a rabies vaccination within 6 months before shipment and the vaccination certificate. External parasite treatment within 72 hours before entry must be recorded on the health certificate by the accredited vet."
         ],
-        "source": "https://docs.pr.gov/files/Agricultura/Secretaria%20Auxiliar/Requisitos%20importacion%20animales%20UPDATE%2011.11.24.pdf",
+        "source": "https://docs.pr.gov/files/Agricultura/Secretaria%20Auxiliar/State%20Regulations%20for%20Imports%20to%20Puerto%20Rico%20-%20UPDATE%2011.11.24.pdf",
         "checklist": [
-          "Carry a health certificate from a licensed veterinarian. Dogs and cats need no Puerto Rico import permit; check the rabies and parasite declarations in the Department of Agriculture guide."
+          "Puerto Rico is a US territory. For interstate movement, the PR Department of Agriculture (PRDA) does not require an import permit for dogs or cats. An accredited vet in the departure state or territory must sign the official veterinary inspection certificate (CVI), valid 30 days from examination, stating the animal is not from a rabies-quarantined area.",
+          "PRDA specifies a microchip or a collar with a metal ID tag. Dogs and cats over 4 months need a rabies vaccination within 6 months before shipment and the vaccination certificate. External parasite treatment within 72 hours before entry must be recorded on the health certificate by the accredited vet.",
+          "International arrivals must meet federal US import regulations in addition to Puerto Rico’s applicable requirements. For dogs, consult CDC requirements by rabies-risk history and vaccination, including any entry-port conditions. The interstate permit exemption does not establish an international exemption; confirm the local documents and any permit with PRDA before travel."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-30",
+        "extra_sources": [
+          "https://www.cdc.gov/importation/dogs/index.html"
+        ]
       },
       "us_territory": true
     },
@@ -7160,10 +7223,13 @@
       "pet_entry": {
         "source": "https://micor.agriculture.gov.au/live-animals/jordan/dogs",
         "checklist": [
-          "Jordan's Ministry of Agriculture told Australia on 27 November 2025 that it no longer issues import permits for pet cats and dogs. Confirm current rules with the Ministry before booking.",
-          "Carry a veterinary health certificate stating the pet is free of rabies and has received rabies vaccination; only two pets of each species (cats and dogs) are permitted per traveller (MICoR, Jordanian Ministry of Agriculture advice)."
+          "Australia’s MICoR reports advice from Jordan’s Ministry of Agriculture dated 27 November 2025: it will no longer issue import permits for pet dogs and cats. Confirm this applies to your country of departure before booking.",
+          "Carry a veterinary health certificate confirming freedom from rabies and rabies vaccination. The MICoR guidance allows up to two dogs and two cats per traveller. Ask the ministry about certificate validity, any identification or quarantine conditions and the point of entry."
         ],
-        "reviewed_on": "2026-12-19"
+        "reviewed_on": "2026-12-30",
+        "extra_sources": [
+          "https://micor.agriculture.gov.au/live-animals/jordan/cats"
+        ]
       }
     },
     {
@@ -7394,15 +7460,23 @@
       "name": "Egypt",
       "region": "Africa",
       "pet_entry": {
-        "source": "https://micor.agriculture.gov.au/live-animals/egypt/cats",
+        "source": "https://micor.agriculture.gov.au/live-animals/egypt/dogs",
         "extra_sources": [
-          "https://www.mpi.govt.nz/dmsdocument/26545/direct"
+          "https://micor.agriculture.gov.au/live-animals/egypt/cats",
+          "https://www.aphis.usda.gov/sites/default/files/egypt-dog-cat.pdf"
         ],
         "checklist": [
-          "Carry an official health certificate and a valid rabies vaccination certificate; the vaccine must be given after microchipping and at least 21 days before travel. No import permit is required.",
-          "The pet must have an ISO-compliant microchip, and the microchip number must appear on all documents."
+          "Australia’s MICoR, based on advice from Egypt’s Ministry of Agriculture dated 18 December 2025, lists an ISO microchip, its number on all documents, and a valid rabies vaccine administered after identification and at least 21 days before travel.",
+          "Obtain an original official veterinary health certificate from the competent service in the departure country. MICoR does not specify the exact validity period or a universal permit exemption; confirm the paperwork with Egypt’s veterinary authority before booking.",
+          "The current USDA certificate says a microchip is not required, unlike MICoR’s Egypt-specific guidance, and requires arrival no later than 11 months after rabies vaccination. It is valid 14 days after issuance. To reduce border risk, have your vet microchip first, meet both vaccine time limits and obtain written confirmation from Egypt and USDA for the exact route before travel."
         ],
-        "reviewed_on": "2026-12-19"
+        "reviewed_on": "2026-12-30",
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-egypt",
+        "us_checklist": [
+          "Australia’s MICoR, based on advice from Egypt’s Ministry of Agriculture dated 18 December 2025, lists an ISO microchip, its number on all documents, and a valid rabies vaccine administered after identification and at least 21 days before travel.",
+          "Obtain an original official veterinary health certificate from the competent service in the departure country. MICoR does not specify the exact validity period or a universal permit exemption; confirm the paperwork with Egypt’s veterinary authority before booking.",
+          "The current USDA certificate says a microchip is not required, unlike MICoR’s Egypt-specific guidance, and requires arrival no later than 11 months after rabies vaccination. It is valid 14 days after issuance. To reduce border risk, have your vet microchip first, meet both vaccine time limits and obtain written confirmation from Egypt and USDA for the exact route before travel."
+        ]
       }
     },
     {

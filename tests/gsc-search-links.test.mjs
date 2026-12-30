@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { indexPage, airlinePage, airlineSlug, faAirlinePage } from '../api/airline-page.js';
 import { guidesIndex, guideDates, GUIDE_SEARCH_LINK_UPDATED } from '../api/guide-page.js';
-import { buildSitemap } from '../api/sitemap.js';
+import { buildSitemap, HOME_UPDATED } from '../api/sitemap.js';
 const read = f=>JSON.parse(readFileSync(new URL('../'+f,import.meta.url),'utf8'));
 const snap=read('data/pet-policy-snapshot.json'),guides=read('data/destination-guides.json');
 const get=id=>snap.airlines.find(a=>a.id===id);
@@ -22,7 +22,7 @@ test('selected destination guide links are localized and existing guides remain 
 });
 test('lastmod records actual navigation and title changes without advancing unaffected airline dates',()=>{
  const xml=buildSitemap([],snap,guides);
- for(const [url,date] of [['/','2026-12-26'],['/fr/','2026-12-26'],['/guides',guidesUpdated],['/fr/guides',guidesUpdated]]) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>${date}</lastmod>`),url);
+ for(const [url,date] of [['/',HOME_UPDATED],['/fr/',HOME_UPDATED],['/guides',guidesUpdated],['/fr/guides',guidesUpdated]]) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>${date}</lastmod>`),url);
  for(const url of ['/airlines','/fr/compagnies-aeriennes',...['TX','UU','XK'].flatMap(id=>langs.map(([,base])=>`${base}/${airlineSlug(get(id).name)}`))]) assert.ok(xml.includes(`<loc>https://www.pawvago.com${url}</loc><lastmod>2026-12-27</lastmod>`),url);
  const af=get('AF');assert.ok(xml.includes(`<loc>https://www.pawvago.com/airlines/${airlineSlug(af.name)}</loc><lastmod>2026-12-24</lastmod>`));
 });

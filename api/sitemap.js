@@ -17,7 +17,7 @@ function lastModified(value) {
 
 // <lastmod> is what IndexNow submits, so it must be the day the page really changed: never a build date or "today".
 // The home pages are static files: update this date in the same change as their text.
-export const HOME_UPDATED = '2026-12-26';
+export const HOME_UPDATED = '2026-12-30';
 const latest = dates => dates.filter(Boolean).sort().at(-1);
 
 function alternates(paths) {
