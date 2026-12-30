@@ -36,7 +36,7 @@ const extraTitles = (c, lang) => (c.extra || []).length ? ` ${c.extra.map(r => r
 // reviewed: the day the official sources were last checked. modified: the last real change of the page (sitemap lastmod).
 export function guideDates(c, data) {
   const reviewed = c.reviewed_on || data.reviewed_on;
-  return { reviewed, modified: [reviewed, c.updated_on].filter(Boolean).sort().at(-1) };
+  return { reviewed, modified: [reviewed, c.updated_on, routeNote(c, 'en') && routeCheckDate].filter(Boolean).sort().at(-1) };
 }
 const day = (d, lang) => new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const timeTag = (d, lang) => `<time datetime="${esc(d)}">${esc(day(d, lang))}</time>`;
@@ -229,7 +229,13 @@ function layout({ lang, title, desc, path, body, jsonld, brief = false }) {
 .pvg-wrap{overflow-x:auto;margin:1rem 0 1.5rem}.pvg-table{border-collapse:collapse;width:100%;font-size:.94rem;background:#fff}.pvg-table th,.pvg-table td{border-bottom:1px solid #d9e2ec;padding:.55rem .65rem;text-align:left;vertical-align:top}
 .pvg-table thead th{background:#f0f4f8}.pvg-table time{white-space:nowrap}.pvg-plan{margin:1.1rem 0}.pvg-plan small{display:block;margin-top:.45rem;color:#52606d}
 @media(max-width:640px){.pvg-table,.pvg-table tbody,.pvg-table tr,.pvg-table th,.pvg-table td{display:block}.pvg-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.pvg-table tr{border:1px solid #d9e2ec;border-radius:12px;margin:.7rem 0;padding:.35rem .2rem}.pvg-table th,.pvg-table td{border:0;padding:.3rem .8rem}.pvg-table td::before{content:attr(data-label);display:block;font-size:.8rem;color:#52606d}}</style>
+.pvg-table tr{border:1px solid #d9e2ec;border-radius:12px;margin:.7rem 0;padding:.35rem .2rem}.pvg-table th,.pvg-table td{border:0;padding:.3rem .8rem}.pvg-table td::before{content:attr(data-label);display:block;font-size:.8rem;color:#52606d}}
+.pv-stories summary{cursor:pointer;font-weight:700;color:#9e381e}
+.pv-stories label{display:block;margin:1rem 0}
+.pv-stories :is(input:not([type=checkbox]),textarea,select){display:block;font:inherit;width:100%;box-sizing:border-box;padding:.65rem;border:1px solid #947b72;border-radius:12px;background:white;color:#282122}
+.pv-stories .pva-cta{cursor:pointer;border:none;margin:.8rem 0;white-space:normal}
+.pv-stories{overflow-wrap:anywhere;scroll-margin-top:6rem}
+</style>
 <script type="application/ld+json">${json(jsonld)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="https://www.rampify.dev/tracker.js" data-site-id="14ccee4c-1dc2-4378-87b3-dcdf1cdccd94"></script>
@@ -237,7 +243,7 @@ function layout({ lang, title, desc, path, body, jsonld, brief = false }) {
 <header class="pvp-top"><a class="pvp-brand" href="${lang === 'fr' ? '/fr/' : '/'}"><img src="/assets/logo.svg" alt="" width="28" height="28">PawVago</a><nav class="pvp-lang" aria-label="Language">${sw}</nav></header>
 <main class="pvp-main">${body}</main>
 <footer class="pvp-foot"><p><a href="/about">PawVago</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité / Privacy</a> · SIREN 133 507 962 · <a href="mailto:contact@pawvago.com">contact@pawvago.com</a></p></footer>
-${brief ? '<script defer src="/source-brief.js?v=1"></script>' : ''}
+${brief ? '<script defer src="/guide-stories.js?v=1"></script><script defer src="/source-brief.js?v=1"></script>' : ''}
 </body></html>`;
 }
 
@@ -260,6 +266,63 @@ function relatedAirline(code, lang) {
   return `<p><a href="${base}/${entry[0]}">${esc(lang === 'fr' ? entry[2] : entry[1])}</a></p>`;
 }
 
+// Route notes have their own review date. Never reset the country's audit date.
+const routeCheckDate = '2026-12-31';
+const euPets = 'https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_en.htm';
+function routeNote(c, lang) {
+  const local = (en, fr) => lang === 'fr' ? fr : en;
+  const note = (title, text, source) => ({title, text, source});
+  if (c.code === 'AE') return note(
+    local('France → UAE · Does the import permit cover arrival?', 'France → Émirats arabes unis · Le permis suffit-il à l’arrivée ?'),
+    local('For a pet dog or cat, check that arrival falls within the 90 days from issue of the MOCCAE import permit. Release is a separate step. Ask the arrival airport where to present the pet for inspection and how to obtain electronic release. Confirm transport with the operating airline separately.',
+    'Pour un chien ou un chat, vérifiez que l’arrivée tombe dans les 90 jours suivant la délivrance du permis du MOCCAE. La mainlevée est une étape distincte. Demandez à l’aéroport où présenter l’animal pour inspection et comment obtenir la mainlevée électronique. Confirmez le transport auprès de la compagnie qui assure le vol.'),
+    'https://www.moccae.gov.ae/Handlers/DownloadPDF.ashx?id=67445');
+  if (c.code === 'ES') return note(
+    local('France → Spain · Can a 14-week-old puppy travel?', 'France → Espagne · Un chiot de 14 semaines peut-il voyager ?'),
+    local('No. Spain requires a valid rabies vaccination even for a short visit. The first dose can be given at 12 weeks at the earliest, followed by at least 21 days of waiting. If vaccinated at 13 weeks, the puppy must be at least 16 weeks old. Check the validity date in the EU pet passport before booking.',
+    'Non. Même pour un court séjour, l’Espagne exige une vaccination antirabique valide. La première injection se fait au plus tôt à 12 semaines, puis il faut attendre au moins 21 jours. Pour une injection à 13 semaines, le chiot doit donc avoir au moins 16 semaines. Vérifiez la date de validité sur le passeport européen avant de réserver.'),
+    'https://www.mapa.gob.es/en/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/viajar-perros-gatos-hurones.');
+  if (['IT','FR'].includes(c.code)) return note(
+    (c.code === 'IT' ? local('France → Italy','France → Italie') : local('Spain → France','Espagne → France')) +
+      local(' · Does a rabies booster restart the wait?', ' · Faut-il attendre après un rappel antirabique ?'),
+    local('For a private trip with your dog or cat, compare the previous expiry date with the booster date in the EU pet passport. A booster given before expiry preserves continuity. If coverage lapsed, the next vaccination counts as a primary vaccination. Allow at least 21 days after completing it. Check the return date too.',
+    'Pour un voyage privé avec votre chien ou chat, comparez la fin de validité du vaccin et la date du rappel sur le passeport européen. Un rappel avant expiration maintient la continuité. Après expiration, la vaccination suivante compte comme une primovaccination. Attendez au moins 21 jours après la fin de celle-ci. Vérifiez aussi la date du retour.'), euPets);
+  if (['IE','FI','MT'].includes(c.code)) return note(
+    'France → ' + cap(c['name_'+lang]) + local(' · When should I book the vet?', ' · Quand prévoir le rendez-vous vétérinaire ?'),
+    local('For a dog travelling directly from France, count back from scheduled entry. A vet must administer the Echinococcus treatment 24 to 120 hours before entry and record it in the pet passport. For arrival on Friday at noon, the window runs from Sunday noon to Thursday noon in the destination time zone, assuming no clock change. Recheck if the crossing changes.',
+    'Pour un chien venant directement de France, partez de l’heure prévue d’entrée. Le vétérinaire doit administrer le traitement contre Echinococcus 24 à 120 heures avant l’entrée et le noter dans le passeport. Pour une arrivée vendredi à midi, la fenêtre va du dimanche midi au jeudi midi, en heure de destination, hors changement d’heure. Recalculez si le trajet change.'),
+    'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/travelling-pet-within-eu_en');
+  return null;
+}
+
+// Only manually approved, consented accounts belong here. Keep contact details out of Git.
+const publishedTrips = [];
+function travellerSection(c, lang) {
+  const t = (en, fr) => lang === 'fr' ? fr : en;
+  const trips = publishedTrips.filter(row => row.country === c.code && row.lang === lang);
+  const fields = [
+    ['from', t('Departure city','Ville de départ'), 'text', 'maxlength="60"'],
+    ['month', t('Travel month','Mois du voyage'), 'month', 'pattern="[0-9]{4}-(0[1-9]|1[0-2])" placeholder="2026-01"'],
+    ['pet',t('Pet, breed and weight','Animal, race et poids'),'text','maxlength="60"'],
+    ['travel',t('Carrier and travel mode','Compagnie et mode de transport'),'text','maxlength="80"']
+  ];
+  return `<section class="pva-box pv-stories" id="travellers" data-pv-skip>
+<h2>${t('Traveller experiences','Expériences de voyage')}</h2>
+<p>${t('Personal accounts are separate from official entry rules.','Les témoignages sont distincts des règles officielles d’entrée.')}</p>
+${trips.map(row => `<article><h3>${esc(row.route)} · ${esc(row.month)}</h3><p>${esc(row.pet)} · ${esc(row.travel)} · ${esc(row.rating)}/5</p><p>${esc(row.text)}</p></article>`).join('') || `<p>${t('No published accounts yet. What did staff check on your trip?', 'Aucun récit publié pour le moment. Quels contrôles avez-vous rencontrés ?')}</p>`}
+<details><summary>${t('Share a trip','Raconter un voyage')}</summary>
+<p>${t('Leave out names, booking references and document numbers. Your email stays private. For removal, contact','Omettez les noms, références de réservation et numéros de documents. Votre adresse reste privée. Pour un retrait, écrivez à')} contact@pawvago.com.</p>
+<form hidden data-trip-form data-destination="${esc(c['name_'+lang])}" method="post">
+${fields.map(([key,label,type,attrs])=>`<label>${label}<input name="${key}" type="${type}" ${attrs} required></label>`).join('')}
+<label>${t('Rating out of 5','Note sur 5')}<select name="rating" required><option value="">—</option>${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select></label>
+<label>${t('What happened? What would you recommend?', 'Comment s’est passé le voyage ? Quel conseil donneriez-vous ?')}<textarea name="story" rows="5" required minlength="20" maxlength="650"></textarea></label>
+<label><input type="checkbox" required name="consent"> ${t('I took this trip and agree to anonymous publication of my account after review.', 'J’ai fait ce voyage et j’accepte la publication anonyme de mon récit après relecture.')}</label>
+<button class="pva-cta" type="submit">${t('Preview email','Prévisualiser le courriel')}</button>
+<div hidden data-preview><p>${t('Nothing sent yet. Open your email app or copy this text to contact@pawvago.com. You can attach your own pet photo without people, documents or location data. Photo publication requires separate permission.', 'Rien n’est envoyé. Ouvrez votre messagerie ou copiez le texte pour contact@pawvago.com. Vous pouvez joindre votre photo de l’animal sans personnes, documents ni géolocalisation. La publication de la photo nécessite un accord distinct.')}</p>
+<textarea readonly rows="8" aria-label="${t('Email','Courriel')}"></textarea><a class="pva-cta">${t('Open email app','Ouvrir la messagerie')}</a></div>
+</form><noscript>contact@pawvago.com</noscript></details></section>`;
+}
+
 export function guidePage(c, data, lang = 'en') {
   const L = T[lang];
   const { reviewed: rev, modified } = guideDates(c, data);
@@ -267,22 +330,25 @@ export function guidePage(c, data, lang = 'en') {
   const reviewed = day(rev, lang);
   const plan = `<p class="pvg-plan" data-pv-skip><a class="pva-cta" href="${plannerHref(lang, c)}">${esc(L.plan)}</a> <small>${esc(L.planNote)}</small></p>`;
   const rules = rulesOf(c, lang, data);
+  const note = routeNote(c, lang);
   const extras = (c.extra || []).map(r => ({ title: r[`title_${lang}`], text: r[lang], source: r.source, source2: r.source2 }));
   const cities = (c.cities || []).map(id => `<li><a href="/places/${id}${lang === 'fr' && cityLang(CITIES[id]) !== 'fr' ? '?hl=fr' : ''}">${esc(CITY_NAMES[id] || cap(id))}</a></li>`).join('');
   const others = data.countries.filter(x => x.code !== c.code).map(x => `<li><a href="${GUIDE_BASE[lang]}/${slugOf(x, lang)}">${esc(cap(bare(lang === 'fr' ? x.name_fr : x.name_en)))}</a></li>`).join('');
   const name = lang === 'fr' ? c.name_fr : bare(c.name_en);
   const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › <a href="${GUIDE_BASE[lang]}">${esc(L.home)}</a> › ${esc(cap(name))}</nav>
 <h1>${esc(L.h1(c))}</h1>
+<nav class="pva-note" data-pv-skip><a href="#entry-rules">${esc(L.rules)}</a> · <a href="#checklist">${esc(L.checklist)}</a> · <a href="#travellers">${lang === 'fr' ? 'Récits de voyage' : 'Traveller stories'}</a></nav>
 <div data-pv-evidence>
 <p class="pva-box pva-answer">${esc(own(c, 'lead', lang) || L.answer(c))}</p>
 <p class="pva-note" data-pv-skip>${esc(L.reviewed('@')).replace('@', timeTag(rev, lang))}</p>
 ${plan}
+${note ? `<section class="pva-box" id="route-check"><h2>${esc(note.title)}</h2><p>${esc(note.text)}</p><p data-pv-skip><a href="${esc(note.source)}">${esc(host(note.source))}</a> · ${timeTag(routeCheckDate, lang)}</p></section>` : ''}
 ${c.system === 'EU' ? euCompare(c, lang) : originTable(c, lang, L)}
-<h2>${esc(L.rules)}</h2>
+<h2 id="entry-rules">${esc(L.rules)}</h2>
 ${rules.map(r => ruleHtml(r, L)).join('')}
 ${officialCompare(c, lang, L)}
 ${extras.length ? `<h2>${esc(L.extras(c))}</h2>${extras.map(r => ruleHtml(r, L)).join('')}` : ''}
-<h2>${esc(L.checklist)}</h2><ul>${(c[`checklist_${lang}`] || (c.system === 'OTHER' ? L.checkOther : L.check)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+<h2 id="checklist">${esc(L.checklist)}</h2><ul>${(c[`checklist_${lang}`] || (c.system === 'OTHER' ? L.checkOther : L.check)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 </div>
 <h2>${esc(L.airlines)}</h2><p>${esc(L.airlinesP)} <a href="${L.airlinesHref}">${esc(L.airlinesLink)}</a></p>
 ${relatedAirline(c.code, lang)}${(c.links || []).length ? `<ul class="pva-list">${c.links.map(l => `<li><a href="${esc(l[lang])}">${esc(l[`text_${lang}`])}</a></li>`).join('')}</ul>` : ''}
@@ -290,10 +356,17 @@ ${cities ? `<h2>${esc(L.arrive(c))}</h2><p>${esc(L.arriveP)}</p><ul class="pva-l
 <p><a class="pva-cta" href="${plannerHref(lang, c)}">${esc(L.cta)}</a></p>
 <p class="pva-note">${esc(L.reviewed(reviewed))} ${esc(L.confirm)}</p>
 <div data-pv-brief="country" data-review="${esc(rev)}"></div>
+${travellerSection(c, lang)}
 ${relatedLinks(lang)}
 <h2>${lang === 'fr' ? 'Autres destinations' : 'Other destinations'}</h2><ul class="pva-list">${others}</ul>`;
   const path = l => `${GUIDE_BASE[l]}/${slugOf(c, l)}`;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: L.h1(c), inLanguage: lang, dateModified: modified,
+  const citations = [...new Set([...rules, ...extras].flatMap(r => [r.source, r.source2])
+    .concat(c.compare?.sources || [], c.origins?.sources || [], note?.source)
+    .filter(url => typeof url === 'string' && url.startsWith('https://')))];
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Article',
+    url: SITE + path(lang), description: own(c, 'lead', lang) || L.answer(c),
+    about: { '@type': 'Country', name: cap(name) },
+    ...(citations.length ? { citation: citations } : {}), headline: L.h1(c), inLanguage: lang, dateModified: modified,
     author: { '@type': 'Organization', name: 'PawVago', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'PawVago', logo: { '@type': 'ImageObject', url: SITE + '/logo.svg' } },
     mainEntityOfPage: SITE + path(lang) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -320,6 +393,7 @@ export function guidesIndex(data, lang = 'en') {
   const official = c => { const u = rulesOf(c, lang, data)[0]?.source; return u ? `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(host(u))}</a>` : L.none; };
   const body = `<nav class="pvp-crumbs"><a href="${lang === 'fr' ? '/fr/' : '/'}">PawVago</a> › ${esc(L.home)}</nav>
 <h1>${esc(L.idxH1)}</h1><p class="pvp-lead">${esc(L.idxLead)}</p>
+<section class="pva-box"><h2>${lang === 'fr' ? 'Questions par trajet' : 'Route questions'}</h2><ul>${list.filter(c => routeNote(c,lang)).map(c => `<li><a href="${hrefOf(c)}#route-check">${esc(routeNote(c,lang).title)}</a></li>`).join('')}</ul></section>
 <p class="pva-note">${esc(L.idxDates(list.length, day(seen[0], lang), day(seen.at(-1), lang)))}</p>
 <p class="pvg-plan"><a class="pva-cta" href="${plannerHref(lang)}">${esc(L.plan)}</a> <small>${esc(L.planNote)}</small></p>
 <p><a href="#eu">${esc(L.idxEuH)}</a> · <a href="#other">${esc(L.idxOtherH)}</a></p>
@@ -333,7 +407,9 @@ ${table(L.idxOtherCols, others.map(c => [link(c), esc(L.answer(c)), official(c),
 ${relatedLinks(lang)}`;
   const url = SITE + GUIDE_BASE[lang];
   return layout({ lang, title: L.idxTitle, desc: L.idxDesc(list.length), path: l => GUIDE_BASE[l], body,
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.idxH1, inLanguage: lang, url, dateModified: modified },
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.idxH1, inLanguage: lang, url, dateModified: modified,
+      mainEntity: { '@type': 'ItemList', numberOfItems: list.length,
+        itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i+1, name: nameOf(c), url: SITE + hrefOf(c) })) } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'PawVago', item: SITE + (lang === 'fr' ? '/fr/' : '/') },
         { '@type': 'ListItem', position: 2, name: L.home, item: url }] }] });
