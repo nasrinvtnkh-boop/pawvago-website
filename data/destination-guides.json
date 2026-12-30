@@ -36,7 +36,7 @@
     }
    ],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "ES",
@@ -53,7 +53,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "IT",
@@ -70,7 +70,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "PT",
@@ -86,7 +86,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "au ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "DE",
@@ -127,7 +127,7 @@
     }
    ],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "NL",
@@ -143,7 +143,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "aux ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "BE",
@@ -159,7 +159,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "IE",
@@ -175,7 +175,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "CH",
@@ -342,8 +342,8 @@
     {
      "title_en": "From France: ferry or Eurotunnel Le Shuttle",
      "title_fr": "Depuis la France : ferry ou Eurotunnel Le Shuttle",
-     "en": "Approved ferry routes include Calais–Dover, Dunkirk–Dover, Dieppe–Newhaven, Caen–Portsmouth, Cherbourg–Poole, Roscoff–Plymouth and St Malo–Portsmouth. Eurotunnel Le Shuttle runs from Calais to Folkestone. Ask the company about its pet conditions before you book. From Ireland, you do not need an approved route.",
-     "fr": "Les liaisons autorisées en ferry comprennent Calais–Douvres, Dunkerque–Douvres, Dieppe–Newhaven, Caen–Portsmouth, Cherbourg–Poole, Roscoff–Plymouth et Saint-Malo–Portsmouth. Eurotunnel Le Shuttle relie Calais à Folkestone. Demandez à la compagnie ses conditions pour les animaux avant de réserver. Depuis l’Irlande, aucune route autorisée n’est imposée.",
+     "en": "Approved ferry routes include Calais–Dover, Dunkirk–Dover, Dieppe–Newhaven, Caen–Portsmouth, Cherbourg–Poole, Roscoff–Plymouth and St Malo–Portsmouth. Eurotunnel Le Shuttle runs from Calais to Folkestone. Ask the company about its pet conditions before you book. From Ireland, you do not need an approved route. You can bring a pet on a private boat only from Ireland or Northern Ireland.",
+     "fr": "Les liaisons autorisées en ferry comprennent Calais–Douvres, Dunkerque–Douvres, Dieppe–Newhaven, Caen–Portsmouth, Cherbourg–Poole, Roscoff–Plymouth et Saint-Malo–Portsmouth. Eurotunnel Le Shuttle relie Calais à Folkestone. Demandez à la compagnie ses conditions pour les animaux avant de réserver. Depuis l’Irlande, aucune route autorisée n’est imposée. Un bateau privé n’est possible que depuis l’Irlande ou l’Irlande du Nord.",
      "source": "https://www.gov.uk/government/publications/pet-travel-approved-air-sea-and-rail-carriers-and-routes/pet-travel-sea-routes-and-companies-you-can-use",
      "source2": "https://www.gov.uk/bring-pet-to-great-britain/travel-routes-pets"
     },
@@ -357,9 +357,9 @@
     {
      "title_en": "Microchip first",
      "title_fr": "La puce d'abord",
-     "en": "Your dog, cat or ferret must be microchipped before its rabies vaccination.",
-     "fr": "Votre chien, chat ou furet doit être pucé avant son vaccin antirabique.",
-     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+     "en": "Your dog, cat or ferret must be microchipped before its rabies vaccination, or at the same time. If not, it must be vaccinated again. A tattoo is accepted instead only if it was made on or before 3 July 2011, is clearly legible, and the rabies vaccination came after it.",
+     "fr": "Votre chien, chat ou furet doit être pucé avant son vaccin antirabique, ou en même temps. Sinon, il faut le revacciner. Un tatouage ne remplace la puce que s’il a été fait au plus tard le 3 juillet 2011, s’il est bien lisible et si le vaccin antirabique a été fait après.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/microchip"
     },
     {
      "title_en": "Rabies vaccination: wait 21 days",
@@ -385,8 +385,8 @@
     {
      "title_en": "Pet passport: carry the original",
      "title_fr": "Passeport : emportez l’original",
-     "en": "Pet passports from the EU and from some other places, such as Switzerland, Norway and Monaco, are accepted. A passport issued in Great Britain is accepted only if it was issued before 1 January 2021. Travel with the original, not a photocopy.",
-     "fr": "Les passeports pour animaux de l’UE et de quelques autres pays, comme la Suisse, la Norvège et Monaco, sont acceptés. Un passeport délivré en Grande-Bretagne n’est accepté que s’il date d’avant le 1er janvier 2021. Voyagez avec l’original, pas une photocopie.",
+     "en": "Pet passports from the EU and from some other places, such as Switzerland, Norway and Monaco, are accepted. A passport issued in Great Britain is accepted only if it was issued before 1 January 2021. Travel with the original, not a photocopy. Only a vet in an EU country can record a rabies vaccination in an EU pet passport.",
+     "fr": "Les passeports pour animaux de l’UE et de quelques autres pays, comme la Suisse, la Norvège et Monaco, sont acceptés. Un passeport délivré en Grande-Bretagne n’est accepté que s’il date d’avant le 1er janvier 2021. Voyagez avec l’original, pas une photocopie. Seul un vétérinaire d’un pays de l’UE peut inscrire un vaccin antirabique dans un passeport européen.",
      "source": "https://www.gov.uk/bring-pet-to-great-britain/pet-passport"
     },
     {
@@ -397,11 +397,20 @@
      "source": "https://www.gov.uk/bring-pet-to-great-britain/great-britain-pet-health-certificate"
     },
     {
+     "title_en": "Declaration: you are not selling the pet",
+     "title_fr": "Déclaration : l’animal n’est pas à vendre",
+     "en": "You must also fill in a form confirming that you will not sell the pet or pass it to a new owner. The owner can sign it, or a person who has the owner’s written permission. Whoever travels with the pet must carry it.",
+     "fr": "Il faut aussi remplir un formulaire qui confirme que vous n’allez ni vendre ni céder l’animal. Le propriétaire peut le signer, ou une personne qui a son autorisation écrite. Celui qui voyage avec l’animal doit l’avoir sur lui.",
+     "source": "https://www.gov.uk/government/publications/pet-travel-declaration-for-the-non-commercial-movement-of-animals",
+     "source2": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
      "title_en": "Coming home to Great Britain after a trip",
      "title_fr": "Résidents britanniques : le retour",
-     "en": "The animal health certificate issued in Great Britain for your trip is also valid for the way home, if less than 6 months have passed since you entered the EU. After that, your pet needs a Great Britain pet health certificate, or an accepted pet passport.",
-     "fr": "Le certificat sanitaire (AHC) délivré en Grande-Bretagne pour l’aller sert aussi au retour, si moins de 6 mois ont passé depuis l’entrée dans l’UE. Ensuite, il faut un certificat sanitaire britannique ou un passeport accepté.",
-     "source": "https://www.gov.uk/bring-pet-to-great-britain/animal-health-certificate-ahc"
+     "en": "The animal health certificate issued in Great Britain for your trip is also valid for the way home, if less than 6 months have passed since you entered the EU. After that, your pet needs a Great Britain pet health certificate, or an accepted pet passport. GOV.UK gives this limit in two ways: 6 months from entry to the EU on one page, and 6 months from issue on another. To be safe, count from the day of issue.",
+     "fr": "Le certificat sanitaire (AHC) délivré en Grande-Bretagne pour l’aller sert aussi au retour, si moins de 6 mois ont passé depuis l’entrée dans l’UE. Ensuite, il faut un certificat sanitaire britannique ou un passeport accepté. GOV.UK donne cette limite de deux façons : 6 mois après l’entrée dans l’UE sur une page, 6 mois après la délivrance sur une autre. Par prudence, comptez à partir de la délivrance.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/animal-health-certificate-ahc",
+     "source2": "https://www.gov.uk/bring-pet-to-great-britain/which-pet-travel-document"
     },
     {
      "title_en": "More than 5 pets, or a pet travelling without you",
@@ -421,8 +430,8 @@
     {
      "title_en": "Checks, and if the rules are not met",
      "title_fr": "Les contrôles, et si les règles ne sont pas respectées",
-     "en": "The microchip and documents are checked, sometimes before you board the ferry or Eurotunnel. If something is missing, your pet can be put into quarantine for up to 4 months, sent back, or refused entry if you travelled by sea. You pay the costs.",
-     "fr": "La puce et les documents sont contrôlés, parfois avant l’embarquement en ferry ou par Eurotunnel. S’il manque quelque chose, votre animal peut être mis en quarantaine jusqu’à 4 mois, renvoyé, ou refusé à l’entrée si vous arrivez par la mer. Les frais sont à votre charge.",
+     "en": "The microchip and documents are checked, sometimes before you board the ferry or Eurotunnel. If something is missing, your pet can be put into quarantine for up to 4 months, sent back, or refused entry if you travelled by sea. You pay the costs. If you come from outside the EU, your pet must clear customs before you can collect it. An agent, a travel company or the airline can usually do this for you, for a fee.",
+     "fr": "La puce et les documents sont contrôlés, parfois avant l’embarquement en ferry ou par Eurotunnel. S’il manque quelque chose, votre animal peut être mis en quarantaine jusqu’à 4 mois, renvoyé, ou refusé à l’entrée si vous arrivez par la mer. Les frais sont à votre charge. Si vous venez de l’extérieur de l’UE, l’animal doit passer la douane avant que vous puissiez le récupérer. Un agent, une société de voyage ou la compagnie aérienne peut en général s’en charger, contre paiement.",
      "source": "https://www.gov.uk/bring-pet-to-great-britain/coming-back-to-great-britain",
      "source2": "https://www.gov.uk/bring-pet-to-great-britain"
     },
@@ -438,6 +447,7 @@
     "Microchip, before the rabies vaccine",
     "Rabies vaccine at least 21 full days before travel",
     "The right document for your departure country (see the table)",
+    "Signed declaration that you are not selling or giving away the pet",
     "For dogs, tapeworm treatment 1 to 5 days before arrival",
     "Approved route booked for your pet: ferry, Eurotunnel Le Shuttle or air cargo"
    ],
@@ -445,6 +455,7 @@
     "Puce électronique, avant le vaccin antirabique",
     "Vaccin antirabique au moins 21 jours pleins avant le départ",
     "Le bon document pour votre pays de départ (voir le tableau)",
+    "Déclaration signée : l’animal n’est ni vendu ni cédé",
     "Pour le chien, traitement contre le ténia 1 à 5 jours avant l’arrivée",
     "Route autorisée réservée pour l’animal : ferry, Eurotunnel Le Shuttle ou fret aérien"
    ],
@@ -467,7 +478,8 @@
      "text_en": "Ireland: entry rules for dogs and cats",
      "text_fr": "Irlande : règles d’entrée pour chiens et chats"
     }
-   ]
+   ],
+   "updated_on": "2026-12-30"
   },
   {
    "code": "AT",
@@ -483,7 +495,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "GR",
@@ -499,7 +511,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "SE",
@@ -515,7 +527,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "DK",
@@ -546,7 +558,7 @@
     }
    ],
    "fr_prep": "au ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "NO",
@@ -582,7 +594,7 @@
     }
    ],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "FI",
@@ -596,7 +608,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "PL",
@@ -610,7 +622,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "CZ",
@@ -626,7 +638,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "HR",
@@ -640,7 +652,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "MT",
@@ -654,7 +666,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "à ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "US",
@@ -1275,7 +1287,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "au ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "HU",
@@ -1289,7 +1301,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "RO",
@@ -1303,7 +1315,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "BG",
@@ -1317,7 +1329,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "SI",
@@ -1331,7 +1343,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "SK",
@@ -1345,7 +1357,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "EE",
@@ -1359,7 +1371,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "LV",
@@ -1373,7 +1385,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "LT",
@@ -1387,7 +1399,7 @@
    "young_animals_allowed": true,
    "extra": [],
    "fr_prep": "en ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "CY",
@@ -1401,7 +1413,7 @@
    "young_animals_allowed": false,
    "extra": [],
    "fr_prep": "à ",
-   "updated_on": "2026-12-24"
+   "updated_on": "2026-12-30"
   },
   {
    "code": "SG",

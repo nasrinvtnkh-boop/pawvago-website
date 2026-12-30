@@ -68,7 +68,7 @@ const T = {
         : `Yes, from the EU with a microchip, a valid rabies vaccination and a recognised pet passport. From outside the EU, rules depend on the rabies risk of the departure country.`),
     rules: 'Entry requirements', extras: c => `Specific rules in ${bare(c.name_en)}`, source: 'Official source', colon: ':', checklist: 'Checklist before you go',
     arrive: c => `On arrival in ${bare(c.name_en)}`, arriveP: 'Vets, pet shops, pet-friendly hotels and dog parks:', airlines: 'Which airlines accept pets?',
-    airlinesP: 'Cabin and hold rules, weight limits and carrier sizes for 160 airlines:', airlinesLink: 'Airline pet policies', airlinesHref: '/airlines',
+    airlinesP: 'Cabin and hold rules, weight limits and carrier sizes for more than 160 airlines:', airlinesLink: 'Airline pet policies', airlinesHref: '/airlines',
     cta: 'Check my whole trip', reviewed: d => `Rules reviewed on ${d} against the official sources linked on this page.`,
     confirm: 'Rules can change and can depend on where you travel from. Always confirm with the official authority or your vet before travelling.',
     plan: 'Check and save my trip', planNote: 'Enter your pet and route to compare airlines and list your documents. A free account saves the trip.',
@@ -102,7 +102,7 @@ const T = {
         : `Oui, depuis l'UE avec une puce, un vaccin antirabique valide et un passeport pour animaux reconnu. Hors UE, les règles dépendent du risque de rage du pays de départ.`),
     rules: 'Conditions d\u2019entrée', extras: c => `Règles spécifiques : ${c.name_fr}`, source: 'Source officielle', colon: ' :',
     checklist: 'Avant de partir', arrive: c => `À l'arrivée`, arriveP: 'Vétérinaires, animaleries, hôtels qui acceptent les animaux et parcs à chiens :',
-    airlines: 'Quelles compagnies acceptent les animaux ?', airlinesP: 'Règles cabine et soute, poids maximum et dimensions du sac pour 160 compagnies :',
+    airlines: 'Quelles compagnies acceptent les animaux ?', airlinesP: 'Règles cabine et soute, poids maximum et dimensions du sac pour plus de 160 compagnies :',
     airlinesLink: 'Compagnies aériennes et animaux', airlinesHref: '/fr/compagnies-aeriennes', cta: 'Vérifier tout mon voyage',
     reviewed: d => `Règles vérifiées le ${d} à partir des sources officielles citées sur cette page.`,
     confirm: 'Les règles peuvent changer et dépendre du pays de départ. Confirmez toujours auprès de l\u2019autorité officielle ou de votre vétérinaire avant de partir.',
@@ -136,39 +136,48 @@ export const TITRE_EXEMPT = { source: 'https://eur-lex.europa.eu/eli/reg_impl/20
 function euCompare(c, lang) {
   const en = lang === 'en', L = T[lang];
   const rows = en ? [
-    ['Microchip', 'Yes, before the rabies vaccine', 'Yes, before the rabies vaccine'],
+    ['Microchip', 'Yes, before the rabies vaccine or on the same day', 'Yes, before the rabies vaccine or on the same day'],
     ['Rabies vaccine', 'Yes, at least 21 days before travel', 'Yes, at least 21 days before travel'],
-    ['Travel document', 'EU pet passport', 'EU animal health certificate, issued no more than 10 days before arrival'],
+    ['Travel document', 'EU pet passport', 'EU animal health certificate, issued no more than 10 days before arrival. A pet passport is enough from a few places, such as Switzerland and Monaco, and for an EU pet coming home that meets the conditions below'],
     ['Rabies antibody test', 'No', `Yes, except from countries on the EU list, such as ${TITRE_EXEMPT.en}`],
     ['Tapeworm treatment (dogs)', c.tapeworm ? 'Yes, 1 to 5 days before arrival' : 'No', c.tapeworm ? 'Yes, 1 to 5 days before arrival' : 'No']
   ] : [
-    ['Puce électronique', 'Oui, avant le vaccin antirabique', 'Oui, avant le vaccin antirabique'],
+    ['Puce électronique', 'Oui, avant le vaccin antirabique ou le même jour', 'Oui, avant le vaccin antirabique ou le même jour'],
     ['Vaccin antirabique', 'Oui, au moins 21 jours avant le voyage', 'Oui, au moins 21 jours avant le voyage'],
-    ['Document de voyage', 'Passeport européen pour animaux', 'Certificat sanitaire de l’UE, délivré au plus 10 jours avant l’arrivée'],
+    ['Document de voyage', 'Passeport européen pour animaux', 'Certificat sanitaire de l’UE, délivré au plus 10 jours avant l’arrivée. Un passeport suffit depuis quelques pays, comme la Suisse et Monaco, et pour un animal de l’UE qui rentre, aux conditions indiquées plus bas'],
     ['Titrage antirabique', 'Non', `Oui, sauf depuis les pays de la liste de l’UE, comme ${TITRE_EXEMPT.fr}`],
     ['Traitement contre le ténia (chiens)', c.tapeworm ? 'Oui, 1 à 5 jours avant l’arrivée' : 'Non', c.tapeworm ? 'Oui, 1 à 5 jours avant l’arrivée' : 'Non']
   ];
   return `<h2>${esc(L.compareH)}</h2>${table(L.compareCols, rows.map(r => r.map(esc)), L.compareH)}`;
 }
 
-// Shared EU rules (Regulation (EU) 576/2013), as published on Your Europe.
+// Shared EU rules (Delegated Regulation (EU) 2026/131), as published on Your Europe and by the European Commission.
+const EU_ENTRY = 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en';
+// Places whose own pet passport is accepted for entry to the EU (Annex I to Regulation (EU) 2026/636).
+const PASSPORT_PLACES = {
+  en: 'Andorra, Switzerland, the Faroe Islands, Gibraltar, Greenland, Iceland, Liechtenstein, Monaco, Norway, San Marino and Vatican City',
+  fr: 'Andorre, la Suisse, les îles Féroé, Gibraltar, le Groenland, l’Islande, le Liechtenstein, Monaco, la Norvège, Saint-Marin et le Vatican'
+};
 function euRules(c, lang, src) {
   const en = lang === 'en';
   const r = [
     [en ? 'Microchip' : 'Puce électronique',
-      en ? 'Your dog, cat or ferret must be microchipped before its rabies vaccination, or the vaccination is not valid.' : 'Votre chien, chat ou furet doit être pucé avant son vaccin antirabique, sinon le vaccin n\u2019est pas valable.'],
+      en ? 'Your dog, cat or ferret must be microchipped before its rabies vaccination, or on the same day. Otherwise the vaccination is not valid. A tattoo is accepted instead only if it was made before 3 July 2011 and is clearly readable.' : 'Votre chien, chat ou furet doit être pucé avant son vaccin antirabique, ou le même jour. Sinon, le vaccin n\u2019est pas valable. Un tatouage ne remplace la puce que s\u2019il a été fait avant le 3 juillet 2011 et reste bien lisible.'],
     [en ? 'Rabies vaccination' : 'Vaccin antirabique',
       en ? 'The first rabies vaccination must be given at 12 weeks old or older by an authorised vet. Wait at least 21 days after it before travelling. Give boosters before the previous vaccination expires, or the 21-day wait starts again.'
         : 'Le premier vaccin antirabique se fait à partir de 12 semaines par un vétérinaire habilité. Attendez au moins 21 jours avant de voyager. Faites les rappels avant l\u2019expiration du précédent, sinon le délai de 21 jours recommence.'],
     [en ? 'From another EU country: EU pet passport' : 'Depuis un pays de l\u2019UE : passeport européen',
-      en ? 'Pets travelling between EU countries need a European pet passport, issued to EU-resident owners. Passports issued in Great Britain are no longer valid for travel from Great Britain to the EU.'
-        : 'Entre pays de l\u2019UE, il faut un passeport européen pour animaux, délivré aux propriétaires résidant dans l\u2019UE. Les passeports délivrés en Grande-Bretagne ne sont plus valables pour voyager de la Grande-Bretagne vers l\u2019UE.'],
+      en ? 'Pets travelling between EU countries need a European pet passport, issued only to owners who live in the EU. If you live in Great Britain, an EU pet passport is no longer valid for travel from Great Britain to the EU: your pet needs an animal health certificate.'
+        : 'Entre pays de l\u2019UE, il faut un passeport européen pour animaux, délivré uniquement aux propriétaires qui résident dans l\u2019UE. Si vous résidez en Grande-Bretagne, un passeport européen n\u2019est plus valable pour aller de Grande-Bretagne vers l\u2019UE : il faut un certificat sanitaire.'],
     [en ? 'From outside the EU: animal health certificate' : 'Hors UE : certificat sanitaire',
-      en ? 'An official vet in the departure country issues an EU animal health certificate no more than 10 days before arrival, with a written declaration that the move is non-commercial. Entry is generally through a designated travellers\u2019 point of entry.'
-        : 'Un vétérinaire officiel du pays de départ délivre un certificat sanitaire de l\u2019UE au plus 10 jours avant l\u2019arrivée, avec une déclaration écrite de déplacement non commercial. L\u2019entrée se fait en général par un point d\u2019entrée désigné pour les voyageurs.'],
+      en ? 'An official vet in the departure country issues an EU animal health certificate no more than 10 days before arrival, with a written declaration that the move is non-commercial. On a sea crossing, the length of the crossing is added to the 10 days. After the check on entry, the certificate covers trips to other EU countries for 6 months, or until the rabies vaccination expires if that is sooner. Entry is generally through a designated travellers\u2019 point of entry.'
+        : 'Un vétérinaire officiel du pays de départ délivre un certificat sanitaire de l\u2019UE au plus 10 jours avant l\u2019arrivée, avec une déclaration écrite de déplacement non commercial. Pour une traversée en mer, la durée du trajet s\u2019ajoute aux 10 jours. Après le contrôle à l\u2019entrée, le certificat couvre les voyages vers d\u2019autres pays de l\u2019UE pendant 6 mois, ou jusqu\u2019à l\u2019expiration du vaccin antirabique si elle arrive avant. L\u2019entrée se fait en général par un point d\u2019entrée désigné pour les voyageurs.', EU_ENTRY],
+    [en ? 'From outside the EU: when a pet passport is enough' : 'Hors UE : quand le passeport suffit',
+      en ? `No certificate is needed in two cases. First, a pet arriving from one of these places with a passport issued there: ${PASSPORT_PLACES.en}. Second, an EU pet coming home, if its passport shows that the rabies vaccination, and the antibody test where one is required, were in order before it left the EU.`
+        : `Le certificat n’est pas exigé dans deux cas. D’abord, pour un animal qui arrive de l’un de ces pays ou territoires avec un passeport délivré sur place : ${PASSPORT_PLACES.fr}. Ensuite, pour un animal de l’UE qui rentre, si son passeport montre que le vaccin antirabique, et le titrage quand il est exigé, étaient en règle avant son départ de l’UE.`, EU_ENTRY],
     [en ? 'Rabies antibody test (most non-EU countries)' : 'Titrage des anticorps antirabiques (la plupart des pays hors UE)',
-      en ? `From most non-EU countries, a blood test is needed. Countries on the EU list, such as ${TITRE_EXEMPT.en}, are exempt. ` + 'The sample must be taken at least 30 days after primary vaccination and at least 90 days before the health certificate is issued. The 90-day wait does not apply to an EU-resident pet returning with a favourable test recorded in its passport before it left the EU.'
-        : `Depuis la plupart des pays hors UE, une prise de sang est nécessaire. Les pays de la liste de l’UE, comme ${TITRE_EXEMPT.fr}, en sont exemptés. ` + 'Le prélèvement se fait au moins 30 jours après la primovaccination et au moins 90 jours avant la délivrance du certificat sanitaire. Ce délai de 90 jours ne s’applique pas au retour d’un animal résidant habituellement dans l’UE si un résultat favorable a été inscrit dans son passeport avant son départ de l’UE.', TITRE_EXEMPT.source],
+      en ? `From most non-EU countries, a blood test is needed. Countries on the EU list, such as ${TITRE_EXEMPT.en}, are exempt. ` + 'The sample must be taken at least 30 days after primary vaccination and at least 90 days before the health certificate is issued. A laboratory designated by the EU must find at least 0.5 IU/ml. The 90-day wait does not apply to an EU-resident pet returning with a favourable test recorded in its passport before it left the EU.'
+        : `Depuis la plupart des pays hors UE, une prise de sang est nécessaire. Les pays de la liste de l’UE, comme ${TITRE_EXEMPT.fr}, en sont exemptés. ` + 'Le prélèvement se fait au moins 30 jours après la primovaccination et au moins 90 jours avant la délivrance du certificat sanitaire. Un laboratoire désigné par l’UE doit trouver au moins 0,5 UI/ml. Ce délai de 90 jours ne s’applique pas au retour d’un animal résidant habituellement dans l’UE si un résultat favorable a été inscrit dans son passeport avant son départ de l’UE.', TITRE_EXEMPT.source],
   ];
   if (c.tapeworm) r.push([en ? 'Tapeworm treatment for dogs' : 'Traitement contre le ténia pour les chiens',
     en ? `Dogs travelling to ${c.name_en} must be treated against tapeworm 24 to 120 hours (1 to 5 days) before arrival. Not needed for direct travel from ${TW.filter(x => x[0] !== c.code).map(x => x[1]).join(', ')}.`
