@@ -1043,7 +1043,7 @@
         "weight_policy": "airport_dependent"
       },
       "notes": "Cabin: 8 kg including carrier, 55 × 40 × 23 cm. Hold: up to 75 kg combined; flights to/from Amsterdam cap at 39 kg. Rigid crate maximum 84 × 142 × 84 cm (length × width × height). Larger consignments use separate cargo; pet-space booking required.",
-      "reviewed_on": "2026-11-16",
+      "reviewed_on": "2026-12-29",
       "soft_carrier": true,
       "reservation_required": true,
       "notes_fa": "کابین: حیوان و کیف مجموعاً تا ۸ کیلوگرم؛ ۵۵ × ۴۰ × ۲۳ سانتی‌متر. بار: مجموعاً تا ۷۵ کیلوگرم؛ برای پرواز به یا از آمستردام سقف ۳۹ کیلوگرم. باکس سخت حداکثر ۸۴ × ۱۴۲ × ۸۴ سانتی‌متر (طول، عرض، ارتفاع). محمولهٔ بزرگ‌تر کارگوی جداست؛ رزرو جای حیوان لازم است.",
@@ -6377,7 +6377,7 @@
           "Entry rules follow MERCOSUR Resolution No. 20/2024 for domestic dogs and cats. Up to 5 dogs or cats count as pets; 6 or more are treated as a commercial import."
         ],
         "us_source": "https://www.aphis.usda.gov/pet-travel-us-paraguay",
-        "reviewed_on": "2026-12-17"
+        "reviewed_on": "2026-12-29"
       }
     },
     {
@@ -6863,14 +6863,16 @@
       "pet_entry": {
         "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas",
         "extra_sources": [
-          "https://www.senasa.go.cr/informacion/noticias/658-senasa-establece-identificacion-mediante-microchip-para-perros-y-gatos-que-ingresen-transiten-o-salgan-del-pais"
+          "https://www.senasa.go.cr/informacion/noticias/658-senasa-establece-identificacion-mediante-microchip-para-perros-y-gatos-que-ingresen-transiten-o-salgan-del-pais",
+          "https://www.senasa.go.cr/informacion/noticias/617-conozca-los-requisitos-sanitarios-establecidos-por-senasa-para-la-importacion-de-perros-y-gatos"
         ],
         "checklist": [
-          "Carry an official health certificate from the departure country. Dogs and cats older than 3 months need a rabies vaccination that is valid on the day of arrival.",
+          "Carry an official health certificate issued by the departure country's competent authority, based on a veterinary clinical examination within the 2 weeks before travel. Dogs and cats older than 3 months need a rabies vaccination that is valid on the day of arrival; the certificate lists each vaccine's date, trade name, lot and expiry.",
+          "Treat against internal and external parasites within the 15 days before arrival in Costa Rica and record the product's trade name, lot and expiry on the certificate. Pets that do not meet the requirements are refused entry and returned to the country of origin.",
           "From 24 February 2027 every dog and cat entering, transiting or leaving Costa Rica must be identified with a microchip (SENASA-DCA-R007-2026).",
           "Pets shipped as cargo or arriving without their owner need a prior SENASA import authorisation."
         ],
-        "reviewed_on": "2026-12-06"
+        "reviewed_on": "2026-12-29"
       }
     },
     {
