@@ -293,12 +293,12 @@
         "snub_nosed_restricted": null,
         "max_linear_cm": 292
       },
-      "notes": "Soft, flexible cabin carriers only. Size depends on aircraft/class: many mainline Economy aircraft use 43 × 40 × 20 cm; regional aircraft and Business have different limits. Premium Economy and codeshares have restrictions. Checked pet + kennel: up to 45 kg and 292 cm total length + width + height; breed, weather and destination restrictions apply. No pets as checked baggage or cargo from 18 December to 4 January; from 14 September to 14 January, Mexico City flights to/from Toronto and Montreal have extra checked-pet limits. From 1 November to 31 March, cats and dogs under 4.5 kg are not accepted in the hold.",
+      "notes": "Soft, flexible cabin carriers only. Size depends on aircraft/class: many mainline Economy aircraft use 43 × 40 × 20 cm; regional aircraft and Business have different limits. No cabin pets in Premium Economy, or in Business on the A321XLR and some A330-300 and A321-200 layouts. Codeshares have restrictions. Checked pet + kennel: up to 45 kg and 292 cm total length + width + height; breed, weather and destination restrictions apply. No pets as checked baggage or cargo from 18 December to 4 January; from 14 September to 14 January, Mexico City flights to/from Toronto and Montreal have extra checked-pet limits. From 1 November to 31 March, cats and dogs under 4.5 kg are not accepted in the hold.",
       "reviewed_on": "2026-12-19",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "در کابین فقط کیف نرم و انعطاف‌پذیر. ابعاد به هواپیما و کلاس بستگی دارد؛ در اکونومی بسیاری از هواپیماها ۴۳ × ۴۰ × ۲۰ سانتی‌متر و در هواپیماهای منطقه‌ای و بیزنس متفاوت است. پریمیوم اکونومی و پروازهای اشتراکی محدودیت دارند. مجموع وزن حیوان و باکس بار حداکثر ۴۵ کیلوگرم و مجموع طول، عرض و ارتفاع ۲۹۲ سانتی‌متر است؛ نژاد، دما و مقصد باید تأیید شوند. از ۱۸ دسامبر تا ۴ ژانویه هیچ حیوانی به‌صورت بار یا کارگو پذیرفته نمی‌شود؛ از ۱۴ سپتامبر تا ۱۴ ژانویه پروازهای مکزیکوسیتی به/از تورنتو و مونترال محدودیت بیشتری دارند. از ۱ نوامبر تا ۳۱ مارس گربه و سگ زیر ۴٫۵ کیلوگرم در بار پذیرفته نمی‌شوند.",
+      "notes_fa": "در کابین فقط کیف نرم و انعطاف‌پذیر. ابعاد به هواپیما و کلاس بستگی دارد؛ در اکونومی بسیاری از هواپیماها ۴۳ × ۴۰ × ۲۰ سانتی‌متر و در هواپیماهای منطقه‌ای و بیزنس متفاوت است. در پریمیوم اکونومی و در بیزنسِ A321XLR و برخی A330-300 و A321-200 حیوان در کابین پذیرفته نمی‌شود. پروازهای اشتراکی محدودیت دارند. مجموع وزن حیوان و باکس بار حداکثر ۴۵ کیلوگرم و مجموع طول، عرض و ارتفاع ۲۹۲ سانتی‌متر است؛ نژاد، دما و مقصد باید تأیید شوند. از ۱۸ دسامبر تا ۴ ژانویه هیچ حیوانی به‌صورت بار یا کارگو پذیرفته نمی‌شود؛ از ۱۴ سپتامبر تا ۱۴ ژانویه پروازهای مکزیکوسیتی به/از تورنتو و مونترال محدودیت بیشتری دارند. از ۱ نوامبر تا ۳۱ مارس گربه و سگ زیر ۴٫۵ کیلوگرم در بار پذیرفته نمی‌شوند.",
       "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
       "sources": [
         "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html",
@@ -365,7 +365,8 @@
             ]
           }
         }
-      }
+      },
+      "policy_updated_on": "2026-12-30"
     },
     {
       "id": "TX",
@@ -908,8 +909,12 @@
       "region": "Europe",
       "policy_status": "reviewed",
       "cabin_allowed": true,
-      "cabin_max_kg": null,
-      "dimensions_cm": null,
+      "cabin_max_kg": 8,
+      "dimensions_cm": [
+        40,
+        35,
+        20
+      ],
       "source": "https://us.airtahitinui.com/transporting-pets-and-animals",
       "hold": {
         "allowed": false,
@@ -918,7 +923,7 @@
         "source": "https://us.airtahitinui.com/transport-animals-hold",
         "notes": "Pets that cannot travel in the cabin go in the hold through Air Tahiti Nui Cargo (freight forwarder needed from France and other countries)."
       },
-      "notes": "Cabin: vaccinated dogs (6 months+) and cats (4 months+) only on Los Angeles–Paris and Papeete–Los Angeles/Paris flights, in a carrier that fits under the seat (no weight limit published). Otherwise pets travel in the hold through Air Tahiti Nui Cargo.",
+      "notes": "Cabin: vaccinated, microchipped dogs and cats on Los Angeles–Paris (both directions) and on flights from Papeete to Los Angeles or Paris. Pet and carrier up to 8 kg; soft or rigid carrier up to 40 × 35 × 20 cm. Minimum age 4 months; dogs 6 months when travelling to or through the USA. Dangerous-dog categories are refused. Otherwise pets travel in the hold through Air Tahiti Nui Cargo.",
       "cabin_species": [
         "dog",
         "cat"
@@ -929,13 +934,17 @@
         "PF"
       ],
       "cargo_only": true,
-      "verification_note": "Air Tahiti Nui allows cabin pets only on Los Angeles–Paris, Papeete–Los Angeles and Papeete–Paris (both directions) and publishes no cabin weight limit — the carrier must fit under the seat.",
-      "notes_fa": "کابین: سگ (۶ ماه+) و گربه (۴ ماه+) واکسینه فقط در مسیرهای لس‌آنجلس–پاریس و پاپیته–لس‌آنجلس/پاریس، با کیف زیر صندلی. در غیر این صورت از طریق Air Tahiti Nui Cargo.",
+      "verification_note": "Air Tahiti Nui lists cabin pets on Los Angeles–Paris, Paris–Los Angeles, Papeete–Los Angeles and Papeete–Paris only. Flights to Papeete are not on its cabin list; ask Air Tahiti Nui Cargo.",
+      "notes_fa": "کابین: سگ و گربهٔ واکسینه و دارای میکروچیپ در مسیر لس‌آنجلس–پاریس (رفت و برگشت) و پروازهای پاپیته به لس‌آنجلس یا پاریس. حیوان و کیف تا ۸ کیلوگرم؛ کیف نرم یا سخت تا ۴۰ × ۳۵ × ۲۰ سانتی‌متر. حداقل سن ۴ ماه؛ سگ در سفر به آمریکا یا با توقف در آن ۶ ماه. در غیر این صورت از طریق Air Tahiti Nui Cargo.",
       "sources": [
         "https://us.airtahitinui.com/transporting-pets-and-animals",
         "https://us.airtahitinui.com/transport-animals-hold"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-30",
+      "soft_carrier": true,
+      "cabin_blocked_destinations": [
+        "PF"
+      ]
     },
     {
       "id": "TS",
@@ -1603,7 +1612,7 @@
         "source": "https://www.britishairways.com/content/information/travel-assistance/travelling-with-pets",
         "snub_nosed_restricted": null
       },
-      "reviewed_on": "2026-11-16",
+      "reviewed_on": "2026-12-30",
       "notes_fa": "حیوان معمول در کابین پذیرفته نمی‌شود. حمل حیوان به‌صورت کارگوی جداگانه است: خروج از بریتانیا از طریق PetAir UK و ورود به بریتانیا از طریق IAG Cargo. این خدمت بار معمول همراه مسافر نیست. سگ‌های راهنما مقررات جدا دارند.",
       "cargo_only": true,
       "sources": [
@@ -1964,21 +1973,59 @@
         "dimensions_cm": null,
         "source": "https://www.croatiaairlines.com/baggage/animals",
         "requires_hard_crate": true,
-        "notes": "Dogs and cats too large for the cabin travel in the hold in an IATA container; two adults of max 14 kg each may share. Not available on flights OU4001/OU4002."
+        "notes": "Dogs and cats too large for the cabin travel in the hold in an IATA container: up to 125 × 75 × 85 cm on A319/A320, at most 80 cm high on A220. Over 18 kg with the container, rigid plastic crates are refused. Two adults of max 14 kg each may share. Not available on flights OU4001/OU4002 or from Ireland to Croatia.",
+        "blocked_destinations": [
+          "GB"
+        ],
+        "blocked_origins": [
+          "IE"
+        ],
+        "snub_nosed_restricted": true,
+        "dimension_variants": [
+          {
+            "label": "Airbus A319 / A320",
+            "dimensions_cm": [
+              125,
+              75,
+              85
+            ]
+          },
+          {
+            "label": "Airbus A220 (max height 80 cm)",
+            "dimensions_cm": [
+              125,
+              75,
+              80
+            ]
+          }
+        ]
       },
-      "notes": "Dogs and cats only, owner on the same flight. Cabin: soft, water-resistant bag (sum of sides up to 115 cm), pet and bag up to 8 kg; max two pets per flight. Short-nosed breeds cabin only (45 × 35 × 25 cm). Hold: IATA container.",
-      "max_linear_cm": 115,
+      "notes": "Dogs and cats only, at least 12 weeks old (15 weeks to/from Germany), owner on the same flight. Cabin: soft, water-resistant bag (sum of sides up to 118 cm), pet and bag up to 8 kg; one bag per passenger, max three pets per flight. Short-nosed breeds cabin only; for them the airline publishes a 115 cm limit. No pets from Croatia to the UK, or from London Gatwick. Hold: IATA container; not available from Ireland to Croatia.",
+      "max_linear_cm": 118,
       "soft_carrier": true,
       "cabin_species": [
         "dog",
         "cat"
       ],
       "reservation_required": true,
-      "notes_fa": "فقط سگ و گربه. کابین: کیف نرم (جمع ابعاد تا ۱۱۵ سانتی‌متر)، تا ۸ کیلوگرم؛ حداکثر ۲ حیوان در پرواز. پوزه‌کوتاه فقط کابین. بار: باکس IATA.",
+      "notes_fa": "فقط سگ و گربه، حداقل ۱۲ هفته (۱۵ هفته برای آلمان). کابین: کیف نرم (جمع ابعاد تا ۱۱۸ سانتی‌متر)، تا ۸ کیلوگرم با حیوان؛ حداکثر ۳ حیوان در پرواز. پوزه‌کوتاه فقط کابین، با سقف ۱۱۵ سانتی‌متر. از کرواسی به بریتانیا و از لندن گتویک حیوان پذیرفته نمی‌شود. بار: باکس IATA؛ از ایرلند به کرواسی ممکن نیست.",
       "sources": [
         "https://www.croatiaairlines.com/baggage/animals"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-30",
+      "cabin_blocked_destinations": [
+        "GB"
+      ],
+      "short_nosed": {
+        "cabin": {
+          "status": "eligible",
+          "source": "https://www.croatiaairlines.com/baggage/animals"
+        },
+        "hold": {
+          "status": "blocked",
+          "source": "https://www.croatiaairlines.com/baggage/animals"
+        }
+      }
     },
     {
       "id": "CY",
@@ -2278,18 +2325,30 @@
         "dimensions_cm": null,
         "source": "https://www.ethiopianairlines.com/information/special-needs/travelling-with-pets",
         "requires_hard_crate": true,
-        "notes": "Pet plus cage over 8 kg and up to 45 kg travels in the hold; above 45 kg, cargo."
+        "notes": "Pet plus cage over 8 kg and up to 45 kg travels in the hold; above 45 kg, cargo.",
+        "snub_nosed_restricted": true
       },
-      "notes": "Dogs and cats only in the cabin, limited per compartment. Cabin: box up to 55 × 40 × 20 cm and 8 kg including the container. Hold: over 8 kg up to 45 kg including cage; heavier pets as cargo. Codeshare flights follow the operating carrier's rules.",
+      "notes": "Snub-nosed dog and cat breeds are not accepted. Dogs and cats only in the cabin, limited per compartment. Cabin: box up to 55 × 40 × 20 cm and 8 kg including the container. Hold: over 8 kg up to 45 kg including cage; heavier pets as cargo. Arrange pet transport in advance. Codeshare flights follow the operating carrier's rules.",
       "cabin_species": [
         "dog",
         "cat"
       ],
-      "notes_fa": "فقط سگ و گربه در کابین (تعداد محدود). کابین: جعبه تا ۵۵ × ۴۰ × ۲۰ سانتی‌متر و ۸ کیلوگرم با ظرف. بار: بیش از ۸ تا ۴۵ کیلوگرم؛ بیشتر از آن کارگو.",
+      "notes_fa": "نژادهای پوزه‌کوتاه سگ و گربه پذیرفته نمی‌شوند. فقط سگ و گربه در کابین (تعداد محدود). کابین: جعبه تا ۵۵ × ۴۰ × ۲۰ سانتی‌متر و ۸ کیلوگرم با ظرف. بار: بیش از ۸ تا ۴۵ کیلوگرم با قفس؛ بیشتر از آن کارگو. حمل حیوان را از قبل هماهنگ کنید.",
       "sources": [
         "https://www.ethiopianairlines.com/information/special-needs/travelling-with-pets"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-30",
+      "short_nosed": {
+        "cabin": {
+          "status": "blocked",
+          "source": "https://www.ethiopianairlines.com/information/special-needs/travelling-with-pets"
+        },
+        "hold": {
+          "status": "blocked",
+          "source": "https://www.ethiopianairlines.com/information/special-needs/travelling-with-pets"
+        }
+      },
+      "reservation_required": true
     },
     {
       "id": "EY",
@@ -2476,13 +2535,19 @@
               53
             ]
           }
+        ],
+        "blocked_destinations": [
+          "GB",
+          "HK",
+          "AE",
+          "AU"
         ]
       },
-      "notes": "Cabin: 8 kg combined; soft carrier 55 × 40 × 23 cm on Finnair and Norra; hard carriers 35 × 30 × 20 cm. Hold: 75 kg on Finnair, 50 kg on Norra. Crate limits: Airbus 122 × 81 × 89, Norra E90 101 × 68 × 76, ATR 81 × 57 × 53 cm.",
-      "reviewed_on": "2026-12-12",
+      "notes": "Cabin: 8 kg combined; soft carrier 55 × 40 × 23 cm on Finnair and Norra; hard carriers 35 × 30 × 20 cm. Hold: 75 kg on Finnair, 50 kg on Norra. Crate limits: Airbus 122 × 81 × 89, Norra E90 101 × 68 × 76, ATR 81 × 57 × 53 cm. Pets travel only as cargo to or via Great Britain, Hong Kong and the United Arab Emirates, among other countries; no pets to Australia. Hold pets: book at least 7 days ahead, and only when every flight is operated by Finnair or Norra.",
+      "reviewed_on": "2026-12-30",
       "soft_carrier": true,
       "reservation_required": true,
-      "notes_fa": "کابین: حیوان و کیف تا ۸ کیلوگرم؛ کیف نرم در فین‌ایر و نورا ۵۵ × ۴۰ × ۲۳؛ باکس سخت ۳۵ × ۳۰ × ۲۰ سانتی‌متر. بار: فین‌ایر ۷۵ و نورا ۵۰ کیلوگرم. باکس: ایرباس ۱۲۲ × ۸۱ × ۸۹، نورا E90 برابر ۱۰۱ × ۶۸ × ۷۶ و ATR برابر ۸۱ × ۵۷ × ۵۳ سانتی‌متر.",
+      "notes_fa": "کابین: حیوان و کیف تا ۸ کیلوگرم؛ کیف نرم در فین‌ایر و نورا ۵۵ × ۴۰ × ۲۳؛ باکس سخت ۳۵ × ۳۰ × ۲۰ سانتی‌متر. بار: فین‌ایر ۷۵ و نورا ۵۰ کیلوگرم. باکس: ایرباس ۱۲۲ × ۸۱ × ۸۹، نورا E90 برابر ۱۰۱ × ۶۸ × ۷۶ و ATR برابر ۸۱ × ۵۷ × ۵۳ سانتی‌متر. به مقصد یا با توقف در بریتانیا، هنگ‌کنگ و امارات فقط کارگو؛ به استرالیا حیوان پذیرفته نمی‌شود. بار: رزرو حداقل ۷ روز قبل و فقط وقتی همهٔ پروازها با فین‌ایر یا نورا باشد.",
       "sources": [
         "https://www.finnair.com/gb-en/pets-on-finnair-flights"
       ],
@@ -2503,6 +2568,12 @@
             20
           ]
         }
+      ],
+      "cabin_blocked_destinations": [
+        "GB",
+        "HK",
+        "AE",
+        "AU"
       ]
     },
     {
@@ -4415,7 +4486,11 @@
       "policy_status": "reviewed",
       "cabin_allowed": true,
       "cabin_max_kg": 7,
-      "dimensions_cm": null,
+      "dimensions_cm": [
+        50,
+        40,
+        26
+      ],
       "source": "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets",
       "hold": {
         "allowed": true,
@@ -4426,9 +4501,42 @@
         "blocked_countries": [
           "LY"
         ],
-        "notes": "Kennels priced up to 45 kg and 250 cm (heavier with additional charges). Libya (Benghazi) needs prior customs approval."
+        "notes": "Kennels priced up to 45 kg and 250 cm (heavier with additional charges). Libya (Benghazi) needs prior customs approval.",
+        "excluded_breeds": {
+          "dog": [
+            "Affenpinscher",
+            "Boston Terrier",
+            "Boxer",
+            "Brussels Griffon",
+            "Bulldog",
+            "Bullmastiff",
+            "Cane Corso",
+            "Chow Chow",
+            "Dogo Argentino",
+            "Dogue de Bordeaux",
+            "English Mastiff",
+            "French Bulldog",
+            "Japanese Chin",
+            "King Charles Spaniel",
+            "Neapolitan Mastiff",
+            "Pekingese",
+            "Pit Bull",
+            "American Pit Bull Terrier",
+            "Presa Canario",
+            "Pug",
+            "Shar Pei",
+            "Shih Tzu",
+            "Staffordshire Bull Terrier"
+          ],
+          "cat": [
+            "Exotic Shorthair",
+            "Persian",
+            "Burmese"
+          ]
+        },
+        "breed_source": "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets"
       },
-      "notes": "Cabin (Economy only): cats and dogs, pet and crate up to 7 kg, on flights of up to 5 h 30; max 2 pets per flight. Hold: kennel as checked baggage (fee bands up to 45 kg / 250 cm). Book only through RJ sales offices, call centre or travel agents.",
+      "notes": "Cabin (Economy only): cats and dogs, pet and crate up to 7 kg, crate up to 50 × 40 × 26 cm, on flights of up to 5 h 30; max 2 pets per flight. Hold: kennel as checked baggage (fee bands up to 45 kg / 250 cm), max 4 animals per aircraft; listed snub-nosed and strong breeds are refused. Dogs in the hold to Dallas are suspended; Abu Dhabi accepts pets as cargo only. Book at least 48 hours ahead through RJ sales offices, call centre or travel agents.",
       "cabin_species": [
         "dog",
         "cat"
@@ -4437,12 +4545,20 @@
       "cabin_blocked_countries": [
         "LY"
       ],
-      "notes_fa": "کابین (فقط اکونومی): سگ و گربه تا ۷ کیلوگرم با قفس، پروازهای تا ۵ ساعت و ۳۰ دقیقه؛ حداکثر ۲ حیوان. بار: باکس به‌صورت بار همراه. رزرو فقط از طریق دفاتر فروش یا مرکز تماس.",
+      "notes_fa": "کابین (فقط اکونومی): سگ و گربه تا ۷ کیلوگرم با قفس، قفس تا ۵۰ × ۴۰ × ۲۶ سانتی‌متر، پروازهای تا ۵ ساعت و ۳۰ دقیقه؛ حداکثر ۲ حیوان. بار: باکس به‌صورت بار همراه؛ نژادهای پوزه‌کوتاه و قوی فهرست‌شده پذیرفته نمی‌شوند. حمل سگ در بار به دالاس معلق است و ابوظبی فقط کارگو می‌پذیرد. رزرو حداقل ۴۸ ساعت قبل، از طریق دفاتر فروش، مرکز تماس یا آژانس.",
       "sources": [
         "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets",
         "https://www.rj.com/en/info-and-tips/baggage-information/baggage-allowance"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-06",
+      "policy_updated_on": "2026-12-30",
+      "reservation_hours": 48,
+      "short_nosed": {
+        "hold": {
+          "status": "restricted",
+          "source": "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets"
+        }
+      }
     },
     {
       "id": "WB",
@@ -4817,9 +4933,9 @@
         "requires_hard_crate": true,
         "weight_policy": "aircraft_dependent"
       },
-      "notes": "Cabin: up to 10 kg with soft carrier. Checked hold is offered on eligible services subject to capacity and kennel restrictions.",
-      "reviewed_on": "2026-11-26",
-      "notes_fa": "کابین تا ۱۰ کیلوگرم با کیف نرم. سوت در پروازهای واجد شرایط و بر اساس ظرفیت و ضوابط باکس.",
+      "notes": "Cabin: dogs and cats, up to 10 kg with soft carrier. Checked hold (dogs, cats and ornamental birds) is offered on eligible services subject to capacity and kennel restrictions. Buy the pet service before you go: it is not sold at the airport counter.",
+      "reviewed_on": "2026-12-30",
+      "notes_fa": "کابین: سگ و گربه تا ۱۰ کیلوگرم با کیف نرم. بار: سگ، گربه و پرندهٔ زینتی در پروازهای واجد شرایط و بر اساس ظرفیت و ضوابط باکس. این سرویس را از قبل بخرید؛ در فرودگاه فروخته نمی‌شود.",
       "sources": [
         "https://www.skyairline.com/es/peru/tarifario-de-productos"
       ],
@@ -5228,7 +5344,7 @@
       "soft_carrier": true,
       "reservation_required": true,
       "source": "https://www.flytap.com/fr-be/informations/voyager-avec-animaux/animaux-compagnie",
-      "notes": "Cabin: up to 8 kg including soft carrier, 45 × 30 × 23 cm. Checked hold: 32 kg including crate for journeys to/from/via USA, Hungary, France or Netherlands; 45 kg for other destinations. Short-nosed pets cannot travel in the hold. Long-haul Business cabin excludes ordinary pets; transit can change the applicable hold limit.",
+      "notes": "Cabin: up to 8 kg including soft carrier, 45 × 30 × 23 cm. Checked hold: 32 kg including crate for journeys to/from/via USA, Hungary, France or Netherlands; 45 kg for other destinations. Short-nosed pets cannot travel in the hold. Long-haul Business cabin excludes ordinary pets; transit can change the applicable hold limit. No pets to the UK, in the cabin or the hold, including connecting flights, and none on departures from London Gatwick. Request at least 24 hours before the flight.",
       "hold": {
         "allowed": true,
         "max_combined_kg": 45,
@@ -5248,10 +5364,13 @@
             "max_combined_kg": 32
           }
         ],
-        "weight_label": "32–45 kg depending on route"
+        "weight_label": "32–45 kg depending on route",
+        "blocked_destinations": [
+          "GB"
+        ]
       },
-      "reviewed_on": "2026-11-16",
-      "notes_fa": "کابین: حیوان و کیف نرم مجموعاً تا ۸ کیلوگرم؛ ۴۵ × ۳۰ × ۲۳ سانتی‌متر. بار همراه مسافر: در سفر به، از یا با توقف در آمریکا، مجارستان، فرانسه و هلند، مجموع حیوان و باکس تا ۳۲ کیلوگرم؛ برای سایر مقصدها تا ۴۵ کیلوگرم. نژادهای پوزه‌کوتاه در بار ممنوع‌اند. کابین بیزنس طولانی‌مدت حیوان معمول نمی‌پذیرد؛ ترانزیت نیز بر سقف بار اثر دارد.",
+      "reviewed_on": "2026-12-30",
+      "notes_fa": "کابین: حیوان و کیف نرم مجموعاً تا ۸ کیلوگرم؛ ۴۵ × ۳۰ × ۲۳ سانتی‌متر. بار همراه مسافر: در سفر به، از یا با توقف در آمریکا، مجارستان، فرانسه و هلند، مجموع حیوان و باکس تا ۳۲ کیلوگرم؛ برای سایر مقصدها تا ۴۵ کیلوگرم. نژادهای پوزه‌کوتاه در بار ممنوع‌اند. کابین بیزنس طولانی‌مدت حیوان معمول نمی‌پذیرد؛ ترانزیت نیز بر سقف بار اثر دارد. به مقصد بریتانیا، حتی با پرواز اتصالی، و در پروازهای خروجی از لندن گتویک حیوان در کابین یا بار پذیرفته نمی‌شود. درخواست حداقل ۲۴ ساعت قبل از پرواز.",
       "sources": [
         "https://www.flytap.com/fr-be/informations/voyager-avec-animaux/animaux-compagnie"
       ],
@@ -5260,7 +5379,11 @@
           "status": "blocked",
           "source": "https://www.flytap.com/fr-be/informations/voyager-avec-animaux/animaux-compagnie"
         }
-      }
+      },
+      "cabin_blocked_destinations": [
+        "GB"
+      ],
+      "reservation_hours": 24
     },
     {
       "id": "TG",
@@ -5278,21 +5401,38 @@
         "source": "https://www.thaiairways.com/en-us/content/special-assistance/travel-with-pets/pets-as-checked-baggage-avih/",
         "requires_hard_crate": true,
         "blocked_countries": [
-          "AU",
+          "AU"
+        ],
+        "snub_nosed_restricted": true,
+        "notes": "AVIH up to 70 kg including container; 32 kg to/from London, heavier as cargo. Not accepted to Auckland, Denpasar, Dubai or Hong Kong, to/from Australian cities, or on A320 flights; snub-nosed and some other breeds embargoed.",
+        "blocked_destinations": [
           "NZ",
           "AE",
           "HK"
         ],
-        "snub_nosed_restricted": true,
-        "notes": "AVIH up to 70 kg including container. Not accepted to Auckland, Denpasar, Dubai, Hong Kong, to/from Australian cities, or on A320 flights; snub-nosed and some other breeds embargoed."
+        "weight_policy": "route_limits",
+        "weight_label": "32–70 kg depending on route",
+        "country_weight_limits": [
+          {
+            "countries": [
+              "GB"
+            ],
+            "max_combined_kg": 32
+          }
+        ],
+        "species": [
+          "dog",
+          "cat"
+        ]
       },
-      "notes": "No pets in the cabin (service dogs only). Checked hold (AVIH): pet and container up to 70 kg. Not available to Auckland, Denpasar, Dubai or Hong Kong, to/from Brisbane, Melbourne, Perth and Sydney, or on A320 aircraft. Snub-nosed breeds embargoed.",
-      "notes_fa": "کابین مجاز نیست. بار: حیوان و باکس تا ۷۰ کیلوگرم. به اوکلند، دنپاسار (بالی)، دبی، هنگ‌کنگ، شهرهای استرالیا و با هواپیمای A320 پذیرفته نمی‌شود. نژادهای پوزه‌کوتاه ممنوع.",
+      "notes": "No pets in the cabin (service dogs only). Checked hold (AVIH): dogs and cats, pet and container up to 70 kg (32 kg to/from London). Older than 4 months on international flights. Request at least 3 working days ahead. Not available to Auckland, Denpasar, Dubai or Hong Kong, to/from Brisbane, Melbourne, Perth and Sydney, or on A320 aircraft. Snub-nosed breeds embargoed.",
+      "notes_fa": "کابین مجاز نیست. بار: سگ و گربه، حیوان و باکس تا ۷۰ کیلوگرم (لندن تا ۳۲ کیلوگرم). در پرواز بین‌المللی بزرگ‌تر از ۴ ماه. درخواست حداقل ۳ روز کاری قبل. به اوکلند، دنپاسار (بالی)، دبی و هنگ‌کنگ، از یا به شهرهای استرالیا و با هواپیمای A320 پذیرفته نمی‌شود. نژادهای پوزه‌کوتاه ممنوع.",
       "sources": [
         "https://www.thaiairways.com/en-th/content/special-assistance/travel-with-pets/pets-in-cabin/",
         "https://www.thaiairways.com/en-us/content/special-assistance/travel-with-pets/pets-as-checked-baggage-avih/"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-06",
+      "policy_updated_on": "2026-12-30"
     },
     {
       "id": "HV",
@@ -5459,18 +5599,18 @@
         "snub_nosed_restricted": true,
         "notes": "Hold: crate up to 121 × 81 × 86 cm; up to two compatible pets may share; confirm with TUI fly. Snub-nosed breeds cabin only. No hold pets on Freebird-operated flights."
       },
-      "notes": "Cabin (limited flights within Europe; not on long-haul): one dog or cat per passenger, at least 12 weeks old, in a waterproof bag up to 50 × 35 × 30 cm, pet and bag up to 8 kg; window seat required. Hold: crate up to 121 × 81 × 86 cm; snub-nosed breeds not accepted in the hold.",
+      "notes": "Cabin (not on long-haul flights): one dog or cat per passenger, at least 12 weeks old, in a waterproof bag up to 50 × 35 × 30 cm, pet and bag up to 8 kg. Hold: crate up to 121 × 81 × 86 cm; flat-faced dogs not accepted in the hold; no hold pets on Freebird-operated flights. Health certificate required for Turkey and Egypt. Complete the airline's animal checklist before travel.",
       "cabin_species": [
         "dog",
         "cat"
       ],
       "reservation_required": true,
-      "notes_fa": "کابین (فقط برخی پروازهای اروپایی): یک سگ یا گربه، حداقل ۱۲ هفته، کیف تا ۵۰ × ۳۵ × ۳۰ سانتی‌متر و ۸ کیلوگرم. بار: باکس تا ۱۲۱ × ۸۱ × ۸۶؛ پوزه‌کوتاه فقط کابین.",
+      "notes_fa": "کابین (نه در پروازهای دوربرد): یک سگ یا گربه، حداقل ۱۲ هفته، کیف ضدآب تا ۵۰ × ۳۵ × ۳۰ سانتی‌متر و ۸ کیلوگرم. بار: باکس تا ۱۲۱ × ۸۱ × ۸۶؛ سگ‌های پوزه‌کوتاه فقط کابین. برای ترکیه و مصر گواهی سلامت لازم است. فرم حیوان ایرلاین را قبل از سفر پر کنید.",
       "sources": [
         "https://www.tuifly.be/en/faq/pets/can-i-bring-my-dog-or-cat-cabine",
         "https://www.tuifly.be/en/faq/pets/what-are-conditions-transporting-pets-baggage-compartment"
       ],
-      "reviewed_on": "2026-12-06"
+      "reviewed_on": "2026-12-30"
     },
     {
       "id": "TU",
@@ -5908,20 +6048,30 @@
         "blocked_countries": [
           "GB",
           "IE",
+          "IS",
           "BB",
-          "JM"
+          "JM",
+          "AW",
+          "BZ",
+          "BQ",
+          "CW",
+          "CU",
+          "HN",
+          "NI",
+          "TT"
         ]
       },
-      "notes": "Cabin requires a soft carrier up to 41 × 25.4 × 21.5 cm. Checked pet + rigid kennel: 45 kg, up to 101 × 68 × 81 cm. Brachycephalic and strong breeds cannot use ordinary checked baggage. Destination, heat and holiday embargoes apply; no pets to/from UK, Ireland, Barbados or Jamaica, or Hawaii.",
+      "notes": "Cabin requires a soft carrier up to 41 × 25.4 × 21.5 cm; request space at least 48 hours ahead. Checked pet + rigid kennel: 45 kg, up to 101 × 68 × 81 cm. Brachycephalic and strong breeds cannot use ordinary checked baggage. No pets to/from UK, Ireland, Iceland, Barbados, Jamaica or Hawaii. No checked pets from 18 December to 4 January; none at any time to/from Aruba, Belize, Bonaire, Curaçao, Cuba, Honduras, Nicaragua or Trinidad and Tobago. Heat limits apply on many routes from 15 May to 31 October.",
       "reviewed_on": "2026-12-23",
       "soft_carrier": true,
       "reservation_required": true,
       "route_rule": "confirm_operating_route",
-      "notes_fa": "کابین: کیف نرم حداکثر ۴۱ × ۲۵٫۴ × ۲۱٫۵ سانتی‌متر. بار: حیوان و باکس سخت مجموعاً ۴۵ کیلوگرم، باکس حداکثر ۱۰۱ × ۶۸ × ۸۱ سانتی‌متر. نژادهای پوزه‌کوتاه و قوی در بار معمول پذیرفته نمی‌شوند. مقصد، گرما و تعطیلات محدودیت دارند؛ بریتانیا، ایرلند، باربادوس، جامائیکا و هاوایی پذیرفته نمی‌شوند.",
+      "notes_fa": "کابین: کیف نرم حداکثر ۴۱ × ۲۵٫۴ × ۲۱٫۵ سانتی‌متر؛ درخواست حداقل ۴۸ ساعت قبل. بار: حیوان و باکس سخت مجموعاً ۴۵ کیلوگرم، باکس حداکثر ۱۰۱ × ۶۸ × ۸۱ سانتی‌متر. نژادهای پوزه‌کوتاه و قوی در بار معمول پذیرفته نمی‌شوند. بریتانیا، ایرلند، ایسلند، باربادوس، جامائیکا و هاوایی پذیرفته نمی‌شوند. بار از ۱۸ دسامبر تا ۴ ژانویه تعطیل است و برای آروبا، بلیز، بونیر، کوراسائو، کوبا، هندوراس، نیکاراگوئه و ترینیداد و توباگو در هیچ زمانی ممکن نیست. از ۱۵ مه تا ۳۱ اکتبر محدودیت گرما وجود دارد.",
       "review_scope": "Core published cabin and checked-baggage conditions; unspecified fields require airline confirmation.",
       "cabin_blocked_countries": [
         "GB",
         "IE",
+        "IS",
         "BB",
         "JM"
       ],
@@ -5941,7 +6091,8 @@
           "status": "restricted",
           "source": "https://www.westjet.com/content/dam/westjet/documents/en/tariffs/WSI_EN_FE_2026-10-27.pdf"
         }
-      }
+      },
+      "policy_updated_on": "2026-12-30"
     },
     {
       "id": "P5",
