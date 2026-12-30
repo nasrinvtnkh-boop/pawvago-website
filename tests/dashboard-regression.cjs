@@ -11,7 +11,7 @@ function node(id) {
   });
   return nodes.get(id);
 }
-const buttons = ['dashboard','pets','trip','documents','places','community'].map(action => {
+const buttons = ['dashboard','pets','trip','documents','places'].map(action => {
   const b = node(action+'Nav'); b.dataset.dashboardAction = action; return b;
 });
 let callback;

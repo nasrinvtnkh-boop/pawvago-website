@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { faAirlinePage, faIndexPage, faCarrierPage, faDocumentsPage, faIndexable, airlineSlug, airlinePage, carrierPage, indexPage, FA_BASE, FA_CARRIER, FA_DOCS, FA_PAGE_UPDATED, carrierData, fitsListedSize, default as handler } from '../api/airline-page.js';
+import { faAirlinePage, faIndexPage, faCarrierPage, faDocumentsPage, faIndexable, airlineSlug, airlinePage, carrierPage, indexPage, FA_BASE, FA_CARRIER, FA_DOCS, AIRLINE_INDEX_UPDATED,FA_PAGE_UPDATED, carrierData, fitsListedSize, default as handler } from '../api/airline-page.js';
 import {buildSitemap} from '../api/sitemap.js';
 const snap=JSON.parse(await readFile(new URL('../data/pet-policy-snapshot.json',import.meta.url),'utf8'));
 const get=id=>snap.airlines.find(a=>a.id===id);
@@ -55,7 +55,7 @@ test('French/English comparison and index reciprocate Persian; Persian size exam
   assert.match(faDocumentsPage(snap),/همه مدارک زیر برای همه سفرها الزامی نیستند/);
   const sm=buildSitemap([],snap);
   const carrierLastmod=[FA_PAGE_UPDATED,...snap.airlines.map(a=>a.policy_updated_on),...carrierData(snap).sized.map(r=>r.a.reviewed_on)].filter(Boolean).sort().at(-1);
-  const indexLastmod=[FA_PAGE_UPDATED,snap.reviewed_on].filter(Boolean).sort().at(-1);
+  const indexLastmod=[FA_PAGE_UPDATED,snap.reviewed_on,AIRLINE_INDEX_UPDATED].filter(Boolean).sort().at(-1);
   for(const [p,date] of [[FA_BASE,indexLastmod],[FA_CARRIER,carrierLastmod],[FA_DOCS,FA_PAGE_UPDATED]]) assert.ok(sm.includes('<loc>'+SITE+p+'</loc><lastmod>'+date+'</lastmod>'));
   assert.ok(faIndexPage(snap).includes(FA_DOCS));
 });
