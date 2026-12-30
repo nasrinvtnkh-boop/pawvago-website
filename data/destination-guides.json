@@ -4362,6 +4362,584 @@
     }
    ],
    "reviewed_on": "2026-12-12"
+  },
+  {
+   "code": "EG",
+   "slug": "egypt",
+   "slug_fr": "egypte",
+   "name_en": "Egypt",
+   "name_fr": "Égypte",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Possible with a veterinary health certificate and rabies vaccination. Australian and U.S. official guidance differs on microchipping, so confirm the route and use the more cautious requirements.",
+   "answer_fr": "Possible avec un certificat sanitaire vétérinaire et un vaccin antirabique. Les règles officielles australiennes et américaines divergent sur la puce ; confirmez l’itinéraire et suivez les exigences les plus prudentes.",
+   "rules": [
+    {
+     "title_en": "Microchip and rabies vaccine",
+     "title_fr": "Puce et vaccin antirabique",
+     "en": "Australia’s MICoR, based on advice from Egypt’s Ministry of Agriculture dated 18 December 2025, lists an ISO microchip, its number on all documents, and a valid rabies vaccine administered after identification and at least 21 days before travel.",
+     "fr": "Selon MICoR, qui s’appuie sur les informations du ministère égyptien de l’Agriculture du 18 décembre 2025 : puce ISO, numéro sur tous les documents et vaccin antirabique valide administré après l’identification, au moins 21 jours avant le voyage.",
+     "source": "https://micor.agriculture.gov.au/live-animals/egypt/dogs",
+     "source2": "https://micor.agriculture.gov.au/live-animals/egypt/cats"
+    },
+    {
+     "title_en": "Official health certificate",
+     "title_fr": "Certificat sanitaire officiel",
+     "en": "Obtain an original official veterinary health certificate from the competent service in the departure country. MICoR does not specify the exact validity period or a universal permit exemption; confirm the paperwork with Egypt’s veterinary authority before booking.",
+     "fr": "Obtenez un certificat sanitaire vétérinaire officiel original auprès du service compétent du pays de départ. MICoR ne précise ni la durée exacte de validité ni une dispense universelle de permis ; confirmez les formalités avec les services vétérinaires égyptiens avant de réserver.",
+     "source": "https://micor.agriculture.gov.au/live-animals/egypt/dogs",
+     "source2": "https://micor.agriculture.gov.au/live-animals/egypt/cats"
+    },
+    {
+     "title_en": "From the US: official sources differ",
+     "title_fr": "Depuis les États-Unis : sources divergentes",
+     "en": "The current USDA certificate says a microchip is not required, unlike MICoR’s Egypt-specific guidance, and requires arrival no later than 11 months after rabies vaccination. It is valid 14 days after issuance. To reduce border risk, have your vet microchip first, meet both vaccine time limits and obtain written confirmation from Egypt and USDA for the exact route before travel.",
+     "fr": "Le certificat USDA actuel indique que la puce n’est pas obligatoire, contrairement aux informations MICoR communiquées par l’Égypte, et exige une arrivée au plus tard 11 mois après le vaccin antirabique. Il est valable 14 jours après émission. Par prudence, faites pucer l’animal avant le vaccin, respectez les deux délais et obtenez une confirmation écrite de l’Égypte et de l’USDA pour l’itinéraire exact avant le départ.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-egypt",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/egypt-dog-cat.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-30",
+   "updated_on": "2026-12-30",
+   "checklist_en": [
+    "Microchip and rabies vaccine",
+    "Official health certificate",
+    "From the US: official sources differ"
+   ],
+   "checklist_fr": [
+    "Puce et vaccin antirabique",
+    "Certificat sanitaire officiel",
+    "Depuis les États-Unis : sources divergentes"
+   ]
+  },
+  {
+   "code": "JO",
+   "slug": "jordan",
+   "slug_fr": "jordanie",
+   "name_en": "Jordan",
+   "name_fr": "Jordanie",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Possible. Australia’s MICoR reports that Jordan stopped issuing dog and cat import permits, requires a veterinary health certificate and accepts up to two pets per species per traveller. Confirm your route with Jordan’s Ministry of Agriculture.",
+   "answer_fr": "Possible. MICoR (Australie) indique que la Jordanie ne délivre plus de permis pour les chiens et chats, exige un certificat sanitaire et limite le nombre à deux animaux par espèce et par voyageur. Confirmez votre itinéraire auprès du ministère jordanien de l’Agriculture.",
+   "rules": [
+    {
+     "title_en": "Import permit guidance",
+     "title_fr": "Permis d’importation",
+     "en": "Australia’s MICoR reports advice from Jordan’s Ministry of Agriculture dated 27 November 2025: it will no longer issue import permits for pet dogs and cats. Confirm this applies to your country of departure before booking.",
+     "fr": "MICoR rapporte une instruction du ministère jordanien de l’Agriculture du 27 novembre 2025 : il ne délivre plus de permis d’importation pour les chiens et chats de compagnie. Vérifiez que cette règle s’applique à votre pays de départ avant de réserver.",
+     "source": "https://micor.agriculture.gov.au/live-animals/jordan/dogs",
+     "source2": "https://micor.agriculture.gov.au/live-animals/jordan/cats"
+    },
+    {
+     "title_en": "Veterinary certificate and rabies",
+     "title_fr": "Certificat vétérinaire et rage",
+     "en": "Carry a veterinary health certificate confirming freedom from rabies and rabies vaccination. The MICoR guidance allows up to two dogs and two cats per traveller. Ask the ministry about certificate validity, any identification or quarantine conditions and the point of entry.",
+     "fr": "Munissez-vous d’un certificat sanitaire vétérinaire attestant que l’animal est indemne de rage et vacciné contre la rage. MICoR indique un maximum de deux chiens et deux chats par voyageur. Confirmez auprès du ministère la durée de validité du certificat, les conditions d’identification ou de quarantaine et le point d’entrée.",
+     "source": "https://micor.agriculture.gov.au/live-animals/jordan/dogs",
+     "source2": "https://micor.agriculture.gov.au/live-animals/jordan/cats"
+    }
+   ],
+   "reviewed_on": "2026-12-30",
+   "updated_on": "2026-12-30",
+   "checklist_en": [
+    "Import permit guidance",
+    "Veterinary certificate and rabies"
+   ],
+   "checklist_fr": [
+    "Permis d’importation",
+    "Certificat vétérinaire et rage"
+   ]
+  },
+  {
+   "code": "CL",
+   "slug": "chile",
+   "slug_fr": "chili",
+   "name_en": "Chile",
+   "name_fr": "Chili",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [
+    "santiago"
+   ],
+   "answer_en": "Yes, with a permanent ID, current rabies vaccination and parasite treatment; the new SAG rules effective 27 July 2026 accept a compliant EU pet passport or an official international veterinary certificate.",
+   "answer_fr": "Oui, avec une identification permanente, un vaccin antirabique valide et un traitement antiparasitaire ; les nouvelles règles SAG du 27 juillet 2026 acceptent un passeport européen conforme ou un certificat vétérinaire international officiel.",
+   "rules": [
+    {
+     "title_en": "Travel certificate or EU passport",
+     "title_fr": "Certificat de voyage ou passeport européen",
+     "en": "Under SAG Resolution 3343/2026 as amended by 5444/2026, effective 27 July 2026, bring an original international veterinary certificate (CVI) from the competent authority, in Spanish plus the origin language or English. It is valid for 10 days, with up to 5 extra days depending on travel circumstances. Pets from EU member states may instead use an EU pet passport in Spanish or English that records compliance.",
+     "fr": "Selon la résolution SAG 3343/2026 modifiée par 5444/2026, en vigueur depuis le 27 juillet 2026, présentez un certificat vétérinaire international (CVI) original délivré par l’autorité compétente, en espagnol et dans la langue du pays d’origine ou en anglais. Validité de 10 jours, prorogeable de 5 jours selon le voyage. Depuis un État membre de l’UE, un passeport européen en espagnol ou anglais attestant la conformité est accepté.",
+     "source": "https://www.sag.gob.cl/ambitos-de-accion/ingreso-de-perros-gatos-y-hurones-mascotas-animales-de-compania-tradicionales",
+     "source2": "https://www.bcn.cl/leychile/navegar?idNorma=1223605&idVersion=2026-07-27"
+    },
+    {
+     "title_en": "Permanent identification and examination",
+     "title_fr": "Identification permanente et examen",
+     "en": "A permanent tattoo or ISO 11784/11785 microchip is required; the number must match the travel document. A vet must examine the animal within 10 days before the CVI is issued and certify fitness for travel and absence of infectious or parasitic signs.",
+     "fr": "Un tatouage permanent ou une puce ISO 11784/11785 est exigé ; le numéro doit correspondre au document de voyage. Un vétérinaire examine l’animal dans les 10 jours précédant l’émission du CVI et atteste son aptitude au voyage et l’absence de signes infectieux ou parasitaires.",
+     "source": "https://www.sag.gob.cl/ambitos-de-accion/ingreso-de-perros-gatos-y-hurones-mascotas-animales-de-compania-tradicionales",
+     "source2": "https://www.bcn.cl/leychile/navegar?idNorma=1223605&idVersion=2026-07-27"
+    },
+    {
+     "title_en": "Rabies vaccination",
+     "title_fr": "Vaccin antirabique",
+     "en": "First rabies vaccinations or vaccinations after a lapse must be at least 21 days before arrival. For continuous vaccination, document the last two doses. An exemption is possible for pets born in or continuously resident for at least 6 months in a country officially recognised by Chile as free of dog-mediated rabies, if certified by the origin authority.",
+     "fr": "Une première vaccination antirabique ou une vaccination après interruption doit dater d’au moins 21 jours avant l’arrivée. En cas de vaccination continue, documentez les deux dernières doses. Une exemption est possible pour les animaux nés ou ayant vécu au moins 6 mois sans interruption dans un pays reconnu par le Chili comme indemne de rage transmise par les chiens, avec attestation officielle du pays d’origine.",
+     "source": "https://www.sag.gob.cl/ambitos-de-accion/ingreso-de-perros-gatos-y-hurones-mascotas-animales-de-compania-tradicionales",
+     "source2": "https://www.bcn.cl/leychile/navegar?idNorma=1223605&idVersion=2026-07-27"
+    },
+    {
+     "title_en": "Parasite treatment and border check",
+     "title_fr": "Antiparasitaires et contrôle frontalier",
+     "en": "Obtain approved internal and external parasite treatments 5 to 30 days before CVI issuance. SAG checks the certification and may apply further health controls on arrival; confirm a compliant passport records the same requirements.",
+     "fr": "Faites réaliser les traitements antiparasitaires internes et externes autorisés entre 5 et 30 jours avant l’émission du CVI. Le SAG vérifie les documents et peut appliquer d’autres contrôles sanitaires à l’arrivée ; assurez-vous que le passeport conforme atteste les mêmes exigences.",
+     "source": "https://www.sag.gob.cl/ambitos-de-accion/ingreso-de-perros-gatos-y-hurones-mascotas-animales-de-compania-tradicionales",
+     "source2": "https://www.bcn.cl/leychile/navegar?idNorma=1223605&idVersion=2026-07-27"
+    },
+    {
+     "title_en": "Returning to Chile",
+     "title_fr": "Retour au Chili",
+     "en": "Dogs and cats temporarily leaving Chile may return using the SAG export certificate within 60 calendar days of its issue if rabies vaccination stays valid and permanent identification is recorded.",
+     "fr": "Les chiens et chats sortis temporairement du Chili peuvent revenir avec le certificat d’exportation du SAG dans les 60 jours calendaires suivant son émission si le vaccin antirabique reste valide et l’identification permanente est enregistrée.",
+     "source": "https://www.sag.gob.cl/ambitos-de-accion/retorno-de-mascotas-perros-y-gatos-que-salieron-desde-chile",
+     "source2": "https://www.bcn.cl/leychile/navegar?idNorma=1223605&idVersion=2026-07-27"
+    },
+    {
+     "title_en": "From the United States: check both official sources",
+     "title_fr": "Depuis les États-Unis : vérifier les deux sources officielles",
+     "en": "USDA’s linked certificate (November 2024) says permanent ID is optional and measures parasite treatment 5–30 days before arrival, while Chile’s rules in force since July 2026 require permanent ID and measure treatment 5–30 days before CVI issuance. Ask USDA and SAG to confirm the correct certificate and timing before travel, and plan to satisfy both sets of requirements. USDA also says official observation for at least 30 days may be requested; consular endorsement is not required for personal dogs and cats.",
+     "fr": "Le certificat USDA en ligne (novembre 2024) indique que l’identification permanente est facultative et situe le traitement antiparasitaire de 5 à 30 jours avant l’arrivée, tandis que les règles chiliennes en vigueur depuis juillet 2026 exigent une identification permanente et situent le traitement de 5 à 30 jours avant l’émission du CVI. Demandez à l’USDA et au SAG de confirmer le certificat et les délais, et prévoyez de respecter les deux séries d’exigences. L’USDA indique aussi qu’une surveillance officielle d’au moins 30 jours peut être demandée ; aucun visa consulaire pour les chiens et chats personnels.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-chile",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/chile-dog-cat.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-30",
+   "updated_on": "2026-12-30",
+   "checklist_en": [
+    "Travel certificate or EU passport",
+    "Permanent identification and examination",
+    "Rabies vaccination",
+    "Parasite treatment and border check",
+    "Returning to Chile",
+    "From the United States: check both official sources"
+   ],
+   "checklist_fr": [
+    "Certificat de voyage ou passeport européen",
+    "Identification permanente et examen",
+    "Vaccin antirabique",
+    "Antiparasitaires et contrôle frontalier",
+    "Retour au Chili",
+    "Depuis les États-Unis : vérifier les deux sources officielles"
+   ]
+  },
+  {
+   "code": "PE",
+   "slug": "peru",
+   "slug_fr": "perou",
+   "name_en": "Peru",
+   "name_fr": "Pérou",
+   "fr_prep": "au ",
+   "system": "OTHER",
+   "cities": [
+    "lima"
+   ],
+   "answer_en": "Yes, with an original international health certificate from the departure authority, the required vaccines and a SENASA inspection on arrival.",
+   "answer_fr": "Oui, avec un certificat sanitaire international original de l’autorité du pays de départ, les vaccins exigés et une inspection du SENASA à l’arrivée.",
+   "rules": [
+    {
+     "title_en": "Official health certificate",
+     "title_fr": "Certificat sanitaire officiel",
+     "en": "SENASA requires the original international export health certificate issued by the competent authority of the departure country and payment for the health inspection. Ask the departure authority about the certificate format and timing.",
+     "fr": "Le SENASA exige le certificat sanitaire international d’exportation original délivré par l’autorité compétente du pays de départ ainsi que le paiement de l’inspection sanitaire. Vérifiez le modèle et les délais du certificat auprès de l’autorité de départ.",
+     "source": "https://www.gob.pe/institucion/senasa/noticias/1150430-midagri-lo-que-debes-saber-para-salir-o-ingresar-del-pais-con-tus-perros-y-gatos",
+     "source2": "https://www.gob.pe/institucion/senasa/noticias/1371151-midagri-conoce-los-requisitos-para-viajar-con-mascotas-dentro-y-fuera-del-pais-en-semana-santa"
+    },
+    {
+     "title_en": "Vaccinations and parasite declarations",
+     "title_fr": "Vaccins et antiparasitaires",
+     "en": "SENASA lists current distemper, hepatitis, parvovirus, leptospirosis and rabies vaccination for dogs; panleukopenia and rabies for cats. Have the vet record internal and external parasite treatment and confirm which vaccines apply to the pet’s age and origin.",
+     "fr": "Le SENASA indique des vaccins à jour contre la maladie de Carré, l’hépatite, la parvovirose, la leptospirose et la rage pour les chiens ; panleucopénie et rage pour les chats. Faites consigner les traitements antiparasitaires internes et externes et vérifiez les vaccins applicables selon l’âge et l’origine.",
+     "source": "https://www.gob.pe/institucion/senasa/noticias/1150430-midagri-lo-que-debes-saber-para-salir-o-ingresar-del-pais-con-tus-perros-y-gatos",
+     "source2": "https://www.gob.pe/institucion/senasa/noticias/296059-conoce-los-requisitos-para-la-salida-e-ingreso-de-mascotas-al-pais"
+    },
+    {
+     "title_en": "Inspection and customs",
+     "title_fr": "Inspection et douane",
+     "en": "Present your pet and vaccination certificate to SENASA and airport authorities on arrival. SUNAT says multiple pets may enter, but only one is exempt from import taxes.",
+     "fr": "Présentez l’animal et le certificat de vaccination au SENASA et aux autorités aéroportuaires à l’arrivée. Selon la SUNAT, plusieurs animaux peuvent entrer, mais un seul est exonéré des taxes à l’importation.",
+     "source": "https://bienvenidoalperu.sunat.gob.pe/es.ingreso-al-peru-con-tus-mascotas.html",
+     "source2": "https://www.gob.pe/institucion/senasa/noticias/1371151-midagri-conoce-los-requisitos-para-viajar-con-mascotas-dentro-y-fuera-del-pais-en-semana-santa"
+    }
+   ],
+   "reviewed_on": "2026-12-30",
+   "updated_on": "2026-12-30",
+   "checklist_en": [
+    "Official health certificate",
+    "Vaccinations and parasite declarations",
+    "Inspection and customs"
+   ],
+   "checklist_fr": [
+    "Certificat sanitaire officiel",
+    "Vaccins et antiparasitaires",
+    "Inspection et douane"
+   ]
+  },
+  {
+   "code": "EC",
+   "slug": "ecuador",
+   "slug_fr": "equateur",
+   "name_en": "Ecuador",
+   "name_fr": "Équateur",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an official export health certificate in Spanish or English. Accompanied pets do not need a separate import permit; manifested cargo requires one. The guide covers mainland Ecuador.",
+   "answer_fr": "Oui, avec un certificat sanitaire d’exportation officiel en espagnol ou anglais. Les animaux accompagnés n’ont pas besoin de permis séparé ; le fret déclaré en nécessite un. Ce guide concerne l’Équateur continental.",
+   "rules": [
+    {
+     "title_en": "Official certificate and health requirements",
+     "title_fr": "Certificat officiel et exigences sanitaires",
+     "en": "Agrocalidad requires an official export health certificate in Spanish or English. Resolution 150 (2024) for mainland Ecuador specifies issuance within 10 calendar days before entry, dogs and cats older than 4 months, identification by name, tattoo or microchip and a clinical exam within 10 days before travel. Confirm the latest model with Agrocalidad before departure.",
+     "fr": "Agrocalidad exige un certificat zoosanitaire d’exportation officiel en espagnol ou anglais. La résolution 150 (2024) pour l’Équateur continental prévoit une émission dans les 10 jours calendaires avant l’entrée, des chiens et chats de plus de 4 mois, une identification par nom, tatouage ou puce et un examen clinique dans les 10 jours avant le voyage. Confirmez le modèle actuel auprès d’Agrocalidad.",
+     "source": "https://www.agrocalidad.gob.ec/ingreso-al-ecuador-de-animales-de-compania-perros-y-gatos/",
+     "source2": "https://www.agrocalidad.gob.ec/wp-content/uploads/2024/06/5-6-2024-resolucion-150-SCC-final.pdf"
+    },
+    {
+     "title_en": "Vaccines and parasites",
+     "title_fr": "Vaccins et parasites",
+     "en": "Resolution 150 lists current rabies and core dog or cat vaccines, at least 14 days after a first rabies vaccination, and internal and external parasite treatment within 21 days before embarkation. Ask your veterinarian to check the latest requirements for your origin.",
+     "fr": "La résolution 150 prévoit des vaccins à jour contre la rage et les maladies principales du chien ou du chat, au moins 14 jours après une première vaccination antirabique et des traitements antiparasitaires internes et externes dans les 21 jours précédant l’embarquement. Demandez au vétérinaire de vérifier les exigences actuelles pour votre origine.",
+     "source": "https://www.agrocalidad.gob.ec/wp-content/uploads/2024/06/5-6-2024-resolucion-150-SCC-final.pdf",
+     "source2": "https://www.agrocalidad.gob.ec/ingreso-al-ecuador-de-animales-de-compania-perros-y-gatos/"
+    },
+    {
+     "title_en": "Cabin, checked baggage or cargo",
+     "title_fr": "Cabine, bagage enregistré ou fret",
+     "en": "For accompanied pets in cabin or delivered with checked baggage (or arriving over land), the export certificate is sufficient for the import-permit step. For manifested cargo, Agrocalidad also requires an import permit: email the arrival airport documents at least 72 hours ahead, including air waybill, owner passport, contact details, export certificate and vaccination records.",
+     "fr": "Pour un animal accompagné en cabine ou livré avec les bagages enregistrés (ou entrant par voie terrestre), le certificat d’exportation suffit pour la formalité du permis. En fret déclaré, un permis d’importation Agrocalidad est également exigé : transmettez à l’aéroport d’arrivée au moins 72 heures à l’avance la lettre de transport aérien, le passeport du propriétaire, ses coordonnées, le certificat d’exportation et le carnet de vaccination.",
+     "source": "https://www.agrocalidad.gob.ec/ingreso-al-ecuador-de-animales-de-compania-perros-y-gatos/"
+    },
+    {
+     "title_en": "Returning to Ecuador",
+     "title_fr": "Retour en Équateur",
+     "en": "For a temporary trip from Ecuador, the Agrocalidad export certificate can be reused on return within 30 calendar days of issue. For the Galápagos, check separate biosecurity rules; this guide is for the mainland.",
+     "fr": "Après un voyage temporaire au départ de l’Équateur, le certificat d’exportation Agrocalidad peut être réutilisé au retour dans les 30 jours calendaires suivant son émission. Pour les Galápagos, vérifiez les règles de biosécurité propres aux îles ; ce guide couvre le continent.",
+     "source": "https://www.agrocalidad.gob.ec/ingreso-al-ecuador-de-animales-de-compania-perros-y-gatos/",
+     "source2": "https://www.agrocalidad.gob.ec/wp-content/uploads/2024/06/5-6-2024-resolucion-150-SCC-final.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-30",
+   "updated_on": "2026-12-30",
+   "checklist_en": [
+    "Official certificate and health requirements",
+    "Vaccines and parasites",
+    "Cabin, checked baggage or cargo",
+    "Returning to Ecuador"
+   ],
+   "checklist_fr": [
+    "Certificat officiel et exigences sanitaires",
+    "Vaccins et parasites",
+    "Cabine, bagage enregistré ou fret",
+    "Retour en Équateur"
+   ]
+  },
+  {
+   "code": "BS",
+   "slug": "bahamas",
+   "slug_fr": "bahamas",
+   "name_en": "the Bahamas",
+   "name_fr": "Bahamas",
+   "fr_prep": "aux ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an import permit, a health certificate, microchip and vaccinations; dogs and cats must be at least 6 months old. Dogs from high-risk rabies countries also need an endorsed certificate and a rabies antibody test.",
+   "answer_fr": "Oui, avec un permis d’importation, un certificat sanitaire, une puce et des vaccins ; chiens et chats doivent avoir au moins 6 mois. Pour les chiens de pays à haut risque de rage, un certificat visé et un titrage antirabique sont aussi requis.",
+   "rules": [
+    {
+     "title_en": "Import permit and arrival notice",
+     "title_fr": "Permis d’importation et préavis",
+     "en": "Obtain the BAHFSA import permit before travel; it is valid for a single entry within 6 months. Notify Veterinary Services at least 24 hours before arrival with the port, date, time and flight or vessel details.",
+     "fr": "Obtenez le permis BAHFSA avant le départ ; il est valable pour une entrée unique dans les 6 mois. Prévenez les services vétérinaires au moins 24 heures avant l’arrivée, avec le point d’entrée, la date, l’heure et le vol ou navire.",
+     "source": "https://www.bahfsabahamas.com/product-cats-and-dogs",
+     "source2": "https://www.bahfsabahamas.com/service-details"
+    },
+    {
+     "title_en": "Minimum age, microchip and rabies",
+     "title_fr": "Âge minimum, puce et rage",
+     "en": "Dogs and cats must be at least 6 months old and have an ISO microchip implanted before rabies vaccination. Dogs vaccinated at 12 weeks or older need a one-year vaccine given 1 to 10 months before entry or a three-year vaccine given 1 to 34 months before entry. Cats need an inactivated adjuvanted rabies vaccine given at 12 weeks or older, 1 to 10 months before entry.",
+     "fr": "Chiens et chats doivent avoir au moins 6 mois et une puce ISO implantée avant la vaccination antirabique. Chez les chiens vaccinés à partir de 12 semaines, le vaccin annuel doit dater de 1 à 10 mois avant l’entrée ou le vaccin triennal de 1 à 34 mois. Chez les chats, un vaccin antirabique inactivé avec adjuvant est exigé à partir de 12 semaines, de 1 à 10 mois avant l’entrée.",
+     "source": "https://www.bahfsabahamas.com/product-cats-and-dogs"
+    },
+    {
+     "title_en": "Health certificate and high-risk dogs",
+     "title_fr": "Certificat sanitaire et chiens à haut risque",
+     "en": "All cats, and dogs from countries not considered high risk for dog rabies, need a health certificate from a registered vet. Dogs from high-risk rabies countries need an export health certificate endorsed by the competent authority and a rabies antibody result of at least 0.5 IU/ml from a WOAH-approved laboratory. Confirm the risk category using the BAHFSA list.",
+     "fr": "Tous les chats ainsi que les chiens venant de pays qui ne sont pas considérés à haut risque de rage canine doivent avoir un certificat sanitaire délivré par un vétérinaire habilité. Les chiens de pays à haut risque de rage doivent avoir un certificat d’exportation visé par l’autorité compétente et un titrage antirabique d’au moins 0,5 UI/ml d’un laboratoire agréé par l’OMSA. Vérifiez la catégorie du pays sur la liste BAHFSA.",
+     "source": "https://www.bahfsabahamas.com/product-cats-and-dogs"
+    },
+    {
+     "title_en": "Other vaccinations, examination and parasites",
+     "title_fr": "Autres vaccins, examen et antiparasitaires",
+     "en": "BAHFSA requires additional species-specific vaccines, internal and external parasite treatment and a clinical assessment within 10 days before export, including inspection for myiasis. Have your vet apply the full checklist and check additional requirements for affected zones.",
+     "fr": "BAHFSA exige les vaccinations supplémentaires propres à chaque espèce, des traitements antiparasitaires internes et externes et un examen clinique dans les 10 jours avant l’exportation, dont la recherche de myiases. Faites vérifier la liste complète et les exigences supplémentaires des zones touchées par votre vétérinaire.",
+     "source": "https://www.bahfsabahamas.com/product-cats-and-dogs",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-bahamas"
+    },
+    {
+     "title_en": "Banned breeds",
+     "title_fr": "Races interdites",
+     "en": "BAHFSA lists Pit Bull, Presa Canario, Cane Corso, American Bully, Dogo Argentino and Staffordshire Terrier dogs and their crosses as prohibited. Bengal, Chausie and Savannah cats and their crosses are also banned. Assistance animals are not exempt from the import conditions.",
+     "fr": "BAHFSA interdit les chiens Pit Bull, Presa Canario, Cane Corso, American Bully, Dogo Argentino et Staffordshire Terrier ainsi que leurs croisements. Les chats Bengal, Chausie et Savannah et leurs croisements sont aussi interdits. Les animaux d’assistance ne sont pas dispensés des conditions d’importation.",
+     "source": "https://www.bahfsabahamas.com/product-cats-and-dogs"
+    },
+    {
+     "title_en": "From the United States: 1 January 2027",
+     "title_fr": "Depuis les États-Unis : 1er janvier 2027",
+     "en": "USDA says that from 1 January 2027 pets from the US must travel with the prescribed export health certificate electronically signed by a US-licensed veterinarian, without APHIS endorsement. Apply for the import permit at least 4 weeks ahead. For travel before that date confirm the applicable certificate; special New World screwworm-zone requirements also apply.",
+     "fr": "Selon l’USDA, à partir du 1er janvier 2027, les chiens et chats venant des États-Unis doivent avoir le certificat sanitaire d’exportation prévu, signé électroniquement par un vétérinaire autorisé aux États-Unis, sans visa APHIS. Demandez le permis au moins 4 semaines avant. Pour un départ avant cette date, confirmez le certificat applicable ; des exigences particulières s’appliquent aux zones infestées par la lucilie bouchère.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-bahamas",
+     "source2": "https://www.bahfsabahamas.com/product-cats-and-dogs"
+    }
+   ],
+   "reviewed_on": "2026-12-30",
+   "updated_on": "2026-12-30",
+   "checklist_en": [
+    "Import permit and arrival notice",
+    "Minimum age, microchip and rabies",
+    "Health certificate and high-risk dogs",
+    "Other vaccinations, examination and parasites",
+    "Banned breeds",
+    "From the United States: 1 January 2027"
+   ],
+   "checklist_fr": [
+    "Permis d’importation et préavis",
+    "Âge minimum, puce et rage",
+    "Certificat sanitaire et chiens à haut risque",
+    "Autres vaccins, examen et antiparasitaires",
+    "Races interdites",
+    "Depuis les États-Unis : 1er janvier 2027"
+   ]
+  },
+  {
+   "code": "JM",
+   "slug": "jamaica",
+   "slug_fr": "jamaique",
+   "name_en": "Jamaica",
+   "name_fr": "Jamaïque",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Possible with a Veterinary Import Permit, an approved origin country or qualifying residence, microchip, rabies vaccination and FAVN titre test, an official export certificate and advance arrival forms. Confirm quarantine with VSD.",
+   "answer_fr": "Possible avec un permis vétérinaire d’importation, un pays d’origine agréé ou une résidence admissible, une puce, le vaccin et le titrage FAVN antirabiques, un certificat officiel et des formulaires d’arrivée anticipés. Confirmez la quarantaine avec le VSD.",
+   "rules": [
+    {
+     "title_en": "Approved countries and import permit",
+     "title_fr": "Pays agréés et permis",
+     "en": "Submit the preliminary application to Jamaica’s Veterinary Services Division (VSD), then obtain a veterinary import permit before travel. Only Category 1 origins may arrive directly; pets from other countries need 6 continuous months of residence in an approved country. A pet passport alone is insufficient.",
+     "fr": "Déposez une demande préalable auprès du service vétérinaire jamaïcain (VSD), puis obtenez un permis vétérinaire d’importation avant le voyage. Seuls les pays de catégorie 1 sont admis directement ; depuis les autres pays, l’animal doit avoir résidé 6 mois sans interruption dans un pays agréé. Un passeport pour animal seul ne suffit pas.",
+     "source": "https://www.moa.gov.jm/content/guidelines-importation-dogs-and-cats-jamaica-animals-diseases-importation-control-amendment"
+    },
+    {
+     "title_en": "Microchip, rabies and FAVN test",
+     "title_fr": "Puce, rage et titrage FAVN",
+     "en": "The pet must be microchipped before rabies vaccination. The Ministry’s guidance requires an FAVN titre test 30 days after a first vaccination, with young pets first vaccinated before 12 months not eligible until 180 days after vaccination and first-vaccinated dogs aged 12 months or older until 3 months after vaccination. Confirm the applicable schedule including boosters with VSD.",
+     "fr": "L’animal doit être pucé avant le vaccin antirabique. Le ministère exige un titrage FAVN 30 jours après la primovaccination ; les jeunes animaux vaccinés pour la première fois avant 12 mois ne sont admissibles qu’après 180 jours, les chiens primovaccinés à 12 mois ou plus après 3 mois. Confirmez le calendrier applicable, rappels compris, auprès du VSD.",
+     "source": "https://www.moa.gov.jm/content/guidelines-importation-dogs-and-cats-jamaica-animals-diseases-importation-control-amendment",
+     "source2": "https://www.moa.gov.jm/sites/default/files/Test_Vaccination_and_Treatment_Entry_Requirements.pdf"
+    },
+    {
+     "title_en": "Other tests and certificate",
+     "title_fr": "Autres examens et certificat",
+     "en": "Complete the tests, vaccinations and treatments required by the approved permit. Carry the original official veterinary export health certificate and permit, with signed supporting records. Do not start other tests or treatments until the preliminary application is approved as advised by VSD.",
+     "fr": "Faites réaliser les tests, vaccinations et traitements demandés par le permis approuvé. Munissez-vous du certificat vétérinaire officiel original, du permis et des justificatifs signés. Selon le VSD, n’entamez pas les autres tests et traitements avant l’approbation de la demande préalable.",
+     "source": "https://www.moa.gov.jm/content/guidelines-importation-dogs-and-cats-jamaica-animals-diseases-importation-control-amendment",
+     "source2": "https://www.moa.gov.jm/sites/default/files/Test_Vaccination_and_Treatment_Entry_Requirements.pdf"
+    },
+    {
+     "title_en": "Arrival forms, port and quarantine",
+     "title_fr": "Formulaires d’arrivée, point d’entrée et quarantaine",
+     "en": "Submit the arrival notification 3 weeks ahead and confirm arrival 72 hours before landing with the health documents. Kingston is required unless the Director authorises another port. The official guidelines describe quarantine where applicable; the trade portal describes at least 14 days. Confirm arrangements with VSD in writing before booking.",
+     "fr": "Envoyez la notification d’arrivée 3 semaines à l’avance et confirmez l’arrivée 72 heures avant l’atterrissage avec les documents sanitaires. L’entrée doit se faire à Kingston sauf autorisation du directeur. Les instructions officielles prévoient la quarantaine le cas échéant ; le portail commercial indique au moins 14 jours. Confirmez les modalités par écrit avec le VSD avant de réserver.",
+     "source": "https://www.moa.gov.jm/content/guidelines-importation-dogs-and-cats-jamaica-animals-diseases-importation-control-amendment",
+     "source2": "https://frontend.jamaicatradeportal.gov.jm/en-gb/search-procedure/view/80"
+    },
+    {
+     "title_en": "Breed restrictions and transport",
+     "title_fr": "Races interdites et transport",
+     "en": "Dogo Argentino, Fila Brasileiro, Japanese Tosa, Pit Bull Terrier and hybrids of domestic pets with other species are prohibited. The guidelines allow cabin, checked baggage or manifested cargo subject to airline and permit conditions; containers must comply with IATA transport standards. No pet food without a separate permit.",
+     "fr": "Dogo Argentino, Fila Brasileiro, Tosa japonais, Pit Bull Terrier et hybrides d’animaux domestiques avec d’autres espèces sont interdits. Les instructions autorisent cabine, bagage enregistré ou fret déclaré selon les conditions de la compagnie et du permis ; les contenants doivent respecter les normes de transport IATA. La nourriture pour animaux exige un permis séparé.",
+     "source": "https://www.moa.gov.jm/content/guidelines-importation-dogs-and-cats-jamaica-animals-diseases-importation-control-amendment"
+    }
+   ],
+   "reviewed_on": "2026-12-30",
+   "updated_on": "2026-12-30",
+   "checklist_en": [
+    "Approved countries and import permit",
+    "Microchip, rabies and FAVN test",
+    "Other tests and certificate",
+    "Arrival forms, port and quarantine",
+    "Breed restrictions and transport"
+   ],
+   "checklist_fr": [
+    "Pays agréés et permis",
+    "Puce, rage et titrage FAVN",
+    "Autres examens et certificat",
+    "Formulaires d’arrivée, point d’entrée et quarantaine",
+    "Races interdites et transport"
+   ]
+  },
+  {
+   "code": "DO",
+   "slug": "dominican-republic",
+   "slug_fr": "republique-dominicaine",
+   "name_en": "the Dominican Republic",
+   "name_fr": "République dominicaine",
+   "fr_prep": "en ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes, with an officially endorsed health certificate, rabies vaccination and original documents for the animal health inspector. From the US, use the official USDA certificate and confirm departure-specific requirements.",
+   "answer_fr": "Oui, avec un certificat sanitaire visé officiellement, un vaccin antirabique et les documents originaux pour l’inspecteur sanitaire. Depuis les États-Unis, utilisez le certificat officiel USDA et confirmez les exigences selon le départ.",
+   "rules": [
+    {
+     "title_en": "Health certificate and examination",
+     "title_fr": "Certificat sanitaire et examen",
+     "en": "The Dominican livestock authority (DIGEGA) requires an individual veterinary health certificate endorsed by the origin country’s official veterinary service. Its brochure specifies an examination within 72 hours before departure and internal and external parasite treatment. Bring original documents and vaccination records.",
+     "fr": "La Direction générale de l’élevage (DIGEGA) exige un certificat sanitaire individuel visé par le service vétérinaire officiel du pays d’origine. Sa brochure prévoit un examen dans les 72 heures avant le départ et des traitements antiparasitaires internes et externes. Présentez les originaux et le carnet de vaccination.",
+     "source": "https://ganaderia.gob.do/phocadownload/Publicaciones/Brochures/2021/Brochure%20Requisitos%20Zoosanitarios%20Importacion%20de%20Mascotas%20-%20Direccion%20General%20de%20Ganaderia%20Rev.%2003.pdf"
+    },
+    {
+     "title_en": "Rabies vaccination and young pets",
+     "title_fr": "Vaccin antirabique et jeunes animaux",
+     "en": "DIGEGA’s brochure specifies an inactivated valid rabies vaccine administered 30 days to 12 months before travel. For animals under 3 months, the official vet may certify that they are too young to be vaccinated. Confirm the departure-specific certificate before booking.",
+     "fr": "La brochure DIGEGA prévoit un vaccin antirabique inactivé valide administré entre 30 jours et 12 mois avant le voyage. Pour les animaux de moins de 3 mois, le vétérinaire officiel peut attester qu’ils sont trop jeunes pour être vaccinés. Confirmez le certificat propre au pays de départ avant de réserver.",
+     "source": "https://ganaderia.gob.do/phocadownload/Publicaciones/Brochures/2021/Brochure%20Requisitos%20Zoosanitarios%20Importacion%20de%20Mascotas%20-%20Direccion%20General%20de%20Ganaderia%20Rev.%2003.pdf",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-dominican-republic"
+    },
+    {
+     "title_en": "Arrival and import certificate",
+     "title_fr": "Arrivée et certificat d’importation",
+     "en": "Present the originals to the animal health inspector at entry, who issues the import zoosanitary certificate. The DIGEGA prior-permit procedure described in its brochure is for commercial imports, not ordinary accompanied pets.",
+     "fr": "Présentez les originaux à l’inspecteur de santé animale au point d’entrée, qui délivre le certificat zoosanitaire d’importation. La procédure d’autorisation préalable décrite par DIGEGA concerne les importations commerciales, pas les animaux accompagnés ordinaires.",
+     "source": "https://ganaderia.gob.do/phocadownload/Publicaciones/Brochures/2021/Brochure%20Requisitos%20Zoosanitarios%20Importacion%20de%20Mascotas%20-%20Direccion%20General%20de%20Ganaderia%20Rev.%2003.pdf"
+    },
+    {
+     "title_en": "From the United States",
+     "title_fr": "Depuis les États-Unis",
+     "en": "USDA supplies the bilateral health certificate, valid for 10 days after issue, with a 30-day wait for first rabies vaccination and validity according to the vaccine manufacturer. No consular endorsement is needed for personal dogs and cats. USDA’s page says eligible pets at least 12 weeks old must be vaccinated; have the vet confirm booster timing and the appropriate certificate.",
+     "fr": "L’USDA fournit le certificat sanitaire bilatéral, valable 10 jours après émission, avec un délai de 30 jours après la primovaccination antirabique et une validité selon le fabricant. Aucun visa consulaire n’est exigé pour les chiens et chats personnels. L’USDA indique que les animaux aptes à être vaccinés à partir de 12 semaines doivent l’être ; confirmez avec le vétérinaire les délais de rappel et le certificat adapté.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-dominican-republic",
+     "source2": "https://www.aphis.usda.gov/sites/default/files/dominican-republic-dog-cat.pdf"
+    }
+   ],
+   "reviewed_on": "2026-12-30",
+   "updated_on": "2026-12-30",
+   "checklist_en": [
+    "Health certificate and examination",
+    "Rabies vaccination and young pets",
+    "Arrival and import certificate",
+    "From the United States"
+   ],
+   "checklist_fr": [
+    "Certificat sanitaire et examen",
+    "Vaccin antirabique et jeunes animaux",
+    "Arrivée et certificat d’importation",
+    "Depuis les États-Unis"
+   ]
+  },
+  {
+   "code": "PR",
+   "slug": "puerto-rico",
+   "slug_fr": "porto-rico",
+   "name_en": "Puerto Rico",
+   "name_fr": "Porto Rico",
+   "fr_prep": "à ",
+   "system": "OTHER",
+   "cities": [],
+   "answer_en": "Yes. From the mainland US, an official veterinary inspection certificate is required even for domestic travel; no PRDA import permit is needed for dogs and cats on interstate routes. International arrivals also follow US federal rules.",
+   "answer_fr": "Oui. Depuis les États-Unis continentaux, un certificat officiel d’inspection vétérinaire est exigé même pour un vol intérieur ; aucun permis PRDA pour chiens et chats en déplacement interétatique. Les arrivées internationales suivent aussi les règles fédérales américaines.",
+   "rules": [
+    {
+     "title_en": "From the US: interstate health certificate",
+     "title_fr": "Depuis les États-Unis : certificat sanitaire interétatique",
+     "en": "Puerto Rico is a US territory. For interstate movement, the PR Department of Agriculture (PRDA) does not require an import permit for dogs or cats. An accredited vet in the departure state or territory must sign the official veterinary inspection certificate (CVI), valid 30 days from examination, stating the animal is not from a rabies-quarantined area.",
+     "fr": "Porto Rico est un territoire américain. Pour un déplacement interétatique, le département de l’Agriculture de Porto Rico (PRDA) n’exige pas de permis pour les chiens ou chats. Un vétérinaire accrédité dans l’État ou territoire de départ signe un certificat officiel d’inspection vétérinaire (CVI), valable 30 jours après l’examen, attestant l’absence de provenance d’une zone en quarantaine pour rage.",
+     "source": "https://docs.pr.gov/files/Agricultura/Secretaria%20Auxiliar/State%20Regulations%20for%20Imports%20to%20Puerto%20Rico%20-%20UPDATE%2011.11.24.pdf"
+    },
+    {
+     "title_en": "Identification, rabies and parasite treatment",
+     "title_fr": "Identification, rage et antiparasitaires",
+     "en": "PRDA specifies a microchip or a collar with a metal ID tag. Dogs and cats over 4 months need a rabies vaccination within 6 months before shipment and the vaccination certificate. External parasite treatment within 72 hours before entry must be recorded on the health certificate by the accredited vet.",
+     "fr": "Le PRDA exige une puce électronique ou un collier muni d’une médaille métallique d’identification. Les chiens et chats de plus de 4 mois doivent être vaccinés contre la rage dans les 6 mois avant l’envoi et avoir leur certificat de vaccination. Un traitement antiparasitaire externe dans les 72 heures précédant l’entrée doit figurer sur le certificat sanitaire signé par le vétérinaire accrédité.",
+     "source": "https://docs.pr.gov/files/Agricultura/Secretaria%20Auxiliar/State%20Regulations%20for%20Imports%20to%20Puerto%20Rico%20-%20UPDATE%2011.11.24.pdf"
+    },
+    {
+     "title_en": "From outside the United States",
+     "title_fr": "Depuis un pays hors États-Unis",
+     "en": "International arrivals must meet federal US import regulations in addition to Puerto Rico’s applicable requirements. For dogs, consult CDC requirements by rabies-risk history and vaccination, including any entry-port conditions. The interstate permit exemption does not establish an international exemption; confirm the local documents and any permit with PRDA before travel.",
+     "fr": "Les arrivées internationales doivent respecter les règles fédérales américaines et les conditions applicables de Porto Rico. Pour les chiens, consultez les exigences CDC selon l’historique de risque rabique et la vaccination, dont les éventuelles restrictions de point d’entrée. La dispense de permis interétatique ne vaut pas dispense internationale ; confirmez les documents locaux et le permis éventuel auprès du PRDA avant le départ.",
+     "source": "https://docs.pr.gov/files/Agricultura/Secretaria%20Auxiliar/State%20Regulations%20for%20Imports%20to%20Puerto%20Rico%20-%20UPDATE%2011.11.24.pdf",
+     "source2": "https://www.cdc.gov/importation/dogs/index.html"
+    }
+   ],
+   "reviewed_on": "2026-12-30",
+   "updated_on": "2026-12-30",
+   "checklist_en": [
+    "From the US: interstate health certificate",
+    "Identification, rabies and parasite treatment",
+    "From outside the United States"
+   ],
+   "checklist_fr": [
+    "Depuis les États-Unis : certificat sanitaire interétatique",
+    "Identification, rage et antiparasitaires",
+    "Depuis un pays hors États-Unis"
+   ],
+   "origins": {
+    "title_en": "Which documents do you need, by departure?",
+    "title_fr": "Quels documents selon le départ ?",
+    "cols_en": [
+     "Departure",
+     "Certificate",
+     "Permit"
+    ],
+    "cols_fr": [
+     "Départ",
+     "Certificat",
+     "Permis"
+    ],
+    "rows_en": [
+     [
+      "Mainland US or US territory",
+      "Official CVI; valid 30 days after examination",
+      "No PRDA import permit for interstate dogs and cats"
+     ],
+     [
+      "Outside the United States",
+      "Federal US requirements plus local rules",
+      "Confirm with PRDA before travel"
+     ]
+    ],
+    "rows_fr": [
+     [
+      "États-Unis continentaux ou territoire américain",
+      "CVI officiel, valable 30 jours après examen",
+      "Pas de permis PRDA pour chiens et chats en déplacement interétatique"
+     ],
+     [
+      "Hors États-Unis",
+      "Règles fédérales américaines et conditions locales",
+      "Confirmer auprès du PRDA avant le voyage"
+     ]
+    ],
+    "note_en": "Puerto Rico is not a separate country. Federal rules for foreign arrivals, including CDC dog entry requirements, remain applicable.",
+    "note_fr": "Porto Rico ne constitue pas un pays indépendant. Les règles fédérales pour les arrivées étrangères, dont celles du CDC pour les chiens, restent applicables.",
+    "sources": [
+     "https://docs.pr.gov/files/Agricultura/Secretaria%20Auxiliar/State%20Regulations%20for%20Imports%20to%20Puerto%20Rico%20-%20UPDATE%2011.11.24.pdf",
+     "https://www.cdc.gov/importation/dogs/index.html"
+    ]
+   }
   }
  ]
 }

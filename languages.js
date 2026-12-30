@@ -12,7 +12,7 @@
   Object.assign(persianText,{"Which airlines will take my pet?":"کدام ایرلاین‌ها حیوانم را می‌پذیرند؟","Titi the Shih Tzu waiting in his travel carrier at an airport gate":"تیتی، سگ شیتزو، داخل کیف سفرش در گیت فرودگاه منتظر است",
   "PawVago is a pet travel planner for dogs and cats. Tell us your pet’s breed, weight and route: it checks airline pet policies for cabin and hold, then builds your document checklist.": "پاواگو برنامه‌ریز سفر با سگ و گربه است. نژاد، وزن و مسیر حیوان خانگی‌تان را بگویید. پاواگو قوانین ایرلاین‌ها را برای کابین و قسمت بار بررسی می‌کند و فهرست مدارک شما را آماده می‌کند.",
   "Check my trip": "بررسی سفر من",
-  "Pet policies from 163 reviewed airlines and entry guides for 111 countries.": "قوانین حمل حیوان ۱۶۳ ایرلاین بررسی‌شده و راهنمای ورود به ۱۱۱ کشور.",
+  "Pet policies from 163 reviewed airlines and entry guides for 120 countries.": "قوانین حمل حیوان ۱۶۳ ایرلاین بررسی‌شده و راهنمای ورود به ۱۲۰ کشور.",
   "Titi, Shih Tzu": "تی‌تی، شیتزو",
   "6 kg": "۶ کیلوگرم",
   "Cabin travel: checking airlines": "سفر در کابین: در حال بررسی ایرلاین‌ها",
