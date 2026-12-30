@@ -726,38 +726,70 @@
    "fr_prep": "au ",
    "system": "OTHER",
    "cities": [],
-   "answer_en": "Yes. For a personal pet, the main requirement is a valid rabies vaccination certificate for dogs and cats aged 3 months or more. Rules differ for younger animals and for dogs that are not personal pets.",
-   "answer_fr": "Oui. Pour un animal de compagnie personnel, l'exigence principale est un certificat de vaccination antirabique valide pour les chiens et chats de 3 mois et plus. Les règles diffèrent pour les jeunes animaux et pour les chiens qui ne sont pas des animaux personnels.",
+   "answer_en": "Yes. For a personal pet, the main requirement is a valid rabies vaccination certificate for dogs and cats aged 3 months or more. Younger animals need proof of age. No microchip is required for a personal pet.",
+   "answer_fr": "Oui. Pour un animal de compagnie personnel, l’exigence principale est un certificat de vaccination antirabique valide pour les chiens et chats de 3 mois et plus. Les plus jeunes ont besoin d’une preuve de leur âge. La puce n’est pas exigée pour un animal personnel.",
    "rules": [
     {
-     "title_en": "Rabies vaccination from 3 months",
-     "title_fr": "Vaccin antirabique dès 3 mois",
-     "en": "Canada requires proof of rabies vaccination for cats and dogs over 3 months of age entering the country.",
-     "fr": "Le Canada exige une preuve de vaccination antirabique pour les chats et chiens de plus de 3 mois.",
-     "source": "https://inspection.canada.ca/importing-food-plants-animals/pets"
+     "title_en": "Rabies vaccination certificate from 3 months",
+     "title_fr": "Certificat de vaccination antirabique dès 3 mois",
+     "en": "Dogs and cats aged 3 months or older need a valid rabies vaccination certificate signed by a licensed veterinarian, in English or French. It must identify the animal and show the vaccination date, the vaccine name and serial number, and how long it is valid. If no period is given, Canada counts 1 year. A dog must have been at least 3 months old when vaccinated.",
+     "fr": "Les chiens et chats de 3 mois et plus ont besoin d’un certificat de vaccination antirabique valide, signé par un vétérinaire agréé, en français ou en anglais. Il doit identifier l’animal et indiquer la date du vaccin, son nom, son numéro de série et sa durée de validité. Sans durée indiquée, le Canada compte 1 an. Un chien doit avoir eu au moins 3 mois lors du vaccin.",
+     "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets"
     },
     {
-     "title_en": "Personal dogs 8 months or older",
-     "title_fr": "Chiens personnels de 8 mois et plus",
-     "en": "Personal dogs aged 8 months or more need a valid rabies vaccination certificate; no import permit is required for them. Use the CFIA's online tool to check your exact case by age and country.",
-     "fr": "Les chiens personnels de 8 mois et plus ont besoin d'un certificat de vaccination antirabique valide, sans permis d'importation. Vérifiez votre cas exact selon l'âge et le pays avec l'outil en ligne de l'ACIA.",
-     "source": "https://inspection.canada.ca/importing-food-plants-animals/pets"
+     "title_en": "EU pet passport accepted",
+     "title_fr": "Passeport européen accepté",
+     "en": "An EU pet passport can replace the rabies certificate if it contains all the details above. Carry the original on paper: officers can ask to see it.",
+     "fr": "Un passeport européen pour animaux peut remplacer le certificat antirabique s’il contient toutes les informations ci-dessus. Emportez l’original papier : un agent peut le demander.",
+     "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets"
     },
     {
-     "title_en": "Commercial dogs from high-risk countries",
-     "title_fr": "Chiens commerciaux des pays à haut risque",
-     "en": "Commercial dogs from countries at high risk for dog rabies are no longer allowed into Canada. A personal dog must live with its owner and not be transferred to someone else on arrival.",
-     "fr": "Les chiens commerciaux venant de pays à haut risque de rage canine ne sont plus admis au Canada. Un chien personnel doit vivre avec son propriétaire et ne pas être cédé à une autre personne à l'arrivée.",
-     "source": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports"
+     "title_en": "Younger than 3 months",
+     "title_fr": "Moins de 3 mois",
+     "en": "No rabies vaccination is needed, but you must carry proof of age. For a dog, a veterinarian issues it.",
+     "fr": "Le vaccin antirabique n’est pas exigé, mais il faut une preuve de l’âge. Pour un chien, c’est un vétérinaire qui la délivre.",
+     "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets"
     },
     {
-     "title_en": "Declare your pet",
-     "title_fr": "Déclarez votre animal",
-     "en": "Travellers must declare all animals they bring into Canada; the animal is inspected at the first port of entry.",
-     "fr": "Les voyageurs doivent déclarer tous les animaux qu'ils apportent au Canada ; l'animal est inspecté au premier point d'entrée.",
-     "source": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports"
+     "title_en": "Dogs younger than 8 months travelling without their owner",
+     "title_fr": "Chien de moins de 8 mois sans son propriétaire",
+     "en": "If you are not travelling with your dog, it also needs a Veterinary Certificate of Health. This includes a trip with a friend, a relative or a flight companion.",
+     "fr": "Si vous ne voyagez pas avec votre chien, il lui faut aussi un certificat sanitaire vétérinaire (Veterinary Certificate of Health). C’est aussi le cas s’il voyage avec un ami, un proche ou un accompagnateur.",
+     "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets"
+    },
+    {
+     "title_en": "From a country Canada lists as rabies-free",
+     "title_fr": "Depuis un pays que le Canada considère sans rage",
+     "en": "From Australia, Fiji, Finland, Iceland, Ireland, Japan, New Zealand, Sweden or the United Kingdom, an official certificate on the country’s rabies-free status can replace the vaccination certificate. For a cat, it must also state that the animal has lived there since birth or for at least 6 months. Check the CFIA tool for your case.",
+     "fr": "Depuis l’Australie, les Fidji, la Finlande, l’Islande, l’Irlande, le Japon, la Nouvelle-Zélande, la Suède ou le Royaume-Uni, un certificat officiel sur l’absence de rage dans le pays peut remplacer le certificat de vaccination. Pour un chat, il doit aussi indiquer que l’animal y vit depuis sa naissance ou depuis au moins 6 mois. Vérifiez votre cas avec l’outil de l’ACIA.",
+     "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets"
+    },
+    {
+     "title_en": "A personal pet, not a sale or an adoption",
+     "title_fr": "Un animal personnel, ni vente ni adoption",
+     "en": "A personal dog lives with its owner, who must be the importer and be able to prove ownership from before the trip. A dog that will be sold, given away, fostered or adopted is a commercial import with other rules. Commercial dogs from countries at high risk for dog rabies are not allowed into Canada.",
+     "fr": "Un chien personnel vit avec son propriétaire, qui doit être l’importateur et pouvoir prouver que l’animal était à lui avant le voyage. Un chien destiné à la vente, au don, à l’accueil ou à l’adoption est une importation commerciale, avec d’autres règles. Les chiens commerciaux venant de pays à haut risque de rage canine ne sont pas admis au Canada.",
+     "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+     "source2": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports"
+    },
+    {
+     "title_en": "Declare your pet at the border",
+     "title_fr": "Déclarez votre animal à la frontière",
+     "en": "Travellers must declare every animal they bring in. Border officers check the rabies certificate and look at the animal for signs of illness or injury. An inspection by the food inspection agency (CFIA) costs extra.",
+     "fr": "Les voyageurs doivent déclarer tout animal qu’ils apportent. Les agents frontaliers contrôlent le certificat antirabique et regardent si l’animal est malade ou blessé. Une inspection par l’ACIA est payante.",
+     "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+     "source2": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports"
+    },
+    {
+     "title_en": "If the rabies papers are not in order",
+     "title_fr": "Si les papiers antirabiques ne sont pas en règle",
+     "en": "You must have your pet vaccinated within a set time, at your own expense, and show the record to a CFIA office.",
+     "fr": "Vous devez faire vacciner l’animal dans un délai fixé, à vos frais, et présenter la preuve à un bureau de l’ACIA.",
+     "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-31",
+   "updated_on": "2026-12-31"
   },
   {
    "code": "AU",
@@ -886,34 +918,55 @@
     {
      "title_en": "Microchip and two rabies vaccinations",
      "title_fr": "Puce et deux vaccins antirabiques",
-     "en": "An ISO microchip (15 digits) before the first rabies vaccination; at least two vaccinations, the first at 91 days old or older, the second at least 30 days later and within the first one's validity. RNA and live-virus vaccines are not accepted.",
-     "fr": "Une puce ISO (15 chiffres) avant le premier vaccin antirabique ; au moins deux vaccins, le premier à 91 jours ou plus, le second au moins 30 jours plus tard et pendant la validité du premier. Les vaccins à ARN et à virus vivant ne sont pas acceptés.",
+     "en": "An ISO microchip (15 digits) before the first rabies vaccination, or on the same day; at least two vaccinations, the first at 91 days old or older, the second at least 30 days later and within the first one's validity. RNA and live-virus vaccines are not accepted.",
+     "fr": "Une puce ISO (15 chiffres) avant le premier vaccin antirabique, ou le même jour ; au moins deux vaccins, le premier à 91 jours ou plus, le second au moins 30 jours plus tard et pendant la validité du premier. Les vaccins à ARN et à virus vivant ne sont pas acceptés.",
+     "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
+    },
+    {
+     "title_en": "Check your microchip number",
+     "title_fr": "Vérifiez le numéro de la puce",
+     "en": "Japan does not accept microchip numbers starting with 900 202 for now. The same number has also been found on different animals, mostly with numbers starting with 900. If yours does, notify the Animal Quarantine Service as soon as your travel date is set.",
+     "fr": "Pour l’instant, le Japon n’accepte pas les puces dont le numéro commence par 900 202. Un même numéro a aussi été trouvé sur plusieurs animaux, surtout parmi ceux qui commencent par 900. Si c’est le cas du vôtre, prévenez le service de quarantaine animale dès que la date du voyage est fixée.",
      "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
     },
     {
      "title_en": "Antibody test and 180 days",
      "title_fr": "Titrage et 180 jours",
-     "en": "After the second vaccination, a blood test at a designated lab must show at least 0.5 IU/ml. The pet can arrive no earlier than 180 days after the blood sample.",
-     "fr": "Après le second vaccin, une prise de sang dans un laboratoire agréé doit montrer au moins 0,5 UI/ml. L'animal ne peut arriver que 180 jours après la prise de sang.",
+     "en": "After the second vaccination, a blood test at a designated lab must show at least 0.5 IU/ml. The pet can arrive no earlier than 180 days after the blood sample. The result is valid for 2 years from the blood sample, and the rabies vaccination must still be valid on arrival. If you arrive too early, your pet spends the missing days in quarantine.",
+     "fr": "Après le second vaccin, une prise de sang dans un laboratoire agréé doit montrer au moins 0,5 UI/ml. L'animal ne peut arriver que 180 jours après la prise de sang. Le résultat est valable 2 ans à partir de la prise de sang, et le vaccin antirabique doit être encore valide à l’arrivée. Si vous arrivez trop tôt, l’animal passe les jours manquants en quarantaine.",
      "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
     },
     {
      "title_en": "Notify 40 days ahead",
      "title_fr": "Notification 40 jours avant",
-     "en": "Submit an advance notification at least 40 days before arrival. A clinical inspection within 10 days before boarding and government export certificates are also required.",
-     "fr": "Envoyez une notification préalable au moins 40 jours avant l'arrivée. Un examen clinique dans les 10 jours avant l'embarquement et des certificats officiels d'exportation sont aussi exigés.",
+     "en": "Submit an advance notification at least 40 days before arrival. A clinical inspection within 10 days before boarding and government export certificates are also required. Once you have notified, you cannot move the arrival date forward.",
+     "fr": "Envoyez une notification préalable au moins 40 jours avant l'arrivée. Un examen clinique dans les 10 jours avant l'embarquement et des certificats officiels d'exportation sont aussi exigés. Après la notification, la date d’arrivée ne peut plus être avancée.",
      "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
     },
     {
      "title_en": "If the rules are not met",
      "title_fr": "Si les règles ne sont pas respectées",
-     "en": "Animals that do not meet the requirements can be held for up to 180 days or sent back. Dogs can only enter through 19 designated ports.",
-     "fr": "Les animaux qui ne respectent pas les exigences peuvent être retenus jusqu'à 180 jours ou renvoyés. Les chiens n'entrent que par 19 ports désignés.",
+     "en": "Animals that do not meet the requirements can be held for up to 180 days or sent back. You pay the quarantine costs. Dogs can only enter through 19 designated airports and seaports. For a cat arriving elsewhere, contact the Animal Quarantine Service first.",
+     "fr": "Les animaux qui ne respectent pas les exigences peuvent être retenus jusqu'à 180 jours ou renvoyés. Les frais de quarantaine sont à votre charge. Les chiens n’entrent que par 19 aéroports et ports désignés. Pour un chat qui arrive ailleurs, contactez d’abord le service de quarantaine animale.",
+     "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
+    },
+    {
+     "title_en": "From Iceland, Australia, New Zealand, Fiji, Hawaii or Guam",
+     "title_fr": "Depuis l’Islande, l’Australie, la Nouvelle-Zélande, les Fidji, Hawaï ou Guam",
+     "en": "The rules are lighter. Your pet must have lived in one of these places since birth, for at least 180 days before export, or since it came directly from Japan. It needs a microchip, the 40-day notification, the clinical inspection and official certificates. Travel direct. With a transit elsewhere, the crate must be officially sealed, or you need a transit certificate (ANNEX).",
+     "fr": "Les règles sont plus légères. Votre animal doit avoir vécu dans l’un de ces lieux depuis sa naissance, depuis au moins 180 jours avant l’exportation, ou depuis son arrivée directe du Japon. Il faut une puce, la notification de 40 jours, l’examen clinique et des certificats officiels. Voyagez en direct. Avec une escale ailleurs, la caisse doit être scellée officiellement, ou il faut un certificat de transit (ANNEX).",
+     "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-free.html"
+    },
+    {
+     "title_en": "After arrival: register your dog",
+     "title_fr": "Après l’arrivée : enregistrez votre chien",
+     "en": "Dogs must be registered with the local municipality within 30 days of import, with the import quarantine certificate, and vaccinated against rabies once a year. Keep the certificate: it cannot be reissued, and you need it to leave Japan with your pet.",
+     "fr": "Un chien doit être enregistré auprès de la municipalité dans les 30 jours après l’importation, avec le certificat de quarantaine, et vacciné contre la rage chaque année. Gardez ce certificat : il n’est pas réédité, et il est nécessaire pour quitter le Japon avec l’animal.",
      "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
     }
    ],
-   "reviewed_on": "2026-12-19",
-   "updated_on": "2026-12-24"
+   "reviewed_on": "2026-12-31",
+   "updated_on": "2026-12-31"
   },
   {
    "code": "AE",
@@ -948,15 +1001,15 @@
     {
      "title_en": "Microchip and minimum age",
      "title_fr": "Puce et âge minimum",
-     "en": "Pets need a permanent microchip. They must be at least 12 weeks old from the countries on MOCCAE’s low-risk list, or at least 15 weeks old from high-risk countries. The United States, Canada, France and Germany are not on the low-risk list.",
-     "fr": "L’animal doit avoir une puce permanente. Il doit avoir au moins 12 semaines depuis un pays de la liste à faible risque du MOCCAE, ou au moins 15 semaines depuis un pays à haut risque. La France, l’Allemagne, les États-Unis et le Canada ne figurent pas sur la liste à faible risque.",
+     "en": "Pets need a permanent microchip. They must be at least 12 weeks old from the countries on MOCCAE’s low-risk list, or at least 15 weeks old from high-risk countries. The United Kingdom, Ireland, Spain, Portugal, Belgium, the Netherlands and Switzerland are on the low-risk list. The United States, Canada, France, Germany and Italy are not.",
+     "fr": "L’animal doit avoir une puce permanente. Il doit avoir au moins 12 semaines depuis un pays de la liste à faible risque du MOCCAE, ou au moins 15 semaines depuis un pays à haut risque. La Belgique, la Suisse, l’Espagne, le Portugal, les Pays-Bas, l’Irlande et le Royaume-Uni sont sur la liste à faible risque. La France, l’Allemagne, l’Italie, les États-Unis et le Canada n’y sont pas.",
      "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
     },
     {
      "title_en": "Rabies vaccination and antibody test",
      "title_fr": "Vaccin antirabique et titrage",
-     "en": "The rabies vaccination must be given at 12 weeks or older. From high-risk countries, an antibody test of at least 0.5 IU/ml from an approved laboratory is also needed, taken at least 21 days after a first vaccination. The result is valid for 365 days if the vaccination stays valid.",
-     "fr": "Le vaccin antirabique se fait à partir de 12 semaines. Depuis un pays à haut risque, il faut aussi un titrage d’au moins 0,5 UI/ml dans un laboratoire agréé, au moins 21 jours après une première vaccination. Le résultat reste valable 365 jours tant que le vaccin est valide.",
+     "en": "The rabies vaccination must be given at 12 weeks or older. From high-risk countries, an antibody test of at least 0.5 IU/ml from an approved laboratory is also needed, taken at least 21 days after a first vaccination. With a valid booster, the sample can be taken straight away. The result is valid for 365 days only while the vaccination stays valid and no new booster has been given. Otherwise, the test must be repeated.",
+     "fr": "Le vaccin antirabique se fait à partir de 12 semaines. Depuis un pays à haut risque, il faut aussi un titrage d’au moins 0,5 UI/ml dans un laboratoire agréé, au moins 21 jours après une première vaccination. Avec un rappel en cours de validité, la prise de sang peut se faire tout de suite. Le résultat est valable 365 jours, seulement si le vaccin reste valide et qu’aucun nouveau rappel n’est fait. Sinon, il faut refaire le test.",
      "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
     },
     {
@@ -981,20 +1034,35 @@
      "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
     },
     {
+     "title_en": "Fees and release on arrival",
+     "title_fr": "Frais et sortie de l’animal à l’arrivée",
+     "en": "MOCCAE charges AED 200 per animal for the import permit, then AED 500 per dog or AED 250 per cat for the release permit. The pet is inspected on arrival and released once it meets the permit. A pet that does not comply can be sent back at your expense or confiscated.",
+     "fr": "Le MOCCAE facture 200 AED par animal pour le permis d’importation, puis 500 AED par chien ou 250 AED par chat pour le permis de sortie. L’animal est contrôlé à l’arrivée et remis s’il respecte le permis. Sinon, il peut être renvoyé à vos frais ou confisqué.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets"
+    },
+    {
+     "title_en": "Coming home to the UAE",
+     "title_fr": "Retour aux Émirats d’un animal résident",
+     "en": "A pet that lives in the UAE needs the MOCCAE health certificate issued before it left, a microchip, an official health certificate from the country it returns from, and a rabies vaccination given before departure that is still valid. If the vaccination has expired, the rules for a first import apply.",
+     "fr": "Un animal qui vit aux Émirats doit avoir le certificat sanitaire délivré par le MOCCAE avant son départ, une puce, un certificat sanitaire officiel du pays d’où il revient et un vaccin antirabique fait avant le départ et encore valide. Si le vaccin a expiré, les règles d’une première importation s’appliquent.",
+     "source": "https://www.moccae.gov.ae/en/services/import-permit-pets",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-arab-emirates"
+    },
+    {
      "title_en": "Cabin or cargo depends on the airline",
      "title_fr": "Cabine ou fret selon la compagnie",
-     "en": "Etihad accepts small dogs and cats in the cabin to Abu Dhabi: at least 16 weeks old and up to 8 kg with the carrier, with a health certificate signed by a government-accredited official within 5 days before the flight. Some routes are excluded. Etihad says it is the only UAE airline that does so; Emirates and flydubai carry pets into Dubai as cargo. Confirm with your airline.",
-     "fr": "Etihad accepte les petits chiens et chats en cabine vers Abou Dhabi : au moins 16 semaines et 8 kg maximum, sac compris, avec un certificat sanitaire signé par un responsable agréé par l’État dans les 5 jours avant le vol. Certaines lignes sont exclues. Etihad se dit la seule compagnie des Émirats à le faire ; Emirates et flydubai transportent les animaux vers Dubaï en fret. Confirmez auprès de votre compagnie.",
+     "en": "Etihad accepts small dogs and cats in the cabin to Abu Dhabi: at least 16 weeks old and up to 8 kg with the carrier, with a health certificate signed by a government-accredited official within 5 days before the flight. Send the booking form at least 7 days before the flight and all documents at least 72 hours before. Some routes are excluded. Etihad says it is the only UAE airline that does so; Emirates and flydubai carry pets into Dubai as cargo. Confirm with your airline.",
+     "fr": "Etihad accepte les petits chiens et chats en cabine vers Abou Dhabi : au moins 16 semaines et 8 kg maximum, sac compris, avec un certificat sanitaire signé par un responsable agréé par l’État dans les 5 jours avant le vol. Envoyez le formulaire de réservation au moins 7 jours avant le vol et tous les documents au moins 72 heures avant. Certaines lignes sont exclues. Etihad se dit la seule compagnie des Émirats à le faire ; Emirates et flydubai transportent les animaux vers Dubaï en fret. Confirmez auprès de votre compagnie.",
      "source": "https://www.etihad.com/en-gr/plan/travel-companion/travelling-with-pets"
     }
    ],
-   "reviewed_on": "2026-12-24",
-   "updated_on": "2026-12-24",
+   "reviewed_on": "2026-12-31",
+   "updated_on": "2026-12-31",
    "compare": {
     "title_en": "From the United States: MOCCAE and USDA do not say the same thing",
     "title_fr": "Au départ des États-Unis : le MOCCAE et l’USDA ne disent pas la même chose",
-    "en": "Both pages are official, and we read both on 24 December 2026. The UAE ministry (MOCCAE) issues the import permit. USDA endorses the U.S. health certificate; its page was last modified on 27 October 2026.",
-    "fr": "Les deux pages sont officielles et nous les avons lues le 24 décembre 2026. Le ministère émirien (MOCCAE) délivre le permis d’importation. L’USDA valide le certificat sanitaire américain ; sa page a été modifiée pour la dernière fois le 27 octobre 2026.",
+    "en": "Both pages are official, and we read both on 31 December 2026. The UAE ministry (MOCCAE) issues the import permit. USDA endorses the U.S. health certificate; its page was last modified on 28 December 2026.",
+    "fr": "Les deux pages sont officielles et nous les avons lues le 31 décembre 2026. Le ministère émirien (MOCCAE) délivre le permis d’importation. L’USDA valide le certificat sanitaire américain ; sa page a été modifiée pour la dernière fois le 28 décembre 2026.",
     "cols_en": [
      "Point",
      "MOCCAE (UAE ministry)",
@@ -1037,6 +1105,18 @@
       "Issued by the competent veterinary authority",
       "Issued by a USDA-accredited vet and endorsed by USDA with an original ink signature; valid 10 days after issue",
       "USDA adds details"
+     ],
+     [
+      "Rabies vaccination",
+      "At 12 weeks or older; at least 21 days between a first vaccination and the antibody test",
+      "At 12 weeks or older; at least 21 days before travel",
+      "USDA adds details"
+     ],
+     [
+      "Banned breeds",
+      "A list of named breeds",
+      "The same breeds, and any mix of them",
+      "USDA adds details"
      ]
     ],
     "rows_fr": [
@@ -1068,6 +1148,18 @@
       "Certificat sanitaire",
       "Délivré par l’autorité vétérinaire compétente",
       "Délivré par un vétérinaire accrédité USDA et validé par l’USDA avec une signature originale à l’encre ; valable 10 jours après sa délivrance",
+      "L’USDA ajoute des détails"
+     ],
+     [
+      "Vaccin antirabique",
+      "À 12 semaines ou plus ; au moins 21 jours entre un premier vaccin et le titrage",
+      "À 12 semaines ou plus ; au moins 21 jours avant le voyage",
+      "L’USDA ajoute des détails"
+     ],
+     [
+      "Races interdites",
+      "Une liste de races nommées",
+      "Les mêmes races, et tout croisement de ces races",
       "L’USDA ajoute des détails"
      ]
     ],
@@ -1102,9 +1194,47 @@
     "mexico-city",
     "cancun"
    ],
-   "answer_en": "Yes. On arrival, SENASICA inspects your dog or cat and issues an import certificate. From the US or Canada a physical inspection is enough; from other countries you need a health certificate issued no more than 15 days before.",
-   "answer_fr": "Oui. À l'arrivée, le SENASICA inspecte votre chien ou chat et délivre un certificat d'importation. Depuis les États-Unis ou le Canada, une inspection physique suffit ; depuis les autres pays, il faut un certificat de bonne santé de 15 jours maximum.",
+   "answer_en": "Yes. On arrival, SENASICA inspects your dog or cat and issues an import certificate. Since 3 August 2026, dogs coming from the US also need a screwworm inspection certificate signed no more than 5 days before. From most other countries, you need a health certificate issued no more than 15 days before.",
+   "answer_fr": "Oui. À l’arrivée, le SENASICA inspecte votre chien ou chat et délivre un certificat d’importation. Depuis la France et la plupart des pays, il faut un certificat de bonne santé de 15 jours maximum. Depuis le 3 août 2026, un chien venant des États-Unis doit aussi avoir un certificat d’inspection contre la lucilie bouchère, signé dans les 5 jours avant.",
    "rules": [
+    {
+     "title_en": "Inspection and import certificate on arrival",
+     "title_fr": "Inspection et certificat d’importation à l’arrivée",
+     "en": "Go to the SENASICA inspection office (OISA) at the airport, port or border and apply for the import certificate (CZI). An officer examines your pet. It must look healthy, have no external parasites and no fresh or healing wounds. If ticks are found, your pet is held until the laboratory has identified them, at your expense.",
+     "fr": "Présentez-vous au bureau d’inspection du SENASICA (OISA) à l’aéroport, au port ou à la frontière, et demandez le certificat d’importation (CZI). Un agent examine l’animal. Il doit paraître en bonne santé, sans parasites externes et sans plaie récente ou en cours de cicatrisation. Si des tiques sont trouvées, l’animal est gardé jusqu’à leur identification au laboratoire, à vos frais.",
+     "source": "https://embamex.sre.gob.mx/austria/images/Stories/CONSULAR/VISAS/2026_2_ANEXO_FAQ_mascotas_ENG.pdf",
+     "source2": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico"
+    },
+    {
+     "title_en": "From most countries: health certificate and vaccination record",
+     "title_fr": "Depuis la France et la plupart des pays : certificat et carnet de vaccination",
+     "en": "Bring the vaccination record and a health certificate from an official or licensed veterinarian, issued no more than 15 days before. They must confirm good health, a valid rabies vaccination (not required under 3 months of age), and treatment against internal and external parasites in the 6 months before departure. If a vaccination or treatment is missing, a veterinarian in Mexico must do it at your expense.",
+     "fr": "Apportez le carnet de vaccination et un certificat de bonne santé délivré par un vétérinaire officiel ou agréé depuis 15 jours maximum. Ils doivent confirmer la bonne santé, un vaccin antirabique valide (non exigé avant 3 mois) et un traitement contre les parasites internes et externes dans les 6 mois avant le départ. S’il manque un vaccin ou un traitement, un vétérinaire au Mexique doit le faire, à vos frais.",
+     "source": "https://embamex.sre.gob.mx/austria/images/Stories/CONSULAR/VISAS/2026_2_ANEXO_FAQ_mascotas_ENG.pdf",
+     "source2": "https://www.gob.mx/senasica/documentos/si-viajas-con-tu-mascota-194177"
+    },
+    {
+     "title_en": "Dogs from the United States: screwworm certificate",
+     "title_fr": "Chien venant des États-Unis : certificat contre la lucilie bouchère",
+     "en": "Since 3 August 2026, a dog coming from the US needs a New World screwworm (NWS) inspection certificate, signed by a USDA-accredited veterinarian no more than 5 days before. It needs no USDA endorsement. Without it, the dog can be refused or held at the border. Cats do not need it, and must not be added to a dog’s form.",
+     "fr": "Depuis le 3 août 2026, un chien venant des États-Unis doit avoir un certificat d’inspection contre la lucilie bouchère (New World screwworm), signé par un vétérinaire accrédité USDA dans les 5 jours avant. La validation de l’USDA n’est pas nécessaire. Sans ce document, le chien peut être refusé ou retenu à la frontière. Les chats n’en ont pas besoin et ne doivent pas figurer sur le formulaire d’un chien.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+     "source2": "https://www.gob.mx/senasica/documentos/si-viajas-con-tu-mascota-194177"
+    },
+    {
+     "title_en": "From the US or Canada: no health certificate",
+     "title_fr": "Depuis les États-Unis ou le Canada : pas de certificat de santé",
+     "en": "A pet born in Mexico, the US or Canada and coming from the US or Canada needs no health certificate or vaccination record for SENASICA. A pet born elsewhere follows the rules for other countries.",
+     "fr": "Un animal né au Mexique, aux États-Unis ou au Canada et venant des États-Unis ou du Canada n’a besoin ni de certificat de santé ni de carnet de vaccination pour le SENASICA. Un animal né ailleurs suit les règles des autres pays.",
+     "source": "https://embamex.sre.gob.mx/austria/images/Stories/CONSULAR/VISAS/2026_2_ANEXO_FAQ_mascotas_ENG.pdf"
+    },
+    {
+     "title_en": "A clean carrier, without bedding or toys",
+     "title_fr": "Un sac de transport propre, sans litière ni jouets",
+     "en": "SENASICA disinfects the carrier and removes puppy pads, newspaper, rags, toys and food. Only the pet food for the day of arrival is allowed.",
+     "fr": "Le SENASICA désinfecte le sac ou la caisse et retire les alèses, le papier journal, les tissus, les jouets et la nourriture. Seule la ration du jour d’arrivée est autorisée.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico"
+    },
     {
      "title_en": "Only dogs and cats count as pets",
      "title_fr": "Seuls chiens et chats sont des animaux de compagnie",
@@ -1113,27 +1243,22 @@
      "source": "https://embamex.sre.gob.mx/serbia/index.php/ingreso-de-mascotas"
     },
     {
-     "title_en": "From the US or Canada",
-     "title_fr": "Depuis les États-Unis ou le Canada",
-     "en": "Animals born in Mexico, the US or Canada and coming from the US or Canada get a physical inspection on arrival.",
-     "fr": "Les animaux nés au Mexique, aux États-Unis ou au Canada et venant des États-Unis ou du Canada passent une inspection physique à l'arrivée.",
-     "source": "https://embamex.sre.gob.mx/austria/images/Stories/CONSULAR/VISAS/2026_2_ANEXO_FAQ_mascotas_ENG.pdf"
-    },
-    {
-     "title_en": "From other countries",
-     "title_fr": "Depuis les autres pays",
-     "en": "Bring a good-health certificate issued by a veterinarian no more than 15 days before, and ask SENASICA staff at the point of entry for the import certificate (CZI).",
-     "fr": "Apportez un certificat de bonne santé délivré par un vétérinaire depuis 15 jours maximum, et demandez le certificat d'importation (CZI) au personnel du SENASICA au point d'entrée.",
-     "source": "https://embamex.sre.gob.mx/austria/images/Stories/CONSULAR/VISAS/2026_2_ANEXO_FAQ_mascotas_ENG.pdf"
-    },
-    {
      "title_en": "Fee from the third pet",
      "title_fr": "Frais à partir du 3e animal",
-     "en": "One or two pets need no payment; for three or more, the import certificate costs 1,620 Mexican pesos.",
-     "fr": "Un ou deux animaux : aucun frais ; à partir de trois, le certificat d'importation coûte 1 620 pesos mexicains.",
+     "en": "One or two pets need no payment. For three or more, the import certificate has a fee. Ask SENASICA for the current amount.",
+     "fr": "Un ou deux animaux : aucun frais. À partir de trois, le certificat d’importation est payant. Demandez le montant actuel au SENASICA.",
      "source": "https://embamex.sre.gob.mx/serbia/index.php/ingreso-de-mascotas"
+    },
+    {
+     "title_en": "Going back to the United States with a dog",
+     "title_fr": "Retour aux États-Unis avec un chien",
+     "en": "All dogs entering the US from Mexico, including US dogs coming home, must meet the USDA screwworm certification rules. The CDC dog import rules also apply. Check both before you leave.",
+     "fr": "Tout chien qui entre aux États-Unis depuis le Mexique, même un chien américain qui rentre, doit respecter les règles de certification de l’USDA contre la lucilie bouchère. Les règles du CDC pour les chiens s’appliquent aussi. Vérifiez les deux avant de partir.",
+     "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico"
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-31",
+   "updated_on": "2026-12-31"
   },
   {
    "code": "TR",
@@ -1858,43 +1983,64 @@
    "fr_prep": "en ",
    "system": "OTHER",
    "cities": [],
-   "answer_en": "Possible with a health certificate from the departure country and an advance No Objection Certificate (NOC) from India’s Animal Quarantine and Certification Service (AQCS). The final NOC is issued at the port of entry. Up to two pets per passenger.",
-   "answer_fr": "Possible avec un certificat sanitaire du pays de départ et un certificat de non-objection (NOC) préalable du service indien de quarantaine animale (AQCS). Le NOC final est délivré au point d’entrée. Deux animaux maximum par passager.",
+   "answer_en": "Only in some cases. Without an import licence, India accepts pets from people moving there after at least two years abroad, or pets that are coming back. Tourist visits with a pet are generally not allowed. You also need an advance No Objection Certificate (NOC), requested online at least 7 working days before departure.",
+   "answer_fr": "Seulement dans certains cas. Sans licence d’importation, l’Inde accepte les animaux de personnes qui s’y installent après au moins deux ans à l’étranger, ou les animaux qui y reviennent. Venir en touriste avec un animal n’est en général pas autorisé. Il faut aussi un certificat de non-objection (NOC), demandé en ligne au moins 7 jours ouvrés avant le départ.",
    "rules": [
     {
-     "title_en": "Two pets per passenger",
-     "title_fr": "Deux animaux par passager",
-     "en": "Up to two dogs or cats per passenger can be imported at one time, with the required health certificate from the country of origin and an examination by the quarantine officer.",
-     "fr": "Jusqu'à deux chiens ou chats par passager peuvent être importés à la fois, avec le certificat sanitaire du pays d'origine et un examen par l'agent de quarantaine.",
-     "source": "https://cgisf.gov.in/page/pet"
+     "title_en": "Moving to India: up to two pets without a licence",
+     "title_fr": "S’installer en Inde : deux animaux sans licence",
+     "en": "You can bring up to two dogs or cats as passenger baggage, without an import licence, if you are moving your residence to India after at least two years of continuous stay abroad. You need proof of both. A pet that left India earlier can also come back, with the export certificate that the quarantine service (AQCS) issued then.",
+     "fr": "Vous pouvez amener jusqu’à deux chiens ou chats en bagage, sans licence d’importation, si vous transférez votre résidence en Inde après au moins deux ans de séjour continu à l’étranger. Il faut prouver les deux. Un animal qui avait quitté l’Inde peut aussi revenir, avec le certificat d’exportation délivré à l’époque par le service de quarantaine (AQCS).",
+     "source": "https://content.dgft.gov.in/Website/FAQ_IMPORT_PET.pdf",
+     "source2": "https://aqcsindia.gov.in/pdfs/india-dogs-guidance.pdf"
     },
     {
-     "title_en": "Advance No Objection Certificate",
-     "title_fr": "NOC préalable",
-     "en": "Obtain an advance NOC from the AQCS before you fly, then email the AQCS your arrival date and time. Airlines will not carry the pet without it.",
-     "fr": "Obtenez un NOC préalable auprès de l’AQCS avant le vol, puis envoyez-lui par e-mail la date et l’heure d’arrivée. Les compagnies ne transportent pas l’animal sans ce document.",
-     "source": "https://dahd.gov.in/sites/default/files/2025-02/QuarantineClearnaceofPetDogPetCat.pdf",
-     "source2": "https://www.cgisf.gov.in/page/imports-of-pet-animal"
+     "title_en": "Tourists: generally not allowed",
+     "title_fr": "Touristes : en général non autorisé",
+     "en": "A short stay with a pet needs an import licence from DGFT, the foreign trade office. DGFT says it is generally not allowed and is granted in rare cases, for example an emotional support dog with medical documents. You must show a return ticket and take the pet back with you.",
+     "fr": "Pour un court séjour avec un animal, il faut une licence d’importation du DGFT, l’office du commerce extérieur. Le DGFT indique que c’est en général refusé et accordé dans de rares cas, par exemple un chien de soutien émotionnel avec des documents médicaux. Il faut présenter un billet retour et repartir avec l’animal.",
+     "source": "https://content.dgft.gov.in/Website/FAQ_IMPORT_PET.pdf"
     },
     {
-     "title_en": "Final clearance at the airport",
-     "title_fr": "Contrôle final à l’aéroport",
-     "en": "The quarantine officer examines the dog or cat and its documents. Since a February 2025 government memo, the AQCS issues the final NOC at the port of entry at any hour, so you no longer go to an AQCS station afterwards.",
-     "fr": "L’agent de quarantaine examine le chien ou le chat et ses documents. Depuis une note du gouvernement de février 2025, l’AQCS délivre le NOC final au point d’entrée à toute heure : il n’est plus nécessaire de se rendre ensuite dans une station de l’AQCS.",
-     "source": "https://dahd.gov.in/sites/default/files/2025-02/QuarantineClearnaceofPetDogPetCat.pdf",
-     "source2": "https://cgisf.gov.in/page/pet"
+     "title_en": "Other cases: DGFT licence, 2 months ahead",
+     "title_fr": "Autres cas : licence DGFT, 2 mois avant",
+     "en": "You also need a DGFT licence for more than two pets, for less than two years abroad, or if the pet does not travel as passenger baggage. Apply online at least 2 months before travel: the committee meets once a month. For these requests, DGFT excludes puppies under 7 months and dogs for breeding or as a gift.",
+     "fr": "Une licence du DGFT est aussi nécessaire pour plus de deux animaux, pour moins de deux ans à l’étranger ou si l’animal ne voyage pas en bagage. Faites la demande en ligne au moins 2 mois avant : le comité se réunit une fois par mois. Pour ces demandes, le DGFT exclut les chiots de moins de 7 mois et les chiens destinés à l’élevage ou offerts en cadeau.",
+     "source": "https://content.dgft.gov.in/Website/FAQ_IMPORT_PET.pdf"
     },
     {
-     "title_en": "Moving to India",
-     "title_fr": "S'installer en Inde",
-     "en": "Under the baggage rule for owners, importing a pet dog or cat (up to 2) requires proof of two years of stay abroad and of transfer of residence to India. Imports outside these rules need a DGFT import licence.",
-     "fr": "Selon la règle des bagages pour les propriétaires, importer un chien ou un chat (2 maximum) exige la preuve de deux ans de séjour à l'étranger et du transfert de résidence en Inde. Les importations hors de ces règles demandent une licence d’importation du DGFT.",
-     "source": "https://www.cial.aero/ckeditor/upload/pets.pdf",
-     "source2": "https://cgisf.gov.in/page/pet"
+     "title_en": "Advance NOC, online on ATITHI 2.0",
+     "title_fr": "NOC préalable, en ligne sur ATITHI 2.0",
+     "en": "Everyone needs an advance No Objection Certificate (NOC). Apply on the ATITHI 2.0 portal at least 7 working days before departure, with the health certificate, the vaccination and microchip certificate, the ticket or airway bill and a passport copy. AQCS answers within 1 working day once the file is complete. Airlines will not carry the pet without this NOC.",
+     "fr": "Le certificat de non-objection (NOC) préalable est exigé pour tous. Faites la demande sur le portail ATITHI 2.0 au moins 7 jours ouvrés avant le départ, avec le certificat sanitaire, le certificat de vaccination et de puce, le billet ou la lettre de transport et une copie du passeport. L’AQCS répond en 1 jour ouvré si le dossier est complet. Les compagnies ne transportent pas l’animal sans ce NOC.",
+     "source": "https://aqcsindia.gov.in/pdfs/india-dogs-guidance.pdf",
+     "source2": "https://aqcsindia.gov.in/pdfs/india-cats-guidance.pdf"
+    },
+    {
+     "title_en": "Health certificate for dogs",
+     "title_fr": "Certificat sanitaire pour les chiens",
+     "en": "An official veterinarian must sign the Indian form. It confirms that the dog shows no sign of disease and is vaccinated against rabies (if over 3 months old), distemper, parvovirus and leptospirosis. For cats, use the form in the AQCS guide for cats.",
+     "fr": "Un vétérinaire officiel doit signer le formulaire indien. Il confirme que le chien ne présente aucun signe de maladie et qu’il est vacciné contre la rage (à plus de 3 mois), la maladie de Carré, la parvovirose et la leptospirose. Pour un chat, utilisez le formulaire du guide de l’AQCS pour les chats.",
+     "source": "https://aqcsindia.gov.in/pdfs/india-dogs-guidance.pdf",
+     "source2": "https://aqcsindia.gov.in/pdfs/india-cats-guidance.pdf"
+    },
+    {
+     "title_en": "Only six cities",
+     "title_fr": "Six villes seulement",
+     "en": "Pets can enter only through Delhi, Mumbai, Chennai, Hyderabad, Bangalore and Kolkata.",
+     "fr": "Les animaux n’entrent que par Delhi, Mumbai, Chennai, Hyderabad, Bangalore et Kolkata.",
+     "source": "https://content.dgft.gov.in/Website/FAQ_IMPORT_PET.pdf"
+    },
+    {
+     "title_en": "Check on arrival",
+     "title_fr": "Contrôle à l’arrivée",
+     "en": "AQCS examines your pet and the original documents and issues the final NOC at the port of entry. A pet with signs of disease is quarantined for 15 days. Without a valid advance NOC, the pet is sent back.",
+     "fr": "L’AQCS examine l’animal et les documents originaux, puis délivre le NOC final au point d’entrée. Un animal qui présente des signes de maladie est placé 15 jours en quarantaine. Sans NOC préalable valide, l’animal est renvoyé.",
+     "source": "https://aqcsindia.gov.in/pdfs/india-dogs-guidance.pdf"
     }
    ],
-   "reviewed_on": "2026-12-24",
-   "updated_on": "2026-12-24"
+   "reviewed_on": "2026-12-31",
+   "updated_on": "2026-12-31"
   },
   {
    "code": "CO",

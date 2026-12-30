@@ -6367,12 +6367,50 @@
     {
       "code": "CA",
       "name": "Canada",
-      "region": "North America"
+      "region": "North America",
+      "pet_entry": {
+        "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+        "extra_sources": [
+          "https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports"
+        ],
+        "checklist": [
+          "Dogs aged 3 months or older: carry a valid rabies vaccination certificate, signed by a licensed veterinarian, in English or French or with an official translation. The dog must have been at least 3 months old when it was vaccinated. An EU pet passport is accepted if it contains all the required details.",
+          "Cats aged 3 months or older: carry a valid rabies vaccination certificate signed by a licensed veterinarian, in English or French. An EU pet passport is accepted if it contains all the required details.",
+          "Dogs and cats younger than 3 months: carry proof of age. For a dog, a veterinarian issues it.",
+          "Dogs younger than 8 months that travel without their owner also need a Veterinary Certificate of Health.",
+          "From Australia, Fiji, Finland, Iceland, Ireland, Japan, New Zealand, Sweden or the United Kingdom, an official certificate on the country’s rabies-free status can replace the vaccination certificate. Check the CFIA tool for the exact wording.",
+          "The owner must import the dog and be able to prove ownership from before the trip. A dog that will be sold, given away, fostered or adopted is a commercial import with other rules, and commercial dogs from countries at high risk for dog rabies are not allowed in.",
+          "Declare your pet at the border and bring the original papers. Officers check the documents and the animal. Canada does not require a microchip for personal pet dogs and domestic cats."
+        ],
+        "reviewed_on": "2026-12-31"
+      }
     },
     {
       "code": "MX",
       "name": "Mexico",
-      "region": "North America"
+      "region": "North America",
+      "pet_entry": {
+        "source": "https://www.gob.mx/senasica/documentos/si-viajas-con-tu-mascota-194177",
+        "extra_sources": [
+          "https://embamex.sre.gob.mx/austria/images/Stories/CONSULAR/VISAS/2026_2_ANEXO_FAQ_mascotas_ENG.pdf"
+        ],
+        "us_source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+        "checklist": [
+          "On arrival, go to the SENASICA inspection office (OISA) and apply for the import certificate (CZI). An officer examines your pet: it must look healthy, have no external parasites and no fresh or healing wounds.",
+          "Carry the vaccination record and a health certificate from an official or licensed veterinarian, issued no more than 15 days before. They must confirm good health, a valid rabies vaccination (not required under 3 months of age) and treatment against internal and external parasites in the 6 months before departure.",
+          "Travel with a clean carrier. SENASICA disinfects it and removes bedding, toys and food. Only the pet food for the day of arrival is allowed.",
+          "Exception: a pet born in Mexico, the United States or Canada and coming from Canada needs no health certificate or vaccination record for SENASICA."
+        ],
+        "us_checklist": [
+          "On arrival, go to the SENASICA inspection office (OISA) and apply for the import certificate (CZI). An officer examines your pet: it must look healthy, have no external parasites and no fresh or healing wounds.",
+          "Dogs: carry the New World screwworm (NWS) inspection certificate, signed by a USDA-accredited veterinarian no more than 5 days before. Mexico has required it since 3 August 2026. It needs no USDA endorsement. Without it, the dog can be refused or held at the border.",
+          "Cats: no health certificate or screwworm certificate is required. Do not add a cat to a dog’s screwworm form, because that makes the form invalid.",
+          "Travel with a clean carrier. SENASICA disinfects it and removes bedding, toys and food. Only the pet food for the day of arrival is allowed.",
+          "If your pet was born outside Mexico, the United States and Canada, also carry the vaccination record and a health certificate issued no more than 15 days before, as for other countries.",
+          "Before you go back to the United States with a dog, check the USDA screwworm certification and the CDC dog import rules."
+        ],
+        "reviewed_on": "2026-12-31"
+      }
     },
     {
       "code": "AR",
@@ -7251,11 +7289,13 @@
         "checklist": [
           "Obtain a MOCCAE import permit through the MOCCAE website before travel; it is valid for 90 days from issue, and pets cannot be imported on an expired permit.",
           "Each person may import at most 2 cats, 2 dogs, or 1 cat and 1 dog per year (returning resident pets excepted). Pets must have a permanent microchip and be at least 12 weeks old from low-risk countries, or at least 15 weeks old from high-risk countries.",
-          "Pets from countries the UAE classes as high-risk for rabies need a rabies antibody titre of at least 0.5 IU/ml from an approved laboratory, taken at least 21 days after a first rabies vaccination; the test result is valid for 365 days if the vaccination stays valid. Rabies vaccination must be given at 12 weeks or older.",
+          "Pets from countries the UAE classes as high-risk for rabies need a rabies antibody titre of at least 0.5 IU/ml from an approved laboratory, taken at least 21 days after a first rabies vaccination; with a valid booster the sample can be taken straight away. The result is valid for 365 days only while the vaccination stays valid and no new booster has been given; otherwise the test must be repeated. Rabies vaccination must be given at 12 weeks or older.",
           "Internal and external parasite treatment must be given within 14 days before shipment and recorded on the health certificate or passport. Several dog breeds are banned (including Pit Bull and Staffordshire types, American Bully, Fila Brasileiro, Dogo Argentino, Tibetan, Neapolitan and French Mastiffs, Boerboel, Bullmastiff, Cane Corso, Bully Kutta, Presa Canario and Tosa); Bengal and Serval cats need a fifth-generation pedigree certificate.",
-          "How a pet may arrive depends on the airline: Etihad carries small dogs and cats (up to 8 kg with carrier) in the cabin into Abu Dhabi, with a MOCCAE import permit naming Zayed International Airport as port of entry and a health certificate signed within 5 days of travel; Emirates and flydubai carry pets into Dubai as cargo only. Confirm with your airline."
+          "How a pet may arrive depends on the airline: Etihad carries small dogs and cats (up to 8 kg with carrier) in the cabin into Abu Dhabi, with a MOCCAE import permit naming Zayed International Airport as port of entry and a health certificate signed within 5 days of travel; Emirates and flydubai carry pets into Dubai as cargo only. Confirm with your airline.",
+          "Fees published by MOCCAE: AED 200 per animal for the import permit, then AED 500 per dog or AED 250 per cat for the release permit. The pet is inspected on arrival and released once it meets the permit; a pet that does not comply can be sent back at the owner’s expense or confiscated.",
+          "Pets that live in the UAE and are coming back need the MOCCAE health certificate issued before they left, a microchip, an official health certificate from the country they return from, and a rabies vaccination given before departure that is still valid on return."
         ],
-        "reviewed_on": "2026-12-24",
+        "reviewed_on": "2026-12-31",
         "origin_advisories": [
           {
             "id": "us-ae-permit-cargo",
@@ -7263,7 +7303,7 @@
               "US"
             ],
             "status": "needs_confirmation",
-            "reviewed_on": "2026-12-24",
+            "reviewed_on": "2026-12-31",
             "title": {
               "en": "From the USA to the UAE: two official sources disagree",
               "fr": "Des États-Unis vers les Émirats : deux sources officielles se contredisent",
@@ -7409,11 +7449,14 @@
           "https://www.maff.go.jp/aqs/english/animal/dog/import-free.html"
         ],
         "checklist": [
-          "From non-designated regions (all except Iceland, Australia, New Zealand, Fiji, Hawaii and Guam): microchip, at least two rabies vaccinations, a rabies antibody test of at least 0.5 IU/ml, then arrival at least 180 days after the blood sample; any shortfall is spent in quarantine.",
-          "Notify the Animal Quarantine Service at the port of arrival at least 40 days before arrival.",
-          "The first rabies vaccination must be given at 91 days of age or older (RNA and live-virus vaccines are not accepted), with the second dose at least 30 days later; a clinical inspection is required within 10 days before departure, and dogs and cats may arrive only through designated airports and seaports."
+          "From non-designated regions (all except Iceland, Australia, New Zealand, Fiji, Hawaii and Guam): microchip, at least two rabies vaccinations, a rabies antibody test of at least 0.5 IU/ml, then arrival at least 180 days after the blood sample; any shortfall is spent in quarantine. On arrival, the vaccination must still be valid and the blood sample no more than 2 years old.",
+          "Notify the Animal Quarantine Service at the port of arrival at least 40 days before arrival. After that, the arrival date cannot be moved forward.",
+          "The first rabies vaccination must be given at 91 days of age or older (RNA and live-virus vaccines are not accepted), with the second dose at least 30 days later and before the first one expires. A clinical inspection is required within 10 days before departure. Dogs may arrive only through 19 designated airports and seaports; for a cat arriving elsewhere, contact the Animal Quarantine Service first.",
+          "Use an ISO microchip with 15 digits, implanted before the first rabies vaccination or on the same day. Numbers starting with 900 202 are not accepted for now. If the number starts with 900, notify the Animal Quarantine Service as soon as your travel date is set, because duplicate numbers have been found.",
+          "Bring the original certificates issued or endorsed by the government authority of the exporting country, and the antibody test report. Missing details can mean up to 180 days of quarantine or a return.",
+          "From Iceland, Australia, New Zealand, Fiji, Hawaii or Guam: the pet must have lived in a designated region since birth, for at least 180 days before export, or since it came directly from Japan. It needs a microchip, the 40-day notification, the clinical inspection and official certificates. Travel direct; with a transit, have the crate officially sealed or obtain the transit certificate (ANNEX)."
         ],
-        "reviewed_on": "2026-12-19"
+        "reviewed_on": "2026-12-31"
       }
     },
     {
@@ -7502,18 +7545,20 @@
       "name": "India",
       "region": "Asia",
       "pet_entry": {
-        "source": "https://cgisf.gov.in/page/pet",
+        "source": "https://aqcsindia.gov.in/pdfs/india-dogs-guidance.pdf",
         "extra_sources": [
-          "https://www.cgisf.gov.in/page/imports-of-pet-animal",
-          "https://dahd.gov.in/sites/default/files/2025-02/QuarantineClearnaceofPetDogPetCat.pdf"
+          "https://aqcsindia.gov.in/pdfs/india-cats-guidance.pdf",
+          "https://content.dgft.gov.in/Website/FAQ_IMPORT_PET.pdf"
         ],
         "checklist": [
-          "Up to two dogs or cats per passenger, with a health certificate from the departure country and inspection by India's quarantine officer.",
-          "Obtain an advance No Objection Certificate (NOC) from India's Animal Quarantine and Certification Service (AQCS) and email the AQCS your arrival date and time; airlines will not carry the pet without the advance NOC.",
-          "Since February 2025 (DAHD memo), AQCS issues the final NOC at the port of entry at any hour, so owners no longer report to an AQCS station after arrival.",
-          "Imports outside the baggage/transfer-of-residence rules need a DGFT import licence."
+          "Check first that you may bring a pet. Without an import licence, India accepts up to two dogs or cats per person, as passenger baggage, only from people moving their residence to India after at least two years abroad. A pet that left India earlier can come back with the export certificate issued then by the quarantine service (AQCS).",
+          "Obtain an advance No Objection Certificate (NOC) from India’s Animal Quarantine and Certification Service (AQCS). Apply on the ATITHI 2.0 portal at least 7 working days before departure, with the official health certificate, the vaccination and microchip certificate, the ticket or airway bill and a passport copy. Airlines will not carry the pet without the advance NOC.",
+          "On arrival, AQCS examines the pet and the original documents and issues the final NOC at the port of entry. A pet with signs of disease is quarantined for 15 days.",
+          "Every other case needs an import licence from DGFT: a short stay, more than two pets, or less than two years abroad. DGFT says that tourist visits are generally not allowed and that licences are granted in rare cases. Apply at least 2 months before travel.",
+          "Pets can enter only through Delhi, Mumbai, Chennai, Hyderabad, Bangalore and Kolkata.",
+          "Dogs: the health certificate must be signed by an official veterinarian on the Indian form. It confirms no signs of disease and vaccination against rabies (over 3 months of age), distemper, parvovirus and leptospirosis."
         ],
-        "reviewed_on": "2026-12-24"
+        "reviewed_on": "2026-12-31"
       }
     },
     {
