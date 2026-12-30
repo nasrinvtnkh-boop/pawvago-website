@@ -1,0 +1,54 @@
+/* PawVago home page palette: coral #b93629 for actions, navy #14263d for text, selections and secondary
+   buttons, one warm cream background. Loaded last on the home page (/ and /fr/). Applies only while the
+   home view is open, so the dashboard keeps its own colors. Remove this one <link> to go back.
+   (:is(.x,#none #none) only raises priority above older theme files that use ids.) */
+html:root:has(#homeView.active){--coral-ink:#14263d;--pv-teal:#b93629;--pv-teal-hover:#9b2b20;--pv-teal-ink:#9b2b20;--pv-teal-soft:#ffe9dd;--pv-sand:#fff5ec;--pv-sand-2:#ffeee1;--pv-sand-line:#ecd9cb;--pv-navy-ink:#14263d;--pv-muted-ink:#55637a}
+html:root:has(#homeView.active) body{background:#fffaf5!important;color:#14263d}
+html:root:has(#homeView.active) body :is(#homeView,#travel-tools,.pvj-explorer,.pv-hero-band+*){background-color:transparent}
+html:root:has(#homeView.active) body #homeView,html:root:has(#homeView.active) body main{background:#fffaf5!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab{background:#fff3e8!important;border-color:#f0dccd!important;box-shadow:none!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab::before{display:none!important}
+html:root:has(#homeView.active) body #homeView #journey-lab .pvj-shell{box-shadow:0 18px 44px rgba(150,80,45,.09)!important}
+html:root:has(#homeView.active) body #homeView :is(#journey-lab .pvj-form-side,#journey-lab .pvj-heading-aside,#contact .contact-card){background:#fffdfa!important;border-color:#f0dccd!important;box-shadow:none!important}
+html:root:has(#homeView.active) body #homeView #contact{background:#fffaf5!important}
+html:root:has(#homeView.active) body #homeView #contact .contact-card{box-shadow:0 18px 44px rgba(150,80,45,.09)!important}
+html:root:has(#homeView.active) body #homeView #travel-tools :is(#journey-lab) :is(h2,h2 span,h3,strong,label,legend,label>span,summary),html:root:has(#homeView.active) body #homeView #contact#contact :is(h2,h2 *,.eyebrow,.pv-social-caption,.contact-copy>*,p){color:#14263d!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab :is(p,small,.pvj-optional,.pvj-placement-hint,.pvj-airline-auto-note span,.pvj-form-note),html:root:has(#homeView.active) body #homeView #contact#contact p{color:#55637a!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab .pvj-form :is(input,select){color:#14263d!important;background:#fff!important;border-color:#ecd9cb!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab .pvj-form input::placeholder{color:#6b7686!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab .pvj-status-dot{background:#d08a4a!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab :is(.pvj-air-transport,.pvj-airline-preference,.pvj-placement-hint,.pvj-airline-auto-note,.pvj-snub-label){background:#fff8f1!important;border-color:#f0dccd!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab :is(.pvj-mode,.pvj-placement) label>span{background:#fff!important;border:1.5px solid #ecd9cb!important;color:#14263d!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab .pvj-submit{background:#b93629!important;color:#fff!important;box-shadow:none!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab .pvj-submit span{color:#fff!important}
+html:root:has(#homeView.active) body .pv-scroll-guide{background:#b93629!important}
+html:root:has(#homeView.active) body .site-nav :is(#loginBtn,.brand-wordmark,.brand-wordmark *,.pv-language-menu *){color:#14263d!important}
+html:root:has(#homeView.active) body #homeView .pv-coral-note,html:root:has(#homeView.active) body #homeView .pv-coral-feature small{color:#55637a!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab .pvj-step{background:#14263d!important;color:#fff!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab :is(.pvj-mode,.pvj-placement) input:checked+span{background:#14263d!important;border-color:#14263d!important;color:#fff!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab :is(.pvj-mode,.pvj-placement) input:checked+span small{color:#d5dbe4!important}
+html:root:has(#homeView.active) body #homeView #contact#contact a.pv-social-link{background:#14263d!important;border-color:#14263d!important;color:#fff!important;box-shadow:none!important}
+html:root:has(#homeView.active) body #homeView #contact#contact a.pv-social-link *{color:#fff!important}
+html:root:has(#homeView.active) body :is(.pv-back-to-top,#none #none){background:#14263d!important;background-color:#14263d!important;color:#fff!important;border:0!important;box-shadow:0 8px 20px rgba(20,38,61,.2)!important}
+html:root:has(#homeView.active) body .pv-ai-toggle{box-shadow:0 10px 24px rgba(150,60,40,.24)!important}
+html:root:has(#homeView.active) body #homeView :is(.hero h1,.pv-hero-lead,.pv-coral-chips a,.pv-coral-secondary,.pv-coral-feature strong,.pv-coral-trip-watch strong,.pv-coral-arrow,.pv-coral-prompt strong,#businesses h2),html:root:has(#homeView.active) body .site-nav.site-nav .pv-top-nav.pv-top-nav :is(summary,a,.pv-nav-direct),html:root:has(#homeView.active) body .site-nav .pv-language-label{color:#14263d!important}
+html:root:has(#homeView.active) body #homeView :is(.pv-hero-proof,.pv-coral-trip-watch small,#businesses p,.pv-compact-footer .pv-footer-text){color:#55637a!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab .pvj-status-dot{background:#b93629!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab .pvj-form input[type=date]{-webkit-appearance:none;appearance:none;min-width:0!important;max-width:100%!important;box-sizing:border-box}
+html:root:has(#homeView.active) body #homeView .pv-compact-footer :is(.pv-footer-name,.pv-footer-group summary,.pv-footer-group a,.pv-footer-legal a){color:#14263d!important}
+html:root:has(#homeView.active) body #homeView #travel-tools{box-shadow:none!important;background:transparent!important}
+/* Results: same two colors. Warnings and refusals keep a readable tint, and their words say what they mean. */
+html:root:has(#homeView.active) body #homeView #travel-tools #journey-lab .pvj-journey-side{background:#fffdfa!important;border:1px solid #f0dccd!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results :is(.pvj-ground-stats>div,.pvj-match-overview>div,.pvj-carrier-facts>div,.pvj-diagnostic,.pvj-short-nosed,.pv-checklist-mail,.pv-save-trip,.pvj-docs,.pvj-airline-auto-note){background:#fff5ec!important;border-color:#f0dccd!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results .pvj-match-card{background:#fff!important;border:1px solid #f0dccd!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results :is(li,.pvj-policy-chip){border-color:#f0dccd!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results .pvj-short-nosed *{color:#14263d!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results a:not([class*="invite"]){color:#9b2b20!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results .pvj-route-badge{background:#14263d!important;color:#fff!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results :is(.pvj-short-nosed-unknown,.pvj-short-nosed-eligible){background:#e6eaf0!important;color:#14263d!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results .pvj-short-nosed-restricted{background:#ffe3d5!important;color:#7d2219!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results .pvj-short-nosed-blocked{background:#b93629!important;color:#fff!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results .pv-invite-primary{background:#b93629!important;border-color:#b93629!important;color:#fff!important;box-shadow:none!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results .pv-invite-secondary{background:#fff!important;border-color:#14263d!important;color:#14263d!important}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results input{border-color:#cbb9ae!important;accent-color:#b93629}
+html:root:has(#homeView.active) body #homeView #travel-tools #pvj-results progress{accent-color:#b93629;background:#f3e3d8!important}

@@ -232,6 +232,97 @@
     "london"
    ],
    "fr_prep": "en ",
+   "reviewed_on": "2026-12-29",
+   "title_en": "Bring a dog or cat to Great Britain: {year} UK rules",
+   "title_fr": "Chien ou chat en Grande-Bretagne : règles {year}",
+   "desc_en": "Documents by departure country, 21-day rabies wait, dog tapeworm treatment, ferry and Eurotunnel routes. On planes, pets travel as cargo, not in the cabin.",
+   "desc_fr": "Angleterre, Écosse, pays de Galles : documents selon le départ, rage, ténia, ferry et Eurotunnel. En avion, l’animal voyage en fret, pas en cabine.",
+   "lead_en": "Yes. Your dog or cat needs a microchip, a rabies vaccination at least 21 full days before travel, and a travel document that depends on your departure country: from the EU, an EU pet passport is accepted. Dogs also need a tapeworm treatment 1 to 5 days before arrival. On a plane, pets travel as cargo, not in the cabin. From France, you can also use approved ferries or Eurotunnel Le Shuttle.",
+   "lead_fr": "Oui. Pour l’Angleterre, l’Écosse ou le pays de Galles, votre chien ou votre chat doit être pucé, vacciné contre la rage au moins 21 jours pleins avant le voyage et muni d’un document qui dépend du pays de départ : depuis l’UE, le passeport européen est accepté. Le chien doit aussi être traité contre le ténia 1 à 5 jours avant l’arrivée. En avion, l’animal voyage en fret, pas en cabine. Depuis la France, vous pouvez aussi prendre un ferry autorisé ou Eurotunnel Le Shuttle.",
+   "origins": {
+    "title_en": "Which document do you need, by departure country?",
+    "title_fr": "Quel document faut-il selon le pays de départ ?",
+    "cols_en": [
+     "Travelling from",
+     "Travel document",
+     "Rabies blood test"
+    ],
+    "cols_fr": [
+     "Pays de départ",
+     "Document de voyage",
+     "Titrage antirabique"
+    ],
+    "rows_en": [
+     [
+      "An EU country",
+      "One of these: an EU pet passport, an animal health certificate issued in Great Britain in the last 6 months, a Great Britain pet health certificate, or a pet passport issued in Great Britain before 1 January 2021",
+      "No"
+     ],
+     [
+      "Norway, Switzerland, Iceland",
+      "A pet passport, an animal health certificate or a Great Britain pet health certificate",
+      "No"
+     ],
+     [
+      "United States, Canada, United Arab Emirates, Japan",
+      "Great Britain pet health certificate",
+      "No"
+     ],
+     [
+      "Australia",
+      "Great Britain pet health certificate. Cats also need a certificate from the Australian Department of Agriculture about the Hendra virus",
+      "No"
+     ],
+     [
+      "A country that is not on the UK list, such as Türkiye, Morocco, Tunisia, Thailand, India, Brazil or South Africa",
+      "Great Britain pet health certificate",
+      "Yes, then a 3-month wait"
+     ],
+     [
+      "Northern Ireland, Channel Islands, Isle of Man",
+      "None",
+      "No"
+     ]
+    ],
+    "rows_fr": [
+     [
+      "Un pays de l’UE",
+      "Un de ces documents : passeport européen pour animaux, certificat sanitaire (AHC) délivré en Grande-Bretagne depuis moins de 6 mois, certificat sanitaire britannique (GB pet health certificate) ou passeport délivré en Grande-Bretagne avant le 1er janvier 2021",
+      "Non"
+     ],
+     [
+      "Norvège, Suisse, Islande",
+      "Passeport pour animaux, certificat AHC ou certificat sanitaire britannique",
+      "Non"
+     ],
+     [
+      "États-Unis, Canada, Émirats arabes unis, Japon",
+      "Certificat sanitaire britannique",
+      "Non"
+     ],
+     [
+      "Australie",
+      "Certificat sanitaire britannique. Pour un chat, il faut aussi un certificat du ministère australien de l’Agriculture sur le virus Hendra",
+      "Non"
+     ],
+     [
+      "Un pays absent de la liste britannique, comme la Turquie, le Maroc, la Tunisie, la Thaïlande, l’Inde, le Brésil ou l’Afrique du Sud",
+      "Certificat sanitaire britannique",
+      "Oui, puis 3 mois d’attente"
+     ],
+     [
+      "Irlande du Nord, îles Anglo-Normandes, île de Man",
+      "Aucun",
+      "Non"
+     ]
+    ],
+    "note_en": "Other countries and territories are on the UK list, and a few have extra rules, such as Peninsular Malaysia. Check your departure country on the official page.",
+    "note_fr": "D’autres pays et territoires figurent sur la liste britannique, et quelques-uns ont des règles en plus, comme la Malaisie péninsulaire. Vérifiez votre pays de départ sur la page officielle.",
+    "sources": [
+     "https://www.gov.uk/bring-pet-to-great-britain/which-pet-travel-document",
+     "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests"
+    ]
+   },
    "extra": [],
    "rules": [
     {
@@ -240,6 +331,28 @@
      "en": "These are the rules for Great Britain. Northern Ireland follows different rules.",
      "fr": "Ces règles concernent la Grande-Bretagne. L'Irlande du Nord suit des règles différentes.",
      "source": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
+     "title_en": "By plane: as cargo, not in the cabin",
+     "title_fr": "En avion : en fret, pas en cabine",
+     "en": "Pets have to travel as cargo on flights to Great Britain. The only exceptions are chartered private planes and guide or assistance dogs. Use an approved route and check it again before you book, because the list can change.",
+     "fr": "Sur un vol vers la Grande-Bretagne, l’animal doit voyager en fret. Les seules exceptions sont les avions privés affrétés et les chiens guides ou d’assistance. Prenez une route autorisée et vérifiez-la avant de réserver, car la liste peut changer.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/travel-routes-pets"
+    },
+    {
+     "title_en": "From France: ferry or Eurotunnel Le Shuttle",
+     "title_fr": "Depuis la France : ferry ou Eurotunnel Le Shuttle",
+     "en": "Approved ferry routes include Calais–Dover, Dunkirk–Dover, Dieppe–Newhaven, Caen–Portsmouth, Cherbourg–Poole, Roscoff–Plymouth and St Malo–Portsmouth. Eurotunnel Le Shuttle runs from Calais to Folkestone. Ask the company about its pet conditions before you book. From Ireland, you do not need an approved route.",
+     "fr": "Les liaisons autorisées en ferry comprennent Calais–Douvres, Dunkerque–Douvres, Dieppe–Newhaven, Caen–Portsmouth, Cherbourg–Poole, Roscoff–Plymouth et Saint-Malo–Portsmouth. Eurotunnel Le Shuttle relie Calais à Folkestone. Demandez à la compagnie ses conditions pour les animaux avant de réserver. Depuis l’Irlande, aucune route autorisée n’est imposée.",
+     "source": "https://www.gov.uk/government/publications/pet-travel-approved-air-sea-and-rail-carriers-and-routes/pet-travel-sea-routes-and-companies-you-can-use",
+     "source2": "https://www.gov.uk/bring-pet-to-great-britain/travel-routes-pets"
+    },
+    {
+     "title_en": "Eurostar trains to London: no pets",
+     "title_fr": "Eurostar vers Londres : pas d’animaux",
+     "en": "Eurostar does not accept pets on trains to and from London. Only guide and assistance animals can travel, and you must contact Eurostar at least 24 hours before the journey.",
+     "fr": "Eurostar n’accepte pas les animaux de compagnie dans les trains depuis et vers Londres. Seuls les animaux guides et d’assistance peuvent voyager, et il faut contacter Eurostar au moins 24 heures avant le trajet.",
+     "source": "https://www.eurostar.com/us-en/travel-info/travel-planning/travel-with-pets"
     },
     {
      "title_en": "Microchip first",
@@ -251,29 +364,50 @@
     {
      "title_en": "Rabies vaccination: wait 21 days",
      "title_fr": "Vaccin antirabique : attendre 21 jours",
-     "en": "Wait at least 21 full days after the first rabies vaccination (or the last of the first course) before travelling. A rabies blood test may also be needed depending on the country you leave from.",
-     "fr": "Attendez au moins 21 jours pleins après le premier vaccin antirabique (ou la dernière injection de la primo-vaccination) avant de voyager. Un test sanguin peut aussi être demandé selon le pays de départ.",
-     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+     "en": "Your pet must be at least 12 weeks old to be vaccinated. Wait at least 21 full days after the first rabies vaccination (or the last of the first course) before travelling. Some vaccines need longer. After a booster there is no new wait, if there was no break in the vaccine cover.",
+     "fr": "Votre animal doit avoir au moins 12 semaines pour être vacciné. Attendez au moins 21 jours pleins après le premier vaccin antirabique (ou la dernière injection de la primo-vaccination) avant de voyager. Certains vaccins demandent plus de temps. Après un rappel, il n’y a pas de nouvelle attente si la protection n’a pas été interrompue.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-vaccination-and-boosters"
     },
     {
-     "title_en": "Documents",
-     "title_fr": "Documents",
-     "en": "Your pet needs a pet passport, an animal health certificate or a GB pet health certificate, depending on where you travel from.",
-     "fr": "Votre animal a besoin d'un passeport pour animaux, d'un certificat sanitaire (animal health certificate) ou d'un GB pet health certificate, selon le pays de départ.",
-     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+     "title_en": "Rabies blood test: only from countries that are not listed",
+     "title_fr": "Titrage antirabique : seulement depuis les pays non listés",
+     "en": "The blood sample is taken at least 30 days after the rabies vaccination and sent to an EU-approved laboratory. The result must be at least 0.5 IU/ml. Then wait 3 months from the date of the sample before travelling. This wait does not apply if your pet was vaccinated, blood tested and given a pet passport or Great Britain health certificate in the EU before going to the country that is not listed.",
+     "fr": "La prise de sang se fait au moins 30 jours après le vaccin antirabique et part dans un laboratoire agréé par l’UE. Le résultat doit être d’au moins 0,5 UI/ml. Attendez ensuite 3 mois à partir de la date du prélèvement avant de voyager. Cette attente ne s’applique pas si votre animal a été vacciné, testé et muni d’un passeport ou d’un certificat sanitaire britannique dans l’UE avant d’aller dans le pays non listé.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests"
     },
     {
      "title_en": "Tapeworm treatment for dogs",
      "title_fr": "Traitement contre le ténia pour les chiens",
-     "en": "Dogs must be treated for tapeworm no less than 24 hours and no more than 5 days before arriving in Great Britain.",
-     "fr": "Les chiens doivent être traités contre le ténia entre 24 heures et 5 jours avant l'arrivée en Grande-Bretagne.",
-     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+     "en": "A vet must treat your dog at least 24 hours and no more than 5 days (120 hours) before you enter Great Britain, and record it in the travel document. No treatment is needed if you come directly from Ireland, Northern Ireland, Finland, Malta or Norway.",
+     "fr": "Un vétérinaire doit traiter votre chien au moins 24 heures et au plus 5 jours (120 heures) avant l’entrée en Grande-Bretagne, et l’inscrire dans le document de voyage. Pas de traitement si vous venez directement d’Irlande, d’Irlande du Nord, de Finlande, de Malte ou de Norvège.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/tapeworm-treatment-dogs"
     },
     {
-     "title_en": "Approved routes",
-     "title_fr": "Itinéraires agréés",
-     "en": "Check the approved travel routes before you go. Travel within the UK or from Ireland does not need one.",
-     "fr": "Vérifiez les itinéraires agréés avant de partir. Ce n'est pas nécessaire au sein du Royaume-Uni ou depuis l'Irlande.",
+     "title_en": "Pet passport: carry the original",
+     "title_fr": "Passeport : emportez l’original",
+     "en": "Pet passports from the EU and from some other places, such as Switzerland, Norway and Monaco, are accepted. A passport issued in Great Britain is accepted only if it was issued before 1 January 2021. Travel with the original, not a photocopy.",
+     "fr": "Les passeports pour animaux de l’UE et de quelques autres pays, comme la Suisse, la Norvège et Monaco, sont acceptés. Un passeport délivré en Grande-Bretagne n’est accepté que s’il date d’avant le 1er janvier 2021. Voyagez avec l’original, pas une photocopie.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/pet-passport"
+    },
+    {
+     "title_en": "Great Britain pet health certificate: enter within 10 days",
+     "title_fr": "Certificat sanitaire britannique : entrée sous 10 jours",
+     "en": "This certificate is accepted from any country. An official veterinarian must sign, stamp and date it, and your pet must enter Great Britain within 10 days of the date it was issued.",
+     "fr": "Ce certificat est accepté depuis tous les pays. Un vétérinaire officiel doit le signer, le tamponner et le dater, et votre animal doit entrer en Grande-Bretagne dans les 10 jours qui suivent sa délivrance.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/great-britain-pet-health-certificate"
+    },
+    {
+     "title_en": "Coming home to Great Britain after a trip",
+     "title_fr": "Résidents britanniques : le retour",
+     "en": "The animal health certificate issued in Great Britain for your trip is also valid for the way home, if less than 6 months have passed since you entered the EU. After that, your pet needs a Great Britain pet health certificate, or an accepted pet passport.",
+     "fr": "Le certificat sanitaire (AHC) délivré en Grande-Bretagne pour l’aller sert aussi au retour, si moins de 6 mois ont passé depuis l’entrée dans l’UE. Ensuite, il faut un certificat sanitaire britannique ou un passeport accepté.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/animal-health-certificate-ahc"
+    },
+    {
+     "title_en": "More than 5 pets, or a pet travelling without you",
+     "title_fr": "Plus de 5 animaux, ou un animal qui voyage sans vous",
+     "en": "Extra rules apply if you bring more than 5 pets (unless for a competition, show or sporting event), if you are going to sell or rehome the pet, or if it arrives more than 5 days before or after you.",
+     "fr": "Des règles supplémentaires s’appliquent si vous amenez plus de 5 animaux (sauf concours, exposition ou événement sportif), si vous allez vendre ou céder l’animal, ou s’il arrive plus de 5 jours avant ou après vous.",
      "source": "https://www.gov.uk/bring-pet-to-great-britain"
     },
     {
@@ -285,11 +419,53 @@
      "source2": "https://www.gov.uk/bring-pet-to-great-britain"
     },
     {
-     "title_en": "If the rules are not met",
-     "title_fr": "Si les règles ne sont pas respectées",
-     "en": "Your pet can be put into quarantine for up to 4 months, or refused entry if you arrived by sea. Bringing more than 5 pets triggers extra rules unless for a competition, show or sporting event.",
-     "fr": "Votre animal peut être placé en quarantaine jusqu'à 4 mois, ou refoulé si vous arrivez par la mer. Au-delà de 5 animaux, d'autres règles s'appliquent, sauf pour un concours, une exposition ou un événement sportif.",
-     "source": "https://www.gov.uk/bring-pet-to-great-britain"
+     "title_en": "Checks, and if the rules are not met",
+     "title_fr": "Les contrôles, et si les règles ne sont pas respectées",
+     "en": "The microchip and documents are checked, sometimes before you board the ferry or Eurotunnel. If something is missing, your pet can be put into quarantine for up to 4 months, sent back, or refused entry if you travelled by sea. You pay the costs.",
+     "fr": "La puce et les documents sont contrôlés, parfois avant l’embarquement en ferry ou par Eurotunnel. S’il manque quelque chose, votre animal peut être mis en quarantaine jusqu’à 4 mois, renvoyé, ou refusé à l’entrée si vous arrivez par la mer. Les frais sont à votre charge.",
+     "source": "https://www.gov.uk/bring-pet-to-great-britain/coming-back-to-great-britain",
+     "source2": "https://www.gov.uk/bring-pet-to-great-britain"
+    },
+    {
+     "title_en": "What changes in 2028",
+     "title_fr": "Ce qui change en 2028",
+     "en": "The UK and the EU plan to align their pet travel rules from 1 March 2028, with a multi-use pet passport for trips from Great Britain to the EU. It cannot be used before that date: the rules on this page still apply.",
+     "fr": "Le Royaume-Uni et l’UE prévoient d’aligner leurs règles à partir du 1er mars 2028, avec un passeport réutilisable pour les voyages de Grande-Bretagne vers l’UE. Il ne peut pas être utilisé avant cette date : les règles de cette page s’appliquent toujours.",
+     "source": "https://www.gov.uk/guidance/pet-animals-preparing-for-changes"
+    }
+   ],
+   "checklist_en": [
+    "Microchip, before the rabies vaccine",
+    "Rabies vaccine at least 21 full days before travel",
+    "The right document for your departure country (see the table)",
+    "For dogs, tapeworm treatment 1 to 5 days before arrival",
+    "Approved route booked for your pet: ferry, Eurotunnel Le Shuttle or air cargo"
+   ],
+   "checklist_fr": [
+    "Puce électronique, avant le vaccin antirabique",
+    "Vaccin antirabique au moins 21 jours pleins avant le départ",
+    "Le bon document pour votre pays de départ (voir le tableau)",
+    "Pour le chien, traitement contre le ténia 1 à 5 jours avant l’arrivée",
+    "Route autorisée réservée pour l’animal : ferry, Eurotunnel Le Shuttle ou fret aérien"
+   ],
+   "links": [
+    {
+     "en": "/airlines/british-airways",
+     "fr": "/fr/compagnies-aeriennes/british-airways",
+     "text_en": "British Airways: how pets fly to and from the UK",
+     "text_fr": "British Airways : le transport des animaux depuis et vers le Royaume-Uni"
+    },
+    {
+     "en": "/guides/france",
+     "fr": "/fr/guides/france",
+     "text_en": "Going on to France: entry rules for dogs and cats",
+     "text_fr": "Entrer ou revenir en France avec un chien ou un chat"
+    },
+    {
+     "en": "/guides/ireland",
+     "fr": "/fr/guides/irlande",
+     "text_en": "Ireland: entry rules for dogs and cats",
+     "text_fr": "Irlande : règles d’entrée pour chiens et chats"
     }
    ]
   },
