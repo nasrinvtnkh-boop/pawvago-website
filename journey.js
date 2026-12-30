@@ -632,15 +632,19 @@
       "Kittens younger than 3 months are not subject to Canadian import restrictions; carry proof of age"
     ] : usToCanadaDog ? [
       "Personal dog travelling with you, aged 3 months or older: carry a current rabies vaccination certificate in English or French from a licensed veterinarian that identifies your dog",
-      "Dog younger than 3 months: carry proof of age; rabies vaccination is not required for Canadian entry",
+      "Dog younger than 3 months: carry proof of age from a veterinarian; rabies vaccination is not required for Canadian entry",
       "If the dog is travelling unaccompanied or for sale, adoption or another commercial purpose, check the separate Canadian import requirements"
     ] : [
       "Personal dog aged 3 months or older: carry a valid rabies vaccination certificate in English or French that identifies the dog, unless it comes from a country Canada designates as rabies-free (check the CFIA pet import tool)",
-      "Dog younger than 8 months: confirm the CFIA conditions for your departure country before booking",
+      "Dog younger than 3 months: carry proof of age from a veterinarian; rabies vaccination is not required for Canadian entry",
+      "Dog younger than 8 months travelling without its owner: also carry a Veterinary Certificate of Health",
       "Commercial dogs (sale, breeding, adoption, rescue) from countries at high risk for dog rabies cannot enter Canada"
     ];
     const usCatArrival = species === "cat" && to.code === "US" && !usJurisdiction(from);
-    const docItems = regionalEntry ? [...regionalItems] : toCanada ? [...canadaItems] : domesticUs && usDogArrival ? [] : usCatArrival ? [
+    // Mexico: the reviewed SENASICA checklist, with its own list for departures from the United States.
+    const toMexico = to.code === "MX" && from.code !== "MX";
+    const mexicoItems = toMexico && compliance?.entryLines ? compliance.entryLines(to.pet_entry, from.code).map(line => line.en) : [];
+    const docItems = regionalEntry ? [...regionalItems] : toCanada ? [...canadaItems] : mexicoItems.length ? mexicoItems : domesticUs && usDogArrival ? [] : usCatArrival ? [
       "CDC has no federal rabies-vaccination requirement for pet cats, but the cat must look healthy on arrival",
       "Many U.S. states require rabies vaccination for cats; check the destination state's rules"
     ] : northAmerica ? [
@@ -662,10 +666,13 @@
     const euThirdCountryEntry = euArrive && !euDepart && from.region !== "EU-associated" && from.code !== to.code;
     const euTitreExempt = (policy.eu_requirements?.titre_exempt_origins || []).includes(from.code);
     const gbEntry = to.region === "GB" && from.region !== "GB";
+    // Asked for by both the EU (from outside the EU) and GOV.UK.
+    const declaration = "Signed declaration that the trip is not commercial: the pet is not for sale or transfer";
     const gbListed = euZone(from) || (policy.gb_requirements?.listed_origins || []).includes(from.code);
     if (northAmerica || regionalEntry) { /* Country-specific official tools above replace the EU checklist. */ }
     else if ((euDepart || from.region === "EU-associated") && euArrive) docItems.push("Valid EU pet passport (or the equivalent passport issued in " + from.name + ")");
     else if (euThirdCountryEntry) {
+      docItems.push(declaration);
       docItems.push("EU animal health certificate issued or endorsed by an official veterinarian in " + from.name + " (or a valid EU pet passport), with rabies vaccination given after microchipping and at least 21 days before entry");
       docItems.push(euTitreExempt
         ? "No rabies antibody test needed: " + from.name + " is on the EU exemption list (applies if the pet has only been in listed countries or the EU)"
@@ -673,6 +680,7 @@
     }
     else if (gbEntry) {
       docItems.push("Valid approved pet travel document for Great Britain");
+      docItems.push(declaration);
       docItems.push(gbListed
         ? "No rabies blood test needed: " + from.name + " is a listed country for Great Britain"
         : "Rabies blood test at least 30 days after vaccination, then wait 3 months from the blood sample before entering Great Britain");
@@ -804,7 +812,7 @@
       : /publishing\.service\.gov\.uk/.test(source) ? "UK government export guidance for " + to.name + " ↗"
       : source === entry?.source ? to.name + " official entry guidance ↗" : "USDA guidance for " + to.name + " ↗";
     if (source) pieces.push(sourceLink(source, regionalEntry ? regionalLabel : northAmerica ? "Destination official pet entry rules ↗" : to.region === "GB" ? "Great Britain official entry rules ↗" : "EU official pet travel rules ↗"));
-    if (internationalRegionalEntry && from.code === "US" && entry?.us_source && entry.us_source !== source)
+    if ((internationalRegionalEntry || toMexico) && from.code === "US" && entry?.us_source && entry.us_source !== source)
       pieces.push(sourceLink(entry.us_source, "USDA guidance for travel from the United States ↗"));
     if (cdcDogEntry && to.us_territory) pieces.push(sourceLink(policy.official_sources.us, "CDC dog import rules ↗"));
     if (internationalRegionalEntry) (entry?.restrictions || []).filter(rule => rule.origins?.includes(from.code) && rule.source && rule.source !== source)

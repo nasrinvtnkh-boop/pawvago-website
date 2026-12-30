@@ -308,6 +308,7 @@
   "Identification microchip (record must match pet)": "میکروچیپ شناسایی (اطلاعات باید با حیوان مطابقت داشته باشد)",
   "Valid rabies vaccination (check microchip/vaccination dates)": "واکسن معتبر هاری (تاریخ میکروچیپ و واکسیناسیون را بررسی کنید)",
   "Valid EU pet passport": "گذرنامهٔ معتبر حیوان خانگی اتحادیهٔ اروپا",
+  "Signed declaration that the trip is not commercial: the pet is not for sale or transfer": "اظهارنامهٔ امضاشده که سفر تجاری نیست: حیوان برای فروش یا واگذاری نیست",
   "Valid approved pet travel document for Great Britain": "مدرک معتبر و مورد تأیید سفر حیوان به بریتانیا",
   "Check health certificate / pet passport requirements for your departure country": "الزامات گواهی سلامت یا گذرنامهٔ حیوان را برای کشور مبدأ بررسی کنید",
   "Vet-administered tapeworm treatment 24–120 hours before arrival": "درمان کرم نواری توسط دامپزشک، ۲۴ تا ۱۲۰ ساعت پیش از ورود",
@@ -724,7 +725,7 @@
   const loadPack=lang=>new Promise(resolve=>{
     if(packs[lang])return resolve(packs[lang]);
     const script=document.createElement('script');
-    script.src='/i18n/'+lang+'.js?v=12';
+    script.src='/i18n/'+lang+'.js?v=13';
     script.onload=()=>resolve(packs[lang]||null);
     script.onerror=()=>resolve(null);
     document.head.append(script);
