@@ -224,7 +224,7 @@ function layout({ lang, title, desc, path, body, jsonld, brief = false }) {
 <meta property="og:url" content="${SITE}${esc(self)}"><meta property="og:image" content="${SITE}/pawvago-preview.png"><meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/places.css?v=3">
 <style>.pva-box{border:1px solid #d9e2ec;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0;background:#fff}.pva-box h3{margin:.1rem 0 .4rem}
-.pva-answer{background:#eef4fa;border-color:#c9dbeb;font-size:1.05rem}.pva-note{color:#52606d;font-size:.9rem}.pva-list{columns:2 16rem;padding-left:1.1rem}
+.pva-answer{background:#eef4fa;border-color:#c9dbeb;font-size:1.05rem}.pva-note{color:#52606d;font-size:.9rem;overflow-wrap:anywhere}.pva-list{columns:2 16rem;padding-left:1.1rem}
 .pva-cta{display:inline-block;background:#1E3A5F;color:#fff;padding:.7rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700}
 .pvg-wrap{overflow-x:auto;margin:1rem 0 1.5rem}.pvg-table{border-collapse:collapse;width:100%;font-size:.94rem;background:#fff}.pvg-table th,.pvg-table td{border-bottom:1px solid #d9e2ec;padding:.55rem .65rem;text-align:left;vertical-align:top}
 .pvg-table thead th{background:#f0f4f8}.pvg-table time{white-space:nowrap}.pvg-plan{margin:1.1rem 0}.pvg-plan small{display:block;margin-top:.45rem;color:#52606d}
