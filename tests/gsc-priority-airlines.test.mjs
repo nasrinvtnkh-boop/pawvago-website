@@ -36,6 +36,39 @@ test('priority pages show visible early planner CTA and correct search facts in 
   if(lang!=='fa')assert.ok(html.indexOf(marker)<html.indexOf('class="pva-facts"'));
   if(id==='BF') {assert.match(html,/43 × 35 × 20/);assert.match(html,lang==='fa'?/پاپیته/:lang==='fr'?/Papeete/:/Papeete/);}
   if(id==='SS') {assert.match(html,/115|۱۱۵/);assert.match(html,lang==='fa'?/موریس/:lang==='fr'?/Maurice/:/Mauritius/);}
-  assert.ok(xml.includes('<loc>https://www.pawvago.com'+prefix+'/'+airlineSlug(a.name)+'</loc><lastmod>2026-12-26</lastmod>'));
+  const updated = lang === 'fa' ? '2026-12-26' : '2027-01-01';
+  assert.ok(xml.includes('<loc>https://www.pawvago.com'+prefix+'/'+airlineSlug(a.name)+'</loc><lastmod>'+updated+'</lastmod>'));
  }
+});
+
+test('reviewed guides put the official form or request and carrier size ahead of the facts', () => {
+  const xml = buildSitemap([], snap);
+  for (const [id, size] of [['SS', '115 cm'], ['BF', '43 × 35 × 20'], ['GQ', '55 × 40 × 20'], ['QP', '19 × 12']]) {
+    const a = get(id);
+    for (const lang of ['en', 'fr']) {
+      const html = airlinePage(a, snap, lang);
+      const desc = html.match(/<meta name="description" content="([^"]+)"/)[1];
+      assert.ok(desc.includes(size), id + ' ' + desc);
+      assert.ok(html.includes('datetime="' + a.reviewed_on + '"'));
+      const forms = ['SS', 'BF'].includes(id);
+      const panel = html.match(/<section [^>]+id="pet-(?:forms|request)">[\s\S]*?<\/section>/)?.[0];
+      assert.ok(panel && html.indexOf(panel) < html.indexOf('class="pva-facts"'));
+      assert.ok(html.indexOf('#journey-lab?airline=' + id) < html.indexOf(panel));
+      if (forms) {
+        const links = Array.from(panel.matchAll(/href="([^"]+\.pdf)"/g), m => m[1]);
+        assert.equal(links.length, id === 'SS' ? 1 : 2);
+        for (const link of links) {
+          assert.equal(new URL(link).origin, new URL(a.source).origin);
+          assert.ok(html.includes('"' + link + '"', html.indexOf('"citation"')));
+        }
+        if (id === 'SS') assert.ok(html.includes(lang === 'fr' ? 'Mon chien peut-il voyager en soute' : 'Can my dog fly in the hold'));
+      } else assert.ok(panel.includes(a.pet_request_urls[lang] || a.pet_request_urls.en));
+      const prefix = lang === 'fr' ? '/fr/compagnies-aeriennes/' : '/airlines/';
+      assert.ok(xml.includes('<loc>https://www.pawvago.com' + prefix + airlineSlug(a.name) + '</loc><lastmod>2027-01-01</lastmod>'));
+    }
+    for (const override of [{policy_status:'pending'}, {source:'https://example.org/other'}]) {
+      const html = airlinePage({ ...a, ...override }, snap, 'en');
+      assert.ok(!html.includes('id="pet-forms"') && !html.includes('id="pet-request"'));
+    }
+  }
 });

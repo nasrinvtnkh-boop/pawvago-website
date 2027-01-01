@@ -135,7 +135,7 @@ test('search titles stay within 60 characters when they carry extra details', ()
 
 test('category titles give the count and country, and promise contact details only when most listings have them', () => {
   const many = (n, phones, hours) => Array.from({ length: n }, (_, i) => ({ phone: i < phones ? '+431' : null, opening_hours: i < hours ? '24/7' : null }));
-  assert.equal(categoryTitle('pet_shop', CITIES.vienna, many(86, 18, 64), 'en'), '86 pet shops in Vienna, Austria: opening hours and map');
+  assert.equal(categoryTitle('pet_shop', CITIES.vienna, many(86, 18, 64), 'en'), '86 pet stores in Vienna, Austria: opening hours and map');
   assert.equal(categoryTitle('vet', CITIES.montpellier, many(23, 11, 10), 'fr'), '23 vétérinaires à Montpellier : carte et liste | PawVago');
   assert.equal(categoryTitle('vet', CITIES.rennes, many(17, 14, 16), 'fr'), '17 vétérinaires à Rennes : téléphone et horaires | PawVago');
   assert.equal(categoryTitle('vet', CITIES['hong-kong'], many(48, 0, 0), 'en'), '48 vets in Hong Kong: map and list | PawVago');
@@ -167,4 +167,39 @@ test('place descriptions start with the opening hours and never promise an addre
   assert.match(await one({ phone: null, website_url: null, opening_hours: null, address: 'Paris' }), /Map and directions\./);
   assert.match(await one({ phone: null, website_url: null, opening_hours: null }), /Address and directions\./);
   assert.match(title((await run({ city: 'paris', category: 'vet', slug: 'clinique-75011' }, [{ ...rows[0], name: '<b>' }])).r.body), /^&lt;b&gt; — Vétérinaire, Paris 11e, Paris/);
+});
+
+test('searchable lists render escaped street details and a localized, progressive filter', async () => {
+  const fixtures = [
+    { ...rows[0], category: 'pet_shop', name: 'Futter', address: '7 Straße <West> & Ost', district: 'Neubau' },
+    { ...rows[1], category: 'pet_shop', address: 'Vienna', district: null }
+  ];
+  for (const [lang, hint] of Object.entries({ en: 'Name, street or area', fr: 'Nom, rue ou quartier',
+    es: 'Nombre, calle o barrio', fa: 'نام، خیابان یا محله' })) {
+    const query = { city: 'vienna', category: 'pet_shop', ...(lang === 'en' ? {} : { hl: lang }) };
+    const { r } = await run(query, fixtures);
+    assert.equal(r.code, 200);
+    assert.ok(r.body.includes('<div class="pvp-find" hidden>'));
+    assert.ok(r.body.includes('aria-label="' + hint + '" aria-controls="pvp-results"'));
+    assert.ok(r.body.includes('id="pvp-count">2</bdi>'));
+    assert.ok(r.body.includes('Neubau · <bdi>7 Straße &lt;West&gt; &amp; Ost</bdi>'));
+    assert.ok(!r.body.includes('<bdi>Vienna</bdi>'));
+    if (lang === 'en') {
+      assert.match(title(r.body), /^Pet stores in Vienna/);
+      assert.match(desc(r.body), /2 pet shops.*Search by name or street/);
+    }
+    const single = (await run(query, [fixtures[0]])).r.body;
+    assert.ok(!single.includes('id="pvp-search"'));
+  }
+  const sparse = await run({ city: 'vienna' }, fixtures.map(p => ({ ...p, address: null, district: null })));
+  assert.match(sparse.r.body, /placeholder="Search by name"/);
+});
+
+test('sitemap dates advance on multi-place lists without redating singletons or business details', async () => {
+  const { buildSitemap } = await import('../api/sitemap.js');
+  const xml = buildSitemap(rows.map(p => ({ ...p, city_name: 'Paris' })), null);
+  const dated = (path, date) => xml.includes('<loc>https://www.pawvago.com/places/paris' + path + '</loc><lastmod>' + date + '</lastmod>');
+  assert.ok(dated('', '2027-01-01'));
+  assert.ok(dated('/vet', '2026-12-07'));
+  assert.ok(dated('/vet/clinique-75011', '2026-12-07'));
 });

@@ -174,21 +174,21 @@ function bookingGuide(a, lang) {
     return {
       url, policy: a.sources.includes(policy) ? policy : a.source,
       destination: fr ? ['/fr/guides/grece', 'Formalités pour entrer en Grèce avec un animal'] : ['/guides/greece', 'Pet entry rules for Greece'],
-      title: fr ? 'SKY express – Formulaire animal en cabine et bagages' : 'SKY express pet in cabin form and baggage rules',
+      title: fr ? 'SKY express – Formulaire et sac pour animal en cabine' : 'SKY express pet in cabin form and carrier size',
       lead: fr
-        ? `Pour voyager avec un chien ou un chat en cabine, le formulaire en ligne est obligatoire. Le poids de l’animal et de son sac est limité à ${kg} kg. Les vols depuis ou vers le Royaume-Uni sont exclus.`
-        : `Flying with a dog or cat in the cabin? The online form is mandatory. Your pet and carrier together must weigh no more than ${kg} kg. Pets cannot fly to or from the UK.`,
+        ? `Pour un chien ou un chat en cabine, remplissez le formulaire en ligne obligatoire. Le sac ne doit pas dépasser ${size} et l’ensemble animal et sac est limité à ${kg} kg. Les vols depuis ou vers le Royaume-Uni sont exclus.`
+        : `Complete the mandatory online form to fly with a dog or cat in the cabin. The carrier must fit within ${size} and weigh no more than ${kg} kg with your pet inside. Pets cannot fly to or from the UK.`,
       desc: fr
         ? `Accédez au formulaire officiel SKY express pour un animal en cabine. Sac de ${size} maximum, ${kg} kg avec l’animal. Réservez au moins ${hours} h avant le vol.`
-        : `Open the official SKY express pet in cabin form. Check the ${kg} kg combined limit, ${size} carrier size and what to bring to the airport.`,
+        : `Open the official SKY express pet in cabin form. Book at least ${hours} hours ahead. The carrier limit is ${size} and ${kg} kg including your pet.`,
       action: fr ? 'Remplir le formulaire sur SKY express' : 'Open the SKY express cabin form',
       steps: fr ? [
         `Réservez la place de votre animal au moins ${hours} h avant le départ. Un seul animal est admis par passager.`,
-        'Remplissez le formulaire en ligne pour la cabine. SKY express conseille d’en emporter une copie imprimée.',
+        'Préparez le numéro du vol, le code de réservation, la date et les aéroports de départ et d’arrivée. Remplissez le formulaire et gardez une copie imprimée.',
         'Présentez-vous à l’enregistrement au moins une heure avant le départ avec le carnet de santé.'
       ] : [
         `Reserve pet space at least ${hours} hours before departure. Each passenger may bring one pet.`,
-        'Complete the online cabin form. SKY express recommends bringing a printed copy.',
+        'Have your flight number, confirmation code, date and departure and arrival airports ready for the online form. SKY express recommends bringing a printed copy.',
         'Bring the health booklet to check-in at least one hour before departure.'
       ],
       cabin: fr
@@ -207,13 +207,13 @@ function bookingGuide(a, lang) {
   if (a.id === 'QP') return {
     url, policy: a.source,
     destination: fr ? ['/fr/guides/inde', 'Formalités pour entrer en Inde avec un animal'] : ['/guides/india', 'Pet entry rules for India'],
-    title: fr ? 'Akasa Air – Chien ou chat en cabine en Inde' : 'Akasa Air pet policy and booking for flights in India',
+    title: fr ? 'Akasa Air – Taille du sac et réservation en Inde' : 'Akasa Air pet policy, carrier size and booking',
     lead: fr
       ? `Akasa Air accepte les chiens et les chats dès 3 mois, uniquement sur les vols intérieurs sans escale en Inde. En cabine, le poids de l’animal et du sac est limité à ${kg} kg.`
       : `Akasa Air accepts cats and dogs aged 3 months or older on non-stop flights within India only. The cabin limit is ${kg} kg including the carrier.`,
     desc: fr
-      ? `Voyager en Inde avec un chien ou un chat sur Akasa Air. Limite de ${kg} kg en cabine, réservation au moins ${hours} h avant le départ et documents à fournir.`
-      : `Check Akasa Air pet rules for non-stop flights within India. See the ${kg} kg cabin limit, carrier size, required documents and official pet travel request.`,
+      ? `Vols sans escale en Inde uniquement. Sac de 19 × 12,6 × 10 pouces maximum (environ ${size}), ${kg} kg avec l’animal. Réservez au moins ${hours} h avant le vol.`
+      : `On non-stop flights within India, Akasa allows ${kg} kg including the carrier. Check the 19 × 12.6 × 10 inch limit and request a spot at least ${hours} hours ahead.`,
     action: fr ? 'Faire la demande sur Akasa Air (en anglais)' : 'Request pet travel on Akasa Air',
     steps: fr ? [
       'Vérifiez que le vol est sans escale. La compagnie limite les places à deux animaux en cabine et un en soute.',
@@ -290,11 +290,56 @@ function itaHoldNotice(a, lang) {
     : 'Since 26 October 2025, new checked-hold (AVIH) bookings are prohibited for brachycephalic and ITA-listed breeds, including Shih Tzu, Persian and Maltese.';
 }
 export const AIRLINE_PAGE_UPDATED = '2026-12-24';
+// These EN/FR travel guides changed independently of the policy review dates.
+export const bookingPageUpdated = a => indexable(a) && ['SS','BF','GQ','QP'].includes(a.id) ? '2027-01-01' : null;
 export const hasSearchPriorityRefresh = a => ['TX','UU','XK'].includes(a.id) && a.policy_status==='reviewed';
-const priorityTravelPage = a => hasSearchPriorityRefresh(a) || ['BF','SS','GQ'].includes(a.id) && a.policy_status==='reviewed';
+const priorityTravelPage = a => hasSearchPriorityRefresh(a) || !!bookingPageUpdated(a);
+
+// Links published on the airlines' own pet travel pages. Keep forms separate from reservations.
+function printForms(a, lang) {
+  if (!indexable(a) || !a.cabin_allowed || !a.reservation_required || !a.reservation_hours || !a.cabin_max_kg) return null;
+  const fr = lang === 'fr', hours = a.reservation_hours, kg = a.cabin_max_kg;
+  const links = [];
+  let title, desc, lead, instruction, holdFAQ;
+  if (a.id === 'SS' && a.cabin_max_linear_cm && a.hold?.allowed && a.hold.max_combined_kg) {
+    const total = a.cabin_max_linear_cm, hold = a.hold.max_combined_kg;
+    title = fr ? 'Corsair – Animaux en cabine et en soute, formulaire' : 'Corsair pet policy, cabin form and hold limits';
+    desc = fr
+      ? `Chien ou chat sur Corsair. En cabine, ${kg} kg avec le sac et ${total} cm cumulés. En soute, ${hold} kg avec la caisse. Réservez au moins ${hours} h avant le vol.`
+      : `Flying Corsair with a dog or cat? Check the ${kg} kg cabin limit, ${total} cm combined bag size and ${hold} kg hold limit. Get the cabin form and book ${hours} hours ahead.`;
+    lead = fr
+      ? `En cabine, votre chien ou chat et son sac souple peuvent peser jusqu’à ${kg} kg. Le sac doit tenir sous le siège et la somme de ses trois dimensions ne doit pas dépasser ${total} cm. La cabine est exclue au départ et à destination de Maurice. En soute, la limite est de ${hold} kg, caisse rigide comprise.`
+      : `In the cabin, your dog or cat and soft carrier can weigh up to ${kg} kg. The bag must fit under the seat and its length, width and height must add up to ${total} cm or less. Cabin pets cannot fly to or from Mauritius. The hold limit is ${hold} kg including the rigid crate.`;
+    instruction = fr ? 'Pour la cabine, remplissez et imprimez le formulaire PETC à remettre à l’enregistrement.'
+      : 'For cabin travel, complete and print the PETC form and hand it in at check-in.';
+    holdFAQ = fr
+      ? [`Mon chien peut-il voyager en soute sur Corsair ?`, `Oui, si le poids total du chien et de sa caisse rigide dépasse ${kg} kg sans dépasser ${hold} kg. Au-delà de ${hold} kg, contactez le service de fret. Confirmez la place de votre chien au moins ${hours} h avant le vol.`]
+      : ['Can my dog fly in the hold on Corsair?', `Yes, if your dog and rigid crate together weigh more than ${kg} kg and no more than ${hold} kg. Above ${hold} kg, contact the cargo service. Confirm your dog’s place at least ${hours} hours before the flight.`];
+    links.push(['https://www.flycorsair.com/sites/default/files/2026-11/PETC_2.pdf', fr ? 'Formulaire cabine Corsair (PDF)' : 'Corsair cabin form (PDF)']);
+  } else if (a.id === 'BF' && a.dimensions_cm?.length === 3 && a.hold?.allowed) {
+    const size = dims(a.dimensions_cm);
+    title = fr ? 'French bee – Animaux, sac cabine et formulaires' : 'French bee pet carrier size and travel forms';
+    desc = fr
+      ? `Sur French bee, le sac souple en cabine est limité à ${size} et ${kg} kg avec l’animal. Réservez au moins ${hours} h avant le vol. Formulaires cabine et soute.`
+      : `French bee allows a soft carrier up to ${size} and ${kg} kg including your pet in the cabin. Check breed exclusions and get the cabin or hold form.`;
+    lead = (fr ? `Pour la cabine, prévoyez un sac souple de ${size} maximum, avec une limite de ${kg} kg pour l’animal et le sac réunis. `
+      : `For the cabin, use a soft carrier no larger than ${size}. Your pet and bag together must weigh no more than ${kg} kg. `) + priorityCarrierNotice(a, lang);
+    instruction = fr ? 'Choisissez la déclaration de conformité correspondant au mode de transport confirmé par French bee.'
+      : 'Choose the declaration for the travel option confirmed by French bee.';
+    const base = 'https://www.frenchbee.com/sites/default/files/';
+    links.push([base + (fr ? '2023-05/FBU-FORM-COM-2023FR_0.pdf' : '2023-09/FBU-FORM-COM-09-Rev01-(PETC-ENG).pdf'), fr ? 'Déclaration cabine (PDF)' : 'Cabin declaration (PDF)']);
+    links.push([base + (fr ? 'flatten_pdf_642d1d6b40255_279657f63f68a7b0519505d5a75ba092_642d1d6672c9d.pdf' : 'flatten_pdf_642d1e4a24644_34d84a01760786e758f5f1c08510532b_642d1e45d313e.pdf'), fr ? 'Déclaration soute (PDF)' : 'Hold declaration (PDF)']);
+  } else return null;
+  if (!URL.canParse(a.source) || links.some(([href]) => new URL(href).origin !== new URL(a.source).origin)) return null;
+  const when = fr ? `Contactez ${a.name} au moins ${hours} h avant le départ pour réserver la place de votre animal.`
+    : `Contact ${a.name} at least ${hours} hours before departure to reserve your pet’s place.`;
+  const panel = `<section class="pva-box pva-request" id="pet-forms">
+<h2>${fr ? 'Réservation et documents à imprimer' : 'Booking and forms to print'}</h2>
+<p>${esc(when)} ${esc(instruction)}</p>
+${links.map(([href, label]) => `<a class="pva-policy" href="${esc(href)}" rel="noopener" target="_blank">${esc(label)} ↗</a>`).join(' ')}</section>`;
+  return { title, desc, lead, panel, holdFAQ, urls: links.map(([href]) => href) };
+}
 function priorityCarrierTitle(a, lang) {
-  if (a.id==='BF') return lang==='fr'?'French bee : animaux en cabine ou soute, sac 43 × 35 × 20 cm':'French bee pet policy: cabin carrier 43 × 35 × 20 cm and hold';
-  if (a.id==='SS') return lang==='fr'?'Corsair : animaux en cabine ou soute, sac 115 cm au total':'Corsair pet policy: cabin, hold, 115 cm combined carrier limit';
   if (hasSearchPriorityRefresh(a)) return lang==='fr'
     ? `${a.name} : voyager avec un chien ou un chat en cabine ou en soute`
     : `${a.name} pet travel: dogs and cats in cabin or hold`;
@@ -369,6 +414,7 @@ function sourceCaption(url, airline, lang) {
 
 export function airlinePage(a, snap, lang = 'en') {
   const guide = bookingGuide(a, lang);
+  const forms = printForms(a, lang);
   const L = T[lang];
   const yn = v => v === true ? L.yes : v === false ? L.no : L.np;
   const h = a.hold || {};
@@ -395,7 +441,7 @@ export function airlinePage(a, snap, lang = 'en') {
   const holdAnswer = holdRegionalWeight(a,lang) ? (lang==='fr' ? `Limites soute : ${holdRegionalWeight(a,lang)}. Confirmez le vol exact.` : `Checked-hold limits: ${holdRegionalWeight(a,lang)}. Confirm the exact flight.`) : a.id==='XK'&&a.short_nosed?.hold?.status==='blocked' ? (lang==='fr' ? 'Soute pour les chiens et chats admissibles, au maximum 75 kg caisse comprise. Les races brachycéphales et listées sont interdites en soute.' : 'Checked hold for eligible dogs and cats up to 75 kg including crate; short-nosed and listed breeds are prohibited.') : itaHoldNotice(a,lang) ? (lang==='fr' ? `${itaHoldNotice(a,lang)} Pour les autres races admissibles, maximum ${h.max_combined_kg} kg, caisse et nourriture comprises ; vérifiez l’avion.` : `${itaHoldNotice(a,lang)} For other eligible breeds, up to ${h.max_combined_kg} kg including crate and food; confirm aircraft.`) : h.allowed === true ? L.aHoldYes(h.max_combined_kg) : h.allowed === false ? L.aHoldNo(a.name) : L.aHoldNp(a.name);
   const routeNotice = transaviaUkNotice(a, lang);
   const qualify = text => [routeNotice,priorityCarrierNotice(a,lang), text].filter(Boolean).join(' ');
-  const questions = [[L.qCabin(a.name), qualify(guide?.cabin || cabinAnswer)], [L.qHold(a.name), qualify(guide?.hold || holdAnswer)]];
+  const questions = [[L.qCabin(a.name), qualify(guide?.cabin || cabinAnswer)], forms?.holdFAQ || [L.qHold(a.name), qualify(guide?.hold || holdAnswer)]];
   if (itaWeight(a,lang)) questions.push(lang==='fr' ? ['Quand réserver et quel formulaire faut-il ?','Contactez ITA pour réserver au moins 48 heures avant le vol, avec les dimensions exactes. Remplissez le formulaire de transport en cabine en deux exemplaires.'] : ['When should I book and what form is required?','Contact ITA at least 48 hours before departure with the exact carrier measurements. Complete the cabin transport form in duplicate.']);
   else if (['BF','SS'].includes(a.id) && a.reservation_hours) questions.push(lang==='fr' ? [`Comment réserver un chien ou un chat avec ${a.name} ?`,`Demandez à la compagnie de réserver la place de l’animal au moins ${a.reservation_hours} h avant le vol, avec son poids, sa race et son contenant. Consultez le formulaire de transport et les conditions du pays.`] : [`How do I book a dog or cat on ${a.name}?`,`Reserve pet space with the airline at least ${a.reservation_hours} hours before departure; give the pet’s breed, weight and carrier measurements. Check the carrier form and country requirements.`]);
   else if (guide) questions.push([guide.question, guide.answer]);
@@ -411,7 +457,7 @@ export function airlinePage(a, snap, lang = 'en') {
   const home = lang === 'fr' ? '/fr/' : '/';
   const tripLink = `<p><a class="pva-cta" href="${home}#journey-lab${verified ? `?airline=${esc(a.id)}` : ''}">${esc(L.cta)}</a></p>`;
   // Free-text notes exist in English only: shown on the English page.
-  const heading = guide?.title || L.h1(a.name);
+  const heading = guide?.title || forms?.title || L.h1(a.name);
   const review = fmtDate(a.reviewed_on, L);
   const notes = !guide && lang === 'en' && a.notes ? `<section class="pva-box"><h2>${esc(L.details)}</h2><p>${esc(a.notes)}</p></section>` : '';
   const body = `<nav class="pvp-crumbs"><a href="${home}">PawVago</a> › <a href="${BASE[lang]}">${esc(L.airlines)}</a> › ${esc(a.name)}</nav>
@@ -419,9 +465,9 @@ export function airlinePage(a, snap, lang = 'en') {
 ${ceased ? `<p class="pva-box"><strong>${esc(L.ceased(a.name, fmtDate(a.ceased_on, L)))}</strong> ${esc(L.seeOthers)}</p>` : ''}
 ${!verified && !ceased ? `<p class="pva-box">${L.unverified}</p>` : ''}
 <div data-pv-evidence>
-<p class="pvp-lead">${esc(qualify(guide?.lead || (search ? `${cabinAnswer} ${L.lead(a.name, review)}` : L.lead(a.name, review))))}</p>
+<p class="pvp-lead">${esc(forms?.lead || qualify(guide?.lead || (search ? `${cabinAnswer} ${L.lead(a.name, review)}` : L.lead(a.name, review))))}</p>
 ${priorityTravelPage(a)?tripLink:""}
-${requestPanel(guide, lang)}
+${forms?.panel || requestPanel(guide, lang)}
 ${verified && a.reviewed_on ? `<p class="pva-note">${lang === 'fr' ? 'Vérifié le' : 'Reviewed'} <time datetime="${esc(a.reviewed_on)}">${esc(review)}</time></p>` : ''}
 <dl class="pva-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 ${notes}
@@ -442,14 +488,14 @@ ${others.length ? `<section><h2>${esc(L.others(L.region(a.region)))}</h2><ul cla
     '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
     url: SITE + BASE[lang] + '/' + slug, name: heading,
     ...(a.reviewed_on ? { lastReviewed: a.reviewed_on } : {}),
-    ...(sources.length ? { citation: sources } : {}),
+    ...(sources.length ? { citation: [...new Set([...sources, ...(forms?.urls || [])])] } : {}),
     mainEntity: questions.map(([name, text]) => ({
       '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text }
     }))
   });
   const cabinD = a.cabin_allowed === true ? (scopedWeight(a,lang)||L.dCabin(a.cabin_max_kg)) : a.cabin_allowed === false ? L.dNoCabin : L.dCabinNp;
   const holdD = h.allowed === true ? L.dHoldYes : h.allowed === false ? L.dHoldNo : L.dHoldNp;
-  return layout({ lang, title: guide?.title || search?.sizeTitle || L.title(a.name), desc: guide?.desc || L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, faPath: faIndexable(a) ? FA_BASE+'/'+slug : null, body, jsonld: ld,
+  return layout({ lang, title: guide?.title || forms?.title || search?.sizeTitle || L.title(a.name), desc: guide?.desc || forms?.desc || L.desc(a.name, cabinD, holdD), path: l => `${BASE[l]}/${slug}`, faPath: faIndexable(a) ? FA_BASE+'/'+slug : null, body, jsonld: ld,
     scripts: verified ? '<script src="/source-brief.js?v=1" defer></script>' : '',
     robots: verified ? 'index,follow' : 'noindex,follow' });
 }

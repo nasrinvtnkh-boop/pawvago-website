@@ -86,8 +86,13 @@ const CATS = ['vet', 'pet_shop', 'grooming', 'boarding', 'hotel', 'dog_park', 'p
 const SPECIES = ['dog', 'cat', 'bird', 'small_mammal', 'reptile', 'fish', 'horse'];
 const LANGS = ['fr', 'en', 'es', 'fa'];
 
+// A change to the directory lists, independent of the verification date of any business.
+export const DIRECTORY_SEARCH_UPDATED = '2027-01-01';
+export const searchableList = count => count > 1;
 const T = {
   fr: {
+    find: 'Nom, rue ou quartier', byName: 'Rechercher par nom', results: 'Résultats',
+    nearby: (c, n, shops) => `Trouvez sur la carte ${n} ${shops ? 'animaleries' : 'vétérinaires'} à ${c} et aux alentours. Recherchez par nom ou par rue.`,
     catDesc: {
       vet: (c, n) => `${n} vétérinaires à ${c} pour chiens, chats et NAC, sur la carte.`,
       pet_shop: (c, n) => `${n} animaleries à ${c} : nourriture, accessoires et soins pour chiens, chats et autres animaux, sur la carte.`,
@@ -117,6 +122,8 @@ const T = {
     back: 'Tous les lieux', home: 'Accueil', none: 'Aucune adresse pour ce filtre.', category: 'Catégorie', petsTitle: 'Pour quels animaux ?'
   },
   en: {
+    find: 'Name, street or area', byName: 'Search by name', results: 'Results',
+    nearby: (c, n, shops) => `Find ${n} ${shops ? 'pet shops' : 'vets'} in and around ${c} on the map. Search by name or street.`,
     catDesc: {
       vet: (c, n) => `${n} vets in ${c} for dogs, cats and exotic pets, on the map.`,
       pet_shop: (c, n) => `${n} pet shops in ${c}: food, accessories and care for dogs, cats and other pets, on the map.`,
@@ -146,6 +153,8 @@ const T = {
     back: 'All places', home: 'Home', none: 'No places for this filter.', category: 'Category', petsTitle: 'Which pets?'
   },
   es: {
+    find: 'Nombre, calle o barrio', byName: 'Buscar por nombre', results: 'Resultados',
+    nearby: (c, n, shops) => `Encuentra ${n} ${shops ? 'tiendas de mascotas' : 'veterinarios'} en ${c} y alrededores. Busca por nombre o calle en el mapa.`,
     catDesc: {
       vet: (c, n) => `${n} veterinarios en ${c} para perros, gatos y exóticos, en el mapa.`,
       pet_shop: (c, n) => `${n} tiendas de mascotas en ${c}: comida, accesorios y cuidados para perros, gatos y otras mascotas, en el mapa.`,
@@ -175,6 +184,8 @@ const T = {
     back: 'Todos los lugares', home: 'Inicio', none: 'No hay lugares para este filtro.', category: 'Categoría', petsTitle: '¿Para qué mascota?'
   },
   fa: {
+    find: 'نام، خیابان یا محله', byName: 'جست‌وجو بر اساس نام', results: 'نتایج',
+    nearby: (c, n, shops) => `${n} ${shops ? 'پت‌شاپ' : 'دامپزشک'} در ${c} و اطراف آن را روی نقشه ببینید. با نام یا خیابان جست‌وجو کنید.`,
     catDesc: {
       vet: (c, n) => `${n} دامپزشک در ${c} برای سگ، گربه و حیوانات خاص، روی نقشه.`,
       pet_shop: (c, n) => `${n} پت‌شاپ در ${c}: غذا، لوازم و مراقبت برای سگ، گربه و حیوانات دیگر، روی نقشه.`,
@@ -311,7 +322,9 @@ const countryLabel = (city, hl) => {
 export function categoryTitle(cat, city, rows, hl) {
   const L = T[hl], S = SEO_T[hl], n = rows.length;
   const share = k => rows.filter(r => r[k]).length / (n || 1);
-  const label = n < 5 ? L.cat[cat] : hl === 'fa' ? `${n} ${L.one[cat]}` : `${n} ${L.cat[cat].toLowerCase()}`;
+  // Use "pet stores" in the English search title and keep "pet shops" in the visible directory.
+  const plural = hl === 'en' && cat === 'pet_shop' && searchableList(n) ? 'Pet stores' : L.cat[cat];
+  const label = n < 5 ? plural : hl === 'fa' ? `${n} ${L.one[cat]}` : `${n} ${plural.toLowerCase()}`;
   const country = countryLabel(city, hl), place = country ? city.name + S.comma + country : city.name;
   const extra = S.list[contactKind(share('phone') >= .5, share('opening_hours') >= .5) || 'map'];
   const full = searchTitle(L.catTitle(label, place), extra);
@@ -426,7 +439,7 @@ function layout({ hl, def, title, titleTag = `${title} | PawVago`, desc, canonic
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2"><link rel="stylesheet" href="/places.css?v=6">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2"><link rel="stylesheet" href="/places.css?v=7">
 ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="https://www.rampify.dev/tracker.js" data-site-id="14ccee4c-1dc2-4378-87b3-dcdf1cdccd94"></script>
@@ -437,7 +450,7 @@ ${jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : ''}
 <script type="application/json" id="pvp-data">${json({ hl, ...data, t: { thanks: L.thanks, error: L.error, signIn: L.signIn, signInBtn: L.signInBtn, call: L.call, site: L.site, none: L.none, cat: L.one, sp: L.sp } })}</script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="/vendor/supabase.js?v=1"></script>
-<script src="/places.js?v=3" defer></script></body></html>`;
+<script src="/places.js?v=4" defer></script></body></html>`;
 }
 
 const chips = (L, counts) => `<div class="pvp-filters" role="group" aria-label="${esc(L.species)}">
@@ -445,15 +458,17 @@ const chips = (L, counts) => `<div class="pvp-filters" role="group" aria-label="
 <button type="button" class="pvp-chip" data-species="" aria-pressed="true">${esc(L.all)}</button>
 ${SPECIES.filter(s => counts[s]).map(s => `<button type="button" class="pvp-chip" data-species="${s}" aria-pressed="false">${esc(L.sp[s])}</button>`).join('')}</div>`;
 
-function card(p, L, cityId, hl, def) {
+function card(p, L, cityId, hl, def, searchable) {
   const href = withHl(path(cityId, p.category, p.slug), hl, def);
+  const address = searchable && hasStreetAddress(p, CITIES[cityId].name) ? p.address.trim() : '';
+  const district = p.district && !address.toLowerCase().includes(p.district.toLowerCase()) ? p.district : '';
   const sp = (p.species || []).map(s => L.sp[s]).join(' · ');
   const hours = hoursText(p.opening_hours, hl);
   const contact = [p.phone && `<bdi dir="ltr">${esc(p.phone)}</bdi>`, hours && `<bdi>${esc(hours).replace(/ (?=\d{2}:)/g, '&nbsp;')}</bdi>`].filter(Boolean).join(' · ');
   return `<li class="pvp-card" data-id="${esc(p.id)}" data-cat="${esc(p.category)}" data-species="${esc((p.species || []).join(' '))}">
 <a href="${esc(href)}"><span class="pvp-dot pvp-c-${esc(p.category)}" aria-hidden="true"></span><strong>${esc(p.name)}</strong>
 ${p.plan !== 'free' || p.verified_at ? `<span class="pvp-badge">${esc(L.checked)}</span>` : ''}
-<small>${esc(L.one[p.category])}${p.district ? ' · ' + esc(p.district) : ''}</small>${sp ? `<small class="pvp-sp">${esc(sp)}</small>` : ''}${contact ? `<small class="pvp-contact">${contact}</small>` : ''}</a></li>`;
+<small class="pvp-location">${esc(L.one[p.category])}${district ? ' · ' + esc(district) : ''}${address ? ' · <bdi>' + esc(address) + '</bdi>' : ''}</small>${sp ? `<small class="pvp-sp">${esc(sp)}</small>` : ''}${contact ? `<small class="pvp-contact">${contact}</small>` : ''}</a></li>`;
 }
 
 const form = (kind, L, extra = '') => `<form class="pvp-form" data-form="${kind}" hidden>
@@ -467,7 +482,16 @@ function cityPage(cityId, city, rows, hl, def, cat) {
   const byCat = Object.fromEntries(CATS.map(c => [c, rows.filter(r => r.category === c).length]));
   const title = cat ? L.catTitle(L.cat[cat], city.name) : L.cityTitle(city.name);
   const titleTag = cat ? categoryTitle(cat, city, shown, hl) : undefined;
-  const desc = cat && L.catDesc[cat] ? L.catDesc[cat](city.name, shown.length) + contactCounts(cat, shown, hl) : L.cityDesc(city.name, rows.length);
+  const searchable = searchableList(shown.length);
+  const hasStreets = searchable && shown.some(p => hasStreetAddress(p, city.name));
+  const hint = hasStreets || shown.some(p => p.district) ? L.find : L.byName;
+  const intro = hasStreets && (cat === 'pet_shop' || cat === 'vet')
+    ? L.nearby(city.name, shown.length, cat === 'pet_shop')
+    : cat && L.catDesc[cat] ? L.catDesc[cat](city.name, shown.length) : L.cityDesc(city.name, rows.length);
+  const desc = intro + contactCounts(cat, shown, hl);
+  const search = searchable ? `<div class="pvp-find" hidden>
+<input type="search" id="pvp-search" dir="auto" autocomplete="off" maxlength="100" placeholder="${esc(hint)}" aria-label="${esc(hint)}" aria-controls="pvp-results">
+<span role="status" aria-live="polite" aria-atomic="true">${esc(L.results)} <bdi id="pvp-count">${shown.length}</bdi></span></div>` : '';
   const tabs = `<nav class="pvp-cats" aria-label="${esc(L.category)}"><a href="${esc(withHl(path(cityId), hl, def))}"${!cat ? ' aria-current="page"' : ''}>${esc(L.all)} <span>${rows.length}</span></a>${CATS.filter(c => byCat[c]).map(c =>
     `<a href="${esc(withHl(path(cityId, c), hl, def))}"${c === cat ? ' aria-current="page"' : ''}><span class="pvp-dot pvp-c-${c}" aria-hidden="true"></span>${esc(L.cat[c])} <span>${byCat[c]}</span></a>`).join('')}</nav>`;
   const suggest = `<section class="pvp-cta"><h2>${esc(L.suggestQ)}</h2><button type="button" class="pvp-btn" data-open="suggest">${esc(L.suggestBtn)}</button>
@@ -476,9 +500,9 @@ ${form('suggest', L, `<label>${esc(L.name)}<input name="name" required maxlength
 <label>${esc(L.address)}<input name="address" maxlength="300"></label>
 <fieldset><legend>${esc(L.accepts)}</legend>${SPECIES.map(s => `<label class="pvp-check"><input type="checkbox" name="species" value="${s}">${esc(L.sp[s])}</label>`).join('')}</fieldset>`)}</section>`;
   const body = `<nav class="pvp-crumbs"><a href="/">${esc(L.home)}</a> / ${cat ? `<a href="${esc(withHl(path(cityId), hl, def))}">${esc(city.name)}</a> / ${esc(L.cat[cat])}` : esc(city.name)}</nav>
-<h1>${esc(title)}</h1><p class="pvp-lead">${esc(desc)}</p>${plannerLink(hl, cityId)}${flightLink(hl)}${updatedLine(shown, hl)}${tabs}${chips(L, counts)}
+<h1>${esc(title)}</h1><p class="pvp-lead">${esc(desc)}</p>${plannerLink(hl, cityId)}${flightLink(hl)}${updatedLine(shown, hl)}${tabs}${chips(L, counts)}${search}
 <div class="pvp-view" role="group" aria-label="${esc(L.map)} / ${esc(L.list)}"><button type="button" data-view="map" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>${esc(L.map)}</button><button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>${esc(L.list)}</button></div><div class="pvp-split" data-view="map"><div id="pvp-map" class="pvp-map" role="region" aria-label="${esc(L.map)}"></div>
-<ul class="pvp-list" aria-label="${esc(L.list)}">${shown.map(p => card(p, L, cityId, hl, def)).join('') || `<li class="pvp-empty">${esc(L.none)}</li>`}</ul></div>${suggest}`;
+<ul class="pvp-list" id="pvp-results" aria-label="${esc(L.list)}">${shown.map(p => card(p, L, cityId, hl, def, searchable)).join('') || `<li class="pvp-empty">${esc(L.none)}</li>`}</ul></div>${suggest}`;
   const points = shown.map(p => [p.id, p.latitude, p.longitude, p.category, p.name, withHl(path(cityId, p.category, p.slug), hl, def), (p.species || []).join(' ')]);
   // A city or category with no place yet is an empty shell: keep it for visitors, not for search engines.
   return layout({ hl, def, title, titleTag, desc, canonicalPath: path(cityId, cat), body, data: { mode: 'city', city: city.name, center: city.center, zoom: city.zoom, points },

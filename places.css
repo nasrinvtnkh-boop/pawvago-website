@@ -4,7 +4,7 @@
 body.pvp { margin: 0; background: var(--ivory); color: var(--ink); font: 16px/1.55 "Figtree", "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
 html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system-ui, sans-serif; }
 .pvp a { color: var(--navy); }
-.pvp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--navy); color: #EAF2FA; }
+.pvp-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--navy); color: #EAF2FA; }
 .pvp-brand { display: inline-flex; gap: 8px; align-items: center; color: #fff !important; font-weight: 800; text-decoration: none; letter-spacing: -.01em; }
 .pvp-lang { display: flex; gap: 4px; }
 .pvp-lang a { color: #B7C8DA !important; text-decoration: none; padding: 6px 10px; border-radius: 999px; font-weight: 600; font-size: 14px; min-height: 32px; }
@@ -30,7 +30,11 @@ html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system
 .pvp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
 .pvp-card a { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); }
 .pvp-card a:hover { border-color: var(--gold); }
-.pvp-card strong { grid-column: 2; }
+.pvp-card strong, .pvp-location { grid-column: 2; overflow-wrap: anywhere; }
+.pvp-find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 0 14px; }
+.pvp-find input { flex: 1 1 14rem; min-width: 0; max-width: 100%; padding: 10px 16px; border: 1px solid var(--muted); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; }
+.pvp-find input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.pvp-find span { color: var(--teal-ink); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .pvp-card small { grid-column: 2; color: var(--muted); font-size: 13px; }
 .pvp-card .pvp-sp { color: var(--gold-ink); }
 .pvp-card .pvp-badge { grid-column: 3; grid-row: 1; }
@@ -163,11 +167,15 @@ html[dir="rtl"] body.pvp { font-family: Vazirmatn, Tahoma, ui-sans-serif, system
 .pvp-view button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(20,38,61,.08); }
 .pvp-view svg { width: 18px; height: 18px; }
 @media (max-width: 899px) {
-  .pvp-split[data-view="map"] .pvp-list { display: none; }
+  .pvp-split.pvp-map-ready:not(.pvp-no-matches)[data-view="map"] .pvp-list { display: none; }
+  .pvp-no-matches .pvp-map { display: none; }
   .pvp-split[data-view="list"] .pvp-map { display: none; }
   .pvp-split[data-view="map"] .pvp-map { height: 62vh; }
 }
 @media (min-width: 900px) { .pvp-view { display: none; } }
+/* If Leaflet cannot load, leave the server-rendered directory usable on phones too. */
+.pvp-split:not(.pvp-map-ready) .pvp-map, .pvp-view:not(:has(+ .pvp-map-ready)) { display: none; }
+.pvp-split:not(.pvp-map-ready) { grid-template-columns: minmax(0, 1fr); }
 .pvp-card a { color: var(--ink) !important; }
 
 /* Type: same pair as the main site. */
