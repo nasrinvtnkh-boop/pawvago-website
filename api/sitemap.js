@@ -2,8 +2,8 @@
 // Home, the airline guides (reviewed only), destination guides, the places index, each city, its category pages and each
 // place that passes placeIndexable (the same rule the page uses for its robots tag). No ?hl= variants, no .html paths.
 
-import { CITIES, placeIndexable, twinOf } from './places-page.js';
-import { loadSnapshot, airlineSlug, indexable, carrierData, BASE, CARRIER_BASE, PET_BASE, TOOL_BASE, PAGE_UPDATED, AIRLINE_PAGE_UPDATED, FA_BASE, FA_CARRIER, FA_DOCS, FA_PAGE_UPDATED, faIndexable, AIRLINE_SEARCH_LINK_UPDATED, AIRLINE_INDEX_UPDATED, hasSearchPriorityRefresh } from './airline-page.js';
+import { CITIES, placeIndexable, twinOf, DIRECTORY_SEARCH_UPDATED, searchableList } from './places-page.js';
+import { loadSnapshot, airlineSlug, indexable, carrierData, BASE, CARRIER_BASE, PET_BASE, TOOL_BASE, PAGE_UPDATED, AIRLINE_PAGE_UPDATED, FA_BASE, FA_CARRIER, FA_DOCS, FA_PAGE_UPDATED, faIndexable, AIRLINE_SEARCH_LINK_UPDATED, AIRLINE_INDEX_UPDATED, hasSearchPriorityRefresh, bookingPageUpdated } from './airline-page.js';
 import { loadGuides, guideDates, GUIDE_BASE, GUIDE_SEARCH_LINK_UPDATED } from './guide-page.js';
 
 const SB = 'https://zlwxnycvdihxnfsoobjl.supabase.co';
@@ -46,7 +46,7 @@ export function buildSitemap(places, snap, guides = null) {
   if (snap) {
     for (const base of Object.values(BASE)) {
       urls.push({ loc: base, paths: {...BASE, fa:FA_BASE}, lastmod: latest([snap.reviewed_on,FA_PAGE_UPDATED,AIRLINE_INDEX_UPDATED,...snap.airlines.filter(indexable).map(a=>a.policy_updated_on)]), priority: '0.9', changefreq: 'weekly' });
-      for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, paths: { en: `${BASE.en}/${airlineSlug(a.name)}`, fr: `${BASE.fr}/${airlineSlug(a.name)}`, ...(faIndexable(a) ? {fa:`${FA_BASE}/${airlineSlug(a.name)}`} : {}) }, lastmod: latest([a.reviewed_on || snap.reviewed_on, a.policy_updated_on, AIRLINE_PAGE_UPDATED, hasSearchPriorityRefresh(a) ? AIRLINE_SEARCH_LINK_UPDATED : null]), priority: '0.8' });
+      for (const a of snap.airlines.filter(indexable)) urls.push({ loc: `${base}/${airlineSlug(a.name)}`, paths: { en: `${BASE.en}/${airlineSlug(a.name)}`, fr: `${BASE.fr}/${airlineSlug(a.name)}`, ...(faIndexable(a) ? {fa:`${FA_BASE}/${airlineSlug(a.name)}`} : {}) }, lastmod: latest([a.reviewed_on || snap.reviewed_on, a.policy_updated_on, AIRLINE_PAGE_UPDATED, bookingPageUpdated(a), hasSearchPriorityRefresh(a) ? AIRLINE_SEARCH_LINK_UPDATED : null]), priority: '0.8' });
     }
   }
   if (snap) {
@@ -70,12 +70,14 @@ export function buildSitemap(places, snap, guides = null) {
   }
   urls.push({ loc: '/places', lastmod: latest(places.map(p => p.updated_at)), priority: '0.8', changefreq: 'weekly' });
   const idByName = Object.fromEntries(Object.entries(CITIES).map(([id, c]) => [c.name, id]));
-  const cityLast = {}, cats = new Map(), seen = {};
+  const cityLast = {}, cats = new Map(), seen = {}, listCounts = new Map();
+  const listDate = (key, date) => searchableList(listCounts.get(key)) ? latest([date, DIRECTORY_SEARCH_UPDATED]) : date;
   for (const p of places) {
     const id = idByName[p.city_name];
     if (!id || !p.slug) continue;
     cityLast[id] = cityLast[id] > p.updated_at ? cityLast[id] : p.updated_at;
     const category = `${id}/${p.category}`;
+    for (const key of [id, category]) listCounts.set(key, (listCounts.get(key) || 0) + 1);
     if (!cats.has(category) || Date.parse(p.updated_at) > (Date.parse(cats.get(category)) || 0)) cats.set(category, p.updated_at);
     // A duplicate import of the same place points to the first copy; only that one is listed.
     const key = `${p.city_name}|${p.category}|${String(p.name || '').trim().toLowerCase()}`;
@@ -83,8 +85,8 @@ export function buildSitemap(places, snap, guides = null) {
     (seen[key] ||= []).push(p);
     if (!twin && placeIndexable(p)) urls.push({ loc: `/places/${id}/${p.category}/${encodeURIComponent(p.slug)}`, lastmod: p.updated_at, priority: '0.5' });
   }
-  for (const id of Object.keys(cityLast)) urls.push({ loc: `/places/${id}`, lastmod: cityLast[id], priority: '0.7', changefreq: 'weekly' });
-  for (const [c, lastmod] of cats) urls.push({ loc: `/places/${c}`, lastmod, priority: '0.6', changefreq: 'weekly' });
+  for (const id of Object.keys(cityLast)) urls.push({ loc: `/places/${id}`, lastmod: listDate(id, cityLast[id]), priority: '0.7', changefreq: 'weekly' });
+  for (const [c, date] of cats) urls.push({ loc: `/places/${c}`, lastmod: listDate(c, date), priority: '0.6', changefreq: 'weekly' });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
     urls.map(u => `<url><loc>${xml(SITE + u.loc)}</loc>${lastModified(u.lastmod)}${alternates(u.paths)}${u.changefreq ? `<changefreq>${u.changefreq}</changefreq>` : ''}<priority>${u.priority}</priority></url>`).join('\n') +
     '\n</urlset>\n';

@@ -10,14 +10,17 @@
 
   // ---- Map ----
   const markers = new Map();
+  const split = document.querySelector('.pvp-split');
   let leafletMap = null;
   if (window.L && document.getElementById('pvp-map')) {
     const map = L.map('pvp-map', { preferCanvas: true, scrollWheelZoom: false }).setView(D.center, D.zoom);
+    split?.classList.add('pvp-map-ready');
+    if (split) map.invalidateSize();
     leafletMap = map;
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
-    for (const [id, lat, lng, cat, name, href, species] of D.points) {
+    for (const [id, lat, lng, cat, name, href] of D.points) {
       const m = L.circleMarker([lat, lng], { radius: D.mode === 'place' ? 9 : 6, weight: 1.5, color: '#fff', fillColor: COLORS[cat] || '#1E3A5F', fillOpacity: .92 });
       if (href) {
         const box = document.createElement('div');
@@ -27,43 +30,74 @@
         m.bindPopup(box);
       }
       m.addTo(map);
-      markers.set(id, { m, species: species ? species.split(' ') : [] });
+      markers.set(String(id), m);
     }
     if (D.mode === 'city' && D.points.length) {
       map.fitBounds(L.latLngBounds(D.points.map(p => [p[1], p[2]])), { padding: [20, 20], maxZoom: 15 });
     }
     // Hovering a list item highlights its marker.
     document.querySelectorAll('.pvp-card').forEach(li => li.addEventListener('mouseenter', () => {
-      const x = markers.get(li.dataset.id); if (x) { x.m.openPopup(); }
+      markers.get(li.dataset.id)?.openPopup();
     }));
   }
 
   // ---- Map / list switch (phones) ----
-  const split = document.querySelector('.pvp-split');
+  let matches = [];
+  function showMatches() {
+    if (leafletMap && matches.length && split?.offsetWidth && document.getElementById('pvp-map').offsetWidth) {
+      leafletMap.fitBounds(L.latLngBounds(matches), { padding: [20, 20], maxZoom: 15, animate: false });
+    }
+  }
   document.querySelectorAll('.pvp-view button').forEach(btn => btn.addEventListener('click', () => {
     if (!split) return;
     split.dataset.view = btn.dataset.view;
     document.querySelectorAll('.pvp-view button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     // Leaflet measures its box when shown again.
-    if (btn.dataset.view === 'map' && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 0);
+    if (btn.dataset.view === 'map' && leafletMap) requestAnimationFrame(() => { leafletMap.invalidateSize(); showMatches(); });
   }));
 
-  // ---- Pet species filter ----
-  document.querySelectorAll('.pvp-chip').forEach(btn => btn.addEventListener('click', () => {
-    const want = btn.dataset.species;
-    document.querySelectorAll('.pvp-chip').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  // Match only the visible public directory. Never send searches to a server or create filtered URLs.
+  const search = document.getElementById('pvp-search');
+  const count = document.getElementById('pvp-count');
+  const list = document.querySelector('.pvp-list');
+  const fold = s => s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss')
+    .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 1776))
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const cards = Array.from(document.querySelectorAll('.pvp-list .pvp-card[data-id]'), li => ({
+    li, marker: markers.get(li.dataset.id), species: (li.dataset.species || '').split(' '),
+    text: search ? fold([li.querySelector('strong')?.textContent, li.querySelector('.pvp-location')?.textContent].join(' ')) : ''
+  }));
+  let want = '';
+  function filterPlaces() {
+    const words = fold(search?.value || '').split(' ').filter(Boolean);
     let shown = 0;
-    document.querySelectorAll('.pvp-card').forEach(li => {
-      const ok = !want || li.dataset.species.split(' ').includes(want);
+    matches = [];
+    for (const { li, marker, species, text } of cards) {
+      const ok = (!want || species.includes(want)) && words.every(w => text.includes(w));
       li.hidden = !ok; if (ok) shown++;
-    });
-    for (const { m, species } of markers.values()) {
-      const ok = !want || species.includes(want);
-      m.setStyle({ opacity: ok ? 1 : 0, fillOpacity: ok ? .92 : 0 });
+      if (!marker) continue;
+      if (ok) {
+        if (!leafletMap.hasLayer(marker)) marker.addTo(leafletMap);
+        matches.push(marker.getLatLng());
+      } else if (leafletMap.hasLayer(marker)) marker.remove();
     }
+    if (count) count.textContent = shown.toLocaleString(D.hl);
+    split?.classList.toggle('pvp-no-matches', !shown);
+    if (list) list.scrollTop = 0;
+    showMatches();
     const empty = document.querySelector('.pvp-list .pvp-empty-filter');
-    if (!shown && !empty) { const li = document.createElement('li'); li.className = 'pvp-empty pvp-empty-filter'; li.textContent = D.t.none; document.querySelector('.pvp-list')?.append(li); }
+    if (!shown && cards.length && !empty) { const li = document.createElement('li'); li.className = 'pvp-empty pvp-empty-filter'; li.textContent = D.t.none; list.append(li); }
     if (shown && empty) empty.remove();
+  }
+  if (search) {
+    search.parentElement.hidden = false;
+    search.addEventListener('input', filterPlaces);
+    if (search.value) filterPlaces();
+  }
+  document.querySelectorAll('.pvp-chip').forEach(btn => btn.addEventListener('click', () => {
+    want = btn.dataset.species;
+    document.querySelectorAll('.pvp-chip').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    filterPlaces();
   }));
 
   // ---- Aggregate counters (no personal data) ----

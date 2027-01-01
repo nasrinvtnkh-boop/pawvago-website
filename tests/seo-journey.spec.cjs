@@ -4,7 +4,7 @@ const { join } = require('node:path');
 const snapshot = require('../data/pet-policy-snapshot.json');
 const source = readFileSync(join(__dirname, '../api/airline-page.js'), 'utf8');
 
-for (const id of ['GQ', 'QP']) for (const lang of ['en', 'fr']) {
+for (const id of ['GQ', 'QP', 'BF', 'SS']) for (const lang of ['en', 'fr']) {
   test(`${id} ${lang} booking links work on a narrow phone without JavaScript`, async ({ browser, baseURL }) => {
     const { airlinePage } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
     const carrier = snapshot.airlines.find(a => a.id === id);
@@ -19,11 +19,22 @@ for (const id of ['GQ', 'QP']) for (const lang of ['en', 'fr']) {
         return route.continue();
       });
       await page.goto(baseURL + '/check-render');
-      const action = page.locator('#pet-request .pva-cta');
-      await expect(action).toBeVisible();
-      await expect(action).toHaveAttribute('href', carrier.pet_request_urls[lang] || carrier.pet_request_urls.en);
-      await expect(action).toHaveCSS('color', 'rgb(255, 255, 255)');
-      await expect(action).toHaveCSS('background-color', 'rgb(31, 111, 120)');
+      if (id === 'SS' || id === 'BF') {
+        const links = page.locator('#pet-forms a');
+        await expect(links).toHaveCount(id === 'SS' ? 1 : 2);
+        for (const link of await links.all()) {
+          await expect(link).toBeVisible();
+          const url = new URL(await link.getAttribute('href'));
+          expect(url.origin).toBe(new URL(carrier.source).origin);
+          expect(url.pathname).toMatch(/\.pdf$/);
+        }
+      } else {
+        const action = page.locator('#pet-request .pva-cta');
+        await expect(action).toBeVisible();
+        await expect(action).toHaveAttribute('href', carrier.pet_request_urls[lang] || carrier.pet_request_urls.en);
+        await expect(action).toHaveCSS('color', 'rgb(255, 255, 255)');
+        await expect(action).toHaveCSS('background-color', 'rgb(31, 111, 120)');
+      }
       await expect(page.locator('a[href*="#journey-lab"]')).toHaveAttribute('href', `${lang === 'fr' ? '/fr/' : '/'}#journey-lab?airline=${id}`);
       expect(await page.locator('html').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     } finally { await page.close(); }
