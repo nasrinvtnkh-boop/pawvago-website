@@ -16,6 +16,40 @@
       el, size: el.dataset.pvcSize.split(',').map(Number)
     }))
   }));
+  // Keep the published table and its official sources as the only data source.
+  const table = document.getElementById('carrier-table');
+  const panel = document.createElement('div');
+  panel.className = 'pvc-controls';
+  const label = document.createElement('label');
+  label.textContent = fa ? 'جست‌وجوی ایرلاین‌ها (نام‌ها را با ویرگول جدا کنید)' :
+    fr ? 'Comparer des compagnies (noms séparés par des virgules)' :
+    'Compare airlines (separate names with commas)';
+  const search = document.createElement('input');
+  search.type = 'search';
+  search.placeholder = 'Air France, KLM';
+  search.setAttribute('aria-controls', 'carrier-table');
+  search.style.cssText = 'display:block;width:100%;padding:.75rem;font:inherit;border:1px solid currentColor;border-radius:1rem';
+  const countLabel = document.createElement('span');
+  countLabel.setAttribute('role', 'status');
+  label.append(search);
+  panel.append(label, countLabel);
+  const grid = table.querySelector('table');
+  if (grid) (grid.parentElement === table ? grid : grid.parentElement).before(panel);
+  const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  function filterNames() {
+    const words = normalize(search.value).split(/[,،;]/).map(s => s.trim()).filter(Boolean);
+    let shown = 0;
+    for (const entry of rows) {
+      const name = normalize(entry.row.cells[0].textContent);
+      const visible = entry.sizeMatch !== false && (!words.length || words.some(w => name.includes(w)));
+      entry.row.hidden = !visible;
+      entry.row.style.display = visible ? '' : 'none';
+      if (visible) shown++;
+    }
+    countLabel.textContent = (fa ? 'تعداد ردیف‌های قابل مشاهده' : fr ? 'Compagnies affichées' : 'Airlines shown') + ' · ' + shown + ' / ' + rows.length;
+  }
+  search.addEventListener('input', filterNames);
+  filterNames();
   function announce(text) {
     status.textContent = text;
     evidence.dispatchEvent(new Event('pv:comparison'));
@@ -26,9 +60,11 @@
       for (const {el} of options) el.classList.remove('pvc-fit');
     }
     for (const field of fields) field.setCustomValidity('');
+    for (const entry of rows) entry.sizeMatch = true;
+    filterNames();
     announce('');
   }
-  form.addEventListener('reset', clear);
+  form.addEventListener('reset', () => { search.value = ''; clear(); });
   form.addEventListener('input', clear);
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -56,6 +92,8 @@
       row.hidden = !fit;
       if (fit) count++;
     }
+    for (const entry of rows) entry.sizeMatch = !entry.row.hidden;
+    filterNames();
     const label = measurements.map(n => n.toLocaleString(fa ? 'fa' : fr ? 'fr' : 'en', { maximumFractionDigits: 5 })).join(' × ');
     const suffix = fa ? (unit.value === 'in' ? 'اینچ' : 'سانتی‌متر') : fr && unit.value === 'in' ? 'pouces' : unit.value;
     const note = fa ? `${count} از ${rows.length} فقط از نظر اندازه؛ وزن و شرایط پرواز را جدا بررسی کنید.` : fr
