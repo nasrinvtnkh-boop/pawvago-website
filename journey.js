@@ -547,6 +547,7 @@
       group(tFa("Route available, pet acceptance to confirm", "مسیر موجود، پذیرش حیوان نیازمند تأیید"), review, review.map(card).join("")) +
       group(tFa("Route available, pet policy not verified", "مسیر موجود، قوانین حیوان تأیید نشده"), noPolicy, noPolicy.map(unknownCard).join("")) +
       (blocked.length ? '<details class="pvj-match-blocked-list"><summary>' + safe(tFa("Route available, pet not accepted", "مسیر موجود، عدم پذیرش حیوان")) + ' (' + blocked.length + ')</summary><div class="pvj-match-list" style="margin-top:12px">' + blocked.map(card).join("") + '</div></details>' : '');
+    return withPolicy.length > 0;
   }
 
   // An incomplete form has no result card. Keep genuine errors and guidance when available.
@@ -557,7 +558,22 @@
     ui.results.replaceChildren(hint);
   };
 
-  const render = () => {
+  // Only keep a known campaign source, never the URL, itinerary or free text.
+  const source = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase();
+  const channel = ["instagram","facebook","youtube","reddit","google","partner"].includes(source) ? source : "unknown";
+  function submittedCheck() {
+    const id = typeof user !== "undefined" && user?.id;
+    return async () => {
+      if (!id || typeof sb === "undefined" || !sb || typeof user === "undefined" || user?.id !== id) return;
+      try {
+        const session = await sb.auth.getSession();
+        if (session.data?.session?.user?.id !== id) return;
+        const {error} = await sb.rpc("record_first_trip_check", {p_channel: channel});
+        if (error) console.warn("Trip check metric unavailable");
+      } catch { /* The planner remains usable offline. */ }
+    };
+  }
+  const render = (onComplete = null) => {
     if (!policy) return;
     let airJob = null;
 
@@ -833,7 +849,11 @@
     pieces.push('<div class="pvj-doc-pack">' + pieces.splice(docStart).join("") + '</div>');
     ui.results.innerHTML = pieces.join("");
     window.pvChecklistMail?.(ui.results,{from:from.code,to:to.code,species,mode});
-    if (airJob) airJob();
+    const result = ui.results.querySelector(".pvj-doc-pack");
+    const complete = () => {
+      if (result?.isConnected && result.querySelector("[data-pvj-doc]")) onComplete?.();
+    };
+    if (airJob) airJob().then(ok => { if (ok) complete(); });
     const ground = window.PawVagoGround;
     // Same shared trip context as the dashboard (travel-engine.js).
     const groundTrip = window.PawVagoEngine.context({mode,from:from.code,to:to.code,fromName:from.name,toName:to.name,species,
@@ -841,19 +861,25 @@
       originCity:cityOnly(ui.originCity.value),destCity:cityOnly(ui.destCity.value)});
     if (mode === "rail") {
       const box = $("pvj-rail-box");
-      if (ground) ground.railHtml(groundTrip).then(html => { if (box.isConnected) box.innerHTML = html; });
+      if (ground) ground.railHtml(groundTrip).then(html => { if (box.isConnected) {
+        box.innerHTML = html;
+        if (box.querySelector(".pvj-ground-card")) complete();
+      } });
       else box.textContent = "Train operator rules could not be loaded.";
     } else if (mode === "road" && ground) {
       const key = JSON.stringify([groundTrip.originCity,groundTrip.destCity,from.code,to.code]);
       if (key !== lastRoadKey || !roadCache) { lastRoadKey = key; roadCache = null; }
       const box = $("pvj-road-box");
       clearTimeout(roadTimer);
-      if (roadCache) box.innerHTML = roadCache;
+      if (roadCache) { box.innerHTML = roadCache; complete(); }
       else {
         box.innerHTML = '<p class="pvj-ground-loading">Calculating the road route…</p>';
         // Wait until typing stops so the map services are not called on every keystroke.
         roadTimer = setTimeout(() => ground.loadRoad(box, groundTrip).then(() => {
-          if (box.isConnected && lastRoadKey === key && box.querySelector(".pvj-ground-stats")) roadCache = box.innerHTML;
+          if (box.isConnected && lastRoadKey === key && box.querySelector(".pvj-ground-stats")) {
+            roadCache = box.innerHTML;
+            complete();
+          }
         }), 700);
       }
     }
@@ -937,7 +963,7 @@
   form.addEventListener("submit", event => {
     event.preventDefault();
     if (form.reportValidity()) {
-      render();
+      render(submittedCheck());
       if (!(typeof user !== "undefined" && user)) {
         requestAnimationFrame(() => ui.results.scrollIntoView({block:"start", behavior:"smooth"}));
       }
